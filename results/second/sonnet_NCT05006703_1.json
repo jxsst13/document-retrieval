@@ -1,0 +1,4 @@
+{"purpose": {"20": false, "23": false, "25": true, "27": false, "29": false, "31": false, "33": false, "42": true, "43": false, "44": false, "60": false, "78": false, "79": false, "80": false},
+"procedures": {"8": false, "34": false, "35": false, "38": true, "40": true, "41": true, "42": false, "46": true, "49": false, "50": false, "68": false, "73": false, "82": false, "83": false, "96": false, "117": false},
+"alternatives": {"19": false, "23": false, "32": false, "58": false, "115": true, "116": false},
+"risks": {"71": true, "95": true}}

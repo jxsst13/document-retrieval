@@ -53,6 +53,23 @@ How it was done, and its limits:
 - Google marks free-tier content as used to improve its products, paid content as not ([pricing](https://aistudio.google.com/docs/pricing)).
   Send only public documents through the free tier.
 
+## Second opinion on the unsure passages
+
+Gemini's evidence (0.5 or more) is kept; another model judges only the passages from 0.1 to 0.5, about 8 per question, shown inside their
+section. Haiku and Sonnet each ran five times per document.
+
+| Added to Gemini's evidence | Needed | Related | Irrelevant | Share found | Same picks | Two runs agree on a single passage |
+|---|---|---|---|---|---|---|
+| nothing | 4.6 of 4.8 | 7.6 | 1.6 | 95% | 100% | |
+| every unsure passage | 4.8 of 4.8 | 11.8 | 5.5 | 99% | 100% | |
+| unsure ones the Haiku agent had picked | 4.8 of 4.8 | 8.3 | 1.6 | 99% | 93% | 93% |
+| unsure ones Haiku says yes to | 4.8 of 4.8 | 10.0 | 2.4 | 99% | 93% | 85% |
+| **unsure ones Sonnet says yes to** | 4.8 of 4.8 | 9.0 | 2.0 | 99% | 96% | 95% |
+
+Only 3 of the unsure passages are needed ones, all for one question of one document, so this test shows how well a second opinion
+filters, not how reliably it rescues. A majority of three runs gives 98% same picks for both models, but those trios share runs.
+Numbers: `results/second_opinion.txt`; run `python3 experiments/second_opinion.py`. Prompts and answers: `results/second`.
+
 ## Search only: Haiku writes the terms, code does the rest
 
 Same five documents and labels. Haiku wrote 8 to 12 terms per question, five separate times, from the question alone or from the question
