@@ -6,16 +6,14 @@ writing informed consent forms from clinical study protocols.
 
 ## Run the app
 
-Needs Python 3.11 or later. In this folder:
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/), which also gets the right Python. In this folder:
 
 ```
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[app,claude]"
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 export AZURE_DECISION_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com"
 export AZURE_API_KEY="..."          # and GEMINI_API_KEY to use Gemini
-section-finder --check              # asks each model one tiny question and says which ones work
-section-finder                      # then open http://127.0.0.1:8080
+uv run section-finder --check   # asks each model one tiny question and says which ones work
+uv run section-finder               # then open http://127.0.0.1:8080
 ```
 
 Upload a PDF or Word file, pick a use case and its questions or write your own, and press Find evidence. Each passage shows its section,
@@ -51,7 +49,7 @@ the same question with the same models and settings gives the same result.
 ## Compare models
 
 ```
-python experiments/compare.py gemini-small-window+sonnet microsoft+sonnet microsoft+haiku
+uv run experiments/compare.py gemini-small-window+sonnet microsoft+sonnet microsoft+haiku
 ```
 
 runs each pair on the five documents in `data/tests` and prints, per option, the share of needed passages found, related and irrelevant
@@ -72,7 +70,9 @@ answer = finder.answer(doc, found["questions"]["risks"]["question"], found["ques
 ```
 
 What has been tested live: Gemini as decision model and as LLM. Microsoft's model and Claude's API have been tested with stand-ins only,
-because this was built without access to them. Tests: `pip install -e ".[app,claude,dev]"`, then `pytest`.
+because this was built without access to them. Tests: `uv run pytest`.
+
+`uv.lock` pins every package, and Document Parser to one commit. To take a newer one: `uv lock --upgrade-package document-parser`.
 
 # Experiments
 

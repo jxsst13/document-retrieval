@@ -1,10 +1,10 @@
 """Compares decision models, LLMs, size limits and thresholds on documents whose needed passages are known.
 
-    python experiments/compare.py gemini+sonnet microsoft+sonnet microsoft+haiku
-    python experiments/compare.py microsoft@30000+sonnet microsoft@12000+sonnet       # sizes: at most so many tokens per request
-    python experiments/compare.py microsoft:0.3+none microsoft:0.5+none               # evidence from this probability, without an LLM
-    python experiments/compare.py gemini+sonnet --runs 3 --documents NCT04973696      # repeat it, on one document only
-    python experiments/compare.py --passages my-protocol.pdf                          # numbered passages, to write your own test
+    uv run experiments/compare.py gemini+sonnet microsoft+sonnet microsoft+haiku
+    uv run experiments/compare.py microsoft@30000+sonnet microsoft@12000+sonnet       # sizes: at most so many tokens per request
+    uv run experiments/compare.py microsoft:0.3+none microsoft:0.5+none               # evidence from this probability, without an LLM
+    uv run experiments/compare.py gemini+sonnet --runs 3 --documents NCT04973696      # repeat it, on one document only
+    uv run experiments/compare.py --passages my-protocol.pdf                          # numbered passages, to write your own test
 
 The names are those in settings.toml. Replies are kept in results/compare/cache, so a comparison that stops can go on, and a new
 threshold costs nothing. Each run has its own cache, so that "same picks" compares real repeats.

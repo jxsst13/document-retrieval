@@ -19,7 +19,7 @@ def _json(text):
 
 
 class Claude:
-    """Anthropic, through the official SDK (pip install anthropic). Signs in with `ant auth login` or ANTHROPIC_API_KEY."""
+    """Anthropic, through the official SDK (package anthropic). Signs in with `ant auth login` or ANTHROPIC_API_KEY."""
 
     key_name = "ANTHROPIC_API_KEY"
 
@@ -28,7 +28,7 @@ class Claude:
             try:
                 import anthropic
             except ImportError:
-                raise ModelError("Claude needs the package: pip install anthropic") from None
+                raise ModelError("Claude needs the package anthropic: run `uv sync`") from None
             client = anthropic.Anthropic(**{k: v for k, v in (("base_url", url), ("api_key", key)) if v}, max_retries=4)
         self.model, self.effort, self.client, self.pace = model, effort, client, Pace(per_minute)
 
