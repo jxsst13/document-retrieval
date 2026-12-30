@@ -107,7 +107,7 @@ class Checker:
             "required": ["statements", "rules", "omissions"], "additionalProperties": False}
         lines = [f"[{s['id']}] ({s['group'] or s['block']}) {s['text']}  Cites: {', '.join(s['cites']) or 'nothing'}" for s in statements]
         prompt = "\n\n".join([
-            f"The form is for this group of participants: {group}", f"Section: {section.heading}",
+            f"The form is for this group of participants: {group}", section.shown,
             "# Rules\n" + "\n".join(f"[{r.id}] {r.check}" for r in section.rules),
             "# Listed as not in the protocol\n" + ("\n".join(f"[{m}] {rules[m].blank}" for m in missing if m in rules) or "nothing"),
             "# Draft\n" + "\n".join(lines), "# Protocol passages\n\n" + shown(passages)])

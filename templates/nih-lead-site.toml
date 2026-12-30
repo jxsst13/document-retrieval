@@ -5,6 +5,7 @@
 # Only three sections so far: purpose, procedures and risks.
 #
 # [[section]]           one heading of the form
+#   scope               optional: what belongs here and what belongs in another section, for the writer and the checker
 #   include_unsure      true: the writer and the checker also read the passages the section finder left as unsure
 #   [[section.question]]  what the section finder is asked, word for word. (tested) = tested against an answer key, the others are drafts
 #   [[section.block]]     the parts of the section, in order
@@ -22,6 +23,7 @@ reading_grade = 8
 [[section]]
 id = "purpose"
 heading = "WHY IS THIS STUDY BEING DONE?"
+scope = "Only why the study is done. How it is done belongs in the section 'What will happen during the study': visits, sessions, tests, questionnaires, schedules, how people are put into groups. Even one such detail is too much, such as the number or length of sessions. Naming the treatment or program under study, what kind of thing it is, and what it is compared with is part of the why."
 
 [[section.question]]   # (tested)
 label = "Purpose"
@@ -39,7 +41,7 @@ ask = "Is the study drug or device approved by the FDA, and for what use?"
 id = "purpose"
 style = "paragraph"
 stem = "The purpose of this research study is"
-write = "Continue the sentence with what is being studied, then say what the researchers want to learn and why it matters. Two to five statements."
+write = "Continue the sentence with what the researchers want to learn. Then say why it matters: the health problem, what is not known yet, and what the answer will be used for. Name what is being studied, but do not describe what participants will do. Two to four statements."
 
 [[section.block]]
 id = "why_you"
@@ -57,6 +59,10 @@ review = "Please confirm the FDA status. It may have changed since the protocol 
 [[section.rule]]
 id = "what_and_why"
 check = "Does the section say what is being studied, what the researchers want to learn, and why?"
+
+[[section.rule]]
+id = "why_not_how"
+check = "Does the section stay with why the study is done, and is every statement free of details on how it is done or what participants will do (visits, number or length of sessions, tests, questionnaires, schedules, how people are put into groups)? Naming what is studied and what it is compared with is fine."
 
 [[section.rule]]
 id = "why_reader"

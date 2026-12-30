@@ -163,7 +163,7 @@ class ConsentForm:
     def _write(self, section, passages, group, last):
         blocks = {b.id: b for b in section.blocks}
         parts = [f"[{b.id}] {'Optional. ' if b.optional else ''}{b.write}" + (f"\nFixed beginning: {b.stem} ..." if b.stem else "") for b in section.blocks]
-        prompt = [f"The form is for this group of participants: {group}", f"Section: {section.heading}", "# Parts to write\n" + "\n".join(parts),
+        prompt = [f"The form is for this group of participants: {group}", section.shown, "# Parts to write\n" + "\n".join(parts),
                   "# The section must pass these checks\n" + "\n".join(f"- {r.check}" for r in section.rules),
                   "# Possible blanks\n" + ("\n".join(f"[{k}] {v}" for k, v in section.blanks.items()) or "none")]
         full = _object({"block": {"type": "string", "enum": list(blocks)}, **STATEMENT})

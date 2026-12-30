@@ -72,6 +72,16 @@ def test_judge_replies_are_checked():
         Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
 
 
+def test_both_models_read_what_belongs_in_a_section():
+    asked = []
+    Checker(lambda system, prompt, schema: asked.append(prompt) or judge(system, prompt, schema)).by_judge(PURPOSE, [], [], PASSAGES, "patients")
+    writer = lambda system, prompt, schema: asked.append(prompt) or {"statements": [], "missing": []}
+    writer.model = None
+    ConsentForm(None, TEMPLATE, writer, Checker(judge), 0).section(PURPOSE, PASSAGES, "patients")
+    assert len(asked) == 2 and all(PURPOSE.scope in prompt for prompt in asked)
+    assert RISKS.shown == f"Section: {RISKS.heading}"
+
+
 class Writer:
     """Writes a wrong number first. `fixes`: whether a revision puts it right."""
     model = None

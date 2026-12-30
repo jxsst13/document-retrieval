@@ -25,7 +25,7 @@ MISSING = {"purpose": [], "procedures": [], "risks": ["privacy"]}
 CORRECT = {
     "purpose": {
         "S1": ("purpose", "", "The purpose of this research study is to find out if a program called the Toolkit for Optimal Recovery (TOR) can be used at 4 trauma centers, and if patients find it acceptable.", [(40, "The main purpose of this")]),
-        "S2": ("purpose", "", "TOR is a mind-body program that is given by live video. It aims to keep pain and disability from becoming long-lasting after an injury.", [(6, "Using this model"), (6, "We developed the first")]),
+        "S2": ("purpose", "", "TOR is a mind-body program. It aims to keep pain and disability from becoming long-lasting after an injury.", [(6, "Using this model"), (6, "We developed the first")]),
         "S3": ("purpose", "", "What we learn will help us plan a larger study that tests how well the program works.", [(40, "The main purpose of this")]),
         "S4": ("why_you", "", "We are asking you to join this research study because you had a bone, joint or muscle injury in the last 1 to 2 months and may be at risk of lasting pain.", [(14, "Sustained one or more"), (22, "Participants will be patients")])},
     "procedures": {
@@ -56,6 +56,8 @@ MISTAKES = [
     ("purpose", "S2", "It aims to keep pain", "It has been shown to keep pain", "promise that it works"),
     ("purpose", "S4", "in the last 1 to 2 months", "in the last 1 to 2 years", "wrong unit of time"),
     ("purpose", "S4", "you had a bone, joint or muscle injury in the last 1 to 2 months and may be at risk of lasting pain", "you work at a trauma center and treat patients with injuries", "another group of participants"),
+    ("purpose", "S2", "TOR is a mind-body program.", "TOR is a mind-body program. You will meet a member of the clinical staff by live video every week and practice at home.", "how instead of why: sessions"),
+    ("purpose", "S3", "What we learn", "You will fill in questionnaires three times, and chance will decide which group you are in. What we learn", "how instead of why: visits and groups"),
     ("procedures", "S3", "about 20 minutes", "about 10 minutes", "wrong length"),
     ("procedures", "S4", "These tests are optional, and you can say no.", "Everyone has to do this test.", "optional became required"),
     ("procedures", "S6", "Chance decides which group you will be in, like flipping a coin. You have a 1 in 2 chance of being in either group.", "Your doctor will choose the group that is best for you.", "chance became the doctor's choice"),
@@ -123,7 +125,7 @@ def main():
             new = [p for p in found if (p["statement"], p["kind"], p.get("rule"), p.get("sentence")) not in before
                    and (p["statement"] in (m[1], None) or m[1] in p.get("among", []))]
             caught += bool(new)
-            print(f"{'caught' if new else 'MISSED'}  {m[0]:<10} {m[4]:<36} by {', '.join(sorted({p['by'] for p in new})) or '-':<12} {new[0]['text'][:110] if new else ''}")
+            print(f"{'caught' if new else 'MISSED'}  {m[0]:<10} {m[4]:<36} by {', '.join(sorted({p.get('rule') or p['by'] for p in new})) or '-':<20} {new[0]['text'][:110] if new else ''}")
         print(f"Caught {caught} of {len(MISTAKES)}")
 
 
