@@ -1,0 +1,52 @@
+agent, as tested before                      found  91%  every run  82%  picks: needed  4.2 of 4.8  related  3.2  irrelevant  0.0  same picks  74%
+Gemini, as tested before                     found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.6  irrelevant  1.6  same picks   - 
+== terms from the question only: two runs share 49% of their terms; ranking 78%
+every match                                  found  65%  every run  52%  picks: needed  3.5 of 4.8  related  8.3  irrelevant  8.9  same picks  79%
+every match + referenced sections            found  66%  every run  53%  picks: needed  3.6 of 4.8  related  8.8  irrelevant 10.3  same picks  80%
+step by step until 12                        found  48%  every run  33%  picks: needed  2.5 of 4.8  related  4.9  irrelevant  4.7  same picks  73%
+  + referenced sections                      found  49%  every run  34%  picks: needed  2.6 of 4.8  related  5.6  irrelevant  6.1  same picks  74%
+step by step until 25                        found  53%  every run  37%  picks: needed  2.7 of 4.8  related  6.2  irrelevant  6.2  same picks  75%
+  + referenced sections                      found  54%  every run  40%  picks: needed  2.9 of 4.8  related  6.9  irrelevant  7.7  same picks  77%
+best 5                                       found  38%  every run  24%  picks: needed  1.7 of 4.8  related  1.8  irrelevant  1.1  same picks  59%
+best 10                                      found  48%  every run  34%  picks: needed  2.3 of 4.8  related  3.6  irrelevant  2.1  same picks  71%
+best 15                                      found  55%  every run  37%  picks: needed  2.7 of 4.8  related  4.8  irrelevant  3.2  same picks  72%
+  + referenced sections                      found  56%  every run  39%  picks: needed  2.8 of 4.8  related  5.1  irrelevant  3.9  same picks  72%
+best 25                                      found  61%  every run  45%  picks: needed  3.2 of 4.8  related  6.5  irrelevant  5.3  same picks  75%
+best 40                                      found  65%  every run  51%  picks: needed  3.4 of 4.8  related  7.7  irrelevant  7.8  same picks  78%
+at least 20% of the best score               found  61%  every run  46%  picks: needed  3.3 of 4.8  related  7.1  irrelevant  6.8  same picks  75%
+at least 30% of the best score               found  56%  every run  41%  picks: needed  2.9 of 4.8  related  5.4  irrelevant  5.2  same picks  74%
+at least 50% of the best score               found  41%  every run  25%  picks: needed  2.1 of 4.8  related  3.0  irrelevant  2.4  same picks  63%
+every match, Gemini decides                  found  63%  every run  51%  picks: needed  3.5 of 4.8  related  4.7  irrelevant  0.6  same picks  81%
+Gemini + best 5                              found  96%  every run  95%  picks: needed  4.6 of 4.8  related  8.6  irrelevant  2.7  same picks  87%
+best 15 from 1 list(s): two independent tries share 72%
+best 15 from 2 list(s): two independent tries share 77%
+every match from 1 list(s): two independent tries share 79%
+every match from 2 list(s): two independent tries share 86%
+every match, all five lists merged           found  76%  every run  76%  picks: needed  4.0 of 4.8  related 10.1  irrelevant 11.1  same picks   - 
+  + Gemini decides                           found  74%  every run  74%  picks: needed  3.9 of 4.8  related  5.6  irrelevant  0.7  same picks   - 
+best 15, terms that 3 of 5 lists share       found  51%  every run  51%  picks: needed  2.5 of 4.8  related  4.9  irrelevant  3.5  same picks   - 
+== terms from the question and the contents: two runs share 50% of their terms; ranking 89%
+every match                                  found  89%  every run  79%  picks: needed  4.4 of 4.8  related 11.2  irrelevant 14.7  same picks  77%
+every match + referenced sections            found  89%  every run  79%  picks: needed  4.4 of 4.8  related 11.6  irrelevant 16.2  same picks  77%
+step by step until 12                        found  66%  every run  48%  picks: needed  3.0 of 4.8  related  5.7  irrelevant  5.4  same picks  75%
+  + referenced sections                      found  67%  every run  50%  picks: needed  3.2 of 4.8  related  6.5  irrelevant  6.8  same picks  74%
+step by step until 25                        found  79%  every run  64%  picks: needed  3.7 of 4.8  related  8.4  irrelevant  9.3  same picks  76%
+  + referenced sections                      found  81%  every run  66%  picks: needed  3.9 of 4.8  related  9.2  irrelevant 10.9  same picks  77%
+best 5                                       found  47%  every run  30%  picks: needed  2.1 of 4.8  related  1.8  irrelevant  1.0  same picks  56%
+best 10                                      found  63%  every run  44%  picks: needed  2.9 of 4.8  related  3.6  irrelevant  2.5  same picks  60%
+best 15                                      found  70%  every run  48%  picks: needed  3.3 of 4.8  related  5.6  irrelevant  4.0  same picks  66%
+  + referenced sections                      found  72%  every run  50%  picks: needed  3.4 of 4.8  related  6.0  irrelevant  5.2  same picks  66%
+best 25                                      found  82%  every run  68%  picks: needed  3.9 of 4.8  related  8.3  irrelevant  7.5  same picks  71%
+best 40                                      found  88%  every run  77%  picks: needed  4.3 of 4.8  related 10.3  irrelevant 11.4  same picks  77%
+at least 20% of the best score               found  79%  every run  65%  picks: needed  4.0 of 4.8  related  8.6  irrelevant  7.5  same picks  73%
+at least 30% of the best score               found  77%  every run  60%  picks: needed  3.9 of 4.8  related  6.9  irrelevant  5.2  same picks  72%
+at least 50% of the best score               found  61%  every run  37%  picks: needed  3.0 of 4.8  related  3.8  irrelevant  2.5  same picks  64%
+every match, Gemini decides                  found  86%  every run  78%  picks: needed  4.3 of 4.8  related  6.1  irrelevant  0.7  same picks  90%
+Gemini + best 5                              found  96%  every run  95%  picks: needed  4.6 of 4.8  related  8.5  irrelevant  2.5  same picks  86%
+best 15 from 1 list(s): two independent tries share 66%
+best 15 from 2 list(s): two independent tries share 68%
+every match from 1 list(s): two independent tries share 77%
+every match from 2 list(s): two independent tries share 78%
+every match, all five lists merged           found  95%  every run  95%  picks: needed  4.7 of 4.8  related 13.1  irrelevant 23.1  same picks   - 
+  + Gemini decides                           found  91%  every run  91%  picks: needed  4.5 of 4.8  related  6.8  irrelevant  1.1  same picks   - 
+best 15, terms that 3 of 5 lists share       found  69%  every run  69%  picks: needed  3.4 of 4.8  related  5.6  irrelevant  3.8  same picks   - 

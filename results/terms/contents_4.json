@@ -1,0 +1,32 @@
+{
+  "NCT04973696": {
+    "purpose": ["specific aims", "background and significance", "study aim", "objective", "hypothesis", "rationale", "goal", "significance", "purpose", "background"],
+    "procedures": ["study procedures", "visit", "randomization", "randomized", "enrollment", "questionnaire", "assessment", "data collection", "schedule", "intervention", "test", "follow-up"],
+    "alternatives": ["alternative treatment", "standard of care", "other treatment", "usual care", "treatment options", "alternative therapy", "comparator", "control group", "current therapy", "available treatment"],
+    "risks": ["risks and discomforts", "risk", "side effects", "adverse events", "adverse effect", "discomfort", "harm", "safety", "adverse", "complications"]
+  },
+  "arxiv-2602.23368": {
+    "purpose": ["introduction", "we propose", "motivation", "aim", "objective", "goal", "this paper", "problem", "background", "we investigate"],
+    "methods": ["methodology", "experiment", "dataset", "evaluation", "implementation", "baseline", "framework", "procedure", "setup", "approach", "we compared", "agentic search"],
+    "results": ["results", "findings", "outcome", "performance", "accuracy", "comparison", "we found", "outperform", "score", "conclusion"],
+    "limitations": ["limitation", "limitations", "caveat", "drawback", "future work", "weakness", "threat", "generalizability", "constraint", "restriction"]
+  },
+  "arxiv-2508.10060": {
+    "purpose": ["introduction", "objective", "aim", "background", "we aimed", "motivation", "goal", "this study", "rationale", "hypothesis"],
+    "methods": ["methods", "study design", "study population", "interventions", "statistical analysis", "randomized", "participants", "procedure", "study execution", "data collection"],
+    "results": ["results", "outcome", "findings", "effect", "primary outcome", "study outcomes", "significant", "difference", "efficacy", "exploratory analyses"],
+    "limitations": ["limitations", "limitation", "generalizability", "future directions", "methodological considerations", "caveat", "weakness", "bias", "constraints", "drawback"]
+  },
+  "NCT05006703": {
+    "purpose": ["research objectives", "aim", "specific objectives", "background", "rationale", "objective", "purpose", "trial summary", "research aim", "theoretical framework"],
+    "procedures": ["trial procedures", "randomisation", "randomization", "trial intervention", "trial assessments", "screening", "consent", "baseline data", "questionnaire", "schedule of procedures", "follow-up assessments", "recruitment"],
+    "alternatives": ["standard care", "usual care", "treatment options", "control group", "comparator", "alternative", "other treatment", "current treatment", "treatment as usual", "usual treatment"],
+    "risks": ["risk", "safety", "adverse events", "serious adverse", "side effects", "harm", "discomfort", "assessment and management of risk", "safety reporting", "adverse"]
+  },
+  "NCT05035082": {
+    "purpose": ["objectives and endpoints", "rationale", "study rationale", "primary objective", "secondary objectives", "objective", "background", "overall rationale", "aim", "endpoints"],
+    "procedures": ["study assessments", "study design", "treatments administered", "study procedures", "enrollment procedure", "visit", "questionnaire", "overall design", "dosing conditions", "randomized treatments", "baseline assessments", "flowchart"],
+    "alternatives": ["concomitant medication", "treatment options", "concomitant therapy", "treatment groups", "other treatments", "standard of care", "comparator", "usual care", "continued access", "treatment satisfaction"],
+    "risks": ["adverse events", "safety assessments", "safety reporting", "risk", "benefit risk", "side effects", "adverse", "serious adverse", "safety", "treatment of overdose"]
+  }
+}
