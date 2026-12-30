@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section finder</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--side:light-dark(#f3f5f4,#1a1d1b);--ink:light-dark(#111,#eef1ef);--soft:light-dark(#5a625e,#a3aca7);
+--line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:310px minmax(0,1fr) minmax(0,.85fr)}
+body>*{overflow-y:auto;padding:20px}
+#side{background:var(--side)}#view{background:var(--side);padding:12px}
+h1{font-size:22px;line-height:1.1;margin:0 0 18px}h2{font-size:15px;margin:22px 0 8px}h3{font-size:14px;margin:20px 0 6px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 11px;max-width:100%}
+button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;width:100%}
+:focus-visible{outline:2px solid light-dark(#0a7d45,#6fe0a2);outline-offset:1px}
+label.row{display:flex;gap:9px;padding:4px 0;cursor:pointer}label.row input{margin:4px 0 0}
+label.field{display:block;margin:10px 0;font-size:13px;color:var(--soft)}label.field>*{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:15px}
+textarea{width:100%;resize:vertical;min-height:64px}
+#drop{display:block;border:1.5px dashed var(--soft);border-radius:9px;padding:16px;text-align:center;cursor:pointer}#drop.over{background:var(--mint)}#drop:focus-within{outline:2px solid light-dark(#0a7d45,#6fe0a2)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.doc{display:flex;gap:6px;margin-top:6px}.doc button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc .on{background:var(--mint);border-color:transparent;font-weight:600}
+.soft{color:var(--soft);font-size:13px}.error{color:var(--red)}
+#status{position:sticky;top:-20px;background:var(--bg);padding:8px 0;margin-top:-8px;z-index:1}#status:empty{display:none}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}#tabs .on{background:var(--ink);color:var(--bg)}
+#question{font-size:21px;line-height:1.25;margin:0 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.answer{background:var(--mint);border-radius:10px;padding:14px 16px;margin:14px 0}.answer p{margin:0 0 8px}.answer p:last-child{margin:0}
+.cite{padding:0 6px;font-size:12px;border-radius:5px;margin-left:4px;background:var(--bg);border-color:transparent}
+.hit{border-top:1px solid var(--line);padding:10px 0}.hit.at{background:var(--side);margin:0 -10px;padding:10px}
+.hit header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:13px;color:var(--soft)}
+.p{font-weight:700;color:var(--ink);background:var(--mint);border-radius:5px;padding:0 6px}.unsure .p{background:var(--amber)}.rejected .p{background:var(--side)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hit.open .text{display:block}
+.hit button{padding:1px 8px;font-size:13px}
+#sheet{position:relative;background:#fff;box-shadow:0 1px 6px #0003}#sheet img{display:block;width:100%}#sheet i{position:absolute;background:#ffd84d66;outline:1.5px solid #d9a400}
+#view .bar{margin:0 0 10px}
+@media(max-width:1100px){html,body{height:auto}body{grid-template-columns:270px minmax(0,1fr)}#view{grid-column:1/-1;order:3}body>*{overflow:visible}#status{top:0}}
+@media(max-width:700px){body{display:block}button,input,select,textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<section id="side" aria-label="Document and questions">
+  <h1>Section finder</h1>
+  <label id="drop">Drop a PDF or Word file here, or <u>choose one</u><input id="file" type="file" accept=".pdf,.docx"></label>
+  <div id="docs"></div>
+  <h2>Topics</h2>
+  <label class="row"><input id="all" type="checkbox"><b>All topics</b></label>
+  <div id="topics"></div>
+  <h2><label for="own">Or your own question</label></h2>
+  <textarea id="own" maxlength="2000" placeholder="For example: Who may not take part?"></textarea>
+  <p><button id="find" class="main">Find evidence</button></p>
+  <details id="settings"><summary>Models and sizes</summary>
+    <label class="field">Decision model (first pass)<select id="decision"></select></label>
+    <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
+    <label class="field">LLM (unsure passages and answers)<select id="llm"></select></label>
+    <label class="field">Most tokens per request<input id="llm_tokens" type="number" min="1000" step="1000"></label>
+    <label class="field">Evidence from probability<input id="evidence_from" type="number" min="0" max="1" step="0.05"></label>
+    <label class="field">Unsure from probability<input id="unsure_from" type="number" min="0" max="1" step="0.05"></label>
+    <button id="reset">Back to settings.toml</button>
+  </details>
+</section>
+<main>
+  <div id="status" role="status"></div>
+  <div id="tabs"></div>
+  <div id="results"><p class="soft">Choose a document, pick topics or write a question, then press Find evidence. Each passage found is shown here with its section, page and probability.</p></div>
+</main>
+<section id="view" aria-label="Page of the document"><p class="soft">Press "Show page" on a passage to see it in the document.</p></section>
+<script>{
+const $ = id => document.getElementById(id), FIELDS = ['decision', 'decision_tokens', 'llm', 'llm_tokens', 'evidence_from', 'unsure_from'];
+let options, doc = null, found = null, asked = null, name = null, answers = {}, showRejected = false, busy = false;
+
+const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e };
+const say = (text, bad) => { $('status').textContent = text; $('status').className = bad ? 'error' : 'soft' };
+
+async function call(path, body, method = body ? 'POST' : 'GET') {
+  const form = body instanceof FormData, headers = {'X-Section-Finder': '1'};
+  if (body && !form) headers['Content-Type'] = 'application/json';
+  let reply;
+  try { reply = await fetch(path, {method, headers, body: form ? body : body && JSON.stringify(body)}) } catch { throw Error('The app does not answer. Is it still running in the terminal?') }
+  const data = await reply.json().catch(() => ({}));
+  if (!reply.ok) throw Error(data.error || 'The app answered with error ' + reply.status);
+  return data;
+}
+
+async function work(start, then) {
+  if (busy) return;
+  busy = true; buttons();
+  try {
+    const {job} = await start();
+    for (;;) {
+      const now = await call('/api/jobs/' + job);
+      if (now.state == 'failed') throw Error(now.error);
+      if (now.state == 'done') { say(''); await then(now.result, now.seconds); break }
+      say(`${now.progress} (${now.seconds} s)`);
+      await new Promise(r => setTimeout(r, 700));
+    }
+  } catch (e) { say(e.message, true) }
+  busy = false; buttons();
+}
+
+function buttons() {
+  $('find').disabled = busy || !doc;
+  for (const b of document.querySelectorAll('.busy')) b.disabled = busy;
+}
+
+function setup(use = {}) {
+  for (const kind of ['decision', 'llm']) {
+    $(kind).replaceChildren(...options[kind].map(m => make('option', {value: m.name, textContent: `${m.name} (${m.model})`})));
+    if (kind == 'llm') $(kind).append(make('option', {value: 'none', textContent: 'none: leave the unsure ones to me'}));
+    $(kind).value = use[kind] || options.use[kind];
+    if (!$(kind).value) $(kind).value = options.use[kind];
+    $(kind + '_tokens').value = use[kind + '_tokens'] || size(kind);
+  }
+  for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || options[f];
+}
+const size = kind => options[kind].find(m => m.name == $(kind).value)?.tokens || '';
+const wish = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
+const remember = () => localStorage.setItem('models', JSON.stringify(wish()));
+
+function documents() {
+  $('docs').replaceChildren(...options.documents.map(d => make('div', {className: 'doc'},
+    make('button', {className: d.id == doc?.id ? 'on' : '', textContent: d.name, title: `${d.name}, ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages`, onclick: () => pick(d)}),
+    make('button', {textContent: 'Remove', className: 'busy', title: 'Remove the file and its saved results from this computer', onclick: async e => {
+      if (e.target.textContent != 'Sure?') { e.target.textContent = 'Sure?'; setTimeout(() => e.target.textContent = 'Remove', 3000); return }
+      try { await call('/api/documents/' + d.id, null, 'DELETE') } catch (x) { return say(x.message, true) }
+      options.documents = options.documents.filter(o => o != d);
+      if (doc?.id == d.id) { doc = null; clear() }
+      documents(); buttons();
+    }}))));
+}
+function clear() { found = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
+function pick(d) {
+  if (busy) return;
+  if (doc?.id != d.id) clear();
+  doc = d; documents(); buttons();
+  if (!found) $('results').replaceChildren(make('p', {className: 'soft', textContent: `${d.name}: ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages. Pick topics or write a question.`}),
+    ...d.warnings.map(w => make('p', {className: 'soft', textContent: w})));
+}
+
+function upload(file) {
+  if (!file) return;
+  const form = new FormData(); form.append('file', file);
+  work(() => call('/api/documents', form), about => {
+    options.documents = [about, ...options.documents.filter(d => d.id != about.id)];
+    busy = false; pick(about);
+  });
+}
+
+function find() {
+  const questions = {};
+  for (const box of document.querySelectorAll('#topics input:checked')) questions[box.value] = options.topics.find(t => t.name == box.value).question;
+  const own = $('own').value.trim();
+  if (own) questions['Your question'] = own;
+  if (!Object.keys(questions).length) return say('Pick a topic or write a question first.', true);
+  asked = {questions, ...wish()};
+  const body = asked;
+  work(() => call(`/api/documents/${doc.id}/find`, body), (result, seconds) => {
+    found = result; answers = {}; name = Object.keys(result.questions)[0]; showRejected = false; draw();
+    say([`${result.requests} requests to ${result.settings.decision.model}, ${seconds} s.`, ...result.warnings].join(' '), result.warnings.length);
+  });
+}
+
+function draw() {
+  const all = Object.keys(found.questions), rows = found.questions[name].passages, by = v => rows.filter(r => r.verdict == v);
+  const evidence = by('evidence'), unsure = by('unsure'), rejected = by('rejected');
+  $('tabs').replaceChildren(...(all.length > 1 ? all : []).map(n => make('button', {className: n == name ? 'on' : '', onclick: () => { name = n; showRejected = false; draw() },
+    textContent: `${n} ${found.questions[n].passages.filter(r => r.verdict == 'evidence').length}`})));
+  const answer = answers[name];
+  $('results').replaceChildren(
+    make('h2', {id: 'question', textContent: found.questions[name].question}),
+    make('p', {className: 'soft', textContent: `${evidence.length} passages of evidence, ${unsure.length} unsure, ${rejected.length} rejected`}),
+    make('div', {className: 'bar'},
+      make('button', {className: 'busy', textContent: answer ? 'Answer written' : 'Write the answer', disabled: !!answer || busy, onclick: () => write([name])}),
+      all.length > 1 ? make('button', {className: 'busy', textContent: `Write all ${all.length} answers`, onclick: () => write(all)}) : null,
+      make('button', {textContent: 'Save as a file', onclick: save})),
+    answer ? drawAnswer(answer) : null,
+    ...list('Evidence', evidence), ...list('Unsure: worth a look', unsure),
+    make('p', {}, make('button', {textContent: showRejected ? 'Hide rejected passages' : `Show the ${rejected.length} rejected passages`, onclick: () => { showRejected = !showRejected; draw() }})),
+    ...(showRejected ? list('Rejected, most likely first', [...rejected].sort((a, b) => b.probability - a.probability)) : []));
+}
+
+function list(title, rows) {
+  if (!rows.length) return title == 'Evidence' ? [make('p', {textContent: 'No passage reached the evidence level.'})] : [];
+  return [make('h3', {textContent: `${title} (${rows.length})`}), ...rows.map(r => {
+    const p = found.passages[r.passage], card = make('article', {className: 'hit ' + r.verdict, id: 'hit-' + r.passage});
+    const text = make('p', {className: 'text', textContent: p.text});
+    card.append(make('header', {}, make('span', {className: 'p', textContent: r.probability.toFixed(2), title: 'Probability from the decision model'}),
+      make('b', {textContent: p.heading}), r.by == 'LLM' ? make('span', {textContent: r.verdict == 'evidence' ? 'added by the LLM' : 'LLM: not needed'}) : null),
+      text, make('div', {className: 'bar', style: 'margin:6px 0 0'},
+        make('button', {textContent: 'Full text', onclick: e => { e.target.textContent = card.classList.toggle('open') ? 'Less' : 'Full text' }}),
+        doc.kind == 'pdf' && p.page ? make('button', {textContent: `Show page ${p.page}`, onclick: () => show(r.passage)}) : null));
+    return card;
+  })];
+}
+
+const drawAnswer = a => make('div', {className: 'answer'}, ...a.statements.map(s => make('p', {textContent: s.text},
+  ...s.passages.map(k => make('button', {className: 'cite', title: found.passages[k].heading, textContent: found.passages[k].page ? `p. ${found.passages[k].page}` : k, onclick: () => show(k)})))),
+  a.missing ? make('p', {}, make('b', {textContent: 'Not in the evidence: '}), a.missing) : null, ...a.warnings.map(w => make('p', {className: 'soft', textContent: w})));
+
+function write(names) {
+  const questions = Object.fromEntries(names.map(n => [n, found.questions[n].question]));
+  work(() => call(`/api/documents/${doc.id}/answer`, {...asked, questions}), result => { Object.assign(answers, result); draw(); $('results').scrollIntoView() });
+}
+
+async function show(key) {
+  for (const e of document.querySelectorAll('.hit.at')) e.classList.remove('at');
+  const card = $('hit-' + key);
+  if (card) { card.classList.add('at'); card.scrollIntoView({block: 'nearest'}) }
+  if (doc.kind == 'pdf' && found.passages[key].page) await page(found.passages[key].page, key);
+}
+async function page(number, key) {
+  const reply = await fetch(`/api/documents/${doc.id}/pages/${number}`).catch(() => null);
+  if (!reply?.ok) return say('The page could not be shown.', true);
+  const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
+  const boxes = (key ? found.passages[key].places : []).filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
+    const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
+  const image = make('img', {src: url, alt: `Page ${number}`, onload: () => { URL.revokeObjectURL(url); (boxes[0] || image).scrollIntoView({block: boxes[0] ? 'center' : 'start'}) }});
+  $('view').replaceChildren(make('div', {className: 'bar'},
+    make('button', {textContent: 'Previous', disabled: number <= 1, onclick: () => page(number - 1, key)}), make('span', {textContent: `Page ${number} of ${doc.pages}`}),
+    make('button', {textContent: 'Next', disabled: number >= doc.pages, onclick: () => page(number + 1, key)})), make('div', {id: 'sheet'}, image, ...boxes));
+}
+
+function save() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({document: doc.name, answers, ...found}, null, 1)], {type: 'application/json'}));
+  make('a', {href: url, download: doc.name.replace(/\.\w+$/, '') + ' evidence.json'}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('file').onchange = e => { upload(e.target.files[0]); e.target.value = '' };
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over') };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
+$('find').onclick = find;
+$('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
+$('reset').onclick = () => { localStorage.removeItem('models'); setup() };
+for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
+$('settings').addEventListener('change', remember);
+call('/api/options').then(o => {
+  options = o;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('models')) || {} } catch {}
+  setup(saved);
+  $('topics').replaceChildren(...o.topics.map(t => make('label', {className: 'row', title: t.question}, make('input', {type: 'checkbox', value: t.name}), t.name)));
+  documents(); buttons();
+}).catch(e => say(e.message, true));
+}</script>
+</body>
+</html>

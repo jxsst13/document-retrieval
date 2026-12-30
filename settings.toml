@@ -9,6 +9,8 @@ decision = "microsoft"
 llm = "sonnet"
 
 [finder]
+# What the decision model is asked about every passage. Another wording changes the picks, so test it before you keep it.
+ask = "Does passage [{id}] help answer the question: {question}"
 passage_chars = 1200          # longest passage, in characters
 evidence_from = 0.5           # this probability or higher: evidence
 unsure_from = 0.1             # from here up to evidence_from: the LLM decides. Lower: rejected

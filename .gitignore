@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+workspace/
+*.egg-info/
+build/

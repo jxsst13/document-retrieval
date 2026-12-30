@@ -13,6 +13,7 @@ class Passage:
     page: int
     text: str
     refs: tuple[str, ...] = ()      # ids of the sections it points to
+    places: tuple = ()              # (page, (left, top, right, bottom)) of the blocks it comes from, in points
 
     @property
     def heading(self) -> str:
@@ -32,6 +33,10 @@ def block_text(block: dict) -> str:
 def block_refs(block: dict) -> list[str]:
     holders = [block, *block.get("cells", [])]
     return [link["section"] for h in holders for link in h.get("links", []) if "section" in link]
+
+
+def block_places(block: dict) -> list:
+    return [(r["page"], tuple(r["bbox"])) for r in block.get("regions") or [block] if r.get("page") and r.get("bbox")]
 
 
 def split(text: str, max_chars: int) -> list[str]:
@@ -61,8 +66,9 @@ def passages(doc: dict, max_chars: int = 1200) -> list[Passage]:
     def add(section_id, path, items):
         text = "\n".join(t for t, *_ in items)
         if len(text.strip()) >= 25:
-            refs = tuple(dict.fromkeys(r for _, _, rs, _ in items for r in rs))
-            out.append(Passage(len(out), section_id, tuple(path), items[0][1], items[0][3] + text, refs))
+            refs = tuple(dict.fromkeys(r for i in items for r in i[2]))
+            places = tuple(dict.fromkeys(q for i in items for q in i[4]))
+            out.append(Passage(len(out), section_id, tuple(path), items[0][1], items[0][3] + text, refs, places))
 
     def section(section_id, path, blocks, children):
         items: list = []
@@ -71,7 +77,7 @@ def passages(doc: dict, max_chars: int = 1200) -> list[Passage]:
                 if items and sum(len(i[0]) for i in items) + len(part) > max_chars:
                     add(section_id, path, items)
                     items = []
-                items.append((part, block["page"], block_refs(block), table_head(block) if n else ""))
+                items.append((part, block["page"], block_refs(block), table_head(block) if n else "", block_places(block)))
         if items:
             add(section_id, path, items)
         for child in children:
