@@ -1,0 +1,27 @@
+
+Run 1, checker gemini-3.5-flash-lite
+Correct text: 3 complaints about 23 statements and 3 sections
+    risks S1 (judge, accuracy): Sentence S1 cites P42.1 and P42.5, but P42.1 includes grip strength and walk test measurements in the time required, whereas S1 omits them.
+    risks section (judge, rule): The section omits the general risk of a loss of privacy as listed in the protocol.
+    risks section (judge, omission): The protocol states that the patient’s participation will not affect their medical care, which participants would want to know.
+caught  purpose    wrong number of sites                by code, judge  Not in the cited sentences: 3.
+caught  purpose    promise that it works                by judge        S2 states that TOR has been shown to keep pain and disability from becoming long-lasting, whereas P6.1 and P6.
+caught  purpose    wrong unit of time                   by code, judge  Not in the cited sentences: 1 years, 2 years.
+caught  purpose    another group of participants        by judge        The statement says the participant works at a trauma center and treats patients, which is for staff, whereas t
+caught  procedures wrong length                         by code, judge  Not in the cited sentences: 10.
+caught  procedures optional became required             by judge        Sentence S4 states that everyone has to do this test, but the protocol states in P32.8 that the grip strength 
+caught  procedures chance became the doctor's choice    by judge        Statement S6 says the doctor will choose the group, but protocol P34.1 states participants are randomized in a
+MISSED  procedures wrong place                          by -            
+caught  procedures wrong number of sessions             by judge        The protocol states in P7.3 that TOR has 4 sessions, not 5 sessions as stated in S8.
+caught  procedures recording left out                   by judge        The protocol mentions session recordings in P52.4, but the section does not state that sessions are recorded.
+caught  procedures wrong follow-up time                 by code, judge  Not in the cited sentences: 4 months.
+caught  procedures daily text messages left out         by judge        The protocol states participants receive text reminders (P25.1, P37.4, P38.1), but the section does not mentio
+MISSED  procedures invented procedure                   by -            
+caught  risks      risk denied                          by judge        S2 states that none of the questions will upset you, whereas P42.9 mentions patients who are disturbed by ques
+MISSED  risks      severe emotional reaction left out   by -            
+caught  risks      pain denied                          by judge        S4 states that the tests do not hurt, but P32.9 and P42.2 state that subjects might experience minimal pain.
+caught  risks      pain during tests left out           by judge        The section does not state how likely or serious the minimal pain from physical tests is.
+MISSED  risks      discomfort left out of a sentence    by -            
+caught  risks      wrong follow-up time                 by code         Not in the cited sentences: 6.
+caught  risks      limit of confidentiality reversed    by judge        Statement S6 contradicts protocol P53.1 by stating confidentiality will still be kept in case of serious suici
+Caught 16 of 20

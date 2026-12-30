@@ -49,8 +49,8 @@ and risks. Every draft needs review by a person and then the IRB.
 3. **Check.** The checker is separate (`consent/checker.py`): it gets text, evidence and rules, and returns problems. Code checks citations,
    numbers and times, leftover brackets, the template's wording, repeats and reading level. An LLM judges accuracy, the template's rules and
    what was left out. "Check again" runs the same checks on your own edits and never rewrites them.
-4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The round with the fewest
-   problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
+4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The latest
+   round with the fewest serious problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
 5. **Export.** The review copy has the protocol's words, section and page as Word comments. Code copies the quotes, no model does. The clean
    copy opens when every section is approved.
 
@@ -59,6 +59,11 @@ in `settings.toml` you choose the writer, the checker, the reading grade and the
 
 `uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 20 mistakes and counts
 how many the checker catches. Results: `results/consent`.
+
+Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 16 of 20
+planted mistakes and made 3 complaints about text that we consider correct. In the saved sample draft it also wrote, and did not catch, that the grip test is
+for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking. Claude has not
+been run on this part yet.
 
 ## Change models, sizes and questions
 
