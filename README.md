@@ -38,7 +38,7 @@ What we learned:
    at least 0.5, 0.1 lie between 0.1 and 0.5, and 0.05 lie below 0.1.
 6. **Strands is best one passage at a time.** Neighbours in the same request confuse it (ranking 95 to 98% alone, 77 to 88% in groups).
    Strands plus agent finds everything needed but adds 7 irrelevant passages per question.
-7. **Haiku in small groups is as good as in one reading, and steadier** (three documents, two runs: same picks 83% against 69% at 0.5).
+7. **Haiku in small groups is as good as in one reading** (three documents, two runs: 99% found against 98% at 0.5; same picks 83% against 78%).
 8. **Valid keys.** All 15,136 keys that Haiku returned were valid. One Haiku run returned valid JSON with every value zero; it was
    repeated once and the failed file is in `results/round2/failed`. `keys.check_scores` now catches this.
 
