@@ -20,6 +20,11 @@ def averaged(size, threshold):
     return out
 
 
+def fixed(threshold, checks="broad"):
+    """Strands gives the same score every time, so its picks are the same in all five runs."""
+    return {(d, t): [{i for i, v in strands(d, checks)[t].items() if v >= threshold}] * 5 for d, t in KEYS}
+
+
 def disjoint_overlap(groups):
     return mean(len(a & b) / len(a | b) if a | b else 1
                 for s in groups.values() for (g, a), (h, b) in combinations(s.items(), 2) if not set(g) & set(h))
@@ -54,6 +59,16 @@ if __name__ == "__main__":
             show(f"mean of {size}, >= {th}: disjoint overlap {disjoint_overlap(groups):.2f}", {k: list(g.values()) for k, g in groups.items()})
     print("== threshold set on one document, tested on the other: Haiku scores")
     transfer(at_least, range(20, 75, 5))
+    if all(len(strands(d, "broad")[t]) == len(PASSAGES[d]) for d, t in KEYS):
+        print("== the fixed model (Strands, broad question) with the varying methods")
+        for th in (.3, .4, .5, .6, .7):
+            show(f"Strands >= {th}", fixed(th))
+            for m in ("agent", "whole", "judge"):
+                show(f"  + {m}", union(fixed(th), picks(m)))
+        show("Strands >= 0.6 + Haiku score >= 40", union(fixed(.6), at_least(40)))
+        for name, extra in (("Strands", None), ("Strands + agent", "agent"), ("Strands + whole", "whole")):
+            print(f"  threshold set on one document, tested on the other: {name}")
+            transfer(lambda th: union(fixed(th), picks(extra)) if extra else fixed(th), [n / 20 for n in range(2, 19)])
     for d in DOCS:
         for checks in ("broad", "0/", "1/", "2/"):
             scores = strands(d, checks)
@@ -62,6 +77,9 @@ if __name__ == "__main__":
             print(f"== Strands {d}, {checks}")
             for th in (.3, .5, .6, .7, .8, .9):
                 show(f"  >= {th}", {(d, t): [{i for i, v in scores[t].items() if v >= th}] for t in TOPICS}, docs=(d,))
+            for th in (.3, .5, .6) if checks == "broad" else ():
+                chosen = {(d, t): [{i for i, v in scores[t].items() if v >= th} | a for a in picks("agent")[d, t]] for t in TOPICS}
+                show(f"  >= {th}, + agent (5 runs)", chosen, docs=(d,))
             for t in TOPICS:                             # how deep must the ranking go to reach every must passage?
                 order = sorted(scores[t], key=lambda i: -scores[t][i])
                 must = LABELS[d][t]["must"]
