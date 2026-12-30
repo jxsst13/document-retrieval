@@ -1,0 +1,92 @@
+[
+ {
+  "option": "gemini-small-window+none",
+  "found": 1.0,
+  "related": 3.5,
+  "irrelevant": 0,
+  "same": null,
+  "requests": 4.0,
+  "decision_tokens": 61862.0,
+  "llm_tokens": 0.0,
+  "seconds": 61.79081130027771,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 1.0,
+    "related": 11,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "gemini-small-window+gemini-flash-lite",
+  "found": 1.0,
+  "related": 5,
+  "irrelevant": 0,
+  "same": null,
+  "requests": 7.0,
+  "decision_tokens": 61862.0,
+  "llm_tokens": 8454.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 1.0,
+    "related": 15,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ }
+]

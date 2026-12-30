@@ -10,7 +10,7 @@ The names are those in settings.toml. Replies are kept in results/compare/cache,
 threshold costs nothing. Each run has its own cache, so that "same picks" compares real repeats.
 
 Your own test: a file in data/tests like those there. `document` is a PDF, a Word file or Document Parser's JSON. `needed` lists the
-passages that a complete answer cannot do without, `related` those that are on topic, and every other pick counts as irrelevant.
+passages that a complete answer cannot do without. Leave it empty if the document has no answer: then only the extra picks count. `related` those that are on topic, and every other pick counts as irrelevant.
 """
 import argparse
 import json
@@ -59,7 +59,7 @@ def judge(sets, needed, related, same):
     """sets: the picks of each run for one question."""
     needed, related = set(needed), set(related)
     pairs = list(combinations(sets, 2))
-    return {"found": mean(sum(bool(s & same[n]) for n in needed) / len(needed) for s in sets),
+    return {"found": mean(sum(bool(s & same[n]) for n in needed) / len(needed) for s in sets) if needed else None,
             "related": mean(len((s & related) - needed) for s in sets), "irrelevant": mean(len(s - needed - related) for s in sets),
             "same": mean(len(a & b) / len(a | b) if a | b else 1 for a, b in pairs) if pairs else None}
 
@@ -85,7 +85,7 @@ def test(settings, spec, tests, runs):
         same = copies(f.passages(t["parsed"]))
         rows += [{"document": name, "question": q, **judge([p[q] for p in picked], v["needed"], v["related"], same)} for q, v in t["questions"].items()]
     n = len(tests) * runs
-    average = {k: None if rows[0][k] is None else mean(r[k] for r in rows) for k in ("found", "related", "irrelevant", "same")}
+    average = {k: mean(known) if (known := [r[k] for r in rows if r[k] is not None]) else None for k in ("found", "related", "irrelevant", "same")}
     return {"option": spec, **average, "requests": sum(u[0] for u in used.values()) / n, "decision_tokens": used["decision"][1] / n,
             "llm_tokens": used["llm"][1] / n, "seconds": seconds / n if fresh else None, "rows": rows}
 
@@ -123,10 +123,10 @@ def main():
     print(f"{len(tests)} documents, {sum(len(t['questions']) for t in tests.values())} questions, {given.runs} run(s). Related and irrelevant: passages per question.")
     print(f"{'':34}{'found':>7}{'related':>9}{'irrelevant':>12}{'same picks':>12} | per document:{'requests':>9}{'decision tokens':>17}{'LLM tokens':>12}{'seconds':>9}")
     for r in results:
-        print(f"{r['option']:34}{r['found']:7.0%}{r['related']:9.1f}{r['irrelevant']:12.1f}{show(r['same'], '.0%'):>12} |              {r['requests']:9.0f}"
+        print(f"{r['option']:34}{show(r['found'], '.0%'):>7}{r['related']:9.1f}{r['irrelevant']:12.1f}{show(r['same'], '.0%'):>12} |              {r['requests']:9.0f}"
               f"{r['decision_tokens']:17,.0f}{r['llm_tokens']:12,.0f}{show(r['seconds'], '.0f'):>9}")
         for row in r["rows"] if given.details else ():
-            print(f"    {row['document'] + ' ' + row['question']:30}{row['found']:7.0%}{row['related']:9.1f}{row['irrelevant']:12.1f}{show(row['same'], '.0%'):>12}")
+            print(f"    {row['document'] + ' ' + row['question']:30}{show(row['found'], '.0%'):>7}{row['related']:9.1f}{row['irrelevant']:12.1f}{show(row['same'], '.0%'):>12}")
     if results:
         out = ROOT / "results/compare" / time.strftime("%Y-%m-%d_%H%M%S.json")
         out.parent.mkdir(parents=True, exist_ok=True)
