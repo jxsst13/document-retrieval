@@ -41,7 +41,7 @@ def fake(model, kind):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(finder, "_built", fake)
-    return TestClient(build(ROOT / "settings.toml", ROOT / "topics.toml", tmp_path))
+    return TestClient(build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path))
 
 
 def done(client, reply):
@@ -79,8 +79,23 @@ def test_refuses_what_it_should(client):
     assert client.post("/api/documents/" + "0" * 32 + "/find", json={"questions": {"a": "b"}}, headers=OURS).status_code == 400
 
 
-def test_topics_and_no_keys_in_options(client, monkeypatch):
+def test_use_cases_and_no_keys_in_options(client, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "very-secret")
     options = client.get("/api/options")
-    assert len(options.json()["topics"]) == 8 and "very-secret" not in options.text
+    assert {c["id"]: len(c["questions"]) for c in options.json()["use_cases"]} == {"informed-consent": 8, "research-paper": 4} and "very-secret" not in options.text
     json.dumps(options.json())
+
+
+def test_a_broken_use_case_is_named(tmp_path):
+    (tmp_path / "mine.toml").write_text('name = "Mine"')
+    with pytest.raises(Exception, match="mine.toml"):
+        build(ROOT / "settings.toml", tmp_path, tmp_path / "w")
+
+
+def test_check_names_what_fails(monkeypatch, capsys):
+    from docretrieval.app import check
+    from docretrieval.settings import Settings, load
+    s = load(ROOT / "settings.toml")
+    monkeypatch.delenv("AZURE_DECISION_ENDPOINT", raising=False)
+    check(Settings({"microsoft": s.decision["microsoft"]}, {}, s.finder, "microsoft", ""))
+    assert "FAILED  decision microsoft: the Microsoft model needs its endpoint" in capsys.readouterr().out

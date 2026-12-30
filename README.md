@@ -1,7 +1,72 @@
 # Document retrieval
 
-Finding the passages of one document that answer a question, without vector search. This repository holds the experiments:
-which way of combining agent search, contents-first reading and passage scoring works best?
+Finds the passages of **one** document that answer a question, and writes an answer in which every statement points to its passage.
+No vector search and no agent. Works on the JSON of [Document Parser](https://github.com/jxsst13/document-parser). The first use is
+writing informed consent forms from clinical study protocols.
+
+## Run the app
+
+Needs Python 3.11 or later. In this folder:
+
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[app,claude]"
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+export AZURE_DECISION_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com"
+export AZURE_API_KEY="..."          # and GEMINI_API_KEY to use Gemini
+section-finder --check              # asks each model one tiny question and says which ones work
+section-finder                      # then open http://127.0.0.1:8080
+```
+
+Upload a PDF or Word file, pick a use case and its questions or write your own, and press Find evidence. Each passage shows its section,
+page, probability and who decided. For PDFs the page opens beside it with the passage marked.
+
+The app runs on your own computer and only answers to it. Documents and results are kept in `workspace/`; Remove deletes a document with
+everything saved about it. **The text of the document goes to the models you choose.** Google uses content sent through its free tier to
+improve its products, so send only public documents that way.
+
+## How it works
+
+1. **Cut.** The document becomes numbered passages of up to 1,200 characters that never cross a section.
+2. **Ask the decision model** one yes/no question per passage and question: "Does passage [57] help answer the question: ...". Your question
+   goes in word for word. If text and questions are over the model's size limit, the passages go in several requests, cut between
+   sections where possible. If a model still says "too long", that request is halved.
+3. **Sort.** 0.5 or more is evidence, below 0.1 is rejected.
+4. **Ask the LLM** about the passages in between, each with its neighbours in the same section. Yes makes them evidence, no leaves them
+   listed as unsure. If the LLM fails, the evidence stands and the app says so.
+5. **Answer**, only from the evidence, with the passages behind each statement.
+
+Models return passage numbers only. Code checks each reply: every number asked for, none made up, probabilities from 0 to 1 and not all zero.
+Headings and pages come from the document. The number of steps is fixed, and retries are limited, so nothing can loop. Replies are saved, so
+the same question with the same models and settings gives the same result.
+
+## Change models, sizes and questions
+
+- **`settings.toml`**: one block per model with its provider, name and `max_input_tokens`, the most to send at once. Also the thresholds and
+  the wrapper sentence. The app's "Models and sizes" panel can change model, size and thresholds for one search.
+  Decision models: `gemini`, `microsoft`, `strands`. LLMs: `anthropic`, `gemini`, and `openai` for any service with OpenAI's format.
+- **`use_cases/`**: one file per use case with its questions. Copy one to make another.
+- **Another provider**: a class with one method in `scorers.py` or `llms.py`, and its name in `PROVIDERS`.
+
+In Python:
+
+```python
+from document_parser import parse
+from docretrieval.finder import Finder
+from docretrieval.settings import load
+
+doc = parse("protocol.pdf").to_dict()
+finder = Finder.from_settings(load("settings.toml"), cache="cache")
+found = finder.find(doc, {"risks": "What risks, side effects or discomforts could participants face?"})
+answer = finder.answer(doc, found["questions"]["risks"]["question"], found["questions"]["risks"])
+```
+
+What has been tested live: Gemini as decision model and as LLM. Microsoft's model and Claude's API have been tested with stand-ins only,
+because this was built without access to them. Tests: `pip install -e ".[app,claude,dev]"`, then `pytest`.
+
+# Experiments
+
+Which way of combining agent search, contents-first reading and passage scoring works best?
 
 ## Round two: a real decision model
 

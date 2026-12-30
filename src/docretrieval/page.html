@@ -46,8 +46,9 @@ textarea{width:100%;resize:vertical;min-height:64px}
   <h1>Section finder</h1>
   <label id="drop">Drop a PDF or Word file here, or <u>choose one</u><input id="file" type="file" accept=".pdf,.docx"></label>
   <div id="docs"></div>
-  <h2>Topics</h2>
-  <label class="row"><input id="all" type="checkbox"><b>All topics</b></label>
+  <h2><label for="case">Use case</label></h2>
+  <select id="case" style="width:100%;margin-bottom:8px"></select>
+  <label class="row"><input id="all" type="checkbox"><b>All questions</b></label>
   <div id="topics"></div>
   <h2><label for="own">Or your own question</label></h2>
   <textarea id="own" maxlength="2000" placeholder="For example: Who may not take part?"></textarea>
@@ -65,7 +66,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
 <main>
   <div id="status" role="status"></div>
   <div id="tabs"></div>
-  <div id="results"><p class="soft">Choose a document, pick topics or write a question, then press Find evidence. Each passage found is shown here with its section, page and probability.</p></div>
+  <div id="results"><p class="soft">Choose a document, pick a use case and its questions or write your own, then press Find evidence. Each passage found is shown here with its section, page and probability.</p></div>
 </main>
 <section id="view" aria-label="Page of the document"><p class="soft">Press "Show page" on a passage to see it in the document.</p></section>
 <script>{
@@ -136,8 +137,14 @@ function pick(d) {
   if (busy) return;
   if (doc?.id != d.id) clear();
   doc = d; documents(); buttons();
-  if (!found) $('results').replaceChildren(make('p', {className: 'soft', textContent: `${d.name}: ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages. Pick topics or write a question.`}),
+  if (!found) $('results').replaceChildren(make('p', {className: 'soft', textContent: `${d.name}: ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages. Pick questions or write your own.`}),
     ...d.warnings.map(w => make('p', {className: 'soft', textContent: w})));
+}
+
+const useCase = () => options.use_cases.find(c => c.id == $('case').value);
+function topics() {
+  $('all').checked = false;
+  $('topics').replaceChildren(...useCase().questions.map(q => make('label', {className: 'row', title: q.ask}, make('input', {type: 'checkbox', value: q.label}), q.label)));
 }
 
 function upload(file) {
@@ -151,10 +158,10 @@ function upload(file) {
 
 function find() {
   const questions = {};
-  for (const box of document.querySelectorAll('#topics input:checked')) questions[box.value] = options.topics.find(t => t.name == box.value).question;
+  for (const box of document.querySelectorAll('#topics input:checked')) questions[box.value] = useCase().questions.find(q => q.label == box.value).ask;
   const own = $('own').value.trim();
   if (own) questions['Your question'] = own;
-  if (!Object.keys(questions).length) return say('Pick a topic or write a question first.', true);
+  if (!Object.keys(questions).length) return say('Pick a question or write a question first.', true);
   asked = {questions, ...wish()};
   const body = asked;
   work(() => call(`/api/documents/${doc.id}/find`, body), (result, seconds) => {
@@ -169,7 +176,7 @@ function draw() {
   $('tabs').replaceChildren(...(all.length > 1 ? all : []).map(n => make('button', {className: n == name ? 'on' : '', onclick: () => { name = n; showRejected = false; draw() },
     textContent: `${n} ${found.questions[n].passages.filter(r => r.verdict == 'evidence').length}`})));
   const answer = answers[name];
-  $('results').replaceChildren(
+  $('results').replaceChildren(...[
     make('h2', {id: 'question', textContent: found.questions[name].question}),
     make('p', {className: 'soft', textContent: `${evidence.length} passages of evidence, ${unsure.length} unsure, ${rejected.length} rejected`}),
     make('div', {className: 'bar'},
@@ -179,7 +186,7 @@ function draw() {
     answer ? drawAnswer(answer) : null,
     ...list('Evidence', evidence), ...list('Unsure: worth a look', unsure),
     make('p', {}, make('button', {textContent: showRejected ? 'Hide rejected passages' : `Show the ${rejected.length} rejected passages`, onclick: () => { showRejected = !showRejected; draw() }})),
-    ...(showRejected ? list('Rejected, most likely first', [...rejected].sort((a, b) => b.probability - a.probability)) : []));
+    ...(showRejected ? list('Rejected, most likely first', [...rejected].sort((a, b) => b.probability - a.probability)) : [])].filter(e => e));
 }
 
 function list(title, rows) {
@@ -235,6 +242,7 @@ $('drop').ondragleave = () => $('drop').classList.remove('over');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
 $('find').onclick = find;
 $('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
+$('case').onchange = () => { localStorage.setItem('case', $('case').value); topics() };
 $('reset').onclick = () => { localStorage.removeItem('models'); setup() };
 for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
 $('settings').addEventListener('change', remember);
@@ -242,7 +250,10 @@ call('/api/options').then(o => {
   options = o;
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('models')) || {} } catch {}
   setup(saved);
-  $('topics').replaceChildren(...o.topics.map(t => make('label', {className: 'row', title: t.question}, make('input', {type: 'checkbox', value: t.name}), t.name)));
+  $('case').replaceChildren(...o.use_cases.map(c => make('option', {value: c.id, textContent: c.name})));
+  const last = localStorage.getItem('case');
+  if (o.use_cases.some(c => c.id == last)) $('case').value = last;
+  topics();
   documents(); buttons();
 }).catch(e => say(e.message, true));
 }</script>

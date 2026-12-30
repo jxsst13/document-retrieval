@@ -1,0 +1,38 @@
+# One file per use case. Copy this file to make another one: the app lists every .toml file in this folder.
+# Reword, remove or add [[question]] blocks as you like. `label` is what the app shows, `ask` is what the model gets,
+# exactly as written, so write a full question there.
+# This draft follows the basic elements of consent in 45 CFR 46.116. No expert has reviewed it.
+
+name = "Informed consent form"
+
+[[question]]
+label = "Purpose"
+ask = "What is the purpose of this study, and why are people asked to take part?"
+
+[[question]]
+label = "Procedures and duration"
+ask = "What will happen to participants, which visits, tests and treatments are there, which are experimental, and how long does it take?"
+
+[[question]]
+label = "Risks"
+ask = "What are the risks, side effects and discomforts of taking part?"
+
+[[question]]
+label = "Benefits"
+ask = "What benefits can participants or others expect from this study?"
+
+[[question]]
+label = "Alternatives"
+ask = "What other treatments or choices do people have if they do not take part?"
+
+[[question]]
+label = "Confidentiality"
+ask = "How are participants' data and samples kept confidential, who can see them, and how may they be used later?"
+
+[[question]]
+label = "Costs, payment and injury"
+ask = "What does taking part cost, are participants paid, and what care or compensation is there if they are injured?"
+
+[[question]]
+label = "Voluntary participation"
+ask = "Is taking part voluntary, how can participants withdraw, and when can the study team end their participation?"
