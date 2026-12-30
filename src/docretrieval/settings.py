@@ -42,6 +42,7 @@ class ModelSettings:
 
 @dataclass(frozen=True)
 class FinderSettings:
+    ask: str = "Does passage [{id}] help answer the question: {question}"
     passage_chars: int = 1200
     evidence_from: float = 0.5
     unsure_from: float = 0.1
@@ -51,6 +52,8 @@ class FinderSettings:
     def __post_init__(self):
         if not 0 <= self.unsure_from <= self.evidence_from <= 1:
             raise ValueError("needs 0 <= unsure_from <= evidence_from <= 1")
+        if "{id}" not in self.ask or "{question}" not in self.ask:
+            raise ValueError("ask must contain {id} and {question}")
         if self.passage_chars < 200 or self.neighbours < 0 or self.chars_per_token <= 0:
             raise ValueError("passage_chars must be 200 or more, neighbours 0 or more, chars_per_token above 0")
 

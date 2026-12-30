@@ -1,0 +1,35 @@
+# The ready-made questions of the app. Reword, remove or add blocks as you like: any question works.
+# The decision model gets the question exactly as written here, so write full questions, not titles.
+# This draft follows the basic elements of consent in 45 CFR 46.116. No expert has reviewed it.
+
+[[topic]]
+name = "Purpose"
+question = "What is the purpose of this study, and why are people asked to take part?"
+
+[[topic]]
+name = "Procedures and duration"
+question = "What will happen to participants, which visits, tests and treatments are there, which are experimental, and how long does it take?"
+
+[[topic]]
+name = "Risks"
+question = "What are the risks, side effects and discomforts of taking part?"
+
+[[topic]]
+name = "Benefits"
+question = "What benefits can participants or others expect from this study?"
+
+[[topic]]
+name = "Alternatives"
+question = "What other treatments or choices do people have if they do not take part?"
+
+[[topic]]
+name = "Confidentiality"
+question = "How are participants' data and samples kept confidential, who can see them, and how may they be used later?"
+
+[[topic]]
+name = "Costs, payment and injury"
+question = "What does taking part cost, are participants paid, and what care or compensation is there if they are injured?"
+
+[[topic]]
+name = "Voluntary participation"
+question = "Is taking part voluntary, how can participants withdraw, and when can the study team end their participation?"

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-retrieval"
+version = "0.1.0"
+description = "Finds the passages of one document that answer a question, with a decision model and an LLM for the unsure ones."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+claude = ["anthropic>=1.0"]
+app = ["document-parser @ git+https://github.com/jxsst13/document-parser", "starlette>=0.40", "uvicorn>=0.30", "python-multipart>=0.0.18", "pypdfium2>=5.0", "pillow>=10"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+section-finder = "docretrieval.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docretrieval = ["page.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
