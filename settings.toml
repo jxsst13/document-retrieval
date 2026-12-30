@@ -10,7 +10,9 @@ llm = "sonnet"
 
 [finder]
 # What the decision model is asked about every passage. Another wording changes the picks, so test it before you keep it.
-ask = "Does passage [{id}] help answer the question: {question}"
+# This strict wording brings in about half the extra passages of the looser one, "Does passage [{id}] help answer the question: {question}".
+# The looser one finds a little more, for searches where a miss is worse than noise.
+ask = "Does passage [{id}] state a fact that a complete answer to this question needs: {question} Yes only if the answer would miss something without this passage. Sharing the topic is not enough."
 passage_chars = 1200          # longest passage, in characters
 evidence_from = 0.5           # this probability or higher: evidence
 unsure_from = 0.1             # from here up to evidence_from: the LLM decides. Lower: rejected

@@ -47,7 +47,8 @@ class ModelSettings:
 
 @dataclass(frozen=True)
 class FinderSettings:
-    ask: str = "Does passage [{id}] help answer the question: {question}"
+    ask: str = ("Does passage [{id}] state a fact that a complete answer to this question needs: {question} "
+                "Yes only if the answer would miss something without this passage. Sharing the topic is not enough.")
     passage_chars: int = 1200
     evidence_from: float = 0.5
     unsure_from: float = 0.1

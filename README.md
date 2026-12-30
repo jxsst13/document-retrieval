@@ -26,8 +26,8 @@ improve its products, so send only public documents that way.
 ## How it works
 
 1. **Cut.** The document becomes numbered passages of up to 1,200 characters that never cross a section.
-2. **Ask the decision model** one yes/no question per passage and question: "Does passage [57] help answer the question: ...". Your question
-   goes in word for word. If text and questions are over the model's size limit, the passages go in several requests, cut between
+2. **Ask the decision model** one yes/no question per passage and question: "Does passage [57] state a fact that a complete answer to this
+   question needs: ...". Your question goes in word for word. If text and questions are over the model's size limit, the passages go in several requests, cut between
    sections where possible. If a model still says "too long", that request is halved.
 3. **Sort.** 0.5 or more is evidence, below 0.1 is rejected.
 4. **Ask the LLM** about the passages in between, each with its neighbours in the same section. Yes makes them evidence, no leaves them
@@ -86,6 +86,17 @@ question's result depends on which others are asked with it, so the default is o
 **Wording matters more than anything else we tried** (`results/wording.txt`). On the three protocols, the plain questions found 94% of the
 needed passages and longer rewordings of the same questions 76%, or 85% even with the unsure ones. The worst was "What other treatments or
 choices do people have if they do not take part?", which found nothing in two protocols. Test a question before relying on it.
+
+**A stricter question to the decision model halves the extra passages.** Asked whether a passage "helps answer" the question, Gemini at
+0.5 found 97% of the needed passages with 8.0 related and 1.6 irrelevant ones per question. Asked whether a complete answer "needs" the
+passage, it found 95% with 4.4 and 0.5. With Gemini Flash-Lite judging the unsure ones it was 97% with 6.5 and 0.8. The strict question is
+the default, because people using the app found the looser picks cluttered. Its weak spot is Risks in NCT05035082, which has no risk section: one of four
+needed passages was evidence, two with the LLM, and the rest stayed in the unsure list.
+
+**A question can be right and still ask for the wrong thing.** "What other treatments are available to participants besides the one being
+studied?" picked the study's own control group. "What alternatives to taking part in this study does the document describe?" picks nothing
+in the three protocols, none of which describes an alternative, and gives 0.97 or more to a sentence that does when one is put in.
+`data/tests` has both questions, and `needed` may be empty there: then only extra picks count.
 
 ## Which method?
 

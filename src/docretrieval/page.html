@@ -187,6 +187,7 @@ function draw() {
   $('results').replaceChildren(...[
     make('h2', {id: 'question', textContent: found.questions[name].question}),
     make('p', {className: 'soft', textContent: `${evidence.length} passages of evidence, ${unsure.length} unsure, ${rejected.length} rejected`}),
+    make('p', {className: 'soft', textContent: `The number on each passage is how sure the decision model is that it belongs to the answer, from 0 to 1. From ${found.settings.finder.evidence_from} it is evidence. From ${found.settings.finder.unsure_from} the LLM decides.`}),
     make('div', {className: 'bar'},
       make('button', {className: 'busy', textContent: answer ? 'Answer written' : 'Write the answer', disabled: !!answer || busy, onclick: () => write([name])}),
       all.length > 1 ? make('button', {className: 'busy', textContent: `Write all ${all.length} answers`, onclick: () => write(all)}) : null,
