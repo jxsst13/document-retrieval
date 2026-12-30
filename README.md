@@ -1,7 +1,7 @@
 # Document retrieval
 
 Finds the passages of **one** document that answer a question, and writes an answer in which every statement points to its passage.
-No vector search and no agent. Works on the JSON of [Document Parser](https://github.com/jxsst13/document-parser). The first use is
+From a study protocol it can also [draft a consent form](#draft-a-consent-form). No vector search and no agent. Works on the JSON of [Document Parser](https://github.com/jxsst13/document-parser). The first use is
 writing informed consent forms from clinical study protocols.
 
 ## Run the app
@@ -37,6 +37,28 @@ improve its products, so send only public documents that way.
 Models return passage numbers only. Code checks each reply: every number asked for, none made up, probabilities from 0 to 1 and not all zero.
 Headings and pages come from the document. The number of steps is fixed, and retries are limited, so nothing can loop. Replies are saved, so
 the same question with the same models and settings gives the same result.
+
+## Draft a consent form
+
+In the app, choose a protocol, press **Consent form**, say who the form is for, and draft it. A protocol often has several groups, such as
+patients and staff, and each needs its own form. So far it writes three sections of NIH's model consent for lead sites: purpose, procedures
+and risks. Every draft needs review by a person and then the IRB.
+
+1. **Find.** The section finder answers the template's questions. For risks, the writer also reads the passages left as unsure.
+2. **Write.** An LLM drafts statements, each with the keys of the protocol sentences behind it. Code puts in the template's own wording.
+3. **Check.** The checker is separate (`consent/checker.py`): it gets text, evidence and rules, and returns problems. Code checks citations,
+   numbers and times, leftover brackets, the template's wording, repeats and reading level. An LLM judges accuracy, the template's rules and
+   what was left out. "Check again" runs the same checks on your own edits and never rewrites them.
+4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The round with the fewest
+   problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
+5. **Export.** The review copy has the protocol's words, section and page as Word comments. Code copies the quotes, no model does. The clean
+   copy opens when every section is approved.
+
+Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[consent]`
+in `settings.toml` you choose the writer, the checker, the reading grade and the number of revisions.
+
+`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 20 mistakes and counts
+how many the checker catches. Results: `results/consent`.
 
 ## Change models, sizes and questions
 

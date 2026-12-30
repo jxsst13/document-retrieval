@@ -27,6 +27,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
+from .consent import template as consent_template
+from .consent.word import document as word_file
+from .consent.writer import ConsentForm
 from .finder import Finder
 from .http import ModelError
 from .settings import EFFORTS, load
@@ -40,11 +43,12 @@ class Bad(Exception):
 
 
 class App:
-    def __init__(self, settings, use_cases, folder):
-        self.settings_file, self.use_cases_folder = Path(settings), Path(use_cases)
+    def __init__(self, settings, use_cases, folder, templates="templates"):
+        self.settings_file, self.use_cases_folder, self.templates_folder = Path(settings), Path(use_cases), Path(templates)
         self.folder = Path(folder)
         self.jobs, self.numbers, self.pdf_lock = {}, itertools.count(1), threading.Lock()     # pdfium is not thread-safe
-        self.settings(), self.use_cases()                                                    # stop at the start if a file is wrong
+        self.draft_lock = threading.Lock()
+        self.settings(), self.use_cases(), self.templates()                                                    # stop at the start if a file is wrong
 
     def settings(self):
         return load(self.settings_file)          # read again for every search, so that edits work without a restart
@@ -133,6 +137,50 @@ class App:
         finder = replace(settings.finder, **{k: v for k, v in limits.items() if v is not None})
         return Finder.from_settings(settings, wish.get("decision"), wish.get("llm"), self.path(doc_id) / "cache", finder=finder, effort=wish.get("effort") or None, **tokens)
 
+    # --- consent forms ---
+
+    def templates(self):
+        """One file per consent form template. None at all is fine: then the app only finds evidence."""
+        return {t.id: t for t in map(consent_template.load, sorted(self.templates_folder.glob("*.toml")))}
+
+    def form(self, doc_id, wish, template_id):
+        templates = self.templates()
+        if template_id not in templates:
+            raise Bad("There is no such template.")
+        return ConsentForm.from_settings(self.settings(), templates[template_id], self.path(doc_id) / "cache", self.finder(doc_id, wish))
+
+    def drafts(self, doc_id):
+        return sorted((self.path(doc_id) / "consent").glob("*.json"))
+
+    def draft(self, doc_id):
+        """The newest draft. Older ones stay in the folder, so that drafting again loses no edits."""
+        found = self.drafts(doc_id)
+        if not found:
+            raise Bad("There is no draft yet.")
+        return json.loads(found[-1].read_text(encoding="utf-8"))
+
+    def save_draft(self, doc_id, draft, new=False):
+        folder = self.path(doc_id) / "consent"
+        folder.mkdir(exist_ok=True)
+        path = folder / f"{time.time_ns()}.json" if new else self.drafts(doc_id)[-1]
+        partial = path.with_suffix(".tmp")
+        partial.write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+        partial.replace(path)
+        return draft
+
+    def edit(self, doc_id, draft_id, section_id, change):
+        """change(section) alters the saved section in place. -> the section"""
+        with self.draft_lock:
+            draft = self.draft(doc_id)
+            if draft["id"] != draft_id:
+                raise Bad("There is a newer draft. Reload the page to see it.")
+            section = next((s for s in draft["sections"] if s["id"] == section_id), None)
+            if section is None:
+                raise Bad("There is no such section in this draft.")
+            change(section)
+            self.save_draft(doc_id, draft)
+            return section
+
     def start(self, work):
         """Runs work(progress) in the background. -> the job's number."""
         job = {"state": "running", "progress": "Starting", "started": time.time()}
@@ -174,8 +222,31 @@ def questions_of(body):
     return given
 
 
-def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
-    app = App(settings, use_cases, folder)
+def edited(section, body):
+    """Takes over a person's edits: texts, blanks, accepted problems and the approval. Citations and evidence are not theirs to send."""
+    texts, answers, accepted = body.get("texts", {}), body.get("answers", {}), body.get("accepted", [])
+    if not all(isinstance(d, dict) and all(isinstance(t, str) and len(t) <= 5000 for t in d.values()) for d in (texts, answers)) or not isinstance(accepted, list):
+        raise Bad("The edits do not have the expected form.")
+    kept = []
+    for s in section["statements"]:
+        text = " ".join(texts.get(s["id"], s["text"]).split())
+        if text != s["text"]:
+            s.update(text=text, edited=True)
+            section["problems"] = [p for p in section["problems"] if p["statement"] != s["id"]]
+            section["unchecked"] = True
+        if text:                                        # an emptied statement is a removed one
+            kept.append(s)
+    section["statements"] = kept
+    for m in section["missing"]:
+        m["answer"] = answers.get(m["rule"], m["answer"]).strip()
+    for p in section["problems"]:
+        if [p["statement"], p["text"]] in accepted:
+            p["accepted"] = True
+    section["approved"] = body.get("approved") is True
+
+
+def build(settings="settings.toml", use_cases="use_cases", folder="workspace", templates="templates"):
+    app = App(settings, use_cases, folder, templates)
 
     def api(call):
         async def endpoint(request):
@@ -197,7 +268,9 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
         s = app.settings()
         tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens, "effort": m.effort} for m in models.values()]
         return {"decision": tell(s.decision), "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
-                "efforts": EFFORTS, "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents()}
+                "efforts": EFFORTS, "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents(),
+                "templates": [{"id": t.id, "name": t.name, "sections": [{"id": s.id, "heading": s.heading, "blanks": s.blanks,
+                               "blocks": [{"id": b.id, "heading": b.heading, "review": b.review} for b in s.blocks]} for s in t.sections]} for t in app.templates().values()]}
 
     async def upload(request):
         if int(request.headers.get("content-length") or 0) > MAX_BYTES:
@@ -237,6 +310,57 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
             return out
         return {"job": app.start(work)}
 
+    async def consent_about(request):
+        body, doc_id = await request.json(), request.path_params["doc"]
+        form = app.form(doc_id, body, body.get("template"))
+        return {"job": app.start(lambda progress: form.about(app.parsed(doc_id), progress))}
+
+    async def consent_draft(request):
+        body, doc_id = await request.json(), request.path_params["doc"]
+        form, group, title = app.form(doc_id, body, body.get("template")), body.get("group"), body.get("title") or ""
+        if not isinstance(group, str) or not 0 < len(group.strip()) <= MAX_QUESTION_CHARS or not isinstance(title, str) or len(title) > MAX_QUESTION_CHARS:
+            raise Bad("Say who the form is for.")
+
+        def work(progress):
+            draft = form.draft(app.parsed(doc_id), group.strip(), title=title, progress=progress)
+            return app.save_draft(doc_id, draft | {"id": str(time.time_ns())}, new=True)
+        return {"job": app.start(work)}
+
+    async def consent(request):
+        return app.draft(request.path_params["doc"]) if app.drafts(request.path_params["doc"]) else {}
+
+    async def consent_edit(request):
+        body = await request.json()
+        return await run_in_threadpool(app.edit, request.path_params["doc"], body.get("draft"), request.path_params["section"], lambda s: edited(s, body))
+
+    async def consent_check(request):
+        """Checks a section as it reads now. Problems that a person accepted stay accepted while their text is the same."""
+        body, doc_id, section_id = await request.json(), request.path_params["doc"], request.path_params["section"]
+        before = app.edit(doc_id, body.get("draft"), section_id, lambda s: None)
+        draft = app.draft(doc_id)
+        form = app.form(doc_id, body, draft["template"])
+
+        def work(progress):
+            progress("Checking the section")
+            problems = form.check(before, draft["group"])
+
+            def change(section):
+                if [section["statements"], section["missing"]] != [before["statements"], before["missing"]]:
+                    raise Bad("The text was changed during the check. Please check again.")
+                accepted = [(p["statement"], p["text"]) for p in section["problems"] if p.get("accepted")]
+                section.update(problems=[p | {"accepted": True} if (p["statement"], p["text"]) in accepted else p for p in problems], unchecked=False)
+            return app.edit(doc_id, body.get("draft"), section_id, change)
+        return {"job": app.start(work)}
+
+    async def consent_word(request):
+        draft, review = app.draft(request.path_params["doc"]), request.query_params.get("copy") != "clean"
+        waiting = [s for s in draft["sections"] if not s["approved"]]
+        if not review and waiting:
+            raise Bad(f"Approve every section first. {len(waiting)} still waiting.")
+        data = await run_in_threadpool(word_file, draft, app.templates()[draft["template"]], review)
+        return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        headers={"Content-Disposition": f'attachment; filename="consent form, {"review" if review else "clean"} copy.docx"'})
+
     async def job(request):
         found = app.jobs.get(request.path_params["job"])
         if not found:
@@ -247,6 +371,10 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
         Route("/", index), Route("/api/options", api(options)), Route("/api/documents", api(upload), methods=["POST"]),
         Route("/api/documents/{doc}", api(remove), methods=["DELETE"]), Route("/api/documents/{doc}/pages/{number:int}", api(page)),
         Route("/api/documents/{doc}/find", api(find), methods=["POST"]), Route("/api/documents/{doc}/answer", api(answer), methods=["POST"]),
+        Route("/api/documents/{doc}/consent", api(consent)), Route("/api/documents/{doc}/consent/about", api(consent_about), methods=["POST"]),
+        Route("/api/documents/{doc}/consent/draft", api(consent_draft), methods=["POST"]), Route("/api/documents/{doc}/consent/word", api(consent_word)),
+        Route("/api/documents/{doc}/consent/{section}", api(consent_edit), methods=["PUT"]),
+        Route("/api/documents/{doc}/consent/{section}/check", api(consent_check), methods=["POST"]),
         Route("/api/jobs/{job}", api(job))],
         middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])])
 
@@ -272,6 +400,7 @@ def main():
     given = argparse.ArgumentParser(description="Section finder: ask one document, see the evidence")
     given.add_argument("--settings", default="settings.toml")
     given.add_argument("--use-cases", default="use_cases", help="folder with one .toml file per use case")
+    given.add_argument("--templates", default="templates", help="folder with one .toml file per consent form template")
     given.add_argument("--folder", default="workspace", help="where uploaded documents and saved results are kept")
     given.add_argument("--port", type=int, default=8080)
     given.add_argument("--check", action="store_true", help="test the connection to every model in the settings, then stop")
@@ -279,7 +408,7 @@ def main():
     if given.check:
         return check(load(given.settings))
     print(f"Open http://127.0.0.1:{given.port} in your browser. Stop with Ctrl+C.")
-    uvicorn.run(build(given.settings, given.use_cases, given.folder), host="127.0.0.1", port=given.port, log_level="warning")
+    uvicorn.run(build(given.settings, given.use_cases, given.folder, given.templates), host="127.0.0.1", port=given.port, log_level="warning")
 
 
 if __name__ == "__main__":
