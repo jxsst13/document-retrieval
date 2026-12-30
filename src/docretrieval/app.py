@@ -32,7 +32,7 @@ from .http import ModelError
 from .settings import load
 
 MAX_BYTES = 100_000_000
-MAX_QUESTIONS, MAX_QUESTION_CHARS, KEPT_JOBS = 20, 2000, 50
+MAX_QUESTIONS, MAX_QUESTION_CHARS, KEPT_JOBS = 40, 2000, 50
 
 
 class Bad(Exception):
@@ -40,17 +40,31 @@ class Bad(Exception):
 
 
 class App:
-    def __init__(self, settings, topics, folder):
-        self.settings_file, self.topics_file = Path(settings), Path(topics)
+    def __init__(self, settings, use_cases, folder):
+        self.settings_file, self.use_cases_folder = Path(settings), Path(use_cases)
         self.folder = Path(folder)
         self.jobs, self.numbers, self.pdf_lock = {}, itertools.count(1), threading.Lock()     # pdfium is not thread-safe
-        self.settings(), self.topics()                                                       # stop at the start if a file is wrong
+        self.settings(), self.use_cases()                                                    # stop at the start if a file is wrong
 
     def settings(self):
         return load(self.settings_file)          # read again for every search, so that edits work without a restart
 
-    def topics(self):
-        return [{"name": t["name"], "question": t["question"]} for t in tomllib.loads(self.topics_file.read_text(encoding="utf-8")).get("topic", [])]
+    def use_cases(self):
+        """One file per use case, read again each time the page is loaded."""
+        out = []
+        for path in sorted(self.use_cases_folder.glob("*.toml")):
+            try:
+                data = tomllib.loads(path.read_text(encoding="utf-8"))
+                questions = [{"label": str(q["label"]), "ask": str(q["ask"])} for q in data["question"]]
+                name = str(data["name"])
+            except (KeyError, TypeError, ValueError) as error:
+                raise Bad(f"{path.name} is not a valid use case. It needs a name and [[question]] blocks with label and ask. ({error!r})") from None
+            if len({q["label"] for q in questions}) < len(questions):
+                raise Bad(f"{path.name} has two questions with the same label.")
+            out.append({"id": path.stem, "name": name, "questions": questions})
+        if not out:
+            raise Bad(f"No use case was found in {self.use_cases_folder}.")
+        return out
 
     # --- documents ---
 
@@ -160,8 +174,8 @@ def questions_of(body):
     return given
 
 
-def build(settings="settings.toml", topics="topics.toml", folder="workspace"):
-    app = App(settings, topics, folder)
+def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
+    app = App(settings, use_cases, folder)
 
     def api(call):
         async def endpoint(request):
@@ -183,7 +197,7 @@ def build(settings="settings.toml", topics="topics.toml", folder="workspace"):
         s = app.settings()
         tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens} for m in models.values()]
         return {"decision": tell(s.decision), "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
-                "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "topics": app.topics(), "documents": app.documents()}
+                "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents()}
 
     async def upload(request):
         if int(request.headers.get("content-length") or 0) > MAX_BYTES:
@@ -237,15 +251,35 @@ def build(settings="settings.toml", topics="topics.toml", folder="workspace"):
         middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])])
 
 
+def check(settings):
+    """Asks every model in the settings file one tiny question, to see whether it can be reached."""
+    for kind, models in (("decision", settings.decision), ("llm", settings.llm)):
+        for m in models.values():
+            if m.provider == "strands":
+                continue                     # would download the model first
+            try:
+                built, begun = m.build(kind), time.time()
+                if kind == "decision":
+                    reply = built("[1] The drug can cause nausea.", {"a": "Does passage [1] mention a side effect?"})["a"]
+                else:
+                    reply = built("Be exact.", "Is 7 a prime number?", {"type": "object", "properties": {"yes": {"type": "boolean"}}, "required": ["yes"], "additionalProperties": False})["yes"]
+                print(f"works   {kind} {m.name}: answered {reply} in {time.time() - begun:.1f} s")
+            except Exception as error:
+                print(f"FAILED  {kind} {m.name}: {error}")
+
+
 def main():
     given = argparse.ArgumentParser(description="Section finder: ask one document, see the evidence")
     given.add_argument("--settings", default="settings.toml")
-    given.add_argument("--topics", default="topics.toml")
+    given.add_argument("--use-cases", default="use_cases", help="folder with one .toml file per use case")
     given.add_argument("--folder", default="workspace", help="where uploaded documents and saved results are kept")
     given.add_argument("--port", type=int, default=8080)
+    given.add_argument("--check", action="store_true", help="test the connection to every model in the settings, then stop")
     given = given.parse_args()
+    if given.check:
+        return check(load(given.settings))
     print(f"Open http://127.0.0.1:{given.port} in your browser. Stop with Ctrl+C.")
-    uvicorn.run(build(given.settings, given.topics, given.folder), host="127.0.0.1", port=given.port, log_level="warning")
+    uvicorn.run(build(given.settings, given.use_cases, given.folder), host="127.0.0.1", port=given.port, log_level="warning")
 
 
 if __name__ == "__main__":

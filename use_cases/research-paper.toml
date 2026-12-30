@@ -1,0 +1,19 @@
+# The questions of our experiments on research papers.
+
+name = "Research paper"
+
+[[question]]
+label = "Purpose"
+ask = "What is the purpose of this study?"
+
+[[question]]
+label = "Methods"
+ask = "How was the study carried out (design, data or participants, what was compared, analysis)?"
+
+[[question]]
+label = "Results"
+ask = "What are the main findings?"
+
+[[question]]
+label = "Limitations"
+ask = "What are the limitations of the study?"
