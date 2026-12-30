@@ -48,6 +48,16 @@ the same question with the same models and settings gives the same result.
 - **`use_cases/`**: one file per use case with its questions. Copy one to make another.
 - **Another provider**: a class with one method in `scorers.py` or `llms.py`, and its name in `PROVIDERS`.
 
+## Compare models
+
+```
+python experiments/compare.py gemini-small-window+sonnet microsoft+sonnet microsoft+haiku
+```
+
+runs each pair on the five documents in `data/tests` and prints, per option, the share of needed passages found, related and irrelevant
+passages, same picks when run again (`--runs 3`), requests, tokens and time. Sizes and thresholds compare the same way
+(`microsoft@12000:0.4+sonnet`). `--passages my.pdf` prints a document's numbered passages, to write a test of your own. See `--help`.
+
 In Python:
 
 ```python
@@ -65,6 +75,19 @@ What has been tested live: Gemini as decision model and as LLM. Microsoft's mode
 because this was built without access to them. Tests: `pip install -e ".[app,claude,dev]"`, then `pytest`.
 
 # Experiments
+
+## Small window and wording
+
+**A 32,000-token window costs nothing here** (`results/window.txt`). Gemini held to that size found 97% of the needed passages with 1.6
+irrelevant ones per question; with the whole document it was 95% and 1.6. Four of the five documents fit in one or two parts, so a much
+longer protocol may behave differently. All four questions in one request found the same with less than half the tokens, but then a
+question's result depends on which others are asked with it, so the default is one question per request.
+
+**Wording matters more than anything else we tried** (`results/wording.txt`). On the three protocols, the plain questions found 94% of the
+needed passages and longer rewordings of the same questions 76%, or 85% even with the unsure ones. The worst was "What other treatments or
+choices do people have if they do not take part?", which found nothing in two protocols. Test a question before relying on it.
+
+## Which method?
 
 Which way of combining agent search, contents-first reading and passage scoring works best?
 
