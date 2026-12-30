@@ -1,0 +1,13 @@
+{"protocol": {
+  "purpose": ["purpose", "objective", "aim", "rationale", "background", "hypothesis", "study objectives", "primary objective", "research question"],
+  "procedures": ["procedures", "visit schedule", "randomization", "randomisation", "questionnaire", "study period", "assessments", "study design", "treatment period", "screening"],
+  "alternatives": ["alternatives", "alternative treatment", "standard of care", "other treatments", "other options", "available therapies", "usual care", "comparator", "current treatment"],
+  "risks": ["risks", "side effects", "adverse events", "adverse reactions", "discomfort", "potential risks", "safety", "harms", "complications"]
+ },
+ "paper": {
+  "purpose": ["purpose", "objective", "aim", "research question", "hypothesis", "background", "we investigated", "the goal"],
+  "methods": ["methods", "methodology", "study design", "participants", "sample", "data collection", "statistical analysis", "measures", "procedure"],
+  "results": ["results", "findings", "outcomes", "we found", "main findings", "significant", "main effect", "estimates"],
+  "limitations": ["limitations", "limitation", "caveats", "weaknesses", "future research", "generalizability", "bias", "constraints"]
+ }
+}

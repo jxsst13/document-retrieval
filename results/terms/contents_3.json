@@ -1,0 +1,32 @@
+{
+  "NCT04973696": {
+    "purpose": ["specific aims", "aim", "objective", "hypothesis", "background", "significance", "rationale", "goal", "purpose", "research question"],
+    "procedures": ["study procedures", "procedures", "enrollment", "visits", "recruitment", "randomization", "randomisation", "questionnaire", "assessment", "data collection"],
+    "alternatives": ["alternative treatment", "standard of care", "usual care", "other treatment", "alternatives", "control group", "comparator", "existing therapy", "current treatment", "options"],
+    "risks": ["risks and discomforts", "risks", "side effects", "adverse events", "discomfort", "harm", "safety", "complications", "adverse reactions", "burden"]
+  },
+  "arxiv-2602.23368": {
+    "purpose": ["introduction", "motivation", "aim", "objective", "goal", "contribution", "research question", "we propose", "this paper", "problem statement"],
+    "methods": ["methodology", "experiment", "datasets", "baseline", "agentic search", "evaluation methodology", "setup", "implementation", "procedure", "benchmark"],
+    "results": ["results", "accuracy", "performance", "outperform", "findings", "score", "comparison", "improvement", "table", "achieved"],
+    "limitations": ["limitations", "limitation", "future work", "drawback", "shortcoming", "caveat", "weakness", "however", "threats to validity", "constraint"]
+  },
+  "arxiv-2508.10060": {
+    "purpose": ["introduction", "background", "rationale", "objective", "aim", "hypothesis", "we aimed", "investigate", "evaluate", "goal"],
+    "methods": ["study design", "methods", "randomized", "intervention", "participants", "statistical analysis", "policy learning", "reinforcement learning", "algorithm", "trial arm"],
+    "results": ["results", "outcomes", "findings", "effect", "significant", "difference", "primary outcome", "exploratory analyses", "step changes", "compared"],
+    "limitations": ["limitations", "limitation", "future directions", "generalizability", "methodological considerations", "caveat", "weakness", "however", "constraint", "threats to validity"]
+  },
+  "NCT05006703": {
+    "purpose": ["research objectives", "aim", "objectives", "background", "rationale", "theoretical framework", "trial summary", "outcome measures", "specific objectives", "purpose"],
+    "procedures": ["trial procedures", "trial assessments", "consent", "screening", "randomisation", "randomization", "baseline data", "qualitative interviews", "recruitment", "follow-up"],
+    "alternatives": ["usual care", "treatment as usual", "standard care", "control group", "comparator", "alternative", "other treatment", "trial intervention", "existing treatment", "options"],
+    "risks": ["risk assessment", "risk", "safety", "adverse events", "serious adverse", "adverse", "side effects", "discomfort", "harm", "withdrawal criteria"]
+  },
+  "NCT05035082": {
+    "purpose": ["primary objective", "objectives", "study rationale", "rationale", "background", "endpoints", "synopsis", "estimand", "aim", "purpose"],
+    "procedures": ["study assessments", "enrollment procedure", "questionnaire", "flowchart", "randomized", "study design", "visits", "blood sampling", "efficacy assessments", "dosing conditions"],
+    "alternatives": ["concomitant medication", "concomitant therapy", "treatment options", "treatments administered", "usage of treatment", "comparator", "placebo", "randomized treatment", "standard of care", "other treatments"],
+    "risks": ["adverse events", "serious adverse", "safety assessments", "side effects", "risk", "benefit risk", "safety reporting", "hypoglycemia", "hypoglycaemia", "complications"]
+  }
+}
