@@ -24,17 +24,23 @@ class Pace:
         self.per_minute, self.sent, self.lock = per_minute, [], threading.Lock()
 
     def wait(self, tokens):
-        if not self.per_minute:
-            return
-        while True:
+        """Waits until this many tokens fit. -> an entry to pass to used() when the real number is known."""
+        entry = [time.time(), tokens]
+        while self.per_minute:
             with self.lock:
                 now = time.time()
-                self.sent = [(t, n) for t, n in self.sent if now - t < 61]
+                self.sent = [e for e in self.sent if now - e[0] < 61]
                 if not self.sent or sum(n for _, n in self.sent) + tokens <= self.per_minute:
-                    self.sent.append((now, tokens))
-                    return
+                    entry[0] = now
+                    self.sent.append(entry)
+                    break
                 pause = self.sent[0][0] + 61 - now
-            time.sleep(max(0.1, pause))
+            time.sleep(min(1, max(0.05, pause)))        # look again soon: a reply may show that less was used than estimated
+        return entry
+
+    def used(self, entry, tokens):
+        with self.lock:
+            entry[1] = tokens
 
 
 def post(url, body, headers, *, tries=5, timeout=180):
