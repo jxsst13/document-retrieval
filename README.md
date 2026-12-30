@@ -63,7 +63,7 @@ for each run, from the prices in `settings.toml`.
 `uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 20 mistakes and counts
 how many the checker catches. Results: `results/consent`.
 
-Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 16 of 20
+Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 18 of 22
 planted mistakes and made 3 complaints about text that we consider correct. In the saved sample draft it also wrote, and did not catch, that the grip test is
 for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking. Claude has not
 been run on this part yet.
@@ -301,6 +301,7 @@ Agent limits are in `src/docretrieval/tools.py`: 40 calls, 120,000 characters re
 | Folder | Content |
 |---|---|
 | `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
+| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with |
 | `results/runs` | every Haiku output and the agent's call logs |
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |

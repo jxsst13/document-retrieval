@@ -32,9 +32,15 @@ class Section:
     blocks: tuple[Block, ...]
     rules: tuple[Rule, ...]
     include_unsure: bool = False
+    scope: str = ""             # what belongs here and what belongs in another section
 
     def block(self, block_id):
         return next(b for b in self.blocks if b.id == block_id)
+
+    @property
+    def shown(self):
+        """The heading and the scope, as the models read them."""
+        return f"Section: {self.heading}" + (f"\nWhat belongs in it: {self.scope} Leaving out what belongs elsewhere is not an omission." if self.scope else "")
 
     @property
     def blanks(self):
@@ -72,7 +78,7 @@ def load(path) -> Template:
             if any(b.style not in ("paragraph", "bullets") for b in blocks):
                 raise ValueError(f"{s['id']}: a block's style must be paragraph or bullets")
             sections.append(Section(s["id"], s["heading"], {q["label"]: q["ask"] for q in s["question"]}, blocks,
-                                    _unique([Rule(**r) for r in s["rule"]], f"{s['id']}: rules"), s.get("include_unsure", False)))
+                                    _unique([Rule(**r) for r in s["rule"]], f"{s['id']}: rules"), s.get("include_unsure", False), s.get("scope", "")))
         return Template(path.stem, data["name"], data["notice"], data["reading_grade"], _unique(sections, "sections"))
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError(f"{path.name} is not a valid consent form template: {error!r}") from None
