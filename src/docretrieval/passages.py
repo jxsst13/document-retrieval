@@ -44,24 +44,34 @@ def split(text: str, max_chars: int) -> list[str]:
     return parts + ([current] if current else [])
 
 
+def table_head(block: dict) -> str:
+    """Caption and header row, to repeat above every later part of a long table."""
+    if block["type"] != "table" or not block["cells"]:
+        return ""
+    first = min(cell["row"] for cell in block["cells"])
+    header = " | ".join(cell["text"] for cell in block["cells"] if cell["row"] == first)
+    return f"{block.get('caption') or 'Table'} (continued)\n{header[:300]}\n"
+
+
 def passages(doc: dict, max_chars: int = 1200) -> list[Passage]:
-    """Neighbouring blocks of a section are joined up to max_chars; passages never cross a section border."""
+    """Neighbouring blocks of a section are joined up to max_chars; passages never cross a section border.
+    A repeated table head comes on top of max_chars, so that it does not change where passages are cut."""
     out: list[Passage] = []
 
     def add(section_id, path, items):
-        text = "\n".join(t for t, _, _ in items)
+        text = "\n".join(t for t, *_ in items)
         if len(text.strip()) >= 25:
-            refs = tuple(dict.fromkeys(r for _, _, rs in items for r in rs))
-            out.append(Passage(len(out), section_id, tuple(path), items[0][1], text, refs))
+            refs = tuple(dict.fromkeys(r for _, _, rs, _ in items for r in rs))
+            out.append(Passage(len(out), section_id, tuple(path), items[0][1], items[0][3] + text, refs))
 
     def section(section_id, path, blocks, children):
         items: list = []
         for block in blocks:
-            for part in split(block_text(block), max_chars):
+            for n, part in enumerate(split(block_text(block), max_chars)):
                 if items and sum(len(i[0]) for i in items) + len(part) > max_chars:
                     add(section_id, path, items)
                     items = []
-                items.append((part, block["page"], block_refs(block)))
+                items.append((part, block["page"], block_refs(block), table_head(block) if n else ""))
         if items:
             add(section_id, path, items)
         for child in children:
