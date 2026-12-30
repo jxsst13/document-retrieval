@@ -28,3 +28,17 @@ def check(answer: dict, passages: list[Passage], topics: list[str]) -> tuple[dic
         problems += [f"{t}: unknown key {k!r}" for k in given if not isinstance(k, str) or k not in valid]
         kept[t] = list(dict.fromkeys(k for k in given if isinstance(k, str) and k in valid))
     return kept, problems
+
+
+def check_scores(asked, scores: dict[str, float]) -> list[str]:
+    """Problems with a scoring reply: every question once, every value from 0 to 1, and not zero throughout."""
+    asked, problems = set(asked), []
+    if asked - set(scores):
+        problems.append(f"{len(asked - set(scores))} questions without an answer")
+    if set(scores) - asked:
+        problems.append(f"{len(set(scores) - asked)} answers to questions nobody asked")
+    if any(not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in scores.values()):
+        problems.append("a value outside 0 to 1")
+    elif scores and not any(scores.values()):
+        problems.append("every value is zero")        # happened once with Haiku: valid JSON, no judgement
+    return problems
