@@ -1,9 +1,59 @@
 # Document retrieval
 
-Finding the passages of one document that answer a question, without vector search. This repository holds the first
-experiment: which way of combining agent search, contents-first reading and passage scoring works best?
+Finding the passages of one document that answer a question, without vector search. This repository holds the experiments:
+which way of combining agent search, contents-first reading and passage scoring works best?
 
-## Result
+## Round two: a real decision model
+
+Five public documents (three clinical protocols, two arXiv papers), four topics each, averages per question. On average 4.8
+passages are needed. **Related** passages are on topic but not needed. Thresholds of 0.5 are plain defaults; 0.4 for Haiku
+comes from round one.
+
+| Option | Needed found | Related | Irrelevant | Needed found, share | Same picks when run again |
+|---|---|---|---|---|---|
+| Agent alone (contents, search, read) | 4.2 of 4.8 | 3.2 | 0.0 | 91% | 74% |
+| Strands per sub-section, 0.5 | 4.1 of 4.8 | 8.2 | 7.2 | 81% | not repeated |
+| Strands per sub-section, 0.5 + agent | 4.8 of 4.8 | 9.3 | 7.3 | 100% | 95% |
+| Haiku rating, 0.4, mean of 3 runs | 4.8 of 4.8 | 7.5 | 0.7 | 99% | not measured |
+| Haiku yes/no, 0.4, mean of 3 runs | 4.7 of 4.8 | 7.6 | 0.6 | 98% | 82% |
+| Gemini Decision 2, whole document, 0.5 | 4.6 of 4.8 | 7.6 | 1.6 | 95% | 100% |
+| **Gemini Decision 2, whole document, 0.5 + agent** | 4.8 of 4.8 | 8.3 | 1.6 | 99% | 91% |
+
+All numbers: `results/round2.txt` and `results/thresholds.txt`. "+ agent" joins the picks of one agent run; its "same picks"
+varies only through the agent. Every percentage of "needed found" also accepts an exact copy of a needed passage.
+
+What we learned:
+
+1. **Gemini Decision 2 behaves like Haiku, not like Strands.** Same passages, same yes/no question, same groups: the chance that a
+   needed passage scores above an irrelevant one is 99 to 100% for Gemini on every document, 100% for Haiku (three documents) and
+   77 to 88% for Strands. So the gap in round one came from the small Strands model, not from decision models as such.
+2. **It repeats itself.** 4,568 answers asked again gave the same number to four decimals. The repeats came minutes to about an hour
+   later, so a cache at Google's side cannot be excluded. The longest document was not repeated.
+3. **It is sensitive to what else is in the request.** Between layouts (whole document, group, sub-section, single passage) the picks
+   overlap 55 to 84%, and between two wordings of the question 69 to 83%. Fix the layout and the wording, and save both with the result.
+4. **More context means fewer irrelevant picks** (0.5, "helps"): 1.6 with the whole document, 2.6 with groups, 2.8 with sub-sections,
+   3.2 with single passages.
+5. **Thresholds carry over imperfectly.** Chosen on four documents and used on the fifth, Gemini found 95% on average but 77% on the
+   longest protocol. With the agent it was 98%, and 93% at worst. So keep an "unsure" band: of the 4.8 needed passages, 4.6 score
+   at least 0.5, 0.1 lie between 0.1 and 0.5, and 0.05 lie below 0.1.
+6. **Strands is best one passage at a time.** Neighbours in the same request confuse it (ranking 95 to 98% alone, 77 to 88% in groups).
+   Strands plus agent finds everything needed but adds 7 irrelevant passages per question.
+7. **Haiku in small groups is as good as in one reading, and steadier** (three documents, two runs: same picks 83% against 69% at 0.5).
+8. **Valid keys.** All 15,136 keys that Haiku returned were valid. One Haiku run returned valid JSON with every value zero; it was
+   repeated once and the failed file is in `results/round2/failed`. `keys.check_scores` now catches this.
+
+How it was done, and its limits:
+
+- Claude wrote the labels before any model ran on the documents; no person has reviewed them. Five documents, four topics.
+- The longest protocol is over the free tier's 50,000 tokens a minute, so Gemini read it whole once per topic and for half of the passages
+  at a time. On another document, asking per topic instead of all at once moved answers by 0.01 on average, 0.24 at most.
+- The agent and the Haiku runs were Haiku helpers inside Claude Code, not the API. No medRxiv paper: the site refused the download.
+- OpenAI's and Microsoft's decision models are untested. A public benchmark puts Strands at 42% and hosted Jev at 64%
+  ([2610.28522](https://arxiv.org/pdf/2610.28522)), which fits what we saw, but it does not cover them or Gemini.
+- Google marks free-tier content as used to improve its products, paid content as not ([pricing](https://aistudio.google.com/docs/pricing)).
+  Send only public documents through the free tier.
+
+## Round one: two protocols
 
 Averages over 2 clinical protocols, 4 topics (purpose, procedures, alternatives, risks) and 5 fresh runs per method.
 
@@ -23,7 +73,7 @@ Averages over 2 clinical protocols, 4 topics (purpose, procedures, alternatives,
 - **Found every time**: share of the required passages found in every run. For averaged scorings the ten pairs reuse the same
   five runs, so this number is flattering.
 
-## What we learned
+### What we learned
 
 1. **Scoring every passage beats picking.** Asked to pick, Haiku leaves out needed passages. Asked to score them all, it
    ranks nearly all of them high. In NCT04973696 the clearest statement of the study's purpose sits in the statistics
@@ -36,7 +86,7 @@ Averages over 2 clinical protocols, 4 topics (purpose, procedures, alternatives,
 5. **Thresholds.** For Haiku scores, choosing the threshold on either protocol gave 40, which found 0.97 to 0.98 on the other.
    For Strands the choice did not carry over: with the agent it was 0.8 from one protocol and 0.6 from the other.
 
-## Proposed design
+### Design proposed after round one
 
 1. Cut the parsed document into numbered passages that never cross a section border.
 2. Score every passage for the question twice and average. Keep everything above a low threshold.
@@ -48,7 +98,7 @@ Averages over 2 clinical protocols, 4 topics (purpose, procedures, alternatives,
 Not tested yet: a saved plan of checks across wordings, growing the plan from found passages, step 4's marking, and
 questions beyond the four topics.
 
-## Limits of this experiment
+### Limits of round one
 
 - Two protocols and four topics. Differences of a few hundredths mean nothing.
 - Claude wrote the labels before any model ran; no person has reviewed them. Some are debatable.
@@ -75,14 +125,19 @@ whether anything is still missing.
 
     python3 experiments/evaluate.py      # basic methods
     python3 experiments/combine.py       # combinations and thresholds
+    python3 experiments/evaluate2.py     # round two
+    python3 experiments/thresholds.py    # round two: thresholds on unseen documents, unsure band
+    python3 -m pytest tests
 
-Both need only Python and the saved runs. `experiments/prompts.md` holds the exact instructions given to Haiku.
+They need only Python and the saved runs. `experiments/prompts.md` holds the exact instructions given to Haiku.
 `experiments/score_strands.py` needs `strands-decider` and about 14 GB of memory; it resumes where it stopped.
+`experiments/score_gemini.py` needs `GEMINI_API_KEY`, or a proxy that adds the key; it waits to stay within the free tier.
 Agent limits are in `src/docretrieval/tools.py`: 40 calls, 120,000 characters read, and no repeated calls.
 
 | Folder | Content |
 |---|---|
-| `data` | two parsed public protocols from ClinicalTrials.gov, labels, question plans |
+| `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
 | `results/runs` | every Haiku output and the agent's call logs |
-| `results/scores` | Strands scores |
-| `results/*.txt` | printed output of the two scripts |
+| `results/scores` | Strands scores of round one |
+| `results/round2` | Haiku, Strands and Gemini outputs of round two |
+| `results/*.txt` | printed output of the scripts |

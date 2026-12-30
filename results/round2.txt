@@ -1,0 +1,984 @@
+== does the ranking put needed passages above irrelevant ones? 100% is perfect, 50% is chance
+                                CT04973696  2602.23368  2508.10060  CT05006703  CT05035082
+Haiku whole, yes/no                   100%        100%        100%        100%        100%
+Haiku whole, rating                    99%        100%        100%        100%        100%
+Haiku groups, yes/no                  100%        100%        100%           -           -
+Strands groups, yes/no                 85%         77%         88%         85%         87%
+Strands sub-section, yes/no            95%         87%         93%         96%         94%
+Strands alone, yes/no                  98%         97%         95%         97%         95%
+Strands alone, 'helps'                 98%        100%         97%         99%         96%
+Gemini whole, needed                  100%        100%        100%        100%        100%
+Gemini group, needed                  100%        100%         99%        100%         99%
+Gemini section, needed                100%        100%        100%        100%        100%
+Gemini single, needed                 100%        100%        100%        100%         99%
+Gemini whole, helps                   100%        100%        100%        100%        100%
+Gemini group, helps                   100%        100%         99%        100%        100%
+Gemini section, helps                 100%        100%         99%        100%        100%
+Gemini single, helps                  100%        100%        100%        100%         99%
+== all five documents
+agent                                        found  91%  every run  82%  picks: needed  4.2 of 4.8  related  3.2  irrelevant  0.0  same picks  74%
+Haiku whole, yes/no, 0.3                     found  99%  every run  98%  picks: needed  4.8 of 4.8  related 10.1  irrelevant  2.4  same picks  75%
+Haiku whole, yes/no, 0.4                     found  98%  every run  95%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  1.2  same picks  71%
+Haiku whole, yes/no, 0.5                     found  95%  every run  87%  picks: needed  4.6 of 4.8  related  5.7  irrelevant  0.3  same picks  72%
+Haiku whole, yes/no, 0.6                     found  90%  every run  79%  picks: needed  4.4 of 4.8  related  4.5  irrelevant  0.2  same picks  70%
+Haiku whole, yes/no, 0.7                     found  87%  every run  73%  picks: needed  4.2 of 4.8  related  2.9  irrelevant  0.0  same picks  73%
+Haiku whole, rating, 0.3                     found 100%  every run  98%  picks: needed  4.8 of 4.8  related 10.3  irrelevant  3.1  same picks  74%
+Haiku whole, rating, 0.4                     found  99%  every run  96%  picks: needed  4.7 of 4.8  related  8.3  irrelevant  1.3  same picks  72%
+Haiku whole, rating, 0.5                     found  95%  every run  87%  picks: needed  4.5 of 4.8  related  6.0  irrelevant  0.4  same picks  71%
+Haiku whole, rating, 0.6                     found  88%  every run  76%  picks: needed  4.3 of 4.8  related  4.3  irrelevant  0.1  same picks  69%
+Haiku whole, rating, 0.7                     found  81%  every run  70%  picks: needed  4.0 of 4.8  related  2.5  irrelevant  0.0  same picks  70%
+Strands group, needed, 0.1                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks 100%
+Strands group, needed, 0.2                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 69.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 69.3  same picks 100%
+Strands group, needed, 0.3                   found  96%  every run  96%  picks: needed  4.7 of 4.8  related 16.0  irrelevant 52.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.0  irrelevant 52.0  same picks 100%
+Strands group, needed, 0.4                   found  91%  every run  91%  picks: needed  4.6 of 4.8  related 14.5  irrelevant 33.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 14.7  irrelevant 33.5  same picks  99%
+Strands group, needed, 0.5                   found  86%  every run  86%  picks: needed  4.4 of 4.8  related 11.4  irrelevant 20.6  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 12.0  irrelevant 20.7  same picks  97%
+Strands group, needed, 0.6                   found  76%  every run  76%  picks: needed  3.9 of 4.8  related  8.2  irrelevant 12.2  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.7 of 4.8  related  9.2  irrelevant 12.2  same picks  93%
+Strands group, needed, 0.7                   found  52%  every run  52%  picks: needed  2.5 of 4.8  related  3.5  irrelevant  5.1  same picks   - 
+  + agent                                    found  96%  every run  91%  picks: needed  4.5 of 4.8  related  5.9  irrelevant  5.1  same picks  87%
+Strands group, needed, 0.8                   found  14%  every run  14%  picks: needed  0.6 of 4.8  related  0.8  irrelevant  0.6  same picks   - 
+  + agent                                    found  92%  every run  83%  picks: needed  4.3 of 4.8  related  3.8  irrelevant  0.6  same picks  78%
+Strands group, needed, 0.9                   found   0%  every run   0%  picks: needed  0.0 of 4.8  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  82%  picks: needed  4.2 of 4.8  related  3.2  irrelevant  0.0  same picks  74%
+Strands section, needed, 0.1                 found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks 100%
+Strands section, needed, 0.2                 found 100%  every run 100%  picks: needed  4.8 of 4.8  related 15.9  irrelevant 56.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 15.9  irrelevant 56.5  same picks 100%
+Strands section, needed, 0.3                 found  96%  every run  96%  picks: needed  4.6 of 4.8  related 14.3  irrelevant 27.6  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 14.7  irrelevant 27.7  same picks  99%
+Strands section, needed, 0.4                 found  96%  every run  96%  picks: needed  4.5 of 4.8  related 10.9  irrelevant 12.9  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 11.6  irrelevant 13.0  same picks  97%
+Strands section, needed, 0.5                 found  81%  every run  81%  picks: needed  4.1 of 4.8  related  8.2  irrelevant  7.2  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related  9.3  irrelevant  7.3  same picks  95%
+Strands section, needed, 0.6                 found  68%  every run  68%  picks: needed  3.5 of 4.8  related  5.6  irrelevant  3.4  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.7 of 4.8  related  7.4  irrelevant  3.4  same picks  92%
+Strands section, needed, 0.7                 found  48%  every run  48%  picks: needed  2.5 of 4.8  related  3.0  irrelevant  1.2  same picks   - 
+  + agent                                    found  95%  every run  91%  picks: needed  4.5 of 4.8  related  5.5  irrelevant  1.3  same picks  85%
+Strands section, needed, 0.8                 found  10%  every run  10%  picks: needed  0.5 of 4.8  related  0.5  irrelevant  0.2  same picks   - 
+  + agent                                    found  92%  every run  83%  picks: needed  4.3 of 4.8  related  3.6  irrelevant  0.3  same picks  77%
+Strands section, needed, 0.9                 found   0%  every run   0%  picks: needed  0.0 of 4.8  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  82%  picks: needed  4.2 of 4.8  related  3.2  irrelevant  0.0  same picks  74%
+Strands single, needed, 0.1                  found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 70.3  same picks 100%
+Strands single, needed, 0.2                  found 100%  every run 100%  picks: needed  4.8 of 4.8  related 15.5  irrelevant 52.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 15.5  irrelevant 52.0  same picks 100%
+Strands single, needed, 0.3                  found  96%  every run  96%  picks: needed  4.6 of 4.8  related 12.8  irrelevant 20.7  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 13.4  irrelevant 20.7  same picks  99%
+Strands single, needed, 0.4                  found  90%  every run  90%  picks: needed  4.3 of 4.8  related  9.4  irrelevant  9.1  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related 10.3  irrelevant  9.1  same picks  94%
+Strands single, needed, 0.5                  found  80%  every run  80%  picks: needed  4.0 of 4.8  related  6.5  irrelevant  3.6  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.6 of 4.8  related  8.0  irrelevant  3.7  same picks  90%
+Strands single, needed, 0.6                  found  67%  every run  67%  picks: needed  3.4 of 4.8  related  4.0  irrelevant  1.4  same picks   - 
+  + agent                                    found  96%  every run  93%  picks: needed  4.6 of 4.8  related  6.0  irrelevant  1.4  same picks  87%
+Strands single, needed, 0.7                  found  44%  every run  44%  picks: needed  2.0 of 4.8  related  1.4  irrelevant  0.4  same picks   - 
+  + agent                                    found  95%  every run  89%  picks: needed  4.5 of 4.8  related  4.4  irrelevant  0.4  same picks  82%
+Strands single, needed, 0.8                  found  12%  every run  12%  picks: needed  0.6 of 4.8  related  0.2  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  83%  picks: needed  4.3 of 4.8  related  3.4  irrelevant  0.0  same picks  76%
+Strands single, needed, 0.9                  found   0%  every run   0%  picks: needed  0.0 of 4.8  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  82%  picks: needed  4.2 of 4.8  related  3.2  irrelevant  0.0  same picks  74%
+Strands single, helps, 0.1                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 65.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 16.3  irrelevant 65.6  same picks 100%
+Strands single, helps, 0.2                   found  97%  every run  97%  picks: needed  4.7 of 4.8  related 12.9  irrelevant 23.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 13.3  irrelevant 23.4  same picks  99%
+Strands single, helps, 0.3                   found  93%  every run  93%  picks: needed  4.5 of 4.8  related 11.4  irrelevant 14.2  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.7 of 4.8  related 12.1  irrelevant 14.2  same picks  98%
+Strands single, helps, 0.4                   found  93%  every run  93%  picks: needed  4.5 of 4.8  related 10.1  irrelevant  9.4  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.7 of 4.8  related 11.0  irrelevant  9.5  same picks  96%
+Strands single, helps, 0.5                   found  87%  every run  87%  picks: needed  4.2 of 4.8  related  8.6  irrelevant  6.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  9.7  irrelevant  6.2  same picks  93%
+Strands single, helps, 0.6                   found  86%  every run  86%  picks: needed  4.0 of 4.8  related  6.5  irrelevant  3.5  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  3.5  same picks  91%
+Strands single, helps, 0.7                   found  74%  every run  74%  picks: needed  3.6 of 4.8  related  4.7  irrelevant  1.9  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.6 of 4.8  related  6.7  irrelevant  1.9  same picks  89%
+Strands single, helps, 0.8                   found  65%  every run  65%  picks: needed  3.0 of 4.8  related  2.9  irrelevant  0.9  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.6 of 4.8  related  5.4  irrelevant  0.9  same picks  86%
+Strands single, helps, 0.9                   found  34%  every run  34%  picks: needed  1.2 of 4.8  related  0.6  irrelevant  0.0  same picks   - 
+  + agent                                    found  93%  every run  86%  picks: needed  4.3 of 4.8  related  3.6  irrelevant  0.0  same picks  79%
+Gemini whole, needed, 0.1                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.5  irrelevant  2.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.9  irrelevant  2.3  same picks  95%
+Gemini whole, needed, 0.2                    found  97%  every run  97%  picks: needed  4.7 of 4.8  related  7.2  irrelevant  1.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.7  irrelevant  1.5  same picks  92%
+Gemini whole, needed, 0.3                    found  95%  every run  95%  picks: needed  4.5 of 4.8  related  5.8  irrelevant  1.0  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  6.6  irrelevant  1.0  same picks  90%
+Gemini whole, needed, 0.4                    found  93%  every run  93%  picks: needed  4.5 of 4.8  related  5.1  irrelevant  0.7  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  6.1  irrelevant  0.7  same picks  89%
+Gemini whole, needed, 0.5                    found  93%  every run  93%  picks: needed  4.5 of 4.8  related  4.5  irrelevant  0.5  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  5.7  irrelevant  0.5  same picks  87%
+Gemini whole, needed, 0.6                    found  93%  every run  93%  picks: needed  4.5 of 4.8  related  3.4  irrelevant  0.4  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  5.0  irrelevant  0.4  same picks  86%
+Gemini whole, needed, 0.7                    found  92%  every run  92%  picks: needed  4.3 of 4.8  related  2.6  irrelevant  0.1  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  4.5  irrelevant  0.2  same picks  85%
+Gemini whole, needed, 0.8                    found  80%  every run  80%  picks: needed  4.0 of 4.8  related  1.9  irrelevant  0.1  same picks   - 
+  + agent                                    found  96%  every run  94%  picks: needed  4.5 of 4.8  related  4.0  irrelevant  0.1  same picks  81%
+Gemini whole, needed, 0.9                    found  61%  every run  61%  picks: needed  3.0 of 4.8  related  0.6  irrelevant  0.0  same picks   - 
+  + agent                                    found  94%  every run  90%  picks: needed  4.5 of 4.8  related  3.4  irrelevant  0.0  same picks  77%
+Gemini group, needed, 0.1                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related 10.4  irrelevant  5.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.6  irrelevant  5.8  same picks  97%
+Gemini group, needed, 0.2                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  8.9  irrelevant  3.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.4  irrelevant  3.6  same picks  95%
+Gemini group, needed, 0.3                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  7.8  irrelevant  2.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.4  irrelevant  2.6  same picks  93%
+Gemini group, needed, 0.4                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  7.2  irrelevant  2.0  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.9  irrelevant  2.1  same picks  93%
+Gemini group, needed, 0.5                    found  97%  every run  97%  picks: needed  4.7 of 4.8  related  6.5  irrelevant  1.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.4  irrelevant  1.8  same picks  91%
+Gemini group, needed, 0.6                    found  95%  every run  95%  picks: needed  4.6 of 4.8  related  5.8  irrelevant  1.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.0  irrelevant  1.6  same picks  91%
+Gemini group, needed, 0.7                    found  92%  every run  92%  picks: needed  4.5 of 4.8  related  4.6  irrelevant  1.1  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  6.2  irrelevant  1.2  same picks  89%
+Gemini group, needed, 0.8                    found  89%  every run  89%  picks: needed  4.3 of 4.8  related  3.4  irrelevant  0.3  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.7 of 4.8  related  5.4  irrelevant  0.4  same picks  87%
+Gemini group, needed, 0.9                    found  75%  every run  75%  picks: needed  3.9 of 4.8  related  1.6  irrelevant  0.2  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.6 of 4.8  related  4.1  irrelevant  0.3  same picks  83%
+Gemini section, needed, 0.1                  found 100%  every run 100%  picks: needed  4.8 of 4.8  related 11.8  irrelevant  8.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.0  irrelevant  8.5  same picks  99%
+Gemini section, needed, 0.2                  found  98%  every run  98%  picks: needed  4.7 of 4.8  related 10.3  irrelevant  5.5  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 10.8  irrelevant  5.5  same picks  96%
+Gemini section, needed, 0.3                  found  95%  every run  95%  picks: needed  4.6 of 4.8  related  9.2  irrelevant  4.3  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.7 of 4.8  related  9.9  irrelevant  4.3  same picks  94%
+Gemini section, needed, 0.4                  found  89%  every run  89%  picks: needed  4.5 of 4.8  related  8.7  irrelevant  3.2  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.7 of 4.8  related  9.5  irrelevant  3.3  same picks  93%
+Gemini section, needed, 0.5                  found  89%  every run  89%  picks: needed  4.5 of 4.8  related  7.9  irrelevant  2.8  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.7 of 4.8  related  8.9  irrelevant  2.8  same picks  93%
+Gemini section, needed, 0.6                  found  86%  every run  86%  picks: needed  4.3 of 4.8  related  7.5  irrelevant  2.2  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.7 of 4.8  related  8.4  irrelevant  2.2  same picks  92%
+Gemini section, needed, 0.7                  found  85%  every run  85%  picks: needed  4.3 of 4.8  related  6.5  irrelevant  1.6  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.6 of 4.8  related  7.7  irrelevant  1.6  same picks  90%
+Gemini section, needed, 0.8                  found  85%  every run  85%  picks: needed  4.3 of 4.8  related  4.7  irrelevant  0.8  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.6 of 4.8  related  6.3  irrelevant  0.8  same picks  88%
+Gemini section, needed, 0.9                  found  78%  every run  78%  picks: needed  3.9 of 4.8  related  2.5  irrelevant  0.3  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.6 of 4.8  related  4.9  irrelevant  0.4  same picks  86%
+Gemini single, needed, 0.1                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.8  irrelevant  9.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.9  irrelevant  9.3  same picks  99%
+Gemini single, needed, 0.2                   found  98%  every run  98%  picks: needed  4.7 of 4.8  related 10.9  irrelevant  5.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 11.3  irrelevant  5.8  same picks  96%
+Gemini single, needed, 0.3                   found  97%  every run  97%  picks: needed  4.7 of 4.8  related 10.0  irrelevant  4.7  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.5  irrelevant  4.7  same picks  95%
+Gemini single, needed, 0.4                   found  92%  every run  92%  picks: needed  4.6 of 4.8  related  9.3  irrelevant  3.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  3.6  same picks  95%
+Gemini single, needed, 0.5                   found  90%  every run  90%  picks: needed  4.5 of 4.8  related  8.7  irrelevant  3.1  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  9.4  irrelevant  3.1  same picks  94%
+Gemini single, needed, 0.6                   found  90%  every run  90%  picks: needed  4.5 of 4.8  related  8.1  irrelevant  2.6  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  8.8  irrelevant  2.6  same picks  93%
+Gemini single, needed, 0.7                   found  87%  every run  87%  picks: needed  4.4 of 4.8  related  6.7  irrelevant  1.6  same picks   - 
+  + agent                                    found  97%  every run  97%  picks: needed  4.7 of 4.8  related  7.8  irrelevant  1.6  same picks  91%
+Gemini single, needed, 0.8                   found  87%  every run  87%  picks: needed  4.3 of 4.8  related  5.0  irrelevant  0.7  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.7 of 4.8  related  6.6  irrelevant  0.7  same picks  89%
+Gemini single, needed, 0.9                   found  72%  every run  72%  picks: needed  3.8 of 4.8  related  2.3  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.6 of 4.8  related  4.7  irrelevant  0.2  same picks  85%
+Gemini whole, helps, 0.1                     found  99%  every run  99%  picks: needed  4.8 of 4.8  related 11.8  irrelevant  5.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 11.8  irrelevant  5.6  same picks  99%
+Gemini whole, helps, 0.2                     found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.7  irrelevant  3.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  3.2  same picks  95%
+Gemini whole, helps, 0.3                     found  98%  every run  98%  picks: needed  4.7 of 4.8  related  9.1  irrelevant  2.3  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.6  irrelevant  2.3  same picks  94%
+Gemini whole, helps, 0.4                     found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.4  irrelevant  2.0  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.1  irrelevant  2.0  same picks  93%
+Gemini whole, helps, 0.5                     found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.6  irrelevant  1.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.3  irrelevant  1.6  same picks  91%
+Gemini whole, helps, 0.6                     found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.2  irrelevant  1.1  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.0  irrelevant  1.2  same picks  91%
+Gemini whole, helps, 0.7                     found  90%  every run  90%  picks: needed  4.5 of 4.8  related  6.4  irrelevant  0.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.2  irrelevant  0.9  same picks  91%
+Gemini whole, helps, 0.8                     found  89%  every run  89%  picks: needed  4.5 of 4.8  related  5.1  irrelevant  0.6  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  6.2  irrelevant  0.6  same picks  89%
+Gemini whole, helps, 0.9                     found  82%  every run  82%  picks: needed  4.2 of 4.8  related  3.5  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.6 of 4.8  related  5.1  irrelevant  0.2  same picks  86%
+Gemini group, helps, 0.1                     found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.4  irrelevant  8.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.5  irrelevant  8.6  same picks  99%
+Gemini group, helps, 0.2                     found 100%  every run 100%  picks: needed  4.8 of 4.8  related 10.7  irrelevant  5.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 10.8  irrelevant  5.1  same picks  98%
+Gemini group, helps, 0.3                     found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.4  irrelevant  3.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.8  irrelevant  3.8  same picks  95%
+Gemini group, helps, 0.4                     found  98%  every run  98%  picks: needed  4.7 of 4.8  related  8.7  irrelevant  3.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.1  irrelevant  3.3  same picks  94%
+Gemini group, helps, 0.5                     found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  2.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.7  irrelevant  2.7  same picks  93%
+Gemini group, helps, 0.6                     found  97%  every run  97%  picks: needed  4.7 of 4.8  related  7.2  irrelevant  2.1  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.0  irrelevant  2.1  same picks  92%
+Gemini group, helps, 0.7                     found  95%  every run  95%  picks: needed  4.6 of 4.8  related  6.5  irrelevant  1.6  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  7.4  irrelevant  1.7  same picks  91%
+Gemini group, helps, 0.8                     found  89%  every run  89%  picks: needed  4.5 of 4.8  related  5.5  irrelevant  1.2  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.7 of 4.8  related  6.8  irrelevant  1.3  same picks  90%
+Gemini group, helps, 0.9                     found  87%  every run  87%  picks: needed  4.3 of 4.8  related  3.5  irrelevant  0.8  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  5.3  irrelevant  0.8  same picks  87%
+Gemini section, helps, 0.1                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.6  irrelevant  9.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.7  irrelevant  9.6  same picks 100%
+Gemini section, helps, 0.2                   found 100%  every run 100%  picks: needed  4.8 of 4.8  related 11.1  irrelevant  6.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 11.4  irrelevant  6.1  same picks  98%
+Gemini section, helps, 0.3                   found  93%  every run  93%  picks: needed  4.7 of 4.8  related 10.0  irrelevant  4.3  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related 10.6  irrelevant  4.3  same picks  96%
+Gemini section, helps, 0.4                   found  93%  every run  93%  picks: needed  4.7 of 4.8  related  8.9  irrelevant  3.4  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related  9.7  irrelevant  3.4  same picks  95%
+Gemini section, helps, 0.5                   found  93%  every run  93%  picks: needed  4.7 of 4.8  related  8.4  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.8 of 4.8  related  9.2  irrelevant  2.8  same picks  94%
+Gemini section, helps, 0.6                   found  92%  every run  92%  picks: needed  4.6 of 4.8  related  7.9  irrelevant  2.4  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.7 of 4.8  related  8.8  irrelevant  2.4  same picks  93%
+Gemini section, helps, 0.7                   found  88%  every run  88%  picks: needed  4.5 of 4.8  related  6.8  irrelevant  1.9  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.7 of 4.8  related  7.9  irrelevant  1.9  same picks  91%
+Gemini section, helps, 0.8                   found  87%  every run  87%  picks: needed  4.4 of 4.8  related  5.5  irrelevant  1.1  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.7 of 4.8  related  6.8  irrelevant  1.2  same picks  89%
+Gemini section, helps, 0.9                   found  82%  every run  82%  picks: needed  4.2 of 4.8  related  3.6  irrelevant  0.5  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.6 of 4.8  related  5.4  irrelevant  0.5  same picks  86%
+Gemini single, helps, 0.1                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.3  irrelevant  9.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.8 of 4.8  related 12.5  irrelevant  9.1  same picks  99%
+Gemini single, helps, 0.2                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.9  irrelevant  5.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 11.4  irrelevant  5.5  same picks  97%
+Gemini single, helps, 0.3                    found  92%  every run  92%  picks: needed  4.6 of 4.8  related 10.1  irrelevant  4.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.7  irrelevant  4.2  same picks  95%
+Gemini single, helps, 0.4                    found  91%  every run  91%  picks: needed  4.5 of 4.8  related  9.2  irrelevant  3.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.7 of 4.8  related 10.0  irrelevant  3.7  same picks  94%
+Gemini single, helps, 0.5                    found  91%  every run  91%  picks: needed  4.5 of 4.8  related  8.5  irrelevant  3.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.7 of 4.8  related  9.4  irrelevant  3.2  same picks  94%
+Gemini single, helps, 0.6                    found  89%  every run  89%  picks: needed  4.5 of 4.8  related  7.8  irrelevant  2.5  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  8.8  irrelevant  2.6  same picks  93%
+Gemini single, helps, 0.7                    found  89%  every run  89%  picks: needed  4.5 of 4.8  related  6.9  irrelevant  1.9  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  1.9  same picks  92%
+Gemini single, helps, 0.8                    found  87%  every run  87%  picks: needed  4.4 of 4.8  related  5.3  irrelevant  0.9  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.7 of 4.8  related  6.8  irrelevant  1.0  same picks  90%
+Gemini single, helps, 0.9                    found  78%  every run  78%  picks: needed  4.0 of 4.8  related  3.1  irrelevant  0.3  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.6 of 4.8  related  5.2  irrelevant  0.3  same picks  86%
+== the three documents that Haiku also saw in groups
+agent                                        found  91%  every run  85%  picks: needed  3.8 of 4.2  related  2.4  irrelevant  0.0  same picks  80%
+Haiku whole, yes/no, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.8  irrelevant  1.3  same picks  76%
+Haiku whole, yes/no, 0.4                     found  99%  every run  96%  picks: needed  4.2 of 4.2  related  6.2  irrelevant  0.6  same picks  74%
+Haiku whole, yes/no, 0.5                     found  98%  every run  93%  picks: needed  4.1 of 4.2  related  4.6  irrelevant  0.2  same picks  78%
+Haiku whole, yes/no, 0.6                     found  95%  every run  88%  picks: needed  4.1 of 4.2  related  3.8  irrelevant  0.1  same picks  75%
+Haiku whole, yes/no, 0.7                     found  93%  every run  82%  picks: needed  4.0 of 4.2  related  2.3  irrelevant  0.0  same picks  77%
+Haiku whole, rating, 0.3                     found  99%  every run  97%  picks: needed  4.2 of 4.2  related  8.0  irrelevant  1.6  same picks  75%
+Haiku whole, rating, 0.4                     found  99%  every run  96%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  0.8  same picks  76%
+Haiku whole, rating, 0.5                     found  96%  every run  87%  picks: needed  4.1 of 4.2  related  4.6  irrelevant  0.2  same picks  75%
+Haiku whole, rating, 0.6                     found  94%  every run  84%  picks: needed  4.0 of 4.2  related  3.6  irrelevant  0.1  same picks  75%
+Haiku whole, rating, 0.7                     found  88%  every run  80%  picks: needed  3.8 of 4.2  related  2.3  irrelevant  0.0  same picks  73%
+Haiku groups, yes/no, 0.3                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.8  irrelevant  2.3  same picks  75%
+Haiku groups, yes/no, 0.4                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  1.7  same picks  81%
+Haiku groups, yes/no, 0.5                    found  99%  every run  97%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  1.1  same picks  83%
+Haiku groups, yes/no, 0.6                    found  99%  every run  97%  picks: needed  4.2 of 4.2  related  5.4  irrelevant  0.8  same picks  83%
+Haiku groups, yes/no, 0.7                    found  92%  every run  88%  picks: needed  4.0 of 4.2  related  4.0  irrelevant  0.4  same picks  87%
+Strands group, needed, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks 100%
+Strands group, needed, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks 100%
+Strands group, needed, 0.3                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 31.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 31.1  same picks 100%
+Strands group, needed, 0.4                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.7  irrelevant 24.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.7  irrelevant 24.0  same picks 100%
+Strands group, needed, 0.5                   found  92%  every run  92%  picks: needed  3.9 of 4.2  related  9.1  irrelevant 15.6  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.2 of 4.2  related  9.4  irrelevant 15.6  same picks  99%
+Strands group, needed, 0.6                   found  82%  every run  82%  picks: needed  3.5 of 4.2  related  6.2  irrelevant  9.5  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  9.5  same picks  97%
+Strands group, needed, 0.7                   found  66%  every run  66%  picks: needed  2.6 of 4.2  related  2.8  irrelevant  4.2  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.1 of 4.2  related  4.5  irrelevant  4.2  same picks  92%
+Strands group, needed, 0.8                   found  14%  every run  14%  picks: needed  0.6 of 4.2  related  0.2  irrelevant  0.4  same picks   - 
+  + agent                                    found  92%  every run  87%  picks: needed  3.9 of 4.2  related  2.6  irrelevant  0.4  same picks  82%
+Strands group, needed, 0.9                   found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  85%  picks: needed  3.8 of 4.2  related  2.4  irrelevant  0.0  same picks  80%
+Strands section, needed, 0.1                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks 100%
+Strands section, needed, 0.2                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 33.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 33.2  same picks 100%
+Strands section, needed, 0.3                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.4  irrelevant 24.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.5  irrelevant 24.1  same picks 100%
+Strands section, needed, 0.4                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.8  irrelevant 13.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.9  irrelevant 13.6  same picks 100%
+Strands section, needed, 0.5                 found  94%  every run  94%  picks: needed  4.0 of 4.2  related  7.6  irrelevant  8.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  8.2  same picks  99%
+Strands section, needed, 0.6                 found  82%  every run  82%  picks: needed  3.4 of 4.2  related  5.2  irrelevant  3.6  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.2 of 4.2  related  6.5  irrelevant  3.6  same picks  96%
+Strands section, needed, 0.7                 found  58%  every run  58%  picks: needed  2.5 of 4.2  related  2.9  irrelevant  1.4  same picks   - 
+  + agent                                    found  95%  every run  92%  picks: needed  4.1 of 4.2  related  4.8  irrelevant  1.4  same picks  89%
+Strands section, needed, 0.8                 found  12%  every run  12%  picks: needed  0.5 of 4.2  related  0.3  irrelevant  0.2  same picks   - 
+  + agent                                    found  92%  every run  87%  picks: needed  3.9 of 4.2  related  2.7  irrelevant  0.2  same picks  81%
+Strands section, needed, 0.9                 found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  85%  picks: needed  3.8 of 4.2  related  2.4  irrelevant  0.0  same picks  80%
+Strands single, needed, 0.1                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 34.5  same picks 100%
+Strands single, needed, 0.2                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.6  irrelevant 29.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 11.6  irrelevant 29.9  same picks 100%
+Strands single, needed, 0.3                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.3  irrelevant 17.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.7  irrelevant 17.3  same picks  99%
+Strands single, needed, 0.4                  found  93%  every run  93%  picks: needed  4.0 of 4.2  related  7.5  irrelevant  9.0  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  8.0  irrelevant  9.0  same picks  97%
+Strands single, needed, 0.5                  found  91%  every run  91%  picks: needed  3.9 of 4.2  related  5.6  irrelevant  4.2  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.1 of 4.2  related  6.5  irrelevant  4.2  same picks  94%
+Strands single, needed, 0.6                  found  75%  every run  75%  picks: needed  3.1 of 4.2  related  3.8  irrelevant  1.8  same picks   - 
+  + agent                                    found  96%  every run  94%  picks: needed  4.1 of 4.2  related  5.1  irrelevant  1.8  same picks  92%
+Strands single, needed, 0.7                  found  51%  every run  51%  picks: needed  2.0 of 4.2  related  1.8  irrelevant  0.7  same picks   - 
+  + agent                                    found  94%  every run  90%  picks: needed  4.0 of 4.2  related  3.9  irrelevant  0.7  same picks  87%
+Strands single, needed, 0.8                  found  16%  every run  16%  picks: needed  0.7 of 4.2  related  0.2  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  88%  picks: needed  3.9 of 4.2  related  2.7  irrelevant  0.0  same picks  81%
+Strands single, needed, 0.9                  found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  91%  every run  85%  picks: needed  3.8 of 4.2  related  2.4  irrelevant  0.0  same picks  80%
+Strands single, helps, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 33.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.2  irrelevant 33.2  same picks 100%
+Strands single, helps, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.7  irrelevant 17.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.7  irrelevant 17.3  same picks 100%
+Strands single, helps, 0.3                   found  96%  every run  96%  picks: needed  4.1 of 4.2  related  8.7  irrelevant 12.3  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  9.0  irrelevant 12.3  same picks  99%
+Strands single, helps, 0.4                   found  96%  every run  96%  picks: needed  4.1 of 4.2  related  7.8  irrelevant  8.3  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  8.3  same picks  98%
+Strands single, helps, 0.5                   found  93%  every run  93%  picks: needed  4.0 of 4.2  related  7.0  irrelevant  5.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  7.5  irrelevant  5.8  same picks  96%
+Strands single, helps, 0.6                   found  92%  every run  92%  picks: needed  3.9 of 4.2  related  5.7  irrelevant  3.3  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  6.6  irrelevant  3.3  same picks  94%
+Strands single, helps, 0.7                   found  84%  every run  84%  picks: needed  3.5 of 4.2  related  4.5  irrelevant  2.0  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.1 of 4.2  related  5.8  irrelevant  2.0  same picks  92%
+Strands single, helps, 0.8                   found  74%  every run  74%  picks: needed  3.0 of 4.2  related  2.8  irrelevant  1.2  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.1 of 4.2  related  4.5  irrelevant  1.2  same picks  91%
+Strands single, helps, 0.9                   found  44%  every run  44%  picks: needed  1.4 of 4.2  related  0.6  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  89%  picks: needed  3.9 of 4.2  related  2.9  irrelevant  0.0  same picks  84%
+Gemini whole, needed, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.1  irrelevant  1.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  1.4  same picks  97%
+Gemini whole, needed, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.9  irrelevant  0.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  0.9  same picks  94%
+Gemini whole, needed, 0.3                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  5.2  irrelevant  0.7  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  5.8  irrelevant  0.7  same picks  93%
+Gemini whole, needed, 0.4                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  4.2  irrelevant  0.4  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  5.2  irrelevant  0.4  same picks  92%
+Gemini whole, needed, 0.5                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  3.5  irrelevant  0.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  4.6  irrelevant  0.2  same picks  90%
+Gemini whole, needed, 0.6                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  2.6  irrelevant  0.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  4.0  irrelevant  0.2  same picks  90%
+Gemini whole, needed, 0.7                    found  96%  every run  96%  picks: needed  4.0 of 4.2  related  1.9  irrelevant  0.2  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.2 of 4.2  related  3.5  irrelevant  0.2  same picks  89%
+Gemini whole, needed, 0.8                    found  86%  every run  86%  picks: needed  3.7 of 4.2  related  1.2  irrelevant  0.1  same picks   - 
+  + agent                                    found  95%  every run  95%  picks: needed  4.0 of 4.2  related  3.0  irrelevant  0.1  same picks  86%
+Gemini whole, needed, 0.9                    found  65%  every run  65%  picks: needed  2.8 of 4.2  related  0.4  irrelevant  0.0  same picks   - 
+  + agent                                    found  93%  every run  92%  picks: needed  4.0 of 4.2  related  2.5  irrelevant  0.0  same picks  83%
+Gemini group, needed, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  4.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.6  irrelevant  4.5  same picks  97%
+Gemini group, needed, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.5  same picks  96%
+Gemini group, needed, 0.3                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.1  irrelevant  2.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.7  irrelevant  2.3  same picks  95%
+Gemini group, needed, 0.4                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.0  irrelevant  2.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.7  irrelevant  2.0  same picks  95%
+Gemini group, needed, 0.5                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.3  irrelevant  1.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.2  irrelevant  1.8  same picks  94%
+Gemini group, needed, 0.6                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  4.8  irrelevant  1.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.9  irrelevant  1.7  same picks  93%
+Gemini group, needed, 0.7                    found  95%  every run  95%  picks: needed  4.1 of 4.2  related  3.8  irrelevant  1.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  5.4  irrelevant  1.2  same picks  92%
+Gemini group, needed, 0.8                    found  93%  every run  93%  picks: needed  3.9 of 4.2  related  2.9  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  4.6  irrelevant  0.2  same picks  91%
+Gemini group, needed, 0.9                    found  80%  every run  80%  picks: needed  3.5 of 4.2  related  1.2  irrelevant  0.2  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  3.1  irrelevant  0.2  same picks  87%
+Gemini section, needed, 0.1                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.1  irrelevant  5.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.2  irrelevant  5.8  same picks  99%
+Gemini section, needed, 0.2                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  3.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  3.9  same picks  97%
+Gemini section, needed, 0.3                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  3.2  same picks  96%
+Gemini section, needed, 0.4                  found  98%  every run  98%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.4  irrelevant  2.6  same picks  96%
+Gemini section, needed, 0.5                  found  98%  every run  98%  picks: needed  4.2 of 4.2  related  6.5  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.1  irrelevant  2.2  same picks  95%
+Gemini section, needed, 0.6                  found  95%  every run  95%  picks: needed  4.1 of 4.2  related  6.2  irrelevant  1.8  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  6.7  irrelevant  1.8  same picks  95%
+Gemini section, needed, 0.7                  found  94%  every run  94%  picks: needed  4.0 of 4.2  related  5.6  irrelevant  1.3  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  6.2  irrelevant  1.3  same picks  93%
+Gemini section, needed, 0.8                  found  94%  every run  94%  picks: needed  4.0 of 4.2  related  3.7  irrelevant  0.8  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  4.8  irrelevant  0.8  same picks  92%
+Gemini section, needed, 0.9                  found  90%  every run  90%  picks: needed  3.8 of 4.2  related  1.8  irrelevant  0.3  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  3.6  irrelevant  0.3  same picks  90%
+Gemini single, needed, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.8  irrelevant  7.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.8  irrelevant  7.0  same picks 100%
+Gemini single, needed, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.6  irrelevant  4.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.8  irrelevant  4.1  same picks  98%
+Gemini single, needed, 0.3                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.0  irrelevant  3.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.3  irrelevant  3.6  same picks  98%
+Gemini single, needed, 0.4                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  2.9  same picks  98%
+Gemini single, needed, 0.5                   found  97%  every run  97%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  2.7  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.7  same picks  97%
+Gemini single, needed, 0.6                   found  97%  every run  97%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  2.3  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  2.3  same picks  97%
+Gemini single, needed, 0.7                   found  96%  every run  96%  picks: needed  4.1 of 4.2  related  5.8  irrelevant  1.4  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  6.3  irrelevant  1.4  same picks  94%
+Gemini single, needed, 0.8                   found  96%  every run  96%  picks: needed  4.1 of 4.2  related  4.2  irrelevant  0.6  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  5.2  irrelevant  0.6  same picks  93%
+Gemini single, needed, 0.9                   found  85%  every run  85%  picks: needed  3.7 of 4.2  related  1.9  irrelevant  0.1  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  3.7  irrelevant  0.1  same picks  89%
+Gemini whole, helps, 0.1                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.3  irrelevant  3.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.4  irrelevant  3.6  same picks  99%
+Gemini whole, helps, 0.2                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  2.2  same picks  97%
+Gemini whole, helps, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  1.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  1.5  same picks  96%
+Gemini whole, helps, 0.4                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  1.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.4  irrelevant  1.2  same picks  96%
+Gemini whole, helps, 0.5                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.3  irrelevant  1.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  1.0  same picks  95%
+Gemini whole, helps, 0.6                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.0  irrelevant  0.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.6  irrelevant  0.7  same picks  95%
+Gemini whole, helps, 0.7                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.2  irrelevant  0.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.8  irrelevant  0.6  same picks  94%
+Gemini whole, helps, 0.8                     found  97%  every run  97%  picks: needed  4.2 of 4.2  related  4.4  irrelevant  0.5  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  5.1  irrelevant  0.5  same picks  92%
+Gemini whole, helps, 0.9                     found  89%  every run  89%  picks: needed  3.9 of 4.2  related  3.1  irrelevant  0.2  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  4.2  irrelevant  0.2  same picks  90%
+Gemini group, helps, 0.1                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.4  irrelevant  5.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.5  irrelevant  5.8  same picks  99%
+Gemini group, helps, 0.2                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  3.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  3.6  same picks  98%
+Gemini group, helps, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.5  irrelevant  2.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.9  irrelevant  2.9  same picks  96%
+Gemini group, helps, 0.4                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  2.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  2.4  same picks  95%
+Gemini group, helps, 0.5                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.0  irrelevant  2.2  same picks  95%
+Gemini group, helps, 0.6                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.9  irrelevant  2.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.5  irrelevant  2.0  same picks  94%
+Gemini group, helps, 0.7                     found  97%  every run  97%  picks: needed  4.2 of 4.2  related  5.2  irrelevant  1.8  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  6.0  irrelevant  1.8  same picks  94%
+Gemini group, helps, 0.8                     found  97%  every run  97%  picks: needed  4.2 of 4.2  related  4.5  irrelevant  1.4  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  5.4  irrelevant  1.4  same picks  93%
+Gemini group, helps, 0.9                     found  97%  every run  97%  picks: needed  4.2 of 4.2  related  3.4  irrelevant  1.1  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  4.4  irrelevant  1.1  same picks  91%
+Gemini section, helps, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.8  irrelevant  7.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.8  irrelevant  7.8  same picks 100%
+Gemini section, helps, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.8  irrelevant  4.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.0  irrelevant  4.8  same picks  99%
+Gemini section, helps, 0.3                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.0  irrelevant  3.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  3.3  same picks  97%
+Gemini section, helps, 0.4                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.6  same picks  97%
+Gemini section, helps, 0.5                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  2.2  same picks  97%
+Gemini section, helps, 0.6                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.6  irrelevant  2.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.0  irrelevant  2.0  same picks  96%
+Gemini section, helps, 0.7                   found  97%  every run  97%  picks: needed  4.2 of 4.2  related  5.6  irrelevant  1.7  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  6.2  irrelevant  1.7  same picks  94%
+Gemini section, helps, 0.8                   found  97%  every run  97%  picks: needed  4.2 of 4.2  related  4.9  irrelevant  1.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  5.6  irrelevant  1.2  same picks  92%
+Gemini section, helps, 0.9                   found  91%  every run  91%  picks: needed  3.9 of 4.2  related  3.2  irrelevant  0.6  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  4.3  irrelevant  0.6  same picks  90%
+Gemini single, helps, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.4  irrelevant  7.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.4  irrelevant  7.8  same picks 100%
+Gemini single, helps, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.7  irrelevant  4.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.8  irrelevant  4.4  same picks  99%
+Gemini single, helps, 0.3                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  3.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  3.5  same picks  98%
+Gemini single, helps, 0.4                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.6  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  3.2  same picks  97%
+Gemini single, helps, 0.5                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.8  same picks  97%
+Gemini single, helps, 0.6                    found  97%  every run  97%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  2.4  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  2.4  same picks  96%
+Gemini single, helps, 0.7                    found  97%  every run  97%  picks: needed  4.2 of 4.2  related  6.1  irrelevant  1.8  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  6.7  irrelevant  1.8  same picks  95%
+Gemini single, helps, 0.8                    found  94%  every run  94%  picks: needed  4.1 of 4.2  related  4.6  irrelevant  1.0  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.2 of 4.2  related  5.5  irrelevant  1.0  same picks  93%
+Gemini single, helps, 0.9                    found  86%  every run  86%  picks: needed  3.7 of 4.2  related  2.4  irrelevant  0.2  same picks   - 
+  + agent                                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  3.9  irrelevant  0.2  same picks  90%
+== the three new documents
+agent                                        found  95%  every run  86%  picks: needed  3.8 of 4.1  related  3.1  irrelevant  0.0  same picks  79%
+Haiku whole, yes/no, 0.3                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.5  irrelevant  1.7  same picks  74%
+Haiku whole, yes/no, 0.4                     found 100%  every run  99%  picks: needed  4.1 of 4.1  related  7.0  irrelevant  0.8  same picks  74%
+Haiku whole, yes/no, 0.5                     found  97%  every run  90%  picks: needed  4.0 of 4.1  related  5.3  irrelevant  0.2  same picks  76%
+Haiku whole, yes/no, 0.6                     found  94%  every run  89%  picks: needed  3.9 of 4.1  related  4.3  irrelevant  0.1  same picks  75%
+Haiku whole, yes/no, 0.7                     found  93%  every run  85%  picks: needed  3.9 of 4.1  related  2.8  irrelevant  0.0  same picks  78%
+Haiku whole, rating, 0.3                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.0  irrelevant  2.4  same picks  77%
+Haiku whole, rating, 0.4                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.3  irrelevant  0.9  same picks  74%
+Haiku whole, rating, 0.5                     found  99%  every run  97%  picks: needed  4.0 of 4.1  related  5.3  irrelevant  0.2  same picks  76%
+Haiku whole, rating, 0.6                     found  93%  every run  87%  picks: needed  3.9 of 4.1  related  4.1  irrelevant  0.1  same picks  75%
+Haiku whole, rating, 0.7                     found  87%  every run  84%  picks: needed  3.8 of 4.1  related  2.5  irrelevant  0.0  same picks  77%
+Strands group, needed, 0.1                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks 100%
+Strands group, needed, 0.2                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.8  same picks 100%
+Strands group, needed, 0.3                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.2  irrelevant 46.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 46.5  same picks 100%
+Strands group, needed, 0.4                   found  92%  every run  92%  picks: needed  4.0 of 4.1  related 11.8  irrelevant 30.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 11.9  irrelevant 30.7  same picks  99%
+Strands group, needed, 0.5                   found  85%  every run  85%  picks: needed  3.8 of 4.1  related  8.8  irrelevant 17.9  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.0 of 4.1  related  9.4  irrelevant 17.9  same picks  96%
+Strands group, needed, 0.6                   found  76%  every run  76%  picks: needed  3.4 of 4.1  related  6.4  irrelevant 10.2  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.0 of 4.1  related  7.4  irrelevant 10.2  same picks  93%
+Strands group, needed, 0.7                   found  44%  every run  44%  picks: needed  1.5 of 4.1  related  1.8  irrelevant  2.9  same picks   - 
+  + agent                                    found  96%  every run  89%  picks: needed  3.8 of 4.1  related  4.5  irrelevant  2.9  same picks  85%
+Strands group, needed, 0.8                   found  10%  every run  10%  picks: needed  0.4 of 4.1  related  0.2  irrelevant  0.2  same picks   - 
+  + agent                                    found  96%  every run  87%  picks: needed  3.8 of 4.1  related  3.3  irrelevant  0.2  same picks  80%
+Strands group, needed, 0.9                   found   0%  every run   0%  picks: needed  0.0 of 4.1  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  95%  every run  86%  picks: needed  3.8 of 4.1  related  3.1  irrelevant  0.0  same picks  79%
+Strands section, needed, 0.1                 found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks 100%
+Strands section, needed, 0.2                 found 100%  every run 100%  picks: needed  4.1 of 4.1  related 12.8  irrelevant 45.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 12.8  irrelevant 45.2  same picks 100%
+Strands section, needed, 0.3                 found  98%  every run  98%  picks: needed  3.9 of 4.1  related 11.4  irrelevant 25.2  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related 12.0  irrelevant 25.2  same picks  99%
+Strands section, needed, 0.4                 found  98%  every run  98%  picks: needed  3.9 of 4.1  related  9.0  irrelevant 12.8  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  9.8  irrelevant 12.8  same picks  97%
+Strands section, needed, 0.5                 found  78%  every run  78%  picks: needed  3.3 of 4.1  related  6.8  irrelevant  7.0  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.0 of 4.1  related  8.2  irrelevant  7.0  same picks  95%
+Strands section, needed, 0.6                 found  62%  every run  62%  picks: needed  2.6 of 4.1  related  4.8  irrelevant  3.3  same picks   - 
+  + agent                                    found  98%  every run  94%  picks: needed  4.0 of 4.1  related  6.9  irrelevant  3.3  same picks  93%
+Strands section, needed, 0.7                 found  48%  every run  48%  picks: needed  1.9 of 4.1  related  2.8  irrelevant  1.1  same picks   - 
+  + agent                                    found  98%  every run  94%  picks: needed  4.0 of 4.1  related  5.3  irrelevant  1.1  same picks  88%
+Strands section, needed, 0.8                 found  12%  every run  12%  picks: needed  0.5 of 4.1  related  0.3  irrelevant  0.2  same picks   - 
+  + agent                                    found  96%  every run  87%  picks: needed  3.8 of 4.1  related  3.4  irrelevant  0.2  same picks  80%
+Strands section, needed, 0.9                 found   0%  every run   0%  picks: needed  0.0 of 4.1  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  95%  every run  86%  picks: needed  3.8 of 4.1  related  3.1  irrelevant  0.0  same picks  79%
+Strands single, needed, 0.1                  found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 52.9  same picks 100%
+Strands single, needed, 0.2                  found 100%  every run 100%  picks: needed  4.1 of 4.1  related 12.7  irrelevant 43.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 12.7  irrelevant 43.8  same picks 100%
+Strands single, needed, 0.3                  found  98%  every run  98%  picks: needed  3.9 of 4.1  related 10.8  irrelevant 20.1  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related 11.5  irrelevant 20.1  same picks  99%
+Strands single, needed, 0.4                  found  96%  every run  96%  picks: needed  3.8 of 4.1  related  7.8  irrelevant 10.2  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  8.7  irrelevant 10.2  same picks  95%
+Strands single, needed, 0.5                  found  86%  every run  86%  picks: needed  3.6 of 4.1  related  6.2  irrelevant  4.4  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.0 of 4.1  related  7.7  irrelevant  4.4  same picks  92%
+Strands single, needed, 0.6                  found  71%  every run  71%  picks: needed  2.9 of 4.1  related  3.9  irrelevant  1.9  same picks   - 
+  + agent                                    found  98%  every run  94%  picks: needed  4.0 of 4.1  related  6.0  irrelevant  1.9  same picks  90%
+Strands single, needed, 0.7                  found  50%  every run  50%  picks: needed  1.9 of 4.1  related  1.7  irrelevant  0.7  same picks   - 
+  + agent                                    found  98%  every run  93%  picks: needed  4.0 of 4.1  related  4.5  irrelevant  0.7  same picks  85%
+Strands single, needed, 0.8                  found  16%  every run  16%  picks: needed  0.7 of 4.1  related  0.2  irrelevant  0.0  same picks   - 
+  + agent                                    found  96%  every run  89%  picks: needed  3.8 of 4.1  related  3.4  irrelevant  0.0  same picks  79%
+Strands single, needed, 0.9                  found   0%  every run   0%  picks: needed  0.0 of 4.1  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  95%  every run  86%  picks: needed  3.8 of 4.1  related  3.1  irrelevant  0.0  same picks  79%
+Strands single, helps, 0.1                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 51.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 13.3  irrelevant 51.6  same picks 100%
+Strands single, helps, 0.2                   found  99%  every run  99%  picks: needed  4.0 of 4.1  related 10.2  irrelevant 20.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.7  irrelevant 20.2  same picks  99%
+Strands single, helps, 0.3                   found  98%  every run  98%  picks: needed  3.9 of 4.1  related  8.8  irrelevant 13.4  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  9.7  irrelevant 13.4  same picks  97%
+Strands single, helps, 0.4                   found  98%  every run  98%  picks: needed  3.9 of 4.1  related  8.2  irrelevant  8.6  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  9.1  irrelevant  8.6  same picks  95%
+Strands single, helps, 0.5                   found  96%  every run  96%  picks: needed  3.8 of 4.1  related  7.5  irrelevant  6.1  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  8.5  irrelevant  6.1  same picks  93%
+Strands single, helps, 0.6                   found  96%  every run  96%  picks: needed  3.8 of 4.1  related  6.0  irrelevant  3.7  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  7.4  irrelevant  3.7  same picks  92%
+Strands single, helps, 0.7                   found  83%  every run  83%  picks: needed  3.4 of 4.1  related  4.7  irrelevant  2.3  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.0 of 4.1  related  6.6  irrelevant  2.3  same picks  90%
+Strands single, helps, 0.8                   found  77%  every run  77%  picks: needed  3.0 of 4.1  related  3.2  irrelevant  1.2  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.0 of 4.1  related  5.5  irrelevant  1.2  same picks  89%
+Strands single, helps, 0.9                   found  44%  every run  44%  picks: needed  1.4 of 4.1  related  0.7  irrelevant  0.0  same picks   - 
+  + agent                                    found  96%  every run  90%  picks: needed  3.8 of 4.1  related  3.6  irrelevant  0.0  same picks  83%
+Gemini whole, needed, 0.1                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.6  irrelevant  1.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.9  irrelevant  1.7  same picks  96%
+Gemini whole, needed, 0.2                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.5  irrelevant  1.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.0  irrelevant  1.0  same picks  93%
+Gemini whole, needed, 0.3                    found  99%  every run  99%  picks: needed  4.0 of 4.1  related  5.6  irrelevant  0.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.0 of 4.1  related  6.2  irrelevant  0.8  same picks  91%
+Gemini whole, needed, 0.4                    found  97%  every run  97%  picks: needed  3.9 of 4.1  related  5.0  irrelevant  0.4  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.0 of 4.1  related  5.9  irrelevant  0.4  same picks  90%
+Gemini whole, needed, 0.5                    found  97%  every run  97%  picks: needed  3.9 of 4.1  related  4.3  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.0 of 4.1  related  5.5  irrelevant  0.2  same picks  89%
+Gemini whole, needed, 0.6                    found  97%  every run  97%  picks: needed  3.9 of 4.1  related  3.0  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.0 of 4.1  related  4.7  irrelevant  0.2  same picks  88%
+Gemini whole, needed, 0.7                    found  94%  every run  94%  picks: needed  3.8 of 4.1  related  2.2  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.0 of 4.1  related  4.1  irrelevant  0.2  same picks  86%
+Gemini whole, needed, 0.8                    found  79%  every run  79%  picks: needed  3.4 of 4.1  related  1.4  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  3.9 of 4.1  related  3.8  irrelevant  0.1  same picks  84%
+Gemini whole, needed, 0.9                    found  61%  every run  61%  picks: needed  2.5 of 4.1  related  0.3  irrelevant  0.0  same picks   - 
+  + agent                                    found  96%  every run  92%  picks: needed  3.8 of 4.1  related  3.2  irrelevant  0.0  same picks  81%
+Gemini group, needed, 0.1                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.0  irrelevant  5.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.2  irrelevant  5.6  same picks  97%
+Gemini group, needed, 0.2                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.2  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.6  irrelevant  3.2  same picks  95%
+Gemini group, needed, 0.3                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.2  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.7  irrelevant  2.6  same picks  94%
+Gemini group, needed, 0.4                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.8  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.5  irrelevant  2.2  same picks  94%
+Gemini group, needed, 0.5                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.2  irrelevant  1.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.1  irrelevant  1.8  same picks  93%
+Gemini group, needed, 0.6                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  5.7  irrelevant  1.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.8  irrelevant  1.7  same picks  92%
+Gemini group, needed, 0.7                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  4.3  irrelevant  1.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.2  irrelevant  1.3  same picks  91%
+Gemini group, needed, 0.8                    found  95%  every run  95%  picks: needed  3.8 of 4.1  related  2.9  irrelevant  0.2  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.1 of 4.1  related  5.2  irrelevant  0.2  same picks  89%
+Gemini group, needed, 0.9                    found  72%  every run  72%  picks: needed  3.2 of 4.1  related  0.9  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.0 of 4.1  related  3.6  irrelevant  0.2  same picks  84%
+Gemini section, needed, 0.1                  found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.8  irrelevant  7.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.9  irrelevant  7.9  same picks  99%
+Gemini section, needed, 0.2                  found  98%  every run  98%  picks: needed  4.0 of 4.1  related  8.7  irrelevant  5.0  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.1 of 4.1  related  9.2  irrelevant  5.0  same picks  97%
+Gemini section, needed, 0.3                  found  98%  every run  98%  picks: needed  4.0 of 4.1  related  7.8  irrelevant  3.9  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.1 of 4.1  related  8.5  irrelevant  3.9  same picks  95%
+Gemini section, needed, 0.4                  found  90%  every run  90%  picks: needed  3.9 of 4.1  related  7.6  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.1 of 4.1  related  8.4  irrelevant  3.2  same picks  95%
+Gemini section, needed, 0.5                  found  90%  every run  90%  picks: needed  3.9 of 4.1  related  7.2  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  2.8  same picks  95%
+Gemini section, needed, 0.6                  found  89%  every run  89%  picks: needed  3.8 of 4.1  related  6.8  irrelevant  2.2  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  7.6  irrelevant  2.2  same picks  94%
+Gemini section, needed, 0.7                  found  87%  every run  87%  picks: needed  3.8 of 4.1  related  6.0  irrelevant  1.6  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.0 of 4.1  related  7.0  irrelevant  1.6  same picks  91%
+Gemini section, needed, 0.8                  found  87%  every run  87%  picks: needed  3.8 of 4.1  related  4.2  irrelevant  0.8  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.0 of 4.1  related  6.0  irrelevant  0.8  same picks  90%
+Gemini section, needed, 0.9                  found  79%  every run  79%  picks: needed  3.3 of 4.1  related  1.9  irrelevant  0.3  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.0 of 4.1  related  4.5  irrelevant  0.3  same picks  88%
+Gemini single, needed, 0.1                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.4  irrelevant  8.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.5  irrelevant  8.4  same picks  99%
+Gemini single, needed, 0.2                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.1  irrelevant  5.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.4  irrelevant  5.1  same picks  97%
+Gemini single, needed, 0.3                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  4.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.5  irrelevant  4.2  same picks  96%
+Gemini single, needed, 0.4                   found  92%  every run  92%  picks: needed  4.0 of 4.1  related  7.8  irrelevant  3.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.4  irrelevant  3.4  same picks  96%
+Gemini single, needed, 0.5                   found  92%  every run  92%  picks: needed  4.0 of 4.1  related  7.4  irrelevant  3.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  3.0  same picks  96%
+Gemini single, needed, 0.6                   found  92%  every run  92%  picks: needed  4.0 of 4.1  related  6.9  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.7  irrelevant  2.5  same picks  94%
+Gemini single, needed, 0.7                   found  90%  every run  90%  picks: needed  3.9 of 4.1  related  5.7  irrelevant  1.5  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.0 of 4.1  related  6.7  irrelevant  1.5  same picks  92%
+Gemini single, needed, 0.8                   found  89%  every run  89%  picks: needed  3.8 of 4.1  related  4.2  irrelevant  0.7  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.0 of 4.1  related  5.7  irrelevant  0.7  same picks  91%
+Gemini single, needed, 0.9                   found  78%  every run  78%  picks: needed  3.4 of 4.1  related  1.8  irrelevant  0.1  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.0 of 4.1  related  4.3  irrelevant  0.1  same picks  87%
+Gemini whole, helps, 0.1                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.9  irrelevant  5.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.0  irrelevant  5.2  same picks  99%
+Gemini whole, helps, 0.2                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.4  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.8  irrelevant  2.8  same picks  95%
+Gemini whole, helps, 0.3                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.0  irrelevant  1.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.5  irrelevant  1.8  same picks  94%
+Gemini whole, helps, 0.4                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.4  irrelevant  1.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  1.5  same picks  93%
+Gemini whole, helps, 0.5                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.1  irrelevant  1.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.7  irrelevant  1.2  same picks  93%
+Gemini whole, helps, 0.6                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.0  irrelevant  0.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.7  irrelevant  0.9  same picks  93%
+Gemini whole, helps, 0.7                     found  92%  every run  92%  picks: needed  4.0 of 4.1  related  6.2  irrelevant  0.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.0  irrelevant  0.7  same picks  93%
+Gemini whole, helps, 0.8                     found  92%  every run  92%  picks: needed  4.0 of 4.1  related  5.2  irrelevant  0.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.1  irrelevant  0.5  same picks  91%
+Gemini whole, helps, 0.9                     found  85%  every run  85%  picks: needed  3.8 of 4.1  related  3.6  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.0 of 4.1  related  5.1  irrelevant  0.2  same picks  89%
+Gemini group, helps, 0.1                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.4  irrelevant  7.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.5  irrelevant  7.8  same picks  99%
+Gemini group, helps, 0.2                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.3  irrelevant  4.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.4  irrelevant  4.8  same picks  98%
+Gemini group, helps, 0.3                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.5  irrelevant  3.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.8  irrelevant  3.8  same picks  95%
+Gemini group, helps, 0.4                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  3.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.4  irrelevant  3.3  same picks  95%
+Gemini group, helps, 0.5                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.4  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  2.8  same picks  94%
+Gemini group, helps, 0.6                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.2  irrelevant  2.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.0  irrelevant  2.3  same picks  94%
+Gemini group, helps, 0.7                     found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.5  irrelevant  2.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  7.3  irrelevant  2.0  same picks  93%
+Gemini group, helps, 0.8                     found  92%  every run  92%  picks: needed  4.0 of 4.1  related  5.6  irrelevant  1.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  6.7  irrelevant  1.5  same picks  92%
+Gemini group, helps, 0.9                     found  91%  every run  91%  picks: needed  3.9 of 4.1  related  3.8  irrelevant  1.1  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  5.4  irrelevant  1.1  same picks  90%
+Gemini section, helps, 0.1                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.5  irrelevant  9.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.6  irrelevant  9.4  same picks 100%
+Gemini section, helps, 0.2                   found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.1  irrelevant  6.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.6  irrelevant  6.3  same picks  97%
+Gemini section, helps, 0.3                   found  91%  every run  91%  picks: needed  3.9 of 4.1  related  8.3  irrelevant  4.2  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  9.0  irrelevant  4.2  same picks  96%
+Gemini section, helps, 0.4                   found  91%  every run  91%  picks: needed  3.9 of 4.1  related  7.6  irrelevant  3.1  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  8.3  irrelevant  3.1  same picks  96%
+Gemini section, helps, 0.5                   found  91%  every run  91%  picks: needed  3.9 of 4.1  related  7.4  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  8.2  irrelevant  2.6  same picks  96%
+Gemini section, helps, 0.6                   found  91%  every run  91%  picks: needed  3.9 of 4.1  related  7.2  irrelevant  2.3  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  8.1  irrelevant  2.3  same picks  96%
+Gemini section, helps, 0.7                   found  89%  every run  89%  picks: needed  3.8 of 4.1  related  6.5  irrelevant  1.8  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  7.5  irrelevant  1.8  same picks  93%
+Gemini section, helps, 0.8                   found  89%  every run  89%  picks: needed  3.8 of 4.1  related  5.4  irrelevant  1.3  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.0 of 4.1  related  6.6  irrelevant  1.3  same picks  91%
+Gemini section, helps, 0.9                   found  86%  every run  86%  picks: needed  3.7 of 4.1  related  3.2  irrelevant  0.7  same picks   - 
+  + agent                                    found  98%  every run  95%  picks: needed  4.0 of 4.1  related  5.1  irrelevant  0.7  same picks  89%
+Gemini single, helps, 0.1                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.1  irrelevant  9.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related 10.3  irrelevant  9.1  same picks  99%
+Gemini single, helps, 0.2                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.8  irrelevant  5.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  9.3  irrelevant  5.3  same picks  97%
+Gemini single, helps, 0.3                    found  92%  every run  92%  picks: needed  4.0 of 4.1  related  8.3  irrelevant  4.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.1 of 4.1  related  8.9  irrelevant  4.0  same picks  96%
+Gemini single, helps, 0.4                    found  91%  every run  91%  picks: needed  3.9 of 4.1  related  7.8  irrelevant  3.7  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  8.4  irrelevant  3.7  same picks  96%
+Gemini single, helps, 0.5                    found  91%  every run  91%  picks: needed  3.9 of 4.1  related  7.4  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  8.2  irrelevant  3.2  same picks  95%
+Gemini single, helps, 0.6                    found  91%  every run  91%  picks: needed  3.9 of 4.1  related  6.8  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  7.8  irrelevant  2.6  same picks  94%
+Gemini single, helps, 0.7                    found  91%  every run  91%  picks: needed  3.9 of 4.1  related  6.3  irrelevant  2.0  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  7.4  irrelevant  2.0  same picks  93%
+Gemini single, helps, 0.8                    found  91%  every run  91%  picks: needed  3.9 of 4.1  related  4.9  irrelevant  1.2  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.1 of 4.1  related  6.4  irrelevant  1.2  same picks  91%
+Gemini single, helps, 0.9                    found  84%  every run  84%  picks: needed  3.5 of 4.1  related  2.6  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  95%  picks: needed  4.0 of 4.1  related  4.8  irrelevant  0.2  same picks  88%
+== the four documents that Gemini's free tier can read whole
+agent                                        found  92%  every run  84%  picks: needed  3.8 of 4.2  related  2.8  irrelevant  0.0  same picks  77%
+Haiku whole, yes/no, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.5  irrelevant  1.5  same picks  75%
+Haiku whole, yes/no, 0.4                     found  99%  every run  97%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  0.7  same picks  73%
+Haiku whole, yes/no, 0.5                     found  97%  every run  89%  picks: needed  4.1 of 4.2  related  5.0  irrelevant  0.2  same picks  75%
+Haiku whole, yes/no, 0.6                     found  93%  every run  84%  picks: needed  4.0 of 4.2  related  4.0  irrelevant  0.1  same picks  72%
+Haiku whole, yes/no, 0.7                     found  91%  every run  80%  picks: needed  3.9 of 4.2  related  2.5  irrelevant  0.0  same picks  75%
+Haiku whole, rating, 0.3                     found 100%  every run  98%  picks: needed  4.2 of 4.2  related  8.7  irrelevant  2.1  same picks  75%
+Haiku whole, rating, 0.4                     found  99%  every run  97%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  0.8  same picks  74%
+Haiku whole, rating, 0.5                     found  97%  every run  89%  picks: needed  4.0 of 4.2  related  4.9  irrelevant  0.2  same picks  73%
+Haiku whole, rating, 0.6                     found  90%  every run  80%  picks: needed  3.9 of 4.2  related  3.7  irrelevant  0.1  same picks  71%
+Haiku whole, rating, 0.7                     found  83%  every run  76%  picks: needed  3.7 of 4.2  related  2.2  irrelevant  0.0  same picks  73%
+Strands group, needed, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks 100%
+Strands group, needed, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks 100%
+Strands group, needed, 0.3                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.8  irrelevant 41.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.8  irrelevant 41.9  same picks 100%
+Strands group, needed, 0.4                   found  94%  every run  94%  picks: needed  4.1 of 4.2  related 12.2  irrelevant 27.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.4  irrelevant 27.9  same picks  99%
+Strands group, needed, 0.5                   found  88%  every run  88%  picks: needed  3.9 of 4.2  related  9.2  irrelevant 17.2  same picks   - 
+  + agent                                    found  99%  every run  98%  picks: needed  4.2 of 4.2  related  9.8  irrelevant 17.2  same picks  96%
+Strands group, needed, 0.6                   found  76%  every run  76%  picks: needed  3.4 of 4.2  related  6.5  irrelevant  9.8  same picks   - 
+  + agent                                    found  99%  every run  96%  picks: needed  4.1 of 4.2  related  7.3  irrelevant  9.8  same picks  94%
+Strands group, needed, 0.7                   found  50%  every run  50%  picks: needed  1.9 of 4.2  related  2.3  irrelevant  3.6  same picks   - 
+  + agent                                    found  97%  every run  91%  picks: needed  4.0 of 4.2  related  4.5  irrelevant  3.6  same picks  87%
+Strands group, needed, 0.8                   found  11%  every run  11%  picks: needed  0.4 of 4.2  related  0.2  irrelevant  0.3  same picks   - 
+  + agent                                    found  93%  every run  85%  picks: needed  3.8 of 4.2  related  3.0  irrelevant  0.3  same picks  79%
+Strands group, needed, 0.9                   found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  84%  picks: needed  3.8 of 4.2  related  2.8  irrelevant  0.0  same picks  77%
+Strands section, needed, 0.1                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks 100%
+Strands section, needed, 0.2                 found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.4  irrelevant 41.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.4  irrelevant 41.7  same picks 100%
+Strands section, needed, 0.3                 found  99%  every run  99%  picks: needed  4.1 of 4.2  related 12.0  irrelevant 23.9  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related 12.4  irrelevant 23.9  same picks  99%
+Strands section, needed, 0.4                 found  99%  every run  99%  picks: needed  4.1 of 4.2  related  9.4  irrelevant 11.8  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related 10.0  irrelevant 11.8  same picks  98%
+Strands section, needed, 0.5                 found  82%  every run  82%  picks: needed  3.6 of 4.2  related  7.0  irrelevant  6.9  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  6.9  same picks  96%
+Strands section, needed, 0.6                 found  68%  every run  68%  picks: needed  2.9 of 4.2  related  4.9  irrelevant  3.2  same picks   - 
+  + agent                                    found  99%  every run  95%  picks: needed  4.1 of 4.2  related  6.7  irrelevant  3.2  same picks  93%
+Strands section, needed, 0.7                 found  48%  every run  48%  picks: needed  2.1 of 4.2  related  2.6  irrelevant  1.1  same picks   - 
+  + agent                                    found  95%  every run  91%  picks: needed  4.0 of 4.2  related  4.9  irrelevant  1.1  same picks  86%
+Strands section, needed, 0.8                 found   9%  every run   9%  picks: needed  0.4 of 4.2  related  0.2  irrelevant  0.1  same picks   - 
+  + agent                                    found  93%  every run  85%  picks: needed  3.8 of 4.2  related  3.0  irrelevant  0.1  same picks  78%
+Strands section, needed, 0.9                 found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  84%  picks: needed  3.8 of 4.2  related  2.8  irrelevant  0.0  same picks  77%
+Strands single, needed, 0.1                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 48.4  same picks 100%
+Strands single, needed, 0.2                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related 12.9  irrelevant 38.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.0  irrelevant 38.2  same picks 100%
+Strands single, needed, 0.3                  found  99%  every run  99%  picks: needed  4.1 of 4.2  related 10.2  irrelevant 17.0  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related 10.9  irrelevant 17.0  same picks  99%
+Strands single, needed, 0.4                  found  92%  every run  92%  picks: needed  3.8 of 4.2  related  7.4  irrelevant  8.0  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  8.2  irrelevant  8.0  same picks  94%
+Strands single, needed, 0.5                  found  82%  every run  82%  picks: needed  3.6 of 4.2  related  5.5  irrelevant  3.4  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.1 of 4.2  related  6.9  irrelevant  3.4  same picks  90%
+Strands single, needed, 0.6                  found  67%  every run  67%  picks: needed  2.9 of 4.2  related  3.5  irrelevant  1.4  same picks   - 
+  + agent                                    found  97%  every run  93%  picks: needed  4.0 of 4.2  related  5.4  irrelevant  1.4  same picks  89%
+Strands single, needed, 0.7                  found  43%  every run  43%  picks: needed  1.8 of 4.2  related  1.3  irrelevant  0.5  same picks   - 
+  + agent                                    found  95%  every run  90%  picks: needed  4.0 of 4.2  related  3.9  irrelevant  0.5  same picks  83%
+Strands single, needed, 0.8                  found  12%  every run  12%  picks: needed  0.5 of 4.2  related  0.2  irrelevant  0.0  same picks   - 
+  + agent                                    found  93%  every run  86%  picks: needed  3.9 of 4.2  related  3.0  irrelevant  0.0  same picks  78%
+Strands single, needed, 0.9                  found   0%  every run   0%  picks: needed  0.0 of 4.2  related  0.0  irrelevant  0.0  same picks   - 
+  + agent                                    found  92%  every run  84%  picks: needed  3.8 of 4.2  related  2.8  irrelevant  0.0  same picks  77%
+Strands single, helps, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 46.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 13.9  irrelevant 46.6  same picks 100%
+Strands single, helps, 0.2                   found  99%  every run  99%  picks: needed  4.1 of 4.2  related 10.3  irrelevant 17.9  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.7  irrelevant 17.9  same picks  99%
+Strands single, helps, 0.3                   found  96%  every run  96%  picks: needed  3.9 of 4.2  related  8.9  irrelevant 11.8  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.1 of 4.2  related  9.6  irrelevant 11.8  same picks  97%
+Strands single, helps, 0.4                   found  96%  every run  96%  picks: needed  3.9 of 4.2  related  7.9  irrelevant  7.7  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.1 of 4.2  related  8.7  irrelevant  7.7  same picks  95%
+Strands single, helps, 0.5                   found  92%  every run  92%  picks: needed  3.8 of 4.2  related  7.1  irrelevant  5.4  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  8.0  irrelevant  5.4  same picks  93%
+Strands single, helps, 0.6                   found  91%  every run  91%  picks: needed  3.8 of 4.2  related  5.6  irrelevant  3.1  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  7.0  irrelevant  3.1  same picks  91%
+Strands single, helps, 0.7                   found  77%  every run  77%  picks: needed  3.2 of 4.2  related  4.2  irrelevant  1.8  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.1 of 4.2  related  6.0  irrelevant  1.8  same picks  89%
+Strands single, helps, 0.8                   found  67%  every run  67%  picks: needed  2.7 of 4.2  related  2.7  irrelevant  1.0  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.1 of 4.2  related  4.9  irrelevant  1.0  same picks  88%
+Strands single, helps, 0.9                   found  37%  every run  37%  picks: needed  1.2 of 4.2  related  0.5  irrelevant  0.0  same picks   - 
+  + agent                                    found  93%  every run  87%  picks: needed  3.9 of 4.2  related  3.2  irrelevant  0.0  same picks  81%
+Gemini whole, needed, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.6  irrelevant  1.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.9  irrelevant  1.4  same picks  95%
+Gemini whole, needed, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  0.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.9  irrelevant  0.8  same picks  92%
+Gemini whole, needed, 0.3                    found  99%  every run  99%  picks: needed  4.1 of 4.2  related  5.4  irrelevant  0.6  same picks   - 
+  + agent                                    found  99%  every run  99%  picks: needed  4.1 of 4.2  related  6.2  irrelevant  0.6  same picks  91%
+Gemini whole, needed, 0.4                    found  97%  every run  97%  picks: needed  4.1 of 4.2  related  4.7  irrelevant  0.3  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  5.7  irrelevant  0.3  same picks  90%
+Gemini whole, needed, 0.5                    found  97%  every run  97%  picks: needed  4.1 of 4.2  related  4.1  irrelevant  0.2  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  5.2  irrelevant  0.2  same picks  88%
+Gemini whole, needed, 0.6                    found  97%  every run  97%  picks: needed  4.1 of 4.2  related  2.9  irrelevant  0.2  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  4.5  irrelevant  0.2  same picks  88%
+Gemini whole, needed, 0.7                    found  95%  every run  95%  picks: needed  3.9 of 4.2  related  2.2  irrelevant  0.1  same picks   - 
+  + agent                                    found  99%  every run  97%  picks: needed  4.1 of 4.2  related  3.9  irrelevant  0.1  same picks  86%
+Gemini whole, needed, 0.8                    found  81%  every run  81%  picks: needed  3.6 of 4.2  related  1.4  irrelevant  0.1  same picks   - 
+  + agent                                    found  96%  every run  94%  picks: needed  4.0 of 4.2  related  3.5  irrelevant  0.1  same picks  83%
+Gemini whole, needed, 0.9                    found  58%  every run  58%  picks: needed  2.6 of 4.2  related  0.4  irrelevant  0.0  same picks   - 
+  + agent                                    found  94%  every run  90%  picks: needed  3.9 of 4.2  related  2.9  irrelevant  0.0  same picks  79%
+Gemini group, needed, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.1  irrelevant  4.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.2  irrelevant  4.6  same picks  97%
+Gemini group, needed, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.0  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  2.5  same picks  95%
+Gemini group, needed, 0.3                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  2.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.4  irrelevant  2.1  same picks  93%
+Gemini group, needed, 0.4                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.5  irrelevant  1.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  1.8  same picks  93%
+Gemini group, needed, 0.5                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.9  irrelevant  1.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  1.5  same picks  92%
+Gemini group, needed, 0.6                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  5.3  irrelevant  1.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  1.4  same picks  91%
+Gemini group, needed, 0.7                    found  96%  every run  96%  picks: needed  4.1 of 4.2  related  4.2  irrelevant  1.0  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  5.8  irrelevant  1.0  same picks  90%
+Gemini group, needed, 0.8                    found  93%  every run  93%  picks: needed  3.9 of 4.2  related  3.1  irrelevant  0.2  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.1 of 4.2  related  5.1  irrelevant  0.2  same picks  88%
+Gemini group, needed, 0.9                    found  75%  every run  75%  picks: needed  3.4 of 4.2  related  1.3  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.1 of 4.2  related  3.6  irrelevant  0.1  same picks  84%
+Gemini section, needed, 0.1                  found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.9  irrelevant  6.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.1  irrelevant  6.3  same picks  99%
+Gemini section, needed, 0.2                  found  98%  every run  98%  picks: needed  4.1 of 4.2  related  8.5  irrelevant  4.0  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.2 of 4.2  related  9.1  irrelevant  4.0  same picks  96%
+Gemini section, needed, 0.3                  found  98%  every run  98%  picks: needed  4.1 of 4.2  related  7.6  irrelevant  3.1  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.2 of 4.2  related  8.3  irrelevant  3.1  same picks  94%
+Gemini section, needed, 0.4                  found  91%  every run  91%  picks: needed  4.0 of 4.2  related  7.2  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  2.5  same picks  94%
+Gemini section, needed, 0.5                  found  91%  every run  91%  picks: needed  4.0 of 4.2  related  6.8  irrelevant  2.1  same picks   - 
+  + agent                                    found 100%  every run  98%  picks: needed  4.2 of 4.2  related  7.8  irrelevant  2.1  same picks  93%
+Gemini section, needed, 0.6                  found  88%  every run  88%  picks: needed  3.9 of 4.2  related  6.3  irrelevant  1.6  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.1 of 4.2  related  7.2  irrelevant  1.6  same picks  92%
+Gemini section, needed, 0.7                  found  87%  every run  87%  picks: needed  3.8 of 4.2  related  5.6  irrelevant  1.2  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.0 of 4.2  related  6.7  irrelevant  1.2  same picks  90%
+Gemini section, needed, 0.8                  found  87%  every run  87%  picks: needed  3.8 of 4.2  related  3.9  irrelevant  0.6  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.0 of 4.2  related  5.4  irrelevant  0.6  same picks  89%
+Gemini section, needed, 0.9                  found  81%  every run  81%  picks: needed  3.5 of 4.2  related  2.0  irrelevant  0.2  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.0 of 4.2  related  4.2  irrelevant  0.2  same picks  87%
+Gemini single, needed, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.6  irrelevant  7.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.7  irrelevant  7.2  same picks 100%
+Gemini single, needed, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.2  irrelevant  4.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.5  irrelevant  4.1  same picks  97%
+Gemini single, needed, 0.3                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  3.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.7  irrelevant  3.3  same picks  96%
+Gemini single, needed, 0.4                   found  94%  every run  94%  picks: needed  4.1 of 4.2  related  7.8  irrelevant  2.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.5  irrelevant  2.8  same picks  96%
+Gemini single, needed, 0.5                   found  92%  every run  92%  picks: needed  4.1 of 4.2  related  7.4  irrelevant  2.4  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  8.1  irrelevant  2.4  same picks  95%
+Gemini single, needed, 0.6                   found  92%  every run  92%  picks: needed  4.1 of 4.2  related  6.9  irrelevant  2.0  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  7.7  irrelevant  2.0  same picks  94%
+Gemini single, needed, 0.7                   found  91%  every run  91%  picks: needed  4.0 of 4.2  related  5.7  irrelevant  1.2  same picks   - 
+  + agent                                    found  97%  every run  97%  picks: needed  4.1 of 4.2  related  6.7  irrelevant  1.2  same picks  92%
+Gemini single, needed, 0.8                   found  90%  every run  90%  picks: needed  3.9 of 4.2  related  4.2  irrelevant  0.5  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.1 of 4.2  related  5.7  irrelevant  0.5  same picks  90%
+Gemini single, needed, 0.9                   found  75%  every run  75%  picks: needed  3.4 of 4.2  related  1.9  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  95%  picks: needed  4.0 of 4.2  related  4.1  irrelevant  0.1  same picks  86%
+Gemini whole, helps, 0.1                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.1  irrelevant  4.3  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.2  irrelevant  4.3  same picks  98%
+Gemini whole, helps, 0.2                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.6  irrelevant  2.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.9  irrelevant  2.4  same picks  95%
+Gemini whole, helps, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.9  irrelevant  1.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  1.5  same picks  94%
+Gemini whole, helps, 0.4                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.4  irrelevant  1.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  1.2  same picks  94%
+Gemini whole, helps, 0.5                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.8  irrelevant  1.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.5  irrelevant  1.0  same picks  92%
+Gemini whole, helps, 0.6                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.5  irrelevant  0.7  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  0.7  same picks  92%
+Gemini whole, helps, 0.7                     found  94%  every run  94%  picks: needed  4.1 of 4.2  related  5.7  irrelevant  0.5  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  0.5  same picks  92%
+Gemini whole, helps, 0.8                     found  92%  every run  92%  picks: needed  4.1 of 4.2  related  4.6  irrelevant  0.4  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  5.5  irrelevant  0.4  same picks  90%
+Gemini whole, helps, 0.9                     found  85%  every run  85%  picks: needed  3.8 of 4.2  related  3.2  irrelevant  0.1  same picks   - 
+  + agent                                    found  97%  every run  96%  picks: needed  4.1 of 4.2  related  4.7  irrelevant  0.1  same picks  87%
+Gemini group, helps, 0.1                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.6  irrelevant  6.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.6  irrelevant  6.6  same picks  99%
+Gemini group, helps, 0.2                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.3  irrelevant  4.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.4  irrelevant  4.0  same picks  98%
+Gemini group, helps, 0.3                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.3  irrelevant  3.1  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.7  irrelevant  3.1  same picks  95%
+Gemini group, helps, 0.4                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.6  irrelevant  2.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  2.6  same picks  94%
+Gemini group, helps, 0.5                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.0  irrelevant  2.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.7  irrelevant  2.2  same picks  93%
+Gemini group, helps, 0.6                     found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.6  irrelevant  1.8  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  1.8  same picks  93%
+Gemini group, helps, 0.7                     found  98%  every run  98%  picks: needed  4.1 of 4.2  related  5.9  irrelevant  1.6  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  6.7  irrelevant  1.6  same picks  92%
+Gemini group, helps, 0.8                     found  92%  every run  92%  picks: needed  4.1 of 4.2  related  5.1  irrelevant  1.2  same picks   - 
+  + agent                                    found  98%  every run  98%  picks: needed  4.1 of 4.2  related  6.2  irrelevant  1.2  same picks  91%
+Gemini group, helps, 0.9                     found  91%  every run  91%  picks: needed  4.0 of 4.2  related  3.4  irrelevant  0.8  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.1 of 4.2  related  4.9  irrelevant  0.8  same picks  89%
+Gemini section, helps, 0.1                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.7  irrelevant  8.0  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.8  irrelevant  8.0  same picks 100%
+Gemini section, helps, 0.2                   found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.3  irrelevant  5.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.7  irrelevant  5.2  same picks  98%
+Gemini section, helps, 0.3                   found  93%  every run  93%  picks: needed  4.1 of 4.2  related  8.3  irrelevant  3.4  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  8.9  irrelevant  3.4  same picks  96%
+Gemini section, helps, 0.4                   found  93%  every run  93%  picks: needed  4.1 of 4.2  related  7.5  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  8.2  irrelevant  2.5  same picks  95%
+Gemini section, helps, 0.5                   found  93%  every run  93%  picks: needed  4.1 of 4.2  related  7.1  irrelevant  2.1  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  7.9  irrelevant  2.1  same picks  95%
+Gemini section, helps, 0.6                   found  93%  every run  93%  picks: needed  4.1 of 4.2  related  6.8  irrelevant  1.9  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  7.6  irrelevant  1.9  same picks  94%
+Gemini section, helps, 0.7                   found  89%  every run  89%  picks: needed  3.9 of 4.2  related  5.9  irrelevant  1.4  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.1 of 4.2  related  6.9  irrelevant  1.4  same picks  92%
+Gemini section, helps, 0.8                   found  89%  every run  89%  picks: needed  3.9 of 4.2  related  4.8  irrelevant  1.0  same picks   - 
+  + agent                                    found  98%  every run  96%  picks: needed  4.1 of 4.2  related  6.0  irrelevant  1.0  same picks  89%
+Gemini section, helps, 0.9                   found  84%  every run  84%  picks: needed  3.7 of 4.2  related  2.9  irrelevant  0.5  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.0 of 4.2  related  4.6  irrelevant  0.5  same picks  87%
+Gemini single, helps, 0.1                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.2  irrelevant  7.6  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related 10.3  irrelevant  7.6  same picks  99%
+Gemini single, helps, 0.2                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.1  irrelevant  4.4  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.5  irrelevant  4.4  same picks  97%
+Gemini single, helps, 0.3                    found  94%  every run  94%  picks: needed  4.1 of 4.2  related  8.3  irrelevant  3.2  same picks   - 
+  + agent                                    found 100%  every run 100%  picks: needed  4.2 of 4.2  related  9.0  irrelevant  3.2  same picks  96%
+Gemini single, helps, 0.4                    found  93%  every run  93%  picks: needed  4.1 of 4.2  related  7.6  irrelevant  2.9  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  8.4  irrelevant  2.9  same picks  95%
+Gemini single, helps, 0.5                    found  93%  every run  93%  picks: needed  4.1 of 4.2  related  7.2  irrelevant  2.5  same picks   - 
+  + agent                                    found 100%  every run  99%  picks: needed  4.2 of 4.2  related  8.1  irrelevant  2.5  same picks  94%
+Gemini single, helps, 0.6                    found  91%  every run  91%  picks: needed  4.0 of 4.2  related  6.6  irrelevant  2.1  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.1 of 4.2  related  7.7  irrelevant  2.1  same picks  93%
+Gemini single, helps, 0.7                    found  91%  every run  91%  picks: needed  4.0 of 4.2  related  5.9  irrelevant  1.6  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.1 of 4.2  related  7.0  irrelevant  1.6  same picks  92%
+Gemini single, helps, 0.8                    found  89%  every run  89%  picks: needed  3.9 of 4.2  related  4.5  irrelevant  0.9  same picks   - 
+  + agent                                    found  98%  every run  97%  picks: needed  4.1 of 4.2  related  5.9  irrelevant  0.9  same picks  90%
+Gemini single, helps, 0.9                    found  80%  every run  80%  picks: needed  3.5 of 4.2  related  2.4  irrelevant  0.2  same picks   - 
+  + agent                                    found  97%  every run  94%  picks: needed  4.0 of 4.2  related  4.4  irrelevant  0.2  same picks  87%
+== Gemini: the same request again, later
+whole, needed, run 2 against run 1: 1064 answers, largest difference 0.0000
+whole, needed, run 3 against run 1: 156 answers, largest difference 0.0000
+group, needed, run 2 against run 1: 1064 answers, largest difference 0.0000
+whole, helps, run 2 against run 1: 1064 answers, largest difference 0.0000
+whole, helps, run 3 against run 1: 156 answers, largest difference 0.0000
+group, helps, run 2 against run 1: 1064 answers, largest difference 0.0000
+one request per topic against one for all, arxiv-2602.23368: largest difference 0.2401
+== Gemini: how much do the picks at 0.5 depend on the layout or the wording? share of picks in common
+whole, needed and group, needed: 69%
+whole, needed and section, needed: 58%
+whole, needed and single, needed: 55%
+whole, needed and whole, helps: 69%
+group, needed and section, needed: 67%
+group, needed and single, needed: 71%
+group, needed and group, helps: 83%
+section, needed and single, needed: 76%
+section, needed and section, helps: 77%
+single, needed and single, helps: 81%
+whole, helps and group, helps: 77%
+whole, helps and section, helps: 66%
+whole, helps and single, helps: 66%
+group, helps and section, helps: 78%
+group, helps and single, helps: 76%
+section, helps and single, helps: 84%
+== averaging Haiku runs; 'same picks' compares only averages that share no run
+yes, mean of 1, 0.3: apart 75%               found  99%  every run  98%  picks: needed  4.8 of 4.8  related 10.1  irrelevant  2.4  same picks  75%
+yes, mean of 1, 0.4: apart 71%               found  98%  every run  95%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  1.2  same picks  71%
+yes, mean of 1, 0.5: apart 72%               found  95%  every run  87%  picks: needed  4.6 of 4.8  related  5.7  irrelevant  0.3  same picks  72%
+yes, mean of 2, 0.3: apart 80%               found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.9  irrelevant  2.0  same picks  83%
+yes, mean of 2, 0.4: apart 80%               found  98%  every run  96%  picks: needed  4.7 of 4.8  related  7.7  irrelevant  0.7  same picks  83%
+yes, mean of 2, 0.5: apart 78%               found  96%  every run  87%  picks: needed  4.6 of 4.8  related  5.6  irrelevant  0.2  same picks  81%
+yes, mean of 3, 0.3: apart 84%               found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.8  irrelevant  1.8  same picks  88%
+yes, mean of 3, 0.4: apart 82%               found  98%  every run  96%  picks: needed  4.7 of 4.8  related  7.6  irrelevant  0.6  same picks  87%
+yes, mean of 3, 0.5: apart 81%               found  96%  every run  95%  picks: needed  4.6 of 4.8  related  5.5  irrelevant  0.1  same picks  86%
+rate, mean of 1, 0.3: apart 71%              found 100%  every run  98%  picks: needed  4.8 of 4.8  related 10.3  irrelevant  3.1  same picks  74%
+rate, mean of 1, 0.4: apart 70%              found  99%  every run  96%  picks: needed  4.7 of 4.8  related  8.3  irrelevant  1.3  same picks  72%
+rate, mean of 1, 0.5: apart 67%              found  95%  every run  87%  picks: needed  4.5 of 4.8  related  6.0  irrelevant  0.4  same picks  71%
+rate, mean of 2, 0.3: apart 76%              found 100%  every run 100%  picks: needed  4.8 of 4.8  related 10.2  irrelevant  2.5  same picks  83%
+rate, mean of 2, 0.4: apart 75%              found  99%  every run  96%  picks: needed  4.7 of 4.8  related  7.7  irrelevant  0.8  same picks  85%
+rate, mean of 2, 0.5: apart 71%              found  96%  every run  90%  picks: needed  4.6 of 4.8  related  5.7  irrelevant  0.2  same picks  84%
+rate, mean of 3, 0.3: apart -                found 100%  every run 100%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  2.3  same picks   - 
+rate, mean of 3, 0.4: apart -                found  99%  every run  99%  picks: needed  4.8 of 4.8  related  7.5  irrelevant  0.7  same picks   - 
+rate, mean of 3, 0.5: apart -                found  97%  every run  92%  picks: needed  4.7 of 4.8  related  5.5  irrelevant  0.2  same picks   - 
+group, mean of 1, 0.3: apart 75%             found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.8  irrelevant  2.3  same picks  75%
+group, mean of 1, 0.4: apart 81%             found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.3  irrelevant  1.7  same picks  81%
+group, mean of 1, 0.5: apart 83%             found  99%  every run  97%  picks: needed  4.2 of 4.2  related  6.4  irrelevant  1.1  same picks  83%
+group, mean of 2, 0.3: apart -               found 100%  every run 100%  picks: needed  4.2 of 4.2  related  8.5  irrelevant  2.2  same picks   - 
+group, mean of 2, 0.4: apart -               found 100%  every run 100%  picks: needed  4.2 of 4.2  related  7.2  irrelevant  1.3  same picks   - 
+group, mean of 2, 0.5: apart -               found 100%  every run 100%  picks: needed  4.2 of 4.2  related  6.3  irrelevant  0.9  same picks   - 
