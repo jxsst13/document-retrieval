@@ -104,15 +104,18 @@ class Finder:
         return reply
 
     @classmethod
-    def from_settings(cls, settings: Settings, decision=None, llm=None, cache=None, decision_tokens=None, llm_tokens=None, finder=None):
+    def from_settings(cls, settings: Settings, decision=None, llm=None, cache=None, decision_tokens=None, llm_tokens=None, finder=None, effort=None):
         """Names of other blocks and other sizes than settings.toml says, if given. llm="none" leaves the unsure passages unsure."""
         def chosen(models, name, tokens):
             if name not in models:
                 raise ValueError(f"no model block named {name!r}")
             return replace(models[name], max_input_tokens=tokens) if tokens else models[name]
         llm = llm or settings.use_llm
+        writer = None if llm == "none" else chosen(settings.llm, llm, llm_tokens)
+        if writer and effort and writer.effort:                 # a model without an effort setting keeps none
+            writer = replace(writer, effort=effort)
         return cls(chosen(settings.decision, decision or settings.use_decision, decision_tokens),
-                   None if llm == "none" else chosen(settings.llm, llm, llm_tokens), finder or settings.finder, cache)
+                   writer, finder or settings.finder, cache)
 
     def passages(self, doc):
         """All passages except the list of references."""

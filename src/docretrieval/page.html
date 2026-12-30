@@ -18,7 +18,7 @@ button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opaci
 .main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;width:100%}
 :focus-visible{outline:2px solid light-dark(#0a7d45,#6fe0a2);outline-offset:1px}
 label.row{display:flex;gap:9px;padding:4px 0;cursor:pointer}label.row input{margin:4px 0 0}
-label.field{display:block;margin:10px 0;font-size:13px;color:var(--soft)}label.field>*{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:15px}
+[hidden]{display:none!important}label.field{display:block;margin:10px 0;font-size:13px;color:var(--soft)}label.field>*{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:15px}
 textarea{width:100%;resize:vertical;min-height:64px}
 #drop{display:block;border:1.5px dashed var(--soft);border-radius:9px;padding:16px;text-align:center;cursor:pointer}#drop.over{background:var(--mint)}#drop:focus-within{outline:2px solid light-dark(#0a7d45,#6fe0a2)}
 #file{position:absolute;opacity:0;width:1px;height:1px}
@@ -58,6 +58,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
     <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
     <label class="field">LLM (unsure passages and answers)<select id="llm"></select></label>
     <label class="field">Most tokens per request<input id="llm_tokens" type="number" min="1000" step="1000"></label>
+    <label class="field" id="effort_row">Reasoning effort of the LLM<select id="effort"></select></label>
     <label class="field">Evidence from probability<input id="evidence_from" type="number" min="0" max="1" step="0.05"></label>
     <label class="field">Unsure from probability<input id="unsure_from" type="number" min="0" max="1" step="0.05"></label>
     <button id="reset">Back to settings.toml</button>
@@ -70,7 +71,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
 </main>
 <section id="view" aria-label="Page of the document"><p class="soft">Press "Show page" on a passage to see it in the document.</p></section>
 <script>{
-const $ = id => document.getElementById(id), FIELDS = ['decision', 'decision_tokens', 'llm', 'llm_tokens', 'evidence_from', 'unsure_from'];
+const $ = id => document.getElementById(id), FIELDS = ['decision', 'decision_tokens', 'llm', 'llm_tokens', 'effort', 'evidence_from', 'unsure_from'];
 let options, doc = null, found = null, asked = null, name = null, answers = {}, showRejected = false, busy = false;
 
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e };
@@ -115,9 +116,16 @@ function setup(use = {}) {
     if (!$(kind).value) $(kind).value = options.use[kind];
     $(kind + '_tokens').value = use[kind + '_tokens'] || size(kind);
   }
+  $('effort').replaceChildren(...options.efforts.map(e => make('option', {value: e, textContent: e})));
+  effort(use.effort);
   for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || options[f];
 }
 const size = kind => options[kind].find(m => m.name == $(kind).value)?.tokens || '';
+function effort(value) {
+  const own = options.llm.find(m => m.name == $('llm').value)?.effort;
+  $('effort_row').hidden = !own;
+  $('effort').value = own ? value || own : '';
+}
 const wish = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
 const remember = () => localStorage.setItem('models', JSON.stringify(wish()));
 
@@ -243,6 +251,7 @@ $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over')
 $('find').onclick = find;
 $('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
 $('case').onchange = () => { localStorage.setItem('case', $('case').value); topics() };
+$('llm').addEventListener('change', () => effort());
 $('reset').onclick = () => { localStorage.removeItem('models'); setup() };
 for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
 $('settings').addEventListener('change', remember);

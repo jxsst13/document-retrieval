@@ -29,7 +29,7 @@ from starlette.routing import Route
 
 from .finder import Finder
 from .http import ModelError
-from .settings import load
+from .settings import EFFORTS, load
 
 MAX_BYTES = 100_000_000
 MAX_QUESTIONS, MAX_QUESTION_CHARS, KEPT_JOBS = 40, 2000, 50
@@ -131,7 +131,7 @@ class App:
         limits = {k: number(wish.get(k), k) for k in ("evidence_from", "unsure_from")}
         tokens = {k: number(wish.get(k), k, int) for k in ("decision_tokens", "llm_tokens")}
         finder = replace(settings.finder, **{k: v for k, v in limits.items() if v is not None})
-        return Finder.from_settings(settings, wish.get("decision"), wish.get("llm"), self.path(doc_id) / "cache", finder=finder, **tokens)
+        return Finder.from_settings(settings, wish.get("decision"), wish.get("llm"), self.path(doc_id) / "cache", finder=finder, effort=wish.get("effort") or None, **tokens)
 
     def start(self, work):
         """Runs work(progress) in the background. -> the job's number."""
@@ -195,9 +195,9 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace"):
 
     async def options(request):
         s = app.settings()
-        tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens} for m in models.values()]
+        tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens, "effort": m.effort} for m in models.values()]
         return {"decision": tell(s.decision), "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
-                "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents()}
+                "efforts": EFFORTS, "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents()}
 
     async def upload(request):
         if int(request.headers.get("content-length") or 0) > MAX_BYTES:

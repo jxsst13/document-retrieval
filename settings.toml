@@ -55,6 +55,7 @@ max_input_tokens = 3500               # the model reads 4,096
 topics_per_request = 1
 
 # --- LLMs: decide the unsure passages and write the answer ---
+# effort    how much Claude thinks: low, medium, high, xhigh or max. Claude's newer models take no temperature
 
 [llm.sonnet]
 provider = "anthropic"
