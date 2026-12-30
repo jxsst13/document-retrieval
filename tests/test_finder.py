@@ -180,3 +180,16 @@ def test_settings_file(tmp_path):
     raises(ValueError, lambda: FinderSettings(evidence_from=.1, unsure_from=.5))
     (tmp_path / "s.toml").write_text('[use]\ndecision="a"\nllm="b"\n')
     assert "[decision.a]" in raises(ValueError, lambda: load(tmp_path / "s.toml"))
+
+
+def test_pace_uses_the_real_size_once_known(monkeypatch):
+    now = [1000.0]
+    monkeypatch.setattr(http.time, "time", lambda: now[0])
+    monkeypatch.setattr(http.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    pace = http.Pace(100)
+    first = pace.wait(60)
+    pace.used(first, 40)
+    pace.wait(60)
+    assert now[0] == 1000                       # 40 + 60 fit
+    pace.wait(60)
+    assert 1061 <= now[0] < 1063                # the third has to wait for the first two to leave the minute

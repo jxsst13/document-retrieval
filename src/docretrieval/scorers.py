@@ -24,13 +24,15 @@ class Hosted:
                 "questions": {n: {"type": "noul", "instructions": questions[k]} for n, k in names.items()}}
         size = (len(text) + sum(len(q) for q in questions.values())) // 4
         for attempt in (1, 2):                                         # a reply that fails the check is asked for once more
-            self.pace.wait(size)
+            entry = self.pace.wait(size)
             reply = post(self.url, body, {self.key_header: self.key} if self.key else {}, tries=self.tries)
             try:
                 scores = {names.get(n, n): a["noul"] for n, a in reply["answers"].items()}
             except (KeyError, TypeError, AttributeError):
                 raise ModelError(f"unexpected reply: {str(reply)[:300]}") from None
-            self.tokens += (reply.get("usage") or {}).get("total_input_tokens") or size
+            used = (reply.get("usage") or {}).get("total_input_tokens") or size
+            self.tokens += used
+            self.pace.used(entry, used)
             problems = check_scores(questions, scores)
             if not problems:
                 return scores
