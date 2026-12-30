@@ -9,6 +9,9 @@ from pathlib import Path
 from . import llms, scorers
 
 
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
 @dataclass(frozen=True)
 class ModelSettings:
     name: str
@@ -25,6 +28,8 @@ class ModelSettings:
     def __post_init__(self):
         if not isinstance(self.max_input_tokens, int) or self.max_input_tokens < 1000:
             raise ValueError(f"{self.name}: max_input_tokens must be a whole number of 1,000 or more")
+        if self.effort is not None and self.effort not in EFFORTS:
+            raise ValueError(f"{self.name}: effort must be one of {', '.join(EFFORTS)}")
         if self.max_questions is not None and self.max_questions < 1 or self.topics_per_request < 0:
             raise ValueError(f"{self.name}: max_questions must be 1 or more, topics_per_request 0 or more")
 

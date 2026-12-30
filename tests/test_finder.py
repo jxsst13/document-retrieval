@@ -174,6 +174,9 @@ def test_settings_file(tmp_path):
     settings = load(ROOT / "settings.toml")
     assert Finder.from_settings(settings, decision="gemini", decision_tokens=12_000).decision.max_input_tokens == 12_000
     raises(ValueError, lambda: Finder.from_settings(settings, decision="nothing"))
+    assert Finder.from_settings(settings, llm="sonnet", effort="high").llm.effort == "high"
+    assert Finder.from_settings(settings, llm="gemini-flash", effort="high").llm.effort is None
+    raises(ValueError, lambda: Finder.from_settings(settings, llm="sonnet", effort="huge"))
     raises(ValueError, lambda: FinderSettings(evidence_from=.1, unsure_from=.5))
     (tmp_path / "s.toml").write_text('[use]\ndecision="a"\nllm="b"\n')
     assert "[decision.a]" in raises(ValueError, lambda: load(tmp_path / "s.toml"))
