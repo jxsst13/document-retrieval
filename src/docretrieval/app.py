@@ -263,9 +263,9 @@ def check(settings):
                     reply = built("[1] The drug can cause nausea.", {"a": "Does passage [1] mention a side effect?"})["a"]
                 else:
                     reply = built("Be exact.", "Is 7 a prime number?", {"type": "object", "properties": {"yes": {"type": "boolean"}}, "required": ["yes"], "additionalProperties": False})["yes"]
-                print(f"works   {kind} {m.name}: answered {reply} in {time.time() - begun:.1f} s")
+                print(f"works   {kind} {m.name}: answered {reply} in {time.time() - begun:.1f} s", flush=True)
             except Exception as error:
-                print(f"FAILED  {kind} {m.name}: {error}")
+                print(f"FAILED  {kind} {m.name}: {error}", flush=True)
 
 
 def main():

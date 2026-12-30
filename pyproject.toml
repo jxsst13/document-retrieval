@@ -8,12 +8,22 @@ version = "0.1.0"
 description = "Finds the passages of one document that answer a question, with a decision model and an LLM for the unsure ones."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "document-parser",
+    "anthropic>=1.0",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.18",
+    "pypdfium2>=5.0",
+    "pillow>=10",
+]
 
-[project.optional-dependencies]
-claude = ["anthropic>=1.0"]
-app = ["document-parser @ git+https://github.com/jxsst13/document-parser", "starlette>=0.40", "uvicorn>=0.30", "python-multipart>=0.0.18", "pypdfium2>=5.0", "pillow>=10"]
+[dependency-groups]
 dev = ["pytest", "httpx"]
+
+# uv.lock pins the exact commit. To take a newer Document Parser: uv lock --upgrade-package document-parser
+[tool.uv.sources]
+document-parser = { git = "https://github.com/jxsst13/document-parser" }
 
 [project.scripts]
 section-finder = "docretrieval.app:main"
