@@ -1,0 +1,10 @@
+{"command": "toc", "args": []}
+{"command": "read", "args": ["10", "11", "12", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35"], "chars": 17284, "ids": [10, 11, 12, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]}
+{"command": "read", "args": ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51"], "chars": 9953, "ids": [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]}
+{"command": "read", "args": ["52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68"], "chars": 11453, "ids": [52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68]}
+{"command": "search", "args": ["usual care|usual management|usual UK|alternative|pharmacotherapy|physiotherapy|medication|inhaler|treatment options|complementary"]}
+{"command": "search", "args": ["risk|adverse|side effect|harm|discomfort|distress|burden|safety|anxiety|hyperventilat|dizz"]}
+{"command": "read", "args": ["95", "96", "97"], "chars": 1910, "ids": [95, 96, 97]}
+{"command": "read", "args": ["18", "114"], "chars": 943, "ids": [18, 114]}
+{"command": "search", "args": ["questionnaire|interview|randomi|follow-up|reminder|visit"]}
+{"command": "search", "args": ["withdraw|exacerbation|emergency|steroid|prednisolone|reliever|preventer|no cost|cost to|payment|reimburse"]}
