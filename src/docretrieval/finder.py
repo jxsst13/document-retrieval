@@ -90,6 +90,18 @@ class Finder:
         """scorer and writer replace the models that the settings name, for tests."""
         self.decision, self.llm, self.settings, self.cache = decision, llm, settings, Cache(cache)
         self._scorer, self._writer = scorer, writer
+        self.used = {kind: {"requests": 0, "new": 0, "tokens": 0} for kind in ("decision", "llm")}      # new: not from the cache. tokens: estimate
+        self._lock = threading.Lock()
+
+    def _asked(self, kind, sent, chars, ask):
+        fresh = []
+        reply = self.cache.get(sent, lambda: fresh.append(1) or ask())
+        with self._lock:
+            used = self.used[kind]
+            used["requests"] += 1
+            used["new"] += len(fresh)
+            used["tokens"] += round(self.tokens(chars))
+        return reply
 
     @classmethod
     def from_settings(cls, settings: Settings, decision=None, llm=None, cache=None, decision_tokens=None, llm_tokens=None, finder=None):
@@ -127,7 +139,8 @@ class Finder:
         asked = {f"{n}/{p.id}": self.ask(p, ask[name]) for n, name in enumerate(names) for p in part}
         scorer = self._scorer or _built(self.decision, "decision")
         try:
-            reply = self.cache.get(["decision", _identity(self.decision), text, asked], lambda: scorer(text, asked))
+            reply = self._asked("decision", ["decision", _identity(self.decision), text, asked], len(text) + sum(map(len, asked.values())),
+                                lambda: scorer(text, asked))
         except TooLong:
             if len(part) == 1:
                 raise
@@ -166,7 +179,7 @@ class Finder:
 
     def _llm(self, system, prompt, schema):
         writer = self._writer or _built(self.llm, "llm")
-        return self.cache.get(["llm", _identity(self.llm), system, prompt, schema], lambda: writer(system, prompt, schema))
+        return self._asked("llm", ["llm", _identity(self.llm), system, prompt, schema], len(system) + len(prompt), lambda: writer(system, prompt, schema))
 
     def context(self, P, ids):
         """The passages to judge and their neighbours in the same section."""
