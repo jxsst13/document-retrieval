@@ -1,0 +1,32 @@
+whole document, 0.4                          found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.4  irrelevant  2.0  same picks   - 
+whole document, 0.5                          found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.6  irrelevant  1.6  same picks   - 
+whole document, 0.6                          found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.2  irrelevant  1.1  same picks   - 
+    NCT04973696: found 100%, irrelevant 0.2
+    arxiv-2602.23368: found 100%, irrelevant 0.2
+    arxiv-2508.10060: found 100%, irrelevant 2.5
+    NCT05006703: found 100%, irrelevant 1.0
+    NCT05035082: found 77%, irrelevant 3.8
+groups of 9,000 characters, 0.4              found  98%  every run  98%  picks: needed  4.7 of 4.8  related  8.7  irrelevant  3.2  same picks   - 
+groups of 9,000 characters, 0.5              found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  2.6  same picks   - 
+groups of 9,000 characters, 0.6              found  97%  every run  97%  picks: needed  4.7 of 4.8  related  7.2  irrelevant  2.1  same picks   - 
+    NCT04973696: found 100%, irrelevant 0.5
+    arxiv-2602.23368: found 100%, irrelevant 1.0
+    arxiv-2508.10060: found 100%, irrelevant 5.2
+    NCT05006703: found 100%, irrelevant 2.2
+    NCT05035082: found 83%, irrelevant 4.2
+all_32000, 0.4                               found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.7  irrelevant  2.0  same picks   - 
+all_32000, 0.5                               found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  1.6  same picks   - 
+all_32000, 0.6                               found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.3  irrelevant  1.0  same picks   - 
+    NCT04973696: found 100%, irrelevant 0.2
+    arxiv-2602.23368: found 100%, irrelevant 0.2
+    arxiv-2508.10060: found 100%, irrelevant 2.5
+    NCT05006703: found 100%, irrelevant 0.8
+    NCT05035082: found 83%, irrelevant 4.2
+each_32000, 0.4                              found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.5  irrelevant  2.0  same picks   - 
+each_32000, 0.5                              found  97%  every run  97%  picks: needed  4.7 of 4.8  related  8.0  irrelevant  1.6  same picks   - 
+each_32000, 0.6                              found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.3  irrelevant  1.0  same picks   - 
+    NCT04973696: found 100%, irrelevant 0.2
+    arxiv-2602.23368: found 100%, irrelevant 0.2
+    arxiv-2508.10060: found 100%, irrelevant 2.5
+    NCT05006703: found 100%, irrelevant 1.0
+    NCT05035082: found 83%, irrelevant 3.8

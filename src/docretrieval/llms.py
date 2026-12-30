@@ -44,7 +44,9 @@ class Claude:
                     reply = stream.get_final_message()
             except anthropic.APIStatusError as error:
                 raise (TooLong if "too long" in str(error).lower() else ModelError)(f"HTTP {error.status_code}: {error.message}") from None
-            except (anthropic.AnthropicError, TypeError) as error:      # TypeError: no sign-in found
+            except (anthropic.AnthropicError, TypeError) as error:
+                if "authentication method" in str(error):
+                    raise ModelError("Claude needs a sign-in: run `ant auth login` or set ANTHROPIC_API_KEY") from None
                 raise ModelError(str(error)) from None
             if reply.stop_reason != "schema_enforcement_failed":        # the documentation says a second try can succeed
                 break
