@@ -72,7 +72,10 @@ def strands(context, wording, doc):
 
 def gemini(context, wording, doc, run=1):
     """{topic: {passage: probability}} or None while it is incomplete"""
-    path, out = ROOT / "results/round2/gemini" / f"{context}_{doc}_{run}.jsonl", {t: {} for t in questions(doc)}
+    path = ROOT / "results/round2/gemini" / f"{context}_{doc}_{run}.jsonl"
+    if context == "whole" and not path.exists():         # the longest document: one request per topic
+        path = path.with_name(f"topic_{doc}_{run}.jsonl")
+    out = {t: {} for t in questions(doc)}
     for line in path.read_text().splitlines() if path.exists() else ():
         for k, v in json.loads(line)["scores"].items():
             w, t, i = k.split("/")
@@ -140,7 +143,8 @@ def main():
     print(f"{'':30}" + "".join(f"{d[-10:]:>12}" for d in DOCS))
     for name, row in table.items():
         print(f"{name:30}" + "".join(f"{row[d]:12.0%}" if d in row else f"{'-':>12}" for d in DOCS))
-    for label, docs in (("all five documents", DOCS), ("the three documents that Haiku also saw in groups", grouped), ("the three new documents", NEW)):
+    for label, docs in (("all five documents", DOCS), ("the three documents that Haiku also saw in groups", grouped), ("the three new documents", NEW),
+                        ("the four documents that Gemini's free tier can read whole", DOCS[:4])):
         print(f"== {label}")
         show("agent", {d: agent(d) for d in docs})
         for kind, name in (("yes", "Haiku whole, yes/no"), ("rate", "Haiku whole, rating"), ("group", "Haiku groups, yes/no")):
@@ -155,6 +159,22 @@ def main():
                     fixed = {d: picks([scores(context, wording, d)], th) for d in docs}
                     show(f"{model} {context}, {wording}, {th}", fixed)
                     show("  + agent", {d: [{t: fixed[d][0][t] | r[t] for t in r} for r in agent(d)] for d in docs})
+    print("== Gemini: the same request again, later")
+    for c, w in CONTEXTS:
+        for run in (2, 3):
+            pairs = [(gemini(c, w, d, 1), gemini(c, w, d, run)) for d in DOCS]
+            moved = [abs(a[t][i] - b[t][i]) for a, b in pairs if a and b for t in a for i in a[t]]
+            if moved:
+                print(f"{c}, {w}, run {run} against run 1: {len(moved)} answers, largest difference {max(moved):.4f}")
+    one, all_ = ([gemini(c, w, DOCS[1]) for w in ("needed", "helps")] for c in ("topic", "whole"))
+    if all(one):
+        print(f"one request per topic against one for all, {DOCS[1]}: largest difference "
+              f"{max(abs(a[t][i] - b[t][i]) for a, b in zip(one, all_) for t in a for i in a[t]):.4f}")
+    print("== Gemini: how much do the picks at 0.5 depend on the layout or the wording? share of picks in common")
+    for (c, w), (c2, w2) in combinations(CONTEXTS, 2):
+        if (c == c2) != (w == w2):
+            both = [(picks([a], .5)[0], picks([b], .5)[0]) for a, b in ((gemini(c, w, d), gemini(c2, w2, d)) for d in DOCS[:4]) if a and b]
+            print(f"{c}, {w} and {c2}, {w2}: {mean(len(a[t] & b[t]) / len(a[t] | b[t]) if a[t] | b[t] else 1 for a, b in both for t in a):.0%}")
     print("== averaging Haiku runs; 'same picks' compares only averages that share no run")
     for kind, docs in (("yes", DOCS), ("rate", DOCS), ("group", grouped)):
         for size in (1, 2, 3):
