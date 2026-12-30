@@ -54,9 +54,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
   <div id="consent_side" hidden>
     <h2><label for="template">Template</label></h2>
     <select id="template" style="width:100%"></select>
-    <p class="soft">Drafts the form for the study's patients. Empty fields are filled in from the protocol.</p>
-    <label class="field">Who the patients are<textarea id="group" maxlength="2000" placeholder="Read from the protocol"></textarea></label>
-    <label class="field">Study title<textarea id="title" maxlength="2000" placeholder="Read from the protocol"></textarea></label>
+    <p class="soft">Drafts the form for the study's patients. The app reads the study title and who the patients are from the protocol.</p>
     <p><button id="draft" class="main">Draft the consent form</button></p>
   </div>
   <div id="find_side">
@@ -156,7 +154,7 @@ function documents() {
       documents(); buttons();
     }}))));
 }
-function clear() { found = null; form = null; $('group').value = $('title').value = ''; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
+function clear() { found = null; form = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
 function pick(d) {
   if (busy) return;
   if (doc?.id != d.id) clear();
@@ -253,12 +251,12 @@ async function consent() {
   if (!doc) return $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Choose a study protocol first.'}));
   const at = doc;
   try { const saved = await call(`/api/documents/${doc.id}/consent`); if (at != doc || mode != 'consent') return; form = saved.id ? saved : null } catch (e) { return say(e.message, true) }
-  if (form) { $('group').value ||= form.group; $('title').value ||= form.title; return review() }
+  if (form) return review();
   $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Press Draft the consent form. It takes several minutes.'}));
 }
 
 function draft() {
-  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, group: $('group').value.trim(), title: $('title').value.trim(), ...wish()}), result => { form = result; place = 0; $('group').value = form.group; $('title').value = form.title; review() });
+  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, ...wish()}), result => { form = result; place = 0; review() });
 }
 
 const layout = id => options.templates.find(t => t.id == form.template).sections.find(s => s.id == id);
@@ -283,7 +281,7 @@ function review() {
   }
   $('results').replaceChildren(
     make('h2', {id: 'question', textContent: plan.heading}),
-    make('p', {className: 'soft', textContent: `For ${form.group}`}),
+    make('p', {className: 'soft', textContent: `${form.title || 'No study title found'}. For ${form.group}`}),
     make('p', {className: 'soft', textContent: s.unchecked ? 'Changed since the last check.' : `${s.problems.filter(open).length} problems open after ${s.rounds.length - 1} revisions. Empty a statement to remove it.`}),
     ...s.warnings.map(w => make('p', {className: 'error', textContent: w})),
     ...problems(s.problems.filter(p => !p.statement)), ...rows,
