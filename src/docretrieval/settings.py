@@ -24,10 +24,15 @@ class ModelSettings:
     max_questions: int | None = None        # decision models only
     topics_per_request: int = 1             # decision models only; 0 = all together
     effort: str | None = None               # LLMs only
+    price: tuple[float, float] | None = None        # LLMs only: dollars per million tokens read and written, to show the cost
 
     def __post_init__(self):
         if not isinstance(self.max_input_tokens, int) or self.max_input_tokens < 1000:
             raise ValueError(f"{self.name}: max_input_tokens must be a whole number of 1,000 or more")
+        if self.price is not None:
+            if not isinstance(self.price, (list, tuple)) or len(self.price) != 2 or not all(isinstance(n, (int, float)) and n >= 0 for n in self.price):
+                raise ValueError(f"{self.name}: price must be two numbers, [read, written]")
+            object.__setattr__(self, "price", tuple(self.price))
         if self.effort is not None and self.effort not in EFFORTS:
             raise ValueError(f"{self.name}: effort must be one of {', '.join(EFFORTS)}")
         if self.max_questions is not None and self.max_questions < 1 or self.topics_per_request < 0:
@@ -84,6 +89,12 @@ class Settings:
     use_decision: str
     use_llm: str
     consent: ConsentSettings = ConsentSettings()
+
+
+def cost(models, before, after):
+    """Dollars for the tokens between two readings of llms.METER, for the models that have a price."""
+    prices = {m.model: m.price for m in models.values() if m.price}
+    return sum((n - before.get(name, (0, 0))[i]) * prices[name][i] / 1e6 for name, tokens in after.items() if name in prices for i, n in enumerate(tokens))
 
 
 def load(path) -> Settings:

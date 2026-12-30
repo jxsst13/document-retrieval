@@ -40,8 +40,8 @@ the same question with the same models and settings gives the same result.
 
 ## Draft a consent form
 
-In the app, choose a protocol, press **Consent form**, say who the form is for, and draft it. A protocol often has several groups, such as
-patients and staff, and each needs its own form. So far it writes three sections of NIH's model consent for lead sites: purpose, procedures
+In the app, choose a protocol, press **Consent form**, and draft it. The form is for the study's patients:
+the app reads from the protocol who they are, and leaves out other groups, such as staff who are interviewed. So far it writes three sections of NIH's model consent for lead sites: purpose, procedures
 and risks. Every draft needs review by a person and then the IRB.
 
 1. **Find.** The section finder answers the template's questions. For risks, the writer also reads the passages left as unsure.
@@ -56,6 +56,9 @@ and risks. Every draft needs review by a person and then the IRB.
 
 Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[consent]`
 in `settings.toml` you choose the writer, the checker, the reading grade and the number of revisions.
+
+Every finished step is saved, so if a run stops, draft again with the same settings and it goes on from there. The app shows what Claude cost
+for each run, from the prices in `settings.toml`.
 
 `uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 20 mistakes and counts
 how many the checker catches. Results: `results/consent`.

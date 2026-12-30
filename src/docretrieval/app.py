@@ -32,7 +32,8 @@ from .consent.word import document as word_file
 from .consent.writer import ConsentForm
 from .finder import Finder
 from .http import ModelError
-from .settings import EFFORTS, load
+from .llms import METER
+from .settings import EFFORTS, cost, load
 
 MAX_BYTES = 100_000_000
 MAX_QUESTIONS, MAX_QUESTION_CHARS, KEPT_JOBS = 40, 2000, 50
@@ -183,7 +184,7 @@ class App:
 
     def start(self, work):
         """Runs work(progress) in the background. -> the job's number."""
-        job = {"state": "running", "progress": "Starting", "started": time.time()}
+        job = {"state": "running", "progress": "Starting", "started": time.time(), "before": METER.now()}
         job_id = str(next(self.numbers))
         self.jobs[job_id] = job
         for old in [i for i, j in self.jobs.items() if j["state"] != "running"][:-KEPT_JOBS]:
@@ -310,19 +311,14 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
             return out
         return {"job": app.start(work)}
 
-    async def consent_about(request):
-        body, doc_id = await request.json(), request.path_params["doc"]
-        form = app.form(doc_id, body, body.get("template"))
-        return {"job": app.start(lambda progress: form.about(app.parsed(doc_id), progress))}
-
     async def consent_draft(request):
         body, doc_id = await request.json(), request.path_params["doc"]
-        form, group, title = app.form(doc_id, body, body.get("template")), body.get("group"), body.get("title") or ""
-        if not isinstance(group, str) or not 0 < len(group.strip()) <= MAX_QUESTION_CHARS or not isinstance(title, str) or len(title) > MAX_QUESTION_CHARS:
-            raise Bad("Say who the form is for.")
+        form, group, title = app.form(doc_id, body, body.get("template")), body.get("group") or "", body.get("title") or ""
+        if not all(isinstance(t, str) and len(t) <= MAX_QUESTION_CHARS for t in (group, title)):
+            raise Bad(f"The description and the title can have up to {MAX_QUESTION_CHARS} characters.")
 
         def work(progress):
-            draft = form.draft(app.parsed(doc_id), group.strip(), title=title, progress=progress)
+            draft = form.draft(app.parsed(doc_id), group, title=title, progress=progress)
             return app.save_draft(doc_id, draft | {"id": str(time.time_ns())}, new=True)
         return {"job": app.start(work)}
 
@@ -365,13 +361,13 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
         found = app.jobs.get(request.path_params["job"])
         if not found:
             raise Bad("The app was restarted. Please try again.")
-        return found | {"seconds": round(time.time() - found["started"])}
+        return found | {"seconds": round(time.time() - found["started"]), "cost": round(cost(app.settings().llm, found["before"], METER.now()), 4)}
 
     return Starlette(routes=[
         Route("/", index), Route("/api/options", api(options)), Route("/api/documents", api(upload), methods=["POST"]),
         Route("/api/documents/{doc}", api(remove), methods=["DELETE"]), Route("/api/documents/{doc}/pages/{number:int}", api(page)),
         Route("/api/documents/{doc}/find", api(find), methods=["POST"]), Route("/api/documents/{doc}/answer", api(answer), methods=["POST"]),
-        Route("/api/documents/{doc}/consent", api(consent)), Route("/api/documents/{doc}/consent/about", api(consent_about), methods=["POST"]),
+        Route("/api/documents/{doc}/consent", api(consent)),
         Route("/api/documents/{doc}/consent/draft", api(consent_draft), methods=["POST"]), Route("/api/documents/{doc}/consent/word", api(consent_word)),
         Route("/api/documents/{doc}/consent/{section}", api(consent_edit), methods=["PUT"]),
         Route("/api/documents/{doc}/consent/{section}/check", api(consent_check), methods=["POST"]),
