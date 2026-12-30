@@ -99,6 +99,22 @@ def test_the_loop_is_capped_and_changes_only_what_is_wrong():
     assert list(writer.asked[0]["properties"]) == ["statements", "missing"]
 
 
+def test_the_patients_are_read_from_the_protocol():
+    class Finder:
+        passages = staticmethod(lambda doc: [])
+
+    def form(cites):
+        out = ConsentForm(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge))
+        out.evidence = lambda *a: (PASSAGES, [])
+        out.section = lambda section, passages, group, say: {"id": section.id, "group": group}
+        return out
+    draft = form(["P9.1"]).draft({})
+    assert (draft["title"], draft["group"], draft["sections"][0]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
+    assert form(["P9.1"]).draft({}, "Children")["group"] == "Children"
+    with pytest.raises(ValueError):
+        form(["P77.1"]).draft({})
+
+
 def saved():
     return {"id": "1", "template": TEMPLATE.id, "title": "A study", "group": "Patients: adults", "reading_grade": 8, "sections": [
         ConsentForm(None, TEMPLATE, Writer(False), Checker(judge), 0).section(RISKS, PASSAGES, "patients") | {"warnings": []}]}

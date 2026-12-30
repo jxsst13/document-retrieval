@@ -63,18 +63,21 @@ max_input_tokens = 3500               # the model reads 4,096
 topics_per_request = 1
 
 # --- LLMs: decide the unsure passages and write the answer ---
+# price     dollars per million tokens read and written, as of December 2026. Only used to show what a run cost
 # effort    how much Claude thinks: low, medium, high, xhigh or max. Claude's newer models take no temperature
 
 [llm.sonnet]
 provider = "anthropic"
 model = "claude-sonnet-5-6"
 effort = "medium"
+price = [2.00, 10.00]
 max_input_tokens = 100000
 
 [llm.haiku]
 provider = "anthropic"
 model = "claude-haiku-5-5"
 effort = "medium"
+price = [0.10, 0.50]                  # for requests of up to 100,000 tokens
 max_input_tokens = 100000
 
 [llm.gemini-flash]

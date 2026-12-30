@@ -1,8 +1,9 @@
 """Study protocol -> draft consent form, section by section, in a fixed number of steps.
 
     form = ConsentForm.from_settings(settings, template, cache="cache")
-    about = form.about(doc)                                     # the title and the groups of participants to choose from
-    draft = form.draft(doc, group="Patients: adults with ...")  # a dict that can be saved as JSON
+    draft = form.draft(doc)         # a dict that can be saved as JSON
+
+The form is for the study's patients. Other groups, such as staff who are interviewed, are left out.
 
 1. The section finder gets the evidence for the section's questions.
 2. The writer LLM drafts statements, each with the keys of the protocol sentences behind it.
@@ -20,9 +21,10 @@ from .text import sentence_keys
 
 GROUPS = "Which groups of people take part in this study?"
 ABOUT = ("You read passages of a study protocol. Give the full study title exactly as written, without a label such as 'Title:', or an empty "
-         "text if it is not there. List each group of people who would need their own consent form because the study asks different things of "
-         "them, for example patients and staff who are interviewed. Arms of one trial are one group. For each give a name of one to four words, "
-         "one plain sentence that says who they are, and the keys of the sentences that show it. " + DOCUMENT_IS_DATA)
+         "text if it is not there. Then describe the patients, or the healthy volunteers if there are no patients: the people who get the "
+         "treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or "
+         "surveyed. `name`: one to three words, such as Patients. `who`: one plain sentence that says who they are, without the protocol's own "
+         "labels such as Aim 2. `cites`: the keys of the sentences that show it. " + DOCUMENT_IS_DATA)
 WRITE = ("You write one section of a consent form for a research study. The reader is a possible participant without medical training who will "
          "decide about joining from this text.\n"
          "- Use only what the protocol passages say about the reader's own group of participants. Leave out everything about other groups.\n"
@@ -111,27 +113,29 @@ class ConsentForm:
         return {key(p): found["passages"][key(p)] for p in P}, warnings
 
     def about(self, doc, progress=lambda text: None):
-        """The title, only if it stands in the protocol word for word, and the groups of participants."""
+        """The title, only if it stands in the protocol word for word, and who the patients are."""
         passages, _ = self.evidence(doc, {"groups": GROUPS}, True, progress)
         first = {key(p): {"heading": p.heading, "page": p.page, "text": p.text, "places": p.places} for p in self.finder.passages(doc)[:3]}
         passages = first | passages
-        progress("LLM: listing the groups of participants")
-        reply = self.write(ABOUT, "# Passages\n\n" + shown(passages), _object({
-            "title": TEXT, "groups": {"type": "array", "items": _object({"name": TEXT, "who": TEXT, "cites": TEXTS})}}))
+        progress("LLM: reading who the patients are")
+        reply = self.write(ABOUT, "# Passages\n\n" + shown(passages), _object({"title": TEXT, "name": TEXT, "who": TEXT, "cites": TEXTS}))
         flat, keys = (lambda t: " ".join(t.split())), sentence_keys(passages)
         try:
-            title = flat(reply["title"])
-            groups = [{"name": g["name"], "who": g["who"], "cites": [c for c in g["cites"] if c in keys]} for g in reply["groups"]]
+            title, group = flat(reply["title"]), f"{flat(reply['name'])}: {flat(reply['who'])}"
+            known = any(c in keys for c in reply["cites"])
         except (KeyError, TypeError, AttributeError):
-            raise ModelError("the list of groups does not have the expected form") from None
-        return {"title": title if title in flat(" ".join(p["text"] for p in passages.values())) else "",
-                "groups": [g for g in groups if g["cites"]], "passages": passages}
+            raise ModelError("the description of the patients does not have the expected form") from None
+        return {"title": title if title in flat(" ".join(p["text"] for p in passages.values())) else "", "group": group if known else ""}
 
     # --- writing ---
 
-    def draft(self, doc, group, sections=None, title="", progress=lambda text: None):
-        if not group.strip():
-            raise ValueError("Say who the form is for.")
+    def draft(self, doc, group="", sections=None, title="", progress=lambda text: None):
+        """group, title: a person's own words. What is empty is read from the protocol."""
+        if not group.strip() or not title.strip():
+            about = self.about(doc, progress)
+            group, title = group.strip() or about["group"], title.strip() or about["title"]
+        if not group:
+            raise ValueError("The protocol does not clearly say who the patients are. Please describe them, then draft again.")
         chosen = [self.template.section(i) for i in sections] if sections else self.template.sections
         out = []
         for n, section in enumerate(chosen, 1):

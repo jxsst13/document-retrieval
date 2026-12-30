@@ -2,8 +2,8 @@
 
     uv run experiments/consent_draft.py data/NCT04973696.json results/consent/NCT04973696 --writer sonnet --checker sonnet
 
---writer and --checker also take provider:model, such as gemini:gemini-3.6-flash. --group says who the form is for; without it the groups are
-listed and the program stops.
+--writer and --checker also take provider:model, such as gemini:gemini-3.6-flash. --group describes the patients in your
+own words; without it the description is read from the protocol.
 """
 import argparse
 import json
@@ -22,7 +22,7 @@ def main():
     given = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     given.add_argument("document")
     given.add_argument("folder")
-    given.add_argument("--group")
+    given.add_argument("--group", default="")
     given.add_argument("--writer")
     given.add_argument("--checker")
     given.add_argument("--decision")
@@ -37,10 +37,7 @@ def main():
     finder = Finder.from_settings(settings, given.decision, given.finder_llm, given.cache)
     maker = ConsentForm.from_settings(settings, form, given.cache, finder, given.writer, given.checker)
     doc, say = json.loads(Path(given.document).read_text(encoding="utf-8")), lambda text: print(text, flush=True)
-    about = maker.about(doc, say)
-    if not given.group:
-        return print("\n".join(["\nGive one of these with --group:", *(f"{g['name']}: {g['who']}" for g in about["groups"])]))
-    draft = maker.draft(doc, given.group, title=about["title"], progress=say) | {
+    draft = maker.draft(doc, given.group, progress=say) | {
         "models": {"finder": finder.decision.model, "unsure passages": finder.llm.model, "writer": maker.write.model.model, "checker": maker.checker.ask.model.model}}
     folder = Path(given.folder)
     folder.mkdir(parents=True, exist_ok=True)

@@ -54,11 +54,9 @@ textarea{width:100%;resize:vertical;min-height:64px}
   <div id="consent_side" hidden>
     <h2><label for="template">Template</label></h2>
     <select id="template" style="width:100%"></select>
-    <h2><label for="group">Who is the form for?</label></h2>
-    <p><button id="groups" class="busy">List the groups in this protocol</button></p>
-    <div id="group_list"></div>
-    <textarea id="group" maxlength="2000" placeholder="For example: Patients: adults who recently broke a bone"></textarea>
-    <label class="field">Study title<textarea id="title" maxlength="2000" placeholder="Left as a blank if empty"></textarea></label>
+    <p class="soft">Drafts the form for the study's patients. Empty fields are filled in from the protocol.</p>
+    <label class="field">Who the patients are<textarea id="group" maxlength="2000" placeholder="Read from the protocol"></textarea></label>
+    <label class="field">Study title<textarea id="title" maxlength="2000" placeholder="Read from the protocol"></textarea></label>
     <p><button id="draft" class="main">Draft the consent form</button></p>
   </div>
   <div id="find_side">
@@ -111,9 +109,10 @@ async function work(start, then) {
     const {job} = await start();
     for (;;) {
       const now = await call('/api/jobs/' + job);
-      if (now.state == 'failed') throw Error(now.error);
-      if (now.state == 'done') { say(''); await then(now.result, now.seconds); break }
-      say(`${now.progress} (${now.seconds} s)`);
+      const cost = now.cost ? ` About $${now.cost < .01 ? 'less than 0.01' : now.cost.toFixed(2)} for Claude.`.replace('About $less than ', 'Less than $') : '';
+      if (now.state == 'failed') throw Error(now.error + cost);
+      if (now.state == 'done') { say(''); await then(now.result, now.seconds); if (cost) $('status').append(cost); break }
+      say(`${now.progress} (${now.seconds} s).${cost}`);
       await new Promise(r => setTimeout(r, 700));
     }
   } catch (e) { say(e.message, true) }
@@ -122,7 +121,7 @@ async function work(start, then) {
 
 function buttons() {
   $('find').disabled = $('draft').disabled = busy || !doc;
-  for (const b of document.querySelectorAll('.busy')) b.disabled = busy || b.id == 'groups' && !doc;
+  for (const b of document.querySelectorAll('.busy')) b.disabled = busy;
 }
 
 function setup(use = {}) {
@@ -157,7 +156,7 @@ function documents() {
       documents(); buttons();
     }}))));
 }
-function clear() { found = null; form = null; $('group_list').replaceChildren(); $('group').value = $('title').value = ''; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
+function clear() { found = null; form = null; $('group').value = $('title').value = ''; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
 function pick(d) {
   if (busy) return;
   if (doc?.id != d.id) clear();
@@ -255,22 +254,11 @@ async function consent() {
   const at = doc;
   try { const saved = await call(`/api/documents/${doc.id}/consent`); if (at != doc || mode != 'consent') return; form = saved.id ? saved : null } catch (e) { return say(e.message, true) }
   if (form) { $('group').value ||= form.group; $('title').value ||= form.title; return review() }
-  $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Say who the form is for, then press Draft the consent form. A protocol can have several groups, such as patients and staff, and each needs its own form.'}));
-}
-
-function groups() {
-  work(() => call(`/api/documents/${doc.id}/consent/about`, {template: $('template').value, ...wish()}), about => {
-    $('title').value ||= about.title;
-    $('group_list').replaceChildren(...about.groups.map(g => make('label', {className: 'row'},
-      make('input', {type: 'radio', name: 'group', onchange: () => $('group').value = `${g.name}: ${g.who}`}), make('span', {}, make('b', {textContent: g.name}), ' ' + g.who))));
-    if (!about.groups.length) say('No groups were found. Please describe who the form is for.', true);
-  });
+  $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Press Draft the consent form. It takes several minutes.'}));
 }
 
 function draft() {
-  const group = $('group').value.trim();
-  if (!group) return say('Say who the form is for first.', true);
-  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, group, title: $('title').value.trim(), ...wish()}), result => { form = result; place = 0; review() });
+  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, group: $('group').value.trim(), title: $('title').value.trim(), ...wish()}), result => { form = result; place = 0; $('group').value = form.group; $('title').value = form.title; review() });
 }
 
 const layout = id => options.templates.find(t => t.id == form.template).sections.find(s => s.id == id);
@@ -369,7 +357,7 @@ $('drop').ondragleave = () => $('drop').classList.remove('over');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
 $('find').onclick = find;
 $('mode_find').onclick = () => change('find'); $('mode_consent').onclick = () => change('consent');
-$('groups').onclick = groups; $('draft').onclick = draft;
+$('draft').onclick = draft;
 $('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
 $('case').onchange = () => { localStorage.setItem('case', $('case').value); topics() };
 $('llm').addEventListener('change', () => effort());

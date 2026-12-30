@@ -170,6 +170,31 @@ def test_claude_request():
     assert "refusal" in raises(ModelError, lambda: Claude(client=Client("refusal"))("s", "p", {}))
 
 
+def test_claude_is_asked_once_more_when_the_connection_goes_silent():
+    import anthropic
+    import httpx2
+    from types import SimpleNamespace
+    from docretrieval.llms import METER
+    from docretrieval.settings import cost
+
+    class Client:
+        def __init__(self, silent): self.silent, self.asked, self.messages = silent, 0, self
+        def stream(self, **body): return self
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+        def get_final_message(self):
+            self.asked += 1
+            if self.asked <= self.silent:
+                raise anthropic.APITimeoutError(httpx2.Request("POST", "https://api.anthropic.com"))
+            return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text="{}")], usage=SimpleNamespace(input_tokens=1_000_000, output_tokens=100_000))
+    before = METER.now()
+    assert Claude("claude-sonnet-5-6", client=Client(1))("s", "p", {}) == {}
+    assert round(cost(load(ROOT / "settings.toml").llm, before, METER.now()), 6) == 3.0
+    silent = Client(9)
+    assert "Finished steps are saved" in raises(ModelError, lambda: Claude(client=silent)("s", "p", {})) and silent.asked == 2
+
+
 def test_settings_file(tmp_path):
     settings = load(ROOT / "settings.toml")
     assert Finder.from_settings(settings, decision="gemini", decision_tokens=12_000).decision.max_input_tokens == 12_000
