@@ -1,0 +1,7 @@
+{"document": "../arxiv-2508.10060.json",
+ "passage_chars": 1200,
+ "questions": {
+  "purpose": {"ask": "What is the purpose of this study?", "needed": [1, 8], "related": [2, 6, 7, 9, 10, 20, 29, 43]},
+  "methods": {"ask": "How was the study carried out (design, data or participants, what was compared, analysis)?", "needed": [2, 8, 16, 44, 46, 48, 56], "related": [1, 6, 7, 9, 10, 17, 18, 19, 20, 24, 25, 26, 35, 43, 45, 47, 49, 50, 51, 52, 53, 54, 55]},
+  "results": {"ask": "What are the main findings?", "needed": [2, 3, 20, 21, 22, 30], "related": [16, 17, 19, 23, 24, 25, 26, 27, 28, 29, 31, 32, 34, 40, 42]},
+  "limitations": {"ask": "What are the limitations of the study?", "needed": [37, 38, 39, 40], "related": [18, 31, 32, 33, 41, 42, 57, 58]}}}
