@@ -18,13 +18,15 @@ from docretrieval.passages import passages  # noqa: E402
 
 MODEL = "StrandsAgents/strands-decider-2B-hobson-v21"
 TOPICS = ("purpose", "procedures", "alternatives", "risks")
-JOBS = [("NCT04973696", "base"), ("NCT05035082", "base"), ("NCT04973696", "more")]
+JOBS = [("NCT04973696", "base"), ("NCT05035082", "broad")]   # also possible, not run: ("NCT05035082", "base"), ("NCT04973696", "more")
 
 
 def questions(name):
     labels, plans = (json.loads((ROOT / "data" / f).read_text()) for f in ("labels.json", "plans.json"))
+    broad = {f"{t}/broad": f"Does this help answer the question: {labels['questions'][t]}" for t in TOPICS}
+    if name == "broad":
+        return broad
     if name == "base":                                   # one broad question per topic, and the first plan's checks
-        broad = {f"{t}/broad": f"Does this help answer the question: {labels['questions'][t]}" for t in TOPICS}
         return broad | {f"{t}/0/{i}": c for t in TOPICS for i, c in enumerate(plans[t][0]["checks"])}
     return {f"{t}/{n}/{i}": c for t in TOPICS for n in (1, 2) for i, c in enumerate(plans[t][n]["checks"])}
 
