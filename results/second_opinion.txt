@@ -1,0 +1,17 @@
+Gemini evidence only                         found  95%  every run  95%  picks: needed  4.6 of 4.8  related  7.6  irrelevant  1.6  same picks   - 
++ all unsure                                 found  99%  every run  99%  picks: needed  4.8 of 4.8  related 11.8  irrelevant  5.5  same picks   - 
++ Haiku agent, unsure only, one run          found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.3  irrelevant  1.6  same picks  93%
+    majority of 3 (every trio)               found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.2  irrelevant  1.6  same picks  97%
+    majority of 5                            found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.2  irrelevant  1.6  same picks   - 
+    yes in any of 5                          found  99%  every run  99%  picks: needed  4.8 of 4.8  related  8.9  irrelevant  1.6  same picks   - 
+    two runs agree on 93% of single passages, all runs on 85%; said yes to 100% of 3 needed, 16% of 83 related, 1% of 80 irrelevant
++ haiku, one run                             found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  2.4  same picks  93%
+    majority of 3 (every trio)               found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  2.3  same picks  98%
+    majority of 5                            found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.0  irrelevant  2.3  same picks   - 
+    yes in any of 5                          found  99%  every run  99%  picks: needed  4.8 of 4.8  related 10.7  irrelevant  3.0  same picks   - 
+    two runs agree on 85% of single passages, all runs on 70%; said yes to 100% of 3 needed, 59% of 83 related, 20% of 80 irrelevant
++ sonnet, one run                            found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.0  irrelevant  2.0  same picks  96%
+    majority of 3 (every trio)               found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.0  irrelevant  2.1  same picks  98%
+    majority of 5                            found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.1  irrelevant  2.0  same picks   - 
+    yes in any of 5                          found  99%  every run  99%  picks: needed  4.8 of 4.8  related  9.3  irrelevant  2.1  same picks   - 
+    two runs agree on 95% of single passages, all runs on 89%; said yes to 100% of 3 needed, 34% of 83 related, 12% of 80 irrelevant
