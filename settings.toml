@@ -5,7 +5,7 @@
 # A block can name another variable with key_env = "...".
 
 [use]
-decision = "microsoft"
+decision = "gemini-small-window"      # change to "microsoft" once your endpoint works
 llm = "sonnet"
 
 [finder]
@@ -20,7 +20,9 @@ chars_per_token = 4.0         # to estimate sizes before sending. Protocols meas
 # --- decision models: a probability for each yes/no question ---
 # max_input_tokens     most tokens to send in one request, text and questions together
 # max_questions        most yes/no questions in one request
-# topics_per_request   1 sends the text once per question asked, 0 sends all of them together
+# topics_per_request   1 sends the text once per question asked, so a question gets the same result whatever else is asked with it.
+#                      4 found the same in our test with less than half the tokens, but the picks can shift a little with the company.
+#                      0 sends all questions together
 # tokens_per_minute    wait to stay under the provider's rate limit. Leave out for no limit
 
 [decision.microsoft]

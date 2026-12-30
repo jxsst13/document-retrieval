@@ -161,7 +161,7 @@ function find() {
   for (const box of document.querySelectorAll('#topics input:checked')) questions[box.value] = useCase().questions.find(q => q.label == box.value).ask;
   const own = $('own').value.trim();
   if (own) questions['Your question'] = own;
-  if (!Object.keys(questions).length) return say('Pick a question or write a question first.', true);
+  if (!Object.keys(questions).length) return say('Pick a question or write your own first.', true);
   asked = {questions, ...wish()};
   const body = asked;
   work(() => call(`/api/documents/${doc.id}/find`, body), (result, seconds) => {
