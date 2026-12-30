@@ -82,7 +82,7 @@ def test_refuses_what_it_should(client):
 def test_use_cases_and_no_keys_in_options(client, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "very-secret")
     options = client.get("/api/options")
-    assert {c["id"]: len(c["questions"]) for c in options.json()["use_cases"]} == {"informed-consent": 8, "research-paper": 4} and "very-secret" not in options.text
+    assert {c["id"]: len(c["questions"]) for c in options.json()["use_cases"]} == {"informed-consent": 9, "research-paper": 4} and "very-secret" not in options.text
     json.dumps(options.json())
 
 

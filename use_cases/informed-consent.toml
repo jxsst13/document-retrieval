@@ -1,38 +1,46 @@
 # One file per use case. Copy this file to make another one: the app lists every .toml file in this folder.
-# Reword, remove or add [[question]] blocks as you like. `label` is what the app shows, `ask` is what the model gets,
-# exactly as written, so write a full question there.
-# This draft follows the basic elements of consent in 45 CFR 46.116. No expert has reviewed it.
+# Reword, remove or add [[question]] blocks as you like. `label` is what the app shows, `ask` is what the model gets, word for word.
+#
+# The wording matters a lot. "What other treatments or choices do people have if they do not take part?" found nothing in two of three
+# protocols where the question below found every needed passage or most of them (results/wording.txt). Ask for one thing, plainly.
+#
+# The topics follow the basic elements of consent in 45 CFR 46.116. No expert has reviewed them.
+# Tested against an answer key: Purpose, Procedures, Risks, Alternatives. The others are drafts.
 
 name = "Informed consent form"
 
 [[question]]
 label = "Purpose"
-ask = "What is the purpose of this study, and why are people asked to take part?"
+ask = "What is the purpose of this study?"
 
 [[question]]
-label = "Procedures and duration"
-ask = "What will happen to participants, which visits, tests and treatments are there, which are experimental, and how long does it take?"
+label = "Procedures"
+ask = "What will participants go through in this study (visits, tests, questionnaires, randomization)?"
+
+[[question]]
+label = "Duration"
+ask = "How long does each participant take part in this study?"
 
 [[question]]
 label = "Risks"
-ask = "What are the risks, side effects and discomforts of taking part?"
+ask = "What risks, side effects or discomforts could participants face?"
 
 [[question]]
 label = "Benefits"
-ask = "What benefits can participants or others expect from this study?"
+ask = "What benefits could participants or others get from this study?"
 
 [[question]]
 label = "Alternatives"
-ask = "What other treatments or choices do people have if they do not take part?"
+ask = "What other treatments are available to participants besides the one being studied?"
 
 [[question]]
 label = "Confidentiality"
-ask = "How are participants' data and samples kept confidential, who can see them, and how may they be used later?"
+ask = "How are participants' data and samples kept confidential?"
 
 [[question]]
 label = "Costs, payment and injury"
-ask = "What does taking part cost, are participants paid, and what care or compensation is there if they are injured?"
+ask = "What costs, payments or compensation for injury could participants have?"
 
 [[question]]
-label = "Voluntary participation"
-ask = "Is taking part voluntary, how can participants withdraw, and when can the study team end their participation?"
+label = "Voluntary participation and withdrawal"
+ask = "How can participants withdraw from the study, and when can they be taken out of it?"

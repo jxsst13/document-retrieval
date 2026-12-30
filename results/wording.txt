@@ -1,0 +1,18 @@
+tested wording, 0.1                          found 100%  every run 100%  picks: needed  5.2 of 5.2  related 13.9  irrelevant  7.4  same picks   - 
+tested wording, 0.3                          found  99%  every run  99%  picks: needed  5.2 of 5.2  related 10.6  irrelevant  2.8  same picks   - 
+tested wording, 0.5                          found  94%  every run  94%  picks: needed  5.0 of 5.2  related  8.8  irrelevant  1.7  same picks   - 
+draft wording, 0.1                           found  85%  every run  85%  picks: needed  4.8 of 5.2  related 12.5  irrelevant 10.8  same picks   - 
+draft wording, 0.3                           found  83%  every run  83%  picks: needed  4.7 of 5.2  related  8.4  irrelevant  4.3  same picks   - 
+draft wording, 0.5                           found  76%  every run  76%  picks: needed  4.4 of 5.2  related  7.4  irrelevant  3.2  same picks   - 
+NCT04973696 purpose 7 16
+NCT04973696 procedures 27 19
+NCT04973696 alternatives 5 2
+NCT04973696 risks 4 4
+NCT05006703 purpose 20 24
+NCT05006703 procedures 27 26
+NCT05006703 alternatives 4 0
+NCT05006703 risks 4 6
+NCT05035082 purpose 13 13
+NCT05035082 procedures 60 69
+NCT05035082 alternatives 8 0
+NCT05035082 risks 7 2
