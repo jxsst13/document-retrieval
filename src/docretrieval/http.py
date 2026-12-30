@@ -1,0 +1,60 @@
+"""One way to call a model over HTTP: waits for the rate limit, tries again a bounded number of times, names the reason."""
+from __future__ import annotations
+
+import json
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+
+
+class ModelError(RuntimeError):
+    """A model could not be asked. The message is safe to show: it never holds the key."""
+
+
+class TooLong(ModelError):
+    """The request is over the model's input limit."""
+
+
+class Pace:
+    """Keeps the tokens sent in any minute under a limit; None means no limit."""
+
+    def __init__(self, per_minute=None):
+        self.per_minute, self.sent, self.lock = per_minute, [], threading.Lock()
+
+    def wait(self, tokens):
+        if not self.per_minute:
+            return
+        while True:
+            with self.lock:
+                now = time.time()
+                self.sent = [(t, n) for t, n in self.sent if now - t < 61]
+                if not self.sent or sum(n for _, n in self.sent) + tokens <= self.per_minute:
+                    self.sent.append((now, tokens))
+                    return
+                pause = self.sent[0][0] + 61 - now
+            time.sleep(max(0.1, pause))
+
+
+def post(url, body, headers, *, tries=5, timeout=180):
+    data = json.dumps(body).encode()
+    for attempt in range(1, tries + 1):
+        try:
+            request = urllib.request.Request(url, data, {"Content-Type": "application/json", **headers})
+            with urllib.request.urlopen(request, timeout=timeout) as reply:
+                return json.load(reply)
+        except urllib.error.HTTPError as error:
+            text = error.read().decode(errors="replace")[:600]
+            if error.code == 413 or error.code in (400, 422) and re.search(r"too (long|large|many tokens)|context (length|window)|max\w* .{0,40}tokens|token limit", text, re.I):
+                raise TooLong(f"HTTP {error.code}: {text}") from None
+            if error.code not in (408, 429, 500, 502, 503, 504, 529) or attempt == tries:
+                raise ModelError(f"HTTP {error.code}: {text}") from None
+            after = error.headers.get("Retry-After", "")
+            time.sleep(min(60, float(after)) if after.isdigit() else min(60, 2 ** attempt * 2))
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if attempt == tries:
+                raise ModelError(f"no connection to {url.split('/')[2]}: {error}") from None
+            time.sleep(2 * attempt)
+        except ValueError:
+            raise ModelError("the reply is not JSON") from None

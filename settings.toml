@@ -1,0 +1,75 @@
+# Which models the finder uses and how much it may send them at once.
+# To try another model, add a block and name it under [use], or pick it in the app.
+# API keys never go in this file. They are read from environment variables:
+#   gemini: GEMINI_API_KEY    microsoft: AZURE_API_KEY    anthropic: `ant auth login` or ANTHROPIC_API_KEY    openai: OPENAI_API_KEY
+# A block can name another variable with key_env = "...".
+
+[use]
+decision = "microsoft"
+llm = "sonnet"
+
+[finder]
+passage_chars = 1200          # longest passage, in characters
+evidence_from = 0.5           # this probability or higher: evidence
+unsure_from = 0.1             # from here up to evidence_from: the LLM decides. Lower: rejected
+neighbours = 2                # passages before and after that the LLM sees around an unsure one, in the same section
+chars_per_token = 4.0         # to estimate sizes before sending. Protocols measure 4.6 to 4.8, so 4 leaves room
+
+# --- decision models: a probability for each yes/no question ---
+# max_input_tokens     most tokens to send in one request, text and questions together
+# max_questions        most yes/no questions in one request
+# topics_per_request   1 sends the text once per question asked, 0 sends all of them together
+# tokens_per_minute    wait to stay under the provider's rate limit. Leave out for no limit
+
+[decision.microsoft]
+provider = "microsoft"
+model = "microsoft-decision-1-1"      # the name of YOUR deployment
+# endpoint = "https://YOUR-RESOURCE.services.ai.azure.com"    # or the environment variable AZURE_DECISION_ENDPOINT
+max_input_tokens = 30000              # the model reads 32,767
+topics_per_request = 1
+
+[decision.gemini]
+provider = "gemini"
+model = "gemini-decision-2"
+max_input_tokens = 40000              # the model reads 262,144, but the free tier allows 50,000 a minute
+max_questions = 1000
+topics_per_request = 1
+tokens_per_minute = 45000
+
+[decision.gemini-small-window]        # Gemini held to Microsoft's size, to compare them fairly
+provider = "gemini"
+model = "gemini-decision-2"
+max_input_tokens = 30000
+max_questions = 1000
+topics_per_request = 1
+tokens_per_minute = 45000
+
+[decision.strands]                    # runs on your own computer: pip install strands-decider
+provider = "strands"
+model = "StrandsAgents/strands-decider-2B-hobson-v21"
+max_input_tokens = 3500               # the model reads 4,096
+topics_per_request = 1
+
+# --- LLMs: decide the unsure passages and write the answer ---
+
+[llm.sonnet]
+provider = "anthropic"
+model = "claude-sonnet-5-6"
+effort = "medium"
+max_input_tokens = 100000
+
+[llm.haiku]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+effort = "medium"
+max_input_tokens = 100000
+
+[llm.gemini-flash]
+provider = "gemini"
+model = "gemini-3.8-flash"
+max_input_tokens = 100000
+
+[llm.gemini-flash-lite]
+provider = "gemini"
+model = "gemini-3.5-flash-lite"
+max_input_tokens = 100000

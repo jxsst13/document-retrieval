@@ -1,14 +1,71 @@
-"""One interface for decision models: scorer(text, {key: yes/no question}) -> {key: probability of yes}.
+"""Decision models behind one interface: scorer(text, {key: yes/no question}) -> {key: probability of yes}.
 
-Another decision model, such as OpenAI's, needs only a class with the same __call__.
+Another decision model needs only a class with the same __call__ and an entry in PROVIDERS.
 """
 from __future__ import annotations
+
+import os
+
+from .http import ModelError, Pace, post
+from .keys import check_scores
+
+
+class Hosted:
+    """What Gemini's and Microsoft's decision models share: a text, named yes/no questions, a probability for each."""
+
+    text_field = key_header = key_name = ""
+
+    def __init__(self, model, url, key=None, per_minute=None, tries=5):
+        self.model, self.url, self.key, self.tries, self.pace, self.tokens = model, url, key, tries, Pace(per_minute), 0
+
+    def __call__(self, text, questions):
+        names = {f"q{n}": k for n, k in enumerate(questions)}          # providers restrict which characters a name may hold
+        body = {"model": self.model, self.text_field: text,
+                "questions": {n: {"type": "noul", "instructions": questions[k]} for n, k in names.items()}}
+        size = (len(text) + sum(len(q) for q in questions.values())) // 4
+        for attempt in (1, 2):                                         # a reply that fails the check is asked for once more
+            self.pace.wait(size)
+            reply = post(self.url, body, {self.key_header: self.key} if self.key else {}, tries=self.tries)
+            try:
+                scores = {names.get(n, n): a["noul"] for n, a in reply["answers"].items()}
+            except (KeyError, TypeError, AttributeError):
+                raise ModelError(f"unexpected reply: {str(reply)[:300]}") from None
+            self.tokens += (reply.get("usage") or {}).get("total_input_tokens") or size
+            problems = check_scores(questions, scores)
+            if not problems:
+                return scores
+        raise ModelError("the reply failed the check twice: " + "; ".join(problems))
+
+
+class Gemini(Hosted):
+    """Google Gemini Decision. Reads 262,144 tokens and 1,000 questions per request. The free tier allows 50,000 tokens a minute."""
+
+    text_field, key_header, key_name = "input", "x-goog-api-key", "GEMINI_API_KEY"
+
+    def __init__(self, model="gemini-decision-2", url=None, key=None, per_minute=45_000, tries=5):
+        super().__init__(model, url or "https://generativelanguage.googleapis.com/v1beta/decisions", key or os.environ.get(self.key_name), per_minute, tries)
+
+
+class Microsoft(Hosted):
+    """Microsoft-Decision-1.1 in Foundry. Reads about 32,000 tokens per request. `model` is the name of your deployment."""
+
+    text_field, key_header, key_name = "state", "api-key", "AZURE_API_KEY"
+
+    def __init__(self, model="microsoft-decision-1-1", url=None, key=None, per_minute=None, tries=5):
+        url = (url or os.environ.get("AZURE_DECISION_ENDPOINT", "")).rstrip("/")
+        if not url:
+            raise ModelError("the Microsoft model needs its endpoint: set AZURE_DECISION_ENDPOINT")
+        if not url.endswith("/systemone"):
+            url += "/providers/microsoft/v1/systemone"
+        super().__init__(model, url, key or os.environ.get(self.key_name), per_minute, tries)
 
 
 class Strands:
     """Strands Decider 2B, local. Reads at most 4,096 tokens, question included."""
 
-    def __init__(self, model="StrandsAgents/strands-decider-2B-hobson-v21"):
+    key_name = ""
+
+    def __init__(self, model="StrandsAgents/strands-decider-2B-hobson-v21", **_):
         import torch
         from strands_decider.infer import EngineConfig, SystemOneEngine
         from strands_decider.modeling import StrandsDeciderModel
@@ -21,48 +78,4 @@ class Strands:
         return {k: a.noul for k, a in answers.items()}
 
 
-class Gemini:
-    """Google Gemini Decision 2, hosted. Reads 262,144 tokens and at most 1,000 questions per request, questions included.
-
-    The key comes from GEMINI_API_KEY; without it the request is sent as it is, for places where a proxy adds the key.
-    Stays under `per_minute` tokens (the free tier allows 50,000) and gives up after `tries` attempts.
-    """
-
-    URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
-
-    def __init__(self, model="gemini-decision-2", per_minute=45_000, tries=5):
-        self.model, self.per_minute, self.tries, self.sent, self.tokens = model, per_minute, tries, [], 0
-
-    def _wait(self, size):
-        import time
-        while True:
-            self.sent = [(t, n) for t, n in self.sent if time.time() - t < 61]
-            if not self.sent or sum(n for _, n in self.sent) + size <= self.per_minute:
-                return
-            time.sleep(max(0.1, self.sent[0][0] + 61 - time.time()))
-
-    def __call__(self, text, questions):
-        import json, os, time, urllib.error, urllib.request
-        names = {f"q{n}": k for n, k in enumerate(questions)}          # Google allows only letters, digits, _ and - in a key
-        body = json.dumps({"model": self.model, "input": text,
-                           "questions": {n: {"type": "noul", "instructions": questions[k]} for n, k in names.items()}}).encode()
-        headers = {"Content-Type": "application/json"}
-        if os.environ.get("GEMINI_API_KEY"):
-            headers["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
-        for attempt in range(1, self.tries + 1):
-            self._wait(len(body) // 4)
-            try:
-                with urllib.request.urlopen(urllib.request.Request(self.URL, body, headers), timeout=120) as r:
-                    reply = json.load(r)
-                break
-            except urllib.error.HTTPError as e:
-                message = e.read().decode(errors="replace")[:500]
-                if e.code not in (429, 500, 502, 503, 504) or attempt == self.tries:
-                    raise RuntimeError(f"HTTP {e.code}: {message}") from None
-                time.sleep(20 * attempt)
-        used = reply["usage"]["total_input_tokens"]
-        self.sent.append((time.time(), used))
-        self.tokens += used
-        if set(reply["answers"]) != set(names):
-            raise RuntimeError("the answers do not match the questions")
-        return {names[n]: a["noul"] for n, a in reply["answers"].items()}
+PROVIDERS = {"gemini": Gemini, "microsoft": Microsoft, "strands": Strands}

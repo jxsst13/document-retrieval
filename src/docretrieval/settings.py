@@ -1,0 +1,74 @@
+"""Reads settings.toml and builds the models it names. Keys come from environment variables only."""
+from __future__ import annotations
+
+import os
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+from . import llms, scorers
+
+
+@dataclass(frozen=True)
+class ModelSettings:
+    name: str
+    provider: str
+    model: str
+    max_input_tokens: int
+    endpoint: str | None = None
+    key_env: str | None = None
+    tokens_per_minute: int | None = None
+    max_questions: int | None = None        # decision models only
+    topics_per_request: int = 1             # decision models only; 0 = all together
+    effort: str | None = None               # LLMs only
+
+    def __post_init__(self):
+        if not isinstance(self.max_input_tokens, int) or self.max_input_tokens < 1000:
+            raise ValueError(f"{self.name}: max_input_tokens must be a whole number of 1,000 or more")
+        if self.max_questions is not None and self.max_questions < 1 or self.topics_per_request < 0:
+            raise ValueError(f"{self.name}: max_questions must be 1 or more, topics_per_request 0 or more")
+
+    def build(self, kind):
+        """kind: "decision" or "llm"."""
+        providers = scorers.PROVIDERS if kind == "decision" else llms.PROVIDERS
+        if self.provider not in providers:
+            raise ValueError(f"{self.name}: unknown provider {self.provider!r}, use one of {', '.join(providers)}")
+        given = {"model": self.model, "url": self.endpoint, "key": os.environ.get(self.key_env) if self.key_env else None,
+                 "per_minute": self.tokens_per_minute}
+        if kind == "llm" and self.effort:
+            given["effort"] = self.effort
+        return providers[self.provider](**given)
+
+
+@dataclass(frozen=True)
+class FinderSettings:
+    passage_chars: int = 1200
+    evidence_from: float = 0.5
+    unsure_from: float = 0.1
+    neighbours: int = 2
+    chars_per_token: float = 4.0
+
+    def __post_init__(self):
+        if not 0 <= self.unsure_from <= self.evidence_from <= 1:
+            raise ValueError("needs 0 <= unsure_from <= evidence_from <= 1")
+        if self.passage_chars < 200 or self.neighbours < 0 or self.chars_per_token <= 0:
+            raise ValueError("passage_chars must be 200 or more, neighbours 0 or more, chars_per_token above 0")
+
+
+@dataclass(frozen=True)
+class Settings:
+    decision: dict[str, ModelSettings]
+    llm: dict[str, ModelSettings]
+    finder: FinderSettings
+    use_decision: str
+    use_llm: str
+
+
+def load(path) -> Settings:
+    data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    models = {kind: {n: ModelSettings(name=n, **v) for n, v in data.get(kind, {}).items()} for kind in ("decision", "llm")}
+    use = data.get("use", {})
+    for kind in models:
+        if use.get(kind) not in models[kind]:
+            raise ValueError(f"[use] {kind} = {use.get(kind)!r} has no block [{kind}.{use.get(kind)}]")
+    return Settings(models["decision"], models["llm"], FinderSettings(**data.get("finder", {})), use["decision"], use["llm"])
