@@ -1,0 +1,143 @@
+"""The consent form writer with stand-ins for the models: the loop's limit, the checks, fixed wording, edits and the Word file."""
+import io
+import json
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from docx import Document
+from starlette.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+from docretrieval import app as app_module  # noqa: E402
+from docretrieval.consent import template as templates  # noqa: E402
+from docretrieval.consent import text  # noqa: E402
+from docretrieval.consent.checker import Checker  # noqa: E402
+from docretrieval.consent.word import document  # noqa: E402
+from docretrieval.consent.writer import ConsentForm, with_stem  # noqa: E402
+from docretrieval.http import ModelError  # noqa: E402
+
+TEMPLATE = templates.load(ROOT / "templates/nih-lead-site.toml")
+RISKS, PURPOSE = TEMPLATE.section("risks"), TEMPLATE.section("purpose")
+PASSAGES = {"P7": {"heading": "Visits", "page": 4, "places": [], "text": "Subjects will attend three visits at the study clinic. Each visit takes 45 minutes of time."},
+            "P9": {"heading": "Risks", "page": 6, "places": [], "text": "Mild pain is rare during the grip test. The grip test is optional for all of the subjects."}}
+
+
+def statement(i="S1", text="You will have 3 visits.", cites=("P7.1",), block="risks", group="Visits"):
+    return {"id": i, "block": block, "group": group, "text": text, "cites": list(cites)}
+
+
+def judge(system, prompt, schema, **wrong):
+    """Approves everything, except what `wrong` says."""
+    parts = schema["properties"]
+    return {"statements": {i: {"problem": wrong.get(i, ""), "supported": i not in wrong} for i in parts["statements"]["required"]},
+            "rules": {r: {"problem": wrong.get(r, ""), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
+            "omissions": wrong.get("omissions", [])}
+
+
+def kinds(problems):
+    return sorted(p["kind"] for p in problems)
+
+
+def test_words_and_numbers():
+    assert text.numbers("forty-five minutes, 3 visits, twenty weeks^23, 24 and one more, 1,200 mg") == {45, 3, 20, 1200}
+    assert text.times("a 45-minute visit, one to two months^3. Then 1-2 weeks") == {(45, "minute"), (1, "month"), (2, "month"), (1, "week"), (2, "week")}
+    assert text.grade("We will ask you to walk. It takes ten minutes.") < 4 < 12 < text.grade("Participation necessitates comprehensive psychological questionnaires administered longitudinally.")
+    assert text.sentence_keys(PASSAGES)["P7.2"] == "Each visit takes 45 minutes of time."
+    assert with_stem("If you decide to join, you will be asked to", "If you decide to join, you will answer questions.") == "If you decide to join, you will be asked to answer questions."
+    assert with_stem("We ask you to", "We ask you to come.") == with_stem("We ask you to", "we ask you to we ask you to come.") == with_stem("We ask you to", "Come.") == "We ask you to come."
+
+
+def test_code_checks():
+    checker = Checker(judge)
+    code = lambda *s: kinds(checker.by_code(RISKS, list(s), PASSAGES))
+    assert code(statement()) == []
+    assert code(statement(text="You will have 5 visits.")) == ["number"]
+    assert code(statement(text="Each visit takes 45 hours.", cites=["P7.2"])) == ["number"]
+    assert code(statement(cites=["P99.1"])) == ["citation"]
+    assert code(statement(text="Call [NAME] about your visits.")) == ["leftover"]
+    assert code() == ["empty"]
+    assert "repeat" in code(statement(text="You might feel mild pain during the grip test."), statement("S2", "During the grip test you might feel some mild pain."))
+    own = [statement(block="purpose", text="This study tests a drug."), statement("S2", PURPOSE.block("why_you").stem + " are here.", block="why_you")]
+    assert kinds(checker.by_code(PURPOSE, own, PASSAGES)) == ["fixed wording"]
+
+
+def test_judge_replies_are_checked():
+    found = Checker(lambda *a: judge(*a, S1="The protocol says rare.", death="No word on death.", omissions=[
+        {"sentence": "P9.2", "problem": "optional"}, {"sentence": "P55.1", "problem": "made up"}])).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+    assert kinds(found) == ["accuracy", "omission", "rule"]
+    with pytest.raises(ModelError):
+        Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+
+
+class Writer:
+    """Writes a wrong number first. `fixes`: whether a revision puts it right."""
+    model = None
+
+    def __init__(self, fixes):
+        self.fixes, self.asked = fixes, []
+
+    def __call__(self, system, prompt, schema):
+        self.asked.append(schema)
+        good = {"group": "Visits", "text": "You will have 3 visits.", "cites": ["P7.1", "P1.1"]}
+        if "statements" in schema["properties"]:
+            return {"statements": [{**good, "block": "risks", "text": "You will have 9 visits."}, {**good, "block": "risks", "group": "Grip test", "text": "It may hurt.", "cites": ["P9.1"]}],
+                    "missing": ["privacy", "made up"]}
+        return {"replace": {i: [good if self.fixes else {**good, "text": "You will have 8 visits."}] for i in schema["properties"]["replace"]["required"]}, "add": [], "missing": ["privacy"]}
+
+
+def test_the_loop_is_capped_and_changes_only_what_is_wrong():
+    for fixes, revisions, calls in ((True, 2, 2), (False, 2, 3), (False, 0, 1)):
+        writer = Writer(fixes)
+        out = ConsentForm(None, TEMPLATE, writer, Checker(judge), revisions).section(RISKS, PASSAGES, "patients")
+        assert len(writer.asked) == len(out["rounds"]) == calls
+        assert [s["text"] for s in out["statements"]][1] == "It may hurt."
+        assert kinds(out["problems"]) == ([] if fixes else ["number"])
+        assert out["statements"][0]["cites"] == ["P7.1"] and out["missing"] == [{"rule": "privacy", "answer": ""}]
+    assert list(writer.asked[0]["properties"]) == ["statements", "missing"]
+
+
+def saved():
+    return {"id": "1", "template": TEMPLATE.id, "title": "A study", "group": "Patients: adults", "reading_grade": 8, "sections": [
+        ConsentForm(None, TEMPLATE, Writer(False), Checker(judge), 0).section(RISKS, PASSAGES, "patients") | {"warnings": []}]}
+
+
+def test_word_copies():
+    review, clean = (Document(io.BytesIO(document(saved(), TEMPLATE, r))) for r in (True, False))
+    notes = [c.text for c in review.comments]
+    assert any(n.startswith("Protocol p. 4, Visits: “Subjects will attend three visits") for n in notes) and any("Please check: Not in the cited sentences: 9" in n for n in notes)
+    assert not list(clean.comments)
+    assert [p.text for p in review.paragraphs] == [p.text for p in clean.paragraphs]
+    assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
+
+
+def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
+    doc = "0" * 32
+    (tmp_path / doc / "consent").mkdir(parents=True)
+    (tmp_path / doc / "about.json").write_text("{}")
+    (tmp_path / doc / "parsed.json").write_text("{}")
+    (tmp_path / doc / "consent/1.json").write_text(json.dumps(saved()))
+    monkeypatch.setattr(app_module.ConsentForm, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge))))
+    web = TestClient(app_module.build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers={"X-Section-Finder": "1"})
+    at = f"/api/documents/{doc}/consent"
+    assert web.get(at).json()["group"] == "Patients: adults"
+    assert web.get(at + "/word?copy=clean").status_code == 400
+    s = web.put(at + "/risks", json={"draft": "1", "texts": {"S1": "You will have 7 visits.", "S2": " "}, "answers": {"privacy": "Ask us."}, "cites": {"S1": []}}).json()
+    assert [(x["text"], x["edited"], x["cites"]) for x in s["statements"]] == [("You will have 7 visits.", True, ["P7.1"])] and s["unchecked"]
+    assert web.put(at + "/risks", json={"draft": "0"}).status_code == 400
+
+    def check():
+        job = web.post(at + "/risks/check", json={"draft": "1"}).json()["job"]
+        while (now := web.get(f"/api/jobs/{job}").json())["state"] == "running":
+            time.sleep(.02)
+        return now["result"]
+    s = check()
+    assert kinds(s["problems"]) == ["number"] and not s["unchecked"]
+    web.put(at + "/risks", json={"draft": "1", "accepted": [["S1", s["problems"][0]["text"]]]})
+    assert check()["problems"][0]["accepted"]
+    assert web.put(at + "/risks", json={"draft": "1", "approved": True}).json()["approved"]
+    clean = web.get(at + "/word?copy=clean")
+    assert clean.status_code == 200 and "Ask us." in [p.text for p in Document(io.BytesIO(clean.content)).paragraphs]
+    assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403

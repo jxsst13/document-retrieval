@@ -19,6 +19,12 @@ unsure_from = 0.1             # from here up to evidence_from: the LLM decides. 
 neighbours = 2                # passages before and after that the LLM sees around an unsure one, in the same section
 chars_per_token = 4.0         # to estimate sizes before sending. Protocols measure 4.6 to 4.8, so 4 leaves room
 
+[consent]                     # the consent form writer
+# writer = "sonnet"           # which LLM block writes. Leave out to use the llm under [use]
+# checker = "sonnet"          # which LLM block checks. Another model than the writer's is a more independent check
+# reading_grade = 8           # highest school grade to aim for. Leave out to use the template's
+revisions = 2                 # rewrites per section after the first draft, at most
+
 # --- decision models: a probability for each yes/no question ---
 # max_input_tokens     most tokens to send in one request, text and questions together
 # max_questions        most yes/no questions in one request

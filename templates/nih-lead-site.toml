@@ -1,0 +1,197 @@
+# A consent form template as data. Another sponsor's or IRB's template is another file like this one, not other code.
+#
+# Source: NIH Model Informed Consent Template for use when NIH is the lead site, version 9, 01-26-2026.
+# `stem` is the template's own wording. Code puts it in, so no model can change it. `write` and the rules restate its instructions.
+# Only three sections so far: purpose, procedures and risks.
+#
+# [[section]]           one heading of the form
+#   include_unsure      true: the writer and the checker also read the passages the section finder left as unsure
+#   [[section.question]]  what the section finder is asked, word for word. (tested) = tested against an answer key, the others are drafts
+#   [[section.block]]     the parts of the section, in order
+#     style               paragraph or bullets
+#     heading             a sub-heading, printed only when the part has text
+#     optional            true: the writer leaves it empty when it does not apply
+#     review              a note for the person, added when an optional part was filled in
+#   [[section.rule]]      a yes/no question for the checker
+#     blank               if the protocol does not say it, this marked blank goes in for the site to fill
+
+name = "NIH lead site model consent (January 2026)"
+notice = "Based on the NIH model consent template, version 9 (01-26-2026). Not an NIH form."
+reading_grade = 8
+
+[[section]]
+id = "purpose"
+heading = "WHY IS THIS STUDY BEING DONE?"
+
+[[section.question]]   # (tested)
+label = "Purpose"
+ask = "What is the purpose of this study?"
+
+[[section.question]]
+label = "Who can take part"
+ask = "Who can take part in this study?"
+
+[[section.question]]
+label = "FDA status"
+ask = "Is the study drug or device approved by the FDA, and for what use?"
+
+[[section.block]]
+id = "purpose"
+style = "paragraph"
+stem = "The purpose of this research study is"
+write = "Continue the sentence with what is being studied, then say what the researchers want to learn and why it matters. Two to five statements."
+
+[[section.block]]
+id = "why_you"
+style = "paragraph"
+stem = "We are asking you to join this research study because you"
+write = "Complete the sentence with why the reader could be a participant. Give the main reason only, not the full list of entry criteria. One or two statements."
+
+[[section.block]]
+id = "investigational"
+style = "paragraph"
+optional = true
+write = "Only if an investigational drug or device is used. Say: [name] is considered investigational, which means that it has not been approved by the U.S. Food and Drug Administration (FDA) to treat [condition]. If it is approved for another use, say for which, and why it is tested here. Leave empty if the study has no drug or device."
+review = "Please confirm the FDA status. It may have changed since the protocol was written."
+
+[[section.rule]]
+id = "what_and_why"
+check = "Does the section say what is being studied, what the researchers want to learn, and why?"
+
+[[section.rule]]
+id = "why_reader"
+check = "Does the section say why the reader is being asked to join, correctly for this group of participants?"
+
+[[section.rule]]
+id = "no_promise"
+check = "Does the section avoid saying or hinting that the treatment under study is already known to work?"
+
+[[section.rule]]
+id = "fda_status"
+check = "If the study uses an investigational drug or device, does the section say that it is investigational? Not applicable without a drug or device."
+blank = "FDA approval status of the study drug or device"
+
+[[section]]
+id = "procedures"
+heading = "WHAT WILL HAPPEN DURING THE STUDY?"
+
+[[section.question]]   # (tested)
+label = "Procedures"
+ask = "What will participants go through in this study (visits, tests, questionnaires, randomization)?"
+
+[[section.question]]
+label = "Samples and genetic testing"
+ask = "Which samples are collected, and is genetic testing done on them?"
+
+[[section.question]]
+label = "Recordings"
+ask = "Which parts of the study are audio or video recorded?"
+
+[[section.block]]
+id = "overview"
+style = "paragraph"
+stem = "If you decide to take part in this study, you will be asked to"
+write = "Continue the sentence with a short overview of what the participant does. One or two statements."
+
+[[section.block]]
+id = "steps"
+style = "bullets"
+write = "Everything the study does with or asks of the participant, step by step in the order it happens. Give each statement a `group`: a short sub-heading such as 'Before you start', 'If you are in the ... group' or 'Follow-up'. Say what is done, how often, how long it takes and where, as far as the passages say. Say which parts are optional. Do not describe care the participant would get anyway in detail."
+
+[[section.rule]]
+id = "all_procedures"
+check = "Does the section name every study procedure, visit, test and set of questionnaires that this group of participants goes through?"
+
+[[section.rule]]
+id = "randomization"
+check = "If participants are randomized, does the section explain in plain words that chance decides the group, what the chances are, and what each group gets?"
+
+[[section.rule]]
+id = "optional_parts"
+check = "If the protocol says that a procedure is optional or can be refused, does the section say so?"
+
+[[section.rule]]
+id = "place"
+check = "Does the section say where the procedures take place?"
+blank = "where the study procedures take place"
+
+[[section.rule]]
+id = "recording"
+check = "If sessions are audio or video recorded, does the section say so?"
+
+[[section.rule]]
+id = "messages"
+check = "If the study team sends e-mails, texts or other messages to participants, does the section say so?"
+
+[[section.rule]]
+id = "samples"
+check = "If samples such as blood or tissue are collected, does the section say which, and whether whole genome sequencing will or might be done? Not applicable without samples."
+blank = "whether samples will be used for whole genome sequencing"
+
+[[section.rule]]
+id = "hospital_stay"
+check = "If the study requires a stay in a hospital, does the section say so? Not applicable without one."
+
+[[section]]
+id = "risks"
+heading = "WHAT ARE THE RISKS AND DISCOMFORTS OF BEING IN THE STUDY?"
+include_unsure = true      # a missed risk is worse than a passage too many
+
+[[section.question]]   # (tested)
+label = "Risks"
+ask = "What risks, side effects or discomforts could participants face?"
+
+[[section.question]]
+label = "Pregnancy"
+ask = "What are the risks in pregnancy, and is birth control required?"
+
+[[section.question]]
+label = "Radiation"
+ask = "Which study procedures use radiation?"
+
+[[section.block]]
+id = "risks"
+style = "bullets"
+write = "The risks and discomforts, both physical and other (emotional, legal, money, privacy). Give each statement a `group`: the test or treatment the risk comes from, such as 'Questionnaires'. For physical risks say how likely and how serious they are, as far as the passages say. Say what the study team does if the risk happens, if the passages say so. If death is a foreseeable result, include: Some risks described in this consent document, if severe, may cause death."
+
+[[section.block]]
+id = "pregnancy"
+style = "paragraph"
+optional = true
+heading = "What are the risks related to pregnancy?"
+write = "Only if the passages say that something done in the study may harm, or has unknown effects on, a pregnancy or an unborn baby. Leaving pregnant people out of the study is not a reason by itself."
+review = "NIH asks for its Consent Library wording here. Please compare."
+
+[[section.block]]
+id = "radiation"
+style = "paragraph"
+optional = true
+heading = "What are the risks of radiation from being in the study?"
+write = "Only if the study itself uses radiation, such as X-rays or CT scans done for research."
+review = "NIH requires its Consent Library wording here. Please replace this text."
+
+[[section.rule]]
+id = "by_procedure"
+check = "Is each risk listed under the test or treatment that it comes from?"
+
+[[section.rule]]
+id = "how_likely"
+check = "For every physical risk, does the section say how likely and how serious it is?"
+blank = "how likely and how serious each physical risk is"
+
+[[section.rule]]
+id = "other_harms"
+check = "Does the section cover harms that are not physical, such as emotional upset, when the protocol describes them?"
+
+[[section.rule]]
+id = "privacy"
+check = "Does the section mention the risk that private information could be seen by others?"
+blank = "the risk of a loss of privacy, in the site's own wording"
+
+[[section.rule]]
+id = "not_played_down"
+check = "Does the section describe the risks without playing them down or leaving out a condition or a serious outcome that the protocol gives?"
+
+[[section.rule]]
+id = "death"
+check = "If death is a foreseeable result of something done in the study, does the section say so? Not applicable otherwise."
