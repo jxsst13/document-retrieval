@@ -53,6 +53,24 @@ How it was done, and its limits:
 - Google marks free-tier content as used to improve its products, paid content as not ([pricing](https://aistudio.google.com/docs/pricing)).
   Send only public documents through the free tier.
 
+## Search only: Haiku writes the terms, code does the rest
+
+Same five documents and labels. Haiku wrote 8 to 12 terms per question, five separate times, from the question alone or from the question
+and the table of contents. Code searched every section (`src/docretrieval/search.py`), and no model judged relevance.
+
+| Option | Needed found | Related | Irrelevant | Share found | Same picks |
+|---|---|---|---|---|---|
+| Terms from the question only, every match | 3.5 of 4.8 | 8.3 | 8.9 | 65% | 79% |
+| Terms from question and contents, every match | 4.4 of 4.8 | 11.2 | 14.7 | 89% | 77% |
+| Same, only the 15 best by rare terms and headings | 3.3 of 4.8 | 5.6 | 4.0 | 70% | 66% |
+| Same, term by term until 25 are found | 3.7 of 4.8 | 8.4 | 9.3 | 79% | 76% |
+| Five lists merged, every match | 4.7 of 4.8 | 13.1 | 23.1 | 95% | one list only |
+| Five lists merged, Gemini decides (0.5) | 4.5 of 4.8 | 6.8 | 1.1 | 91% | one list only |
+
+Two runs shared half of their terms. Following references to other sections found almost nothing extra (1 to 2 points). What search misses
+are passages that answer without the expected words. A loop in which a model reads the hits and writes new terms was not tested here.
+Numbers: `results/search_only.txt`; run `python3 experiments/search_only.py`. Terms and prompts: `results/terms`.
+
 ## Round one: two protocols
 
 Averages over 2 clinical protocols, 4 topics (purpose, procedures, alternatives, risks) and 5 fresh runs per method.
