@@ -1,0 +1,6 @@
+{"command": "toc", "args": []}
+{"command": "search", "args": ["purpose|objective|aim|alternative|comparator|standard of care|usual care|other treatment|risk|side effect|adverse|discomfort|visit|randomi"]}
+{"command": "read", "args": ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"], "chars": 9481, "ids": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}
+{"command": "read", "args": ["18", "19", "21", "22", "23", "24", "47", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "80"], "chars": 24914, "ids": [18, 19, 21, 22, 23, 24, 47, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 80]}
+{"command": "read", "args": ["25", "26", "27", "28", "29", "32", "88", "89", "90", "91", "92", "93"], "chars": 9778, "ids": [25, 26, 27, 28, 29, 32, 88, 89, 90, 91, 92, 93]}
+{"command": "search", "args": ["hypoglycemia|pancreatitis|gastrointestinal|nausea|discomfort|retinopathy|thyroid|usage of|SGLT|DPP-4|sulfonylurea|insulin"]}

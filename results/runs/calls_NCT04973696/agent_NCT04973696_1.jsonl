@@ -1,0 +1,8 @@
+{"command": "toc", "args": []}
+{"command": "read", "args": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "chars": 10270, "ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+{"command": "search", "args": ["alternative|standard of care|usual care|other treatment|options"]}
+{"command": "read", "args": ["13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"], "chars": 14420, "ids": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]}
+{"command": "search", "args": ["randomiz|questionnaire|visit|week|session|assessment"]}
+{"command": "read", "args": ["29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "42", "43", "44"], "chars": 12322, "ids": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44]}
+{"command": "search", "args": ["risk|adverse|side effect|harm|discomfort|pain medication|physical therapy"]}
+{"command": "read", "args": ["54"], "chars": 572, "ids": [54]}

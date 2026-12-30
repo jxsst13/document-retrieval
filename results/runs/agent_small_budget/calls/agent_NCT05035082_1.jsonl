@@ -1,0 +1,12 @@
+{"command": "toc", "args": []}
+{"command": "read", "args": ["5", "6", "7", "8", "9", "13", "14", "15", "16", "17"], "chars": 6908, "ids": [5, 6, 7, 8, 9, 13, 14, 15, 16, 17]}
+{"command": "search", "args": ["alternative|standard of care|other treatment|comparator|usual care"]}
+{"command": "search", "args": ["adverse|side effect|risk|discomfort|hypoglyc"]}
+{"command": "read", "args": ["25", "32", "57", "58", "62", "64", "67", "68", "72", "73", "74", "75", "88", "89", "90"], "chars": 12874, "ids": [25, 32, 57, 58, 62, 64, 67, 68, 72, 73, 74, 75, 88, 89, 90]}
+{"command": "search", "args": ["visit|questionnaire|randomi[sz]ation|randomly|blood sample|urine|weight|week"]}
+{"command": "read", "args": ["10", "11", "12", "24", "30", "31", "45", "46", "47", "49", "80", "81", "91", "92"], "chars": 9613, "ids": [10, 11, 12, 24, 30, 31, 45, 46, 47, 49, 80, 81, 91, 92]}
+{"command": "search", "args": ["placebo|hypoglyc|nausea|gastrointestinal|pancrea|thyroid|discomfort|injur|burden|inconvenien|cost|out-of-pocket"]}
+{"command": "read", "args": ["26", "28", "29", "60", "63", "65", "66", "70", "83", "84", "85", "86", "87", "93", "160", "161"], "chars": 10983, "ids": [26, 28, 29, 60, 63, 65, 66, 70, 83, 84, 85, 86, 87, 93, 160, 161]}
+{"command": "search", "args": ["fasting|empty stomach|tablet|dosing|continued access|usual care|current treatment|prior|switch"]}
+{"command": "read", "args": ["43", "44", "50", "69", "76", "77", "78", "79", "82", "153"], "chars": 7632, "ids": [43, 44, 50, 69, 76, 77, 78, 79, 82, 153]}
+{"command": "search", "args": ["pancreatitis|gastrointestinal|nausea|retinopathy|kidney|liver|heart|cardiovascular event|hospitali"]}

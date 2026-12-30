@@ -1,0 +1,6 @@
+{"command": "toc", "args": []}
+{"command": "search", "args": ["purpose|aim|objective|alternative|standard of care|usual care|other treatment|option|risk|side effect|discomfort|adverse|randomi|visit|questionnaire|survey|test"]}
+{"command": "read", "args": ["1", "2", "3", "5", "6", "7", "8", "9", "10", "11"], "chars": 8555, "ids": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11]}
+{"command": "search", "args": ["MEUC|control|usual|enhanced|opioid|pain medication|pharmac|surgery|surgical|harm|discomfort|distress|adverse|benefit|randomiz|questionnaire|PROMIS|PCS|scale"]}
+{"command": "read", "args": ["29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "42", "43", "44"], "chars": 12322, "ids": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44]}
+{"command": "read", "args": ["22", "24", "26", "39", "40", "41"], "chars": 5378, "ids": [22, 24, 26, 39, 40, 41]}
