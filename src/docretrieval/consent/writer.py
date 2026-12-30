@@ -7,7 +7,7 @@
 1. The section finder gets the evidence for the section's questions.
 2. The writer LLM drafts statements, each with the keys of the protocol sentences behind it.
 3. The checker lists problems. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
-4. The round with the fewest problems is kept, and what is still wrong stays listed for the person.
+4. The latest round with the fewest serious problems is kept, and what is still wrong stays listed for the person.
 """
 from __future__ import annotations
 
@@ -151,7 +151,8 @@ class ConsentForm:
                            "problems": self.checker.check(section, statements, missing, passages, group)})
             if not rounds[-1]["problems"]:
                 break
-        best = min(reversed(rounds), key=lambda r: (sum(p["kind"] not in MINOR for p in r["problems"]), len(r["problems"])))
+        # The latest of the rounds with the fewest serious problems: it has also answered what the checker overlooked in earlier rounds.
+        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in MINOR for p in r["problems"]))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
                 "problems": best["problems"], "passages": passages, "rounds": rounds, "kept": rounds.index(best), "approved": False}
 
