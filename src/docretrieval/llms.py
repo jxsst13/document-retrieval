@@ -68,7 +68,7 @@ class GeminiLLM:
         self.pace.wait((len(system) + len(prompt)) // 4)
         reply = post(self.url, {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                                 "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema}},
-                     {"x-goog-api-key": self.key} if self.key else {})
+                     {"x-goog-api-key": self.key} if self.key else {}, tries=4, timeout=120)
         try:
             candidate = reply["candidates"][0]
             text = "".join(p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought"))
@@ -94,7 +94,7 @@ class OpenAICompatible:
                 "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}}
         if self.effort:
             body["reasoning_effort"] = self.effort
-        reply = post(self.url, body, {"Authorization": f"Bearer {self.key}"} if self.key else {})
+        reply = post(self.url, body, {"Authorization": f"Bearer {self.key}"} if self.key else {}, tries=4, timeout=120)
         try:
             choice = reply["choices"][0]
             text = choice["message"]["content"]

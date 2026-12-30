@@ -16,7 +16,7 @@ import functools
 import hashlib
 import json
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -215,9 +215,13 @@ class Finder:
         unsure = {n: sorted(i for i, v in scores[n].items() if s.unsure_from <= v < s.evidence_from) for n in questions}
         verdicts = {}
         if self.llm:
-            progress(f"LLM: judging {sum(map(len, unsure.values()))} unsure passages")
+            waiting = {n: ids for n, ids in unsure.items() if ids}
+            say = lambda done: progress(f"LLM: judging {sum(map(len, waiting.values()))} unsure passages, {done} of {len(waiting)} questions done")
+            say(0)
             with ThreadPoolExecutor(PARALLEL) as pool:
-                asked = {n: pool.submit(self.decide, P, questions[n], ids) for n, ids in unsure.items()}
+                asked = {n: pool.submit(self.decide, P, questions[n], ids) for n, ids in waiting.items()}
+                for done, _ in enumerate(as_completed(asked.values()), 1):
+                    say(done)
             for n, reply in asked.items():
                 try:
                     verdicts[n] = reply.result()
