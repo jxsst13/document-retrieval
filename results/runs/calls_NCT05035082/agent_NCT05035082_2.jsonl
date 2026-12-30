@@ -1,0 +1,13 @@
+{"command": "toc", "args": []}
+{"command": "search", "args": ["objective|purpose|aim"]}
+{"command": "search", "args": ["randomi|visit|questionnaire|week"]}
+{"command": "search", "args": ["alternative|other treatment|standard of care|comparator|usual care"]}
+{"command": "search", "args": ["adverse|side effect|risk|discomfort|hypoglycaemia"]}
+{"command": "read", "args": ["5", "6", "7", "9", "10", "11", "12", "13", "14", "15", "16", "57", "58"], "chars": 11066, "ids": [5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 57, 58]}
+{"command": "read", "args": ["25", "29", "30", "32", "43", "44", "45", "46", "47"], "chars": 8631, "ids": [25, 29, 30, 32, 43, 44, 45, 46, 47]}
+{"command": "read", "args": ["21", "22", "23", "24", "60", "72", "73", "74", "75", "76", "77", "78", "79", "80", "86"], "chars": 10625, "ids": [21, 22, 23, 24, 60, 72, 73, 74, 75, 76, 77, 78, 79, 80, 86]}
+{"command": "read", "args": ["31", "54", "64", "68", "69", "88", "89", "90", "91"], "chars": 8688, "ids": [31, 54, 64, 68, 69, 88, 89, 90, 91]}
+{"command": "search", "args": ["hypoglyc|pancreat|thyroid|nausea|gastrointestinal|GI intol|injur"]}
+{"command": "search", "args": ["insulin|sulfonylurea|usual|routine care|out-of-pocket|co-pay|prescri"]}
+{"command": "search", "args": ["withdraw|consent|voluntary|benefit to"]}
+{"command": "read", "args": ["17", "18", "50", "59", "65", "66", "71", "126", "171"], "chars": 7829, "ids": [17, 18, 50, 59, 65, 66, 71, 126, 171]}

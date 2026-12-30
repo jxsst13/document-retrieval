@@ -1,0 +1,10 @@
+{"command": "toc", "args": []}
+{"command": "search", "args": ["purpose|objective|aim|primary endpoint|alternative|other treatment|standard of care|comparator|randomi|visit|questionnaire|risk|side effect|discomfort|adverse event"]}
+{"command": "read", "args": ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"], "chars": 9278, "ids": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}
+{"command": "read", "args": ["17", "18", "19", "20", "21", "29", "32"], "chars": 5024, "ids": [17, 18, 19, 20, 21, 29, 32]}
+{"command": "search", "args": ["sulfonylurea|DPP|SGLT|pioglitazone|insulin|usual care|routine care|other treatment|options"]}
+{"command": "read", "args": ["25", "26", "43", "44", "45", "46", "47", "57", "58", "59"], "chars": 9563, "ids": [25, 26, 43, 44, 45, 46, 47, 57, 58, 59]}
+{"command": "search", "args": ["hypoglyc|nausea|gastrointestinal|discomfort|side effect|risk of|pancreatitis|thyroid|overdose"]}
+{"command": "read", "args": ["31", "64", "68", "72", "73", "74", "75", "86", "87", "88", "89"], "chars": 8292, "ids": [31, 64, 68, 72, 73, 74, 75, 86, 87, 88, 89]}
+{"command": "read", "args": ["60", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85"], "chars": 7929, "ids": [60, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]}
+{"command": "read", "args": ["69"], "chars": 1148, "ids": [69]}

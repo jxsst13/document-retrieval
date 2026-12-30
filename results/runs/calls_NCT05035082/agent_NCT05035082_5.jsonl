@@ -1,0 +1,11 @@
+{"command": "toc", "args": []}
+{"command": "read", "args": ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"], "chars": 9278, "ids": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}
+{"command": "search", "args": ["purpose|objective|aim|alternative|standard of care|risk|side effect|adverse|randomi|visit|questionnaire"]}
+{"command": "read", "args": ["17", "18", "19", "20", "25", "26", "27", "28", "29", "30", "31", "32"], "chars": 9050, "ids": [17, 18, 19, 20, 25, 26, 27, 28, 29, 30, 31, 32]}
+{"command": "search", "args": ["alternative|other treatment|standard of care|usual care|options|choice|other glucose-lowering"]}
+{"command": "read", "args": ["43", "44", "45", "46", "47", "57", "58", "60", "62", "63", "64"], "chars": 9364, "ids": [43, 44, 45, 46, 47, 57, 58, 60, 62, 63, 64]}
+{"command": "read", "args": ["72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86"], "chars": 10539, "ids": [72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86]}
+{"command": "read", "args": ["87", "88", "89", "33", "34"], "chars": 2819, "ids": [87, 88, 89, 33, 34]}
+{"command": "search", "args": ["hypoglycemia|nausea|discomfort|side effect|risk of|known risks|inconvenience|burden|pregnan"]}
+{"command": "read", "args": ["65", "66", "67", "68", "69", "70", "71"], "chars": 6043, "ids": [65, 66, 67, 68, 69, 70, 71]}
+{"command": "search", "args": ["pancreatitis|gastrointestinal|GI |thyroid|serious|blood draw|blood sample|phone call|virtual"]}
