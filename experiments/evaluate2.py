@@ -11,7 +11,7 @@ from pathlib import Path
 from statistics import mean
 
 from evaluate import COPIES, WORDS, words
-from round2 import DOCS, LABELS, NEW, ROOT, groups, passages_of, questions
+from round2 import DOCS, LABELS, NEW, ROOT, groups, passages_of, questions, sections
 
 HAIKU = Path(sys.argv[1]) if len(sys.argv) > 1 and __name__ == "__main__" else ROOT / "results/round2/haiku"
 ROUND1 = ROOT / "results/runs"
@@ -56,6 +56,9 @@ def strands(context, wording, doc):
         rows = [json.loads(line) for p in (ROOT / "results/scores").glob(f"strands_{doc}_*.jsonl") for line in p.read_text().splitlines()]
         out = {t: {r["id"]: r["scores"][f"{t}/broad"] for r in rows if r["id"] in IDS[doc]} for t in questions(doc)} if context == "single" else {}
     else:
+        path = ROOT / "results/round2" / f"strands_section_{doc}.jsonl"
+        if context == "section" and (not path.exists() or len(path.read_text().splitlines()) < sum(len(s) > 1 for s in sections(doc))):
+            return None
         out = {t: {} for t in questions(doc)}
         for c in ("single", context) if context == "section" else (context,):
             path = ROOT / "results/round2" / f"strands_{c}_{doc}.jsonl"
@@ -65,6 +68,20 @@ def strands(context, wording, doc):
                     if w == wording:
                         out[t][int(i)] = v
     return out if out and all(set(s) == IDS[doc] for s in out.values()) else None
+
+
+def gemini(context, wording, doc, run=1):
+    """{topic: {passage: probability}} or None while it is incomplete"""
+    path, out = ROOT / "results/round2/gemini" / f"{context}_{doc}_{run}.jsonl", {t: {} for t in questions(doc)}
+    for line in path.read_text().splitlines() if path.exists() else ():
+        for k, v in json.loads(line)["scores"].items():
+            w, t, i = k.split("/")
+            if w == wording:
+                out[t][int(i)] = v
+    return out if all(set(s) == IDS[doc] for s in out.values()) else None
+
+
+CONTEXTS = [(c, w) for w in ("needed", "helps") for c in ("whole", "group", "section", "single")]
 
 
 def ranking(scores, doc, topic):
@@ -115,7 +132,8 @@ def main():
     for d in DOCS:
         for name, runs in (("Haiku whole, yes/no", haiku("yes", d)), ("Haiku whole, rating", haiku("rate", d)), ("Haiku groups, yes/no", haiku("group", d)),
                            ("Strands groups, yes/no", [strands("group", "needed", d)]), ("Strands sub-section, yes/no", [strands("section", "needed", d)]),
-                           ("Strands alone, yes/no", [strands("single", "needed", d)]), ("Strands alone, 'helps'", [strands("single", "helps", d)])):
+                           ("Strands alone, yes/no", [strands("single", "needed", d)]), ("Strands alone, 'helps'", [strands("single", "helps", d)]),
+                           *((f"Gemini {c}, {w}", [gemini(c, w, d)]) for c, w in CONTEXTS)):
             runs = [r for r in runs if r]
             if runs:
                 table.setdefault(name, {})[d] = mean(ranking(r, d, t) for r in runs for t in questions(d))
@@ -128,11 +146,14 @@ def main():
         for kind, name in (("yes", "Haiku whole, yes/no"), ("rate", "Haiku whole, rating"), ("group", "Haiku groups, yes/no")):
             for th in (.3, .4, .5, .6, .7):
                 show(f"{name}, {th}", {d: picks(haiku(kind, d), th) for d in docs})
-        for context, wording in (("group", "needed"), ("section", "needed"), ("single", "needed"), ("single", "helps")):
-            if all(strands(context, wording, d) for d in docs):
-                for th in (.4, .5, .6, .7):
-                    fixed = {d: picks([strands(context, wording, d)], th) for d in docs}
-                    show(f"Strands {context}, {wording}, {th}", fixed)
+        for model, scores, contexts in (("Strands", strands, (("group", "needed"), ("section", "needed"), ("single", "needed"), ("single", "helps"))),
+                                        ("Gemini", gemini, CONTEXTS)):
+            for context, wording in contexts:
+                if not all(scores(context, wording, d) for d in docs):
+                    continue
+                for th in (.1, .2, .3, .4, .5, .6, .7, .8, .9):
+                    fixed = {d: picks([scores(context, wording, d)], th) for d in docs}
+                    show(f"{model} {context}, {wording}, {th}", fixed)
                     show("  + agent", {d: [{t: fixed[d][0][t] | r[t] for t in r} for r in agent(d)] for d in docs})
     print("== averaging Haiku runs; 'same picks' compares only averages that share no run")
     for kind, docs in (("yes", DOCS), ("rate", DOCS), ("group", grouped)):
