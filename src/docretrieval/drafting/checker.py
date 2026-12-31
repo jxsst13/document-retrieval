@@ -141,8 +141,10 @@ class Checker:
         self.ask, self.kind, self.reading_grade = ask, kind, reading_grade
 
     def check(self, section, statements, missing, passages, group):
-        """The problems, each with `must_fix`: whether a person has to deal with it, or it is only nice to have."""
-        found = self.by_code(section, statements, passages) + self.by_judge(section, statements, missing, passages, group)
+        """The problems, each with `must_fix`: whether a person has to deal with it, or it is only nice to have.
+        Sentences that support a statement better than the ones it cites are added to its `cites`: nobody has to deal with that."""
+        by_judge = self.by_judge(section, statements, missing, passages, group)
+        found = self.by_code(section, statements, passages) + by_judge
         return [p | {"must_fix": p["kind"] not in self.kind.minor_problems and p.get("must_fix", True)} for p in found]
 
     def by_code(self, section, statements, passages):
@@ -160,7 +162,7 @@ class Checker:
             one = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
             return {"type": "object", "properties": {n: one for n in names}, "required": list(names), "additionalProperties": False}
         schema = {"type": "object", "properties": {
-            "statements": record(ids, {"problem": text, "detail": text, "where": texts, "must_fix": yes, "supported": {"type": "boolean"}}),
+            "statements": record(ids, {"problem": text, "detail": text, "where": texts, "must_fix": yes, "supported": yes, "also": texts}),
             "rules": record(rules, {"problem": text, "detail": text, "where": texts, "must_fix": yes, "points": texts, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
                                     "statements": {"type": "array", "items": text}}),
             "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text, "where": texts, "must_fix": yes},
@@ -179,6 +181,10 @@ class Checker:
             out, keys, cited = [], sentence_keys(passages), {s["id"]: s["cites"] for s in statements}
             if set(reply["statements"]) != set(ids) or set(reply["rules"]) != set(rules):
                 raise ModelError("the checker did not judge exactly the statements and rules it was given")
+            for s in statements:
+                one = reply["statements"][s["id"]]
+                if one["supported"] is True and s["cites"]:
+                    s["cites"] = list(dict.fromkeys([*s["cites"], *(k for k in one["also"] if k in keys)]))
             for i in ids:
                 if reply["statements"][i]["supported"] is not True and cited[i]:        # without a citation, code has said so already
                     out.append(judged(i, "accuracy", reply["statements"][i], "The cited sentences do not support this."))

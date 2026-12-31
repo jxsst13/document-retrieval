@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import io
 import itertools
@@ -385,13 +386,14 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
 
         def work(progress):
             progress("Checking the section")
-            problems = form.check(before, draft["group"])
+            checked = copy.deepcopy(before)             # the check may add citations
+            problems = form.check(checked, draft["group"])
 
             def change(section):
                 if [section["statements"], section["missing"]] != [before["statements"], before["missing"]]:
                     raise Bad("The text was changed during the check. Please check again.")
                 accepted = [(p["statement"], p["text"]) for p in section["problems"] if p.get("accepted")]
-                section.update(problems=[p | {"accepted": True} if (p["statement"], p["text"]) in accepted else p for p in problems], unchecked=False)
+                section.update(statements=checked["statements"], problems=[p | {"accepted": True} if (p["statement"], p["text"]) in accepted else p for p in problems], unchecked=False)
                 section["approved"] = ready(section, plan)
             app.edit(doc_id, body.get("draft"), section_id, change)
             return next(s for s in show(app.draft(doc_id))["sections"] if s["id"] == section_id)

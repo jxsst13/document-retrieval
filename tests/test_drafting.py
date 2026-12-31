@@ -38,7 +38,7 @@ def statement(i="S1", text="You will have 3 visits.", cites=("P7.1",), block="ri
 def judge(system, prompt, schema, **wrong):
     """Approves everything, except what `wrong` says."""
     parts = schema["properties"]
-    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "where": [], "must_fix": i not in wrong.get("small", ()), "supported": i not in wrong} for i in parts["statements"]["required"]},
+    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "where": [], "must_fix": i not in wrong.get("small", ()), "supported": i not in wrong, "also": wrong.get("also", [])} for i in parts["statements"]["required"]},
             "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "where": [], "must_fix": r not in wrong.get("small", ()), "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
             "omissions": [{"detail": "", "where": [], "must_fix": True} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
 
@@ -350,6 +350,16 @@ def test_a_note_stands_where_it_belongs():
     assert near(whole(among=["S2", "S3"]), saved) == "S2" and near(whole(where=["P9.1", "S3"]), saved) == "S3" and near(whole(), saved) is None
     assert near(whole(among=["S2", "S3"], points=["a", "b"]), saved) is None
     assert near({"statement": "S1", "text": ""}, saved) == "S1"
+
+
+def test_a_better_sentence_is_added_and_not_reported():
+    s = statement(text="You will have 3 visits of 45 minutes.", cites=["P7.1"])
+    checker = Checker(lambda *a: judge(*a, also=["P7.2", "P55.1"]), KIND, 99)
+    assert kinds(checker.by_code(RISKS, [s], PASSAGES)) == ["number"]
+    assert checker.check(RISKS, [s], [], PASSAGES, "patients") == [] and s["cites"] == ["P7.1", "P7.2"]
+    unsupported = statement()
+    Checker(lambda *a: judge(*a, S1="Wrong.", also=["P7.2"]), KIND, 99).check(RISKS, [unsupported], [], PASSAGES, "patients")
+    assert unsupported["cites"] == ["P7.1"]
 
 
 def test_only_what_must_be_fixed_needs_an_answer():
