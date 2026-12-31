@@ -185,6 +185,7 @@ def test_choices_decide_which_ready_made_text_stands():
     payment = TEMPLATE.section("payment")
     assert layout.undecided(payment, {"choices": pick(payment=None)}) == ["payment"] and layout.undecided(payment, {"choices": pick(payment="none")}) == []
     assert layout.undecided(payment, {"choices": pick(payment="paid")}) == ["tax"]
+    assert layout.undecided(payment, {"choices": {"payment": {"option": "none", "by": "model", "cites": ["P7.1"]}}}) == ["payment"]          # to confirm
     assert [b.id for b in layout.to_write(payment, pick(payment="none")).blocks] == [] and [b.id for b in layout.to_write(payment, pick(payment=None)).blocks] == ["amount"]
     unknown = {"missing": [{"rule": "amount", "answer": ""}]}
     assert [len(layout.blanks(payment, unknown | {"choices": pick(payment=o)})) for o in ("paid", "none", None)] == [1, 0, 0]

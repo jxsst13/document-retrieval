@@ -46,7 +46,7 @@ NIH's model consent for lead sites. Every draft needs review by a person and the
 
 | From | What | Who decides |
 |---|---|---|
-| The template | NIH's own wording. Code puts it in, and nobody can change it in the app | where NIH offers several texts, an LLM picks one from the protocol, with the page that shows it. If the protocol does not say, you choose |
+| The template | NIH's own wording. Code puts it in, and nobody can change it in the app | where NIH offers several texts, an LLM picks one from the protocol, with the page that shows it, and you confirm it. If the protocol does not say, you choose |
 | The protocol | 12 sections with parts written by the LLM: key information, purpose, procedures, duration, number of people, risks, benefits, other options, results given back, early withdrawal, payment, costs | you review every statement |
 | The site | names, telephone numbers, the IRB, local wording. Typed once under **Site details**, used everywhere | you. What is empty stays a marked blank |
 

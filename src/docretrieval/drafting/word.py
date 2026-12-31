@@ -81,7 +81,8 @@ def named(text, saved):
 def _blanks(form, section, saved):
     """What the source does not say: marked blanks, or what a person wrote there."""
     kind = form.kind
-    form.doc.add_heading("Other information", 3)
+    if saved["statements"]:
+        form.doc.add_heading("Other information", 3)
     for m in saved["missing"]:
         paragraph = form.doc.add_paragraph()
         if m["answer"].strip():
@@ -112,7 +113,7 @@ def _choice(form, item, saved):
         return
     run = form.doc.add_paragraph().add_run(f"[{item['ask']} {labels[item['option']]}]")
     run.italic = True
-    form.comment([run], "Evidence", ["Chosen by a person."] if item["by"] == "person" else quotes(item, saved["passages"], source.capitalize()))
+    form.comment([run], "Evidence", ["Chosen by a person." if item["by"] == "person" else f"{CHECK}: the app chose this text from the {source}."] + quotes(item, saved["passages"], source.capitalize()))
 
 
 def _written(form, block, saved, problems):

@@ -321,7 +321,8 @@ function review() {
   const choice = i => [make('div', {className: 'st choice'}, make('label', {className: 'field'}, i.ask,
       make('select', {id: 'choice-' + i.block, onchange: e => e.target.value && save_edits({choices: {[i.block]: e.target.value}})},
         ...(i.option ? [] : [make('option', {value: '', textContent: 'Please choose'})]), ...i.options.map(o => make('option', {value: o.id, textContent: o.label, selected: o.id == i.option})))),
-    i.option ? make('div', {className: 'bar'}, make('span', {className: 'soft', textContent: i.by == 'person' ? 'Chosen by you' : 'Chosen from the protocol:'}), ...cites(i.cites))
+    i.option ? make('div', {className: i.by == 'person' ? 'bar' : 'problem open'}, make('span', {}, i.by == 'person' ? (i.cites.length ? 'Confirmed by you' : 'Chosen by you') : 'The app chose this. Is it right? See', ...cites(i.cites)),
+        i.by == 'person' ? null : make('button', {textContent: 'Yes, keep it', onclick: () => save_edits({choices: {[i.block]: i.option}})}))
       : make('div', {className: 'problem open'}, make('span', {textContent: 'The app could not settle this from the protocol. Please choose.'})),
     make('p', {className: 'quote', hidden: true}))];
   const ready_made = i => [make('div', {className: 'fixed'}, ...i.paragraphs.map(parts => make('p', {}, i.style == 'bullets' ? '• ' : '', ...parts.map(p => p.field

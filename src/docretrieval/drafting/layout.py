@@ -79,9 +79,9 @@ def blanks(section, saved):
 
 
 def undecided(section, saved):
-    """The choices that a person still has to make."""
-    chosen = picked(saved.get("choices"))
-    return [b.id for b in active(section, saved.get("choices")) if b.options and not chosen.get(b.id)]
+    """The choices that a person still has to make, or to confirm if a model made them."""
+    choices = saved.get("choices") or {}
+    return [b.id for b in active(section, choices) if b.options and (not (c := choices.get(b.id) or {}).get("option") or c.get("by") != "person")]
 
 
 def to_write(section, choices):
