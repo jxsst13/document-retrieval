@@ -30,6 +30,7 @@ def page(templates, revisions=2):
                     f"_({'common' if r.origin == COMMON else kind.document})_" for r in kind.steps[step]]
         out += [f"## {t.name}", "", f"### Before drafting: who the {kind.document} is for", "", f"The section finder is asked: {kind.question}", "", *rules("reader"), "",
                 "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
+                "How to fill in the answer, which has fixed fields:", "", *rules("draft.answer_format"), "",
                 "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
                 f"Two statements count as a repeat when they share {kind.repeat_share:.0%} of the shorter one's words.", "",
                 "Another model request, separate from the writer, judges:", "", *rules("check.role"), "",
