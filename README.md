@@ -96,7 +96,7 @@ for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Us
 
 - **`settings.toml`**: one block per model with its provider, name and `max_input_tokens`, the most to send at once. Also the thresholds and
   the wrapper sentence. The app's "Models and sizes" panel can change model, size and thresholds for one search.
-  Decision models: `gemini`, `microsoft`, `strands`. LLMs: `anthropic`, `gemini`, and `openai` for any service with OpenAI's format.
+  Decision models: `gemini`, `microsoft`, `openai`, `strands`. LLMs: `anthropic`, `gemini`, and `openai` for any service with OpenAI's format.
 - **`use_cases/`**: one file per use case with its questions. Copy one to make another.
 - **Another provider**: a class with one method in `scorers.py` or `llms.py`, and its name in `PROVIDERS`.
 

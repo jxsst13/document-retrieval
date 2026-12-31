@@ -132,6 +132,21 @@ def test_microsoft_request_and_check(monkeypatch):
     raises(ModelError, lambda: model("text", {"0/1": "a?", "0/2": "b?"}))
 
 
+def test_openai_request_and_refusal(monkeypatch):
+    sent, answers = [], [{"type": "predicate", "name": "q0", "probability": .7}, {"type": "predicate", "name": "q1", "probability": .2}]
+
+    def post(url, body, headers, tries):
+        sent.append((url, body, headers))
+        return {"answers": answers, "usage": {"input_tokens": 42}}
+    monkeypatch.setattr(scorers, "post", post)
+    model = scorers.OpenAI(key="secret")
+    assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": .7, "0/2": .2} and model.tokens == 42
+    assert sent[0] == ("https://api.openai.com/v1/decisions", {"model": "gpt-6-luna", "input": "text", "questions": [
+        {"type": "predicate", "name": "q0", "instructions": "a?"}, {"type": "predicate", "name": "q1", "instructions": "b?"}]}, {"Authorization": "Bearer secret"})
+    answers[1] = {"type": "refusal", "name": "q1"}
+    raises(ModelError, lambda: model("text", {"0/1": "a?", "0/2": "b?"}))
+
+
 def test_http_errors(monkeypatch):
     import io
     import urllib.error
