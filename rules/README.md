@@ -54,7 +54,7 @@ Code checks:
 
 - **citation**: Every statement points to at least one sentence of the source.
 - **leftover**: No brackets, TBD or other unfilled template text is left.
-- **number**: Every number, and every number with a unit of time, stands in the cited sentences.
+- **number**: Every number, and every number with a unit of time, stands in the cited sentences or in the headings above them ("Day 1 – Day 14").
 - **repeat**: No two statements of a section say much the same. Statements about different visits or amounts are no repeat.
 - **empty**: Every part that is not optional has text.
 - **wording**: The template's fixed wording is unchanged.

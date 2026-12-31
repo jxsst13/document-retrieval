@@ -259,6 +259,16 @@ def test_what_the_protocol_leaves_out_is_a_note_for_the_person_and_not_for_the_w
     assert len(seen) == 1 and name.check not in seen[0] and [p["rule"] for p in out["problems"]] == [name.id]
 
 
+def test_the_same_time_written_in_another_way_is_no_problem():
+    assert text.numbers("at 4:30 p.m. and 10 p.m.") <= text.numbers("at 16:30 and 22:00 ± 1 hour") and text.numbers("a ratio of 2:1") == {2}
+    assert {(30, "day")} <= text.times("from day + 30") and {(14, "day"), (21, "day")} <= text.times("Day 14 – 21: returned")
+    assert {(5, "day"), (30, "day")} <= text.times("Days – 5, 0, 1, 2, 30 (±3 days)") and (500, "day") not in text.times("on Day 4, 500 mg")
+    passages = {"P1": {"heading": "6. Treatment > 6.3. Day 1 – Day 14", "text": "The subject reports to the clinic daily for a check of the vital signs."}}
+    found = lambda t: [p["kind"] for p in Checker(None, KIND, 99).by_code(RISKS, [{"id": "S1", "block": "risks", "group": "", "text": t, "cites": ["P1.1"]}], passages)]
+    assert "number" not in found("You will come to the clinic every day for 14 days.")
+    assert "number" in found("You will come to the clinic every day for 15 days.") and "number" in found("You will come 6 times.")
+
+
 def test_remarks_about_the_source_are_problems():
     check = lambda words: kinds(Checker(judge, KIND, 99).by_code(RISKS, [statement(text=words)], PASSAGES))
     assert "source" in check("The protocol does not say how often this happens.") and "source" not in check("You will have 3 visits.")
