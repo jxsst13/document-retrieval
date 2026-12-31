@@ -16,7 +16,7 @@ from docx.shared import Pt, RGBColor
 from .layout import blanks, heading, items, near
 from .text import grade, sentence_keys
 
-CHECK = "Please check"
+CHECK, MUST, NICE = "Please check", "Must fix", "Nice to have"
 WRITTEN = "D6E6FA"          # light blue behind what the app wrote or picked. Yellow is for what a person must fill in.
 
 
@@ -101,9 +101,14 @@ def named(text, saved):
 def note(p, saved):
     """The paragraphs of one comment: what to do, the list if there is one, and the evidence."""
     words, why = sentence_keys(saved["passages"]), named(p.get("detail", "").strip(), saved)
-    return ([f"{CHECK}{', something may be missing here' if p.get('kind') == 'omission' else ''}: {named(p['text'], saved)}"]
+    return ([f"{MUST if p.get('must_fix', True) else NICE}{', something may be missing here' if p.get('kind') == 'omission' else ''}: {named(p['text'], saved)}"]
             + [f"• {named(line, saved)}" for line in p.get("points", [])] + ([f"Why: {why}"] if why else [])
             + ([f"The missing words: “{words[p['sentence']]}”"] if p.get("sentence") in words else []) + ([f"See {pages}."] if (pages := seen_on(p, saved)) else []))
+
+
+def by(p):
+    """The author of a comment. Word can hide the comments of one author, so what is only nice to have has its own."""
+    return "Checker" if p.get("must_fix", True) else "Optional"
 
 
 def seen_on(p, saved):
@@ -119,7 +124,7 @@ def reading_note(draft):
     if level <= draft["reading_grade"]:
         return []
     hardest = sorted(own, key=lambda o: -o[0])[:5]
-    return [f"Reading level: the text that the app wrote is at school grade {level:g}, and the aim is {draft['reading_grade']:g}. The sentences hardest to read, if you want to simplify:"] + [
+    return [f"{NICE}: the text that the app wrote is at school grade {level:g}, and the aim is {draft['reading_grade']:g}. The sentences hardest to read, if you want to simplify:"] + [
         f"• {named(s['id'], saved)}" for _, s, saved in hardest]
 
 
@@ -188,7 +193,7 @@ def _written(form, block, saved, problems):
         form.comment(runs, "Evidence", evidence)
         for p in problems:                          # one comment for one problem, so that each can be answered and resolved
             if near(p, saved) == s["id"] and p["kind"] != "reading":
-                form.comment(runs, "Checker", note(p, saved))
+                form.comment(runs, by(p), note(p, saved))
         if block.review and s is own[-1]:
             form.comment(runs, "Checker", [f"Reminder: {block.review}"])
 
@@ -206,6 +211,7 @@ def document(draft, template, review=True):
         legend.add_run(": the app wrote or picked this, please review. ")
         legend.add_run("Yellow").font.highlight_color = WD_COLOR_INDEX.YELLOW
         legend.add_run(": for you to fill in or choose. No color: the template's own words, or what a person typed.")
+        legend.add_run(' Comments that say "Must fix" need an answer, "Nice to have" ones do not.')
         for run in legend.runs:
             run.font.size = Pt(9)
     fields = draft.get("fields", {})
@@ -214,7 +220,7 @@ def document(draft, template, review=True):
         p = doc.add_paragraph()
         p.add_run(f"{label}: ").bold = True
         if label == template.cover[0][0]:
-            form.comment(p.runs, "Checker", reading_note(draft))
+            form.comment(p.runs, "Optional", reading_note(draft))
         if not known.get(name):
             form.blank(p, kind.to_complete)
         elif name in fields:
@@ -227,7 +233,7 @@ def document(draft, template, review=True):
         open_problems = [p for p in saved["problems"] if not p.get("accepted")]
         for p in open_problems:
             if near(p, saved) is None:              # what belongs to no statement stands at the heading
-                form.comment(title.runs, "Checker", note(p, saved))
+                form.comment(title.runs, by(p), note(p, saved))
         saved = saved | {"missing": blanks(section, saved)}
         left = bool(saved["missing"])
         for item in items(section, saved, template.fields, fields):

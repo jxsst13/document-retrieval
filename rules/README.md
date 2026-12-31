@@ -68,6 +68,7 @@ Another model request, separate from the writer, judges:
 - `problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem. _(common)_
 - `detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough. _(common)_
 - `where` lists the keys of the statements and protocol sentences that the note rests on, and nothing else. _(common)_
+- `must_fix` is true for a wrong fact, and for a gap that could change what the reader decides, expects or does, or that could put them at risk. It is false for small details, for style, for a fact that would fit better elsewhere, and for a true statement that cites the wrong sentence. If unsure, true. _(common)_
 
 Each statement:
 
@@ -106,11 +107,11 @@ At most 2 times by default (`settings.toml`), and only statements with problems.
 - The other statements stay as they are, so do not say the same thing again. _(common)_
 - Give the complete `missing` list again. _(common)_
 
-After each revision, step 2 runs again. The version with the fewest serious problems is kept, and of equals the latest. Not counted as serious: reading, repeat, blank.
+After each revision, step 2 runs again. The version with the fewest problems that must be fixed is kept, and of equals the latest. Never must be fixed: reading, repeat, blank.
 
 ### 4. Review by a person
 
-Every open note must be edited, deleted or accepted before a section can be approved. The clean copy needs all sections approved. "Check again" runs step 2 on the person's text and never rewrites it.
+Every note that must be fixed has to be dealt with, by an edit or by accepting the text, before a section can be approved. The clean copy needs all sections approved. "Check again" runs step 2 on the person's text and never rewrites it.
 
 ### Rules of each section
 

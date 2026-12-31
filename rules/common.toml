@@ -43,6 +43,7 @@ role = [
   "`problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem.",
   "`detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough.",
   "`where` lists the keys of the statements and {source} sentences that the note rests on, and nothing else.",
+  "`must_fix` is true for a wrong fact, and for a gap that could change what the reader decides, expects or does, or that could put them at risk. It is false for small details, for style, for a fact that would fit better elsewhere, and for a true statement that cites the wrong sentence. If unsure, true.",
 ]
 
 # The checker answers four questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.
@@ -74,8 +75,9 @@ repeats = [
 # --- step 3: the writer revises. It gets the rules of step 1 again, and these ---
 
 [revise]
-# A rewrite can fix one problem and cause another, so the version with the fewest serious problems is kept, not simply the last one.
-# These kinds do not count as serious: the text can still be correct. The writer fixes them too, and what remains is shown to the person.
+# A rewrite can fix one problem and cause another, so the version with the fewest problems that must be fixed is kept, not simply the last one.
+# These kinds are never "must fix": the text can still be correct. For the others the checker decides. The writer fixes all of them, and what
+# remains is shown to the person: what must be fixed needs an answer before approval, and what is nice to have does not.
 minor_problems = [
   "reading",      # harder to read than the aim
   "repeat",       # two statements say much the same

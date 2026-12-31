@@ -42,7 +42,7 @@ def problem(statement, kind, text, by="code"):
 def judged(statement, kind, reply, otherwise):
     """A problem that the judge found: a short note on what to do, the evidence, and a list if it concerns several things."""
     points = [str(p) for p in reply.get("points", []) if str(p).strip()]
-    return problem(statement, kind, str(reply["problem"]) or otherwise, "judge") | {"detail": str(reply["detail"]), "where": [str(k) for k in reply["where"]]} | ({"points": points} if points else {})
+    return problem(statement, kind, str(reply["problem"]) or otherwise, "judge") | {"detail": str(reply["detail"]), "where": [str(k) for k in reply["where"]], "must_fix": reply["must_fix"] is not False} | ({"points": points} if points else {})
 
 
 # --- what code can decide ---
@@ -141,7 +141,9 @@ class Checker:
         self.ask, self.kind, self.reading_grade = ask, kind, reading_grade
 
     def check(self, section, statements, missing, passages, group):
-        return self.by_code(section, statements, passages) + self.by_judge(section, statements, missing, passages, group)
+        """The problems, each with `must_fix`: whether a person has to deal with it, or it is only nice to have."""
+        found = self.by_code(section, statements, passages) + self.by_judge(section, statements, missing, passages, group)
+        return [p | {"must_fix": p["kind"] not in self.kind.minor_problems and p.get("must_fix", True)} for p in found]
 
     def by_code(self, section, statements, passages):
         draft = Draft(section, statements, sentence_keys(passages), {k: p["heading"] for k, p in passages.items()}, self.kind, self.reading_grade)
@@ -152,17 +154,17 @@ class Checker:
     def by_judge(self, section, statements, missing, passages, group):
         ids, rules = [s["id"] for s in statements], {r.id: r for r in section.rules}
         text = {"type": "string"}
-        texts = {"type": "array", "items": text}
+        texts, yes = {"type": "array", "items": text}, {"type": "boolean"}
 
         def record(names, properties):
             one = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
             return {"type": "object", "properties": {n: one for n in names}, "required": list(names), "additionalProperties": False}
         schema = {"type": "object", "properties": {
-            "statements": record(ids, {"problem": text, "detail": text, "where": texts, "supported": {"type": "boolean"}}),
-            "rules": record(rules, {"problem": text, "detail": text, "where": texts, "points": texts, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
+            "statements": record(ids, {"problem": text, "detail": text, "where": texts, "must_fix": yes, "supported": {"type": "boolean"}}),
+            "rules": record(rules, {"problem": text, "detail": text, "where": texts, "must_fix": yes, "points": texts, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
                                     "statements": {"type": "array", "items": text}}),
-            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text, "where": texts},
-                                                     "required": ["sentence", "problem", "detail", "where"], "additionalProperties": False}},
+            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text, "where": texts, "must_fix": yes},
+                                                     "required": ["sentence", "problem", "detail", "where", "must_fix"], "additionalProperties": False}},
             "repeats": {"type": "array", "items": {"type": "object", "properties": {"statement": text, "same_as": text},
                                                    "required": ["statement", "same_as"], "additionalProperties": False}}},
             "required": ["statements", "rules", "omissions", "repeats"], "additionalProperties": False}

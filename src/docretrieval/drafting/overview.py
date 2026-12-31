@@ -37,9 +37,9 @@ def page(templates, revisions=2):
                 "Each statement:", "", *rules("check.statements"), "", "The rules of the section:", "", *rules("check.rules"), "", "What was left out:", "", *rules("check.omissions"), "",
                 "What is said twice:", "", *rules("check.repeats"), "",
                 "### 3. Revise", "", f"At most {revisions} times by default (`settings.toml`), and only statements with problems. The writer gets the rules of step 1 again, and:", "",
-                *rules("revise"), "", "After each revision, step 2 runs again. The version with the fewest serious problems is kept, and of equals the latest. "
-                f"Not counted as serious: {', '.join(kind.minor_problems)}.", "",
-                "### 4. Review by a person", "", "Every open note must be edited, deleted or accepted before a section can be approved. The clean copy needs all sections approved. "
+                *rules("revise"), "", "After each revision, step 2 runs again. The version with the fewest problems that must be fixed is kept, and of equals the latest. "
+                f"Never must be fixed: {', '.join(kind.minor_problems)}.", "",
+                "### 4. Review by a person", "", "Every note that must be fixed has to be dealt with, by an edit or by accepting the text, before a section can be approved. The clean copy needs all sections approved. "
                 "\"Check again\" runs step 2 on the person's text and never rewrites it.", "", "### Rules of each section", ""]
         for s in t.sections:
             out += [f"#### {s.heading}", ""] + ([f"What belongs in it: {s.scope}", ""] if s.scope else [])
