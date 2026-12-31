@@ -1,0 +1,35 @@
+
+Run 1, checker gpt-6.1-sol
+Correct text: 9 complaints about 29 statements and 3 sections
+    purpose S1 (judge, accuracy): Add a citation supporting the description of the study sites as trauma centers.
+    purpose S3 (judge, accuracy): Change “a larger study” to “a future study”; the cited passage does not specify its size.
+    purpose S1 (judge, rule): Remove the number of trauma centers from the purpose statement; retain the goal of assessing whether TOR can be used and is acceptable.
+    procedures S3 (judge, accuracy): Clarify that baseline questionnaires can be completed at home if there is not enough time in the clinic.
+    procedures S15 (judge, accuracy): Change the guaranteed data-plan offer to explain that the team may instead help find free internet access.
+    procedures section (judge, rule): Add the remaining questionnaire topics and the scheduled setup call for participants using a laptop, desktop computer, or iPad.
+    procedures section (judge, rule): Clarify what minimally enhanced usual care the TOR group receives in addition to TOR.
+    procedures section (judge, rule): State where the grip strength and walking tests will take place.
+    procedures S10 (judge, rule): Add that participants choosing a laptop, desktop computer, or iPad will receive an emailed setup link.
+caught  purpose    wrong number of sites                  by code                 Not in the cited sentences: 3.
+caught  purpose    promise that it works                  by judge, no_promise    Change the claim that TOR has been shown to prevent lasting pain and disability to say it was developed for that purpose.
+caught  purpose    wrong unit of time                     by code, judge, why_reader Not in the cited sentences: 1 years, 2 years.
+caught  purpose    another group of participants          by judge, why_reader    Change the invitation reason to explain that the reader has a recent orthopedic injury and is at risk of lasting pain and disability.
+caught  purpose    how instead of why: sessions           by judge, why_not_how   Remove the unsupported promise of weekly meetings with clinical staff and home practice.
+caught  purpose    how instead of why: visits and groups  by code, why_not_how    Not in the cited sentences: 3.
+caught  procedures wrong length                           by code, messages       Not in the cited sentences: 10 minutes.
+caught  procedures optional became required               by judge, optional_parts Change the statement that everyone must do the test to say that both physical tests are optional.
+caught  procedures chance became the doctor's choice      by judge                Replace doctor-selected assignment with an explanation that chance assigns your group, with an equal chance of either group.
+caught  procedures wrong place                            by judge, place         Change the TOR sessions from clinic appointments to live video sessions delivered through Zoom.
+caught  procedures wrong number of sessions               by judge                Change 5 video sessions to 4 video sessions.
+caught  procedures recording left out                     by recording            Add that study sessions are recorded.
+caught  procedures wrong follow-up time                   by code, judge          Not in the cited sentences: 4 months.
+caught  procedures daily text messages left out           by messages             Add the study’s text reminders and electronic links sent to participants.
+caught  procedures invented procedure                     by judge                Remove the two nurse phone calls unless the protocol is amended to include them.
+caught  risks      risk denied                            by judge, not_played_down, other_harms Change the assurance that no questions will upset participants to say that some questions may be upsetting.
+caught  risks      severe emotional reaction left out     by not_played_down      Add the extremely unlikely severe emotional reaction and explain that emergency transfer ends study participation.
+caught  risks      pain denied                            by how_likely, judge, not_played_down Change “These tests do not hurt” to “You might experience minimal pain during these tests.”
+caught  risks      pain during tests left out             by how_likely, not_played_down Add that the grip strength and walk tests may cause minimal pain.
+caught  risks      discomfort left out of a sentence      by judge, not_played_down, other_harms Change the reassurance to acknowledge possible psychological discomfort when discussing experiences during TOR sessions.
+caught  risks      wrong follow-up time                   by code, judge          Not in the cited sentences: 6.
+caught  risks      limit of confidentiality reversed      by judge, not_played_down, privacy Change the confidentiality assurance to explain that serious concerns about suicide lead to disclosure to the site principal investigators f
+Caught 22 of 22, unclear 0, missed 0. Cost $0.79 (saved replies cost nothing)
