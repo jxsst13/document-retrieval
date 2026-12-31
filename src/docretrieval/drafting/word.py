@@ -76,6 +76,15 @@ class _Form:
         return run
 
 
+def _pages(text):
+    """"page 20, page 20 and page 22" -> "pages 20 and 22"."""
+    def one(m):
+        spans = re.findall(r"page (\d+)(?:[–-]page (\d+))?", m.group())
+        found = list(dict.fromkeys(a if b in ("", a) else f"{a}–{b}" for a, b in spans))
+        return "page " + found[0] if len(found) == 1 and found[0].isdigit() else f"pages {found[0]}" if len(found) == 1 else f"pages {', '.join(found[:-1])} and {found[-1]}"
+    return re.sub(r"page \d+(?:(?:, and |, | and |–|-)page \d+)+", one, text)
+
+
 def named(text, saved):
     """The keys that code and models use (S25, P12.3) as words a reader can follow."""
     statements, passages = {s["id"]: s for s in saved["statements"]}, saved["passages"]
@@ -86,7 +95,7 @@ def named(text, saved):
             return f"“{' '.join(other['text'].split()[:8])} …”" + (f" under “{other['group']}”" if other.get("group") else "")
         page = passages.get(key.split(".")[0], {}).get("page")
         return f"page {page}" if page else key
-    return re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text)
+    return _pages(re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text))
 
 
 def _blanks(form, section, saved):
@@ -152,7 +161,9 @@ def _written(form, block, saved, problems):
         if s.get("edited"):
             evidence.append("The wording was changed by a person after drafting.")
         form.comment(runs, "Evidence", evidence)
-        form.comment(runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in problems if p["statement"] == s["id"] and p["kind"] != "reading"])
+        for p in problems:                          # one comment for one problem, so that each can be answered and resolved
+            if p["statement"] == s["id"] and p["kind"] != "reading":
+                form.comment(runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}"])
         if block.review and s is own[-1]:
             form.comment(runs, "Checker", [f"Reminder: {block.review}"])
 
@@ -191,7 +202,8 @@ def document(draft, template, review=True):
         if hard := sum(p["kind"] == "reading" for p in open_problems):         # one comment, not one on every statement
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
-        form.comment(title.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
+        for p in whole:
+            form.comment(title.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}"] + ([f"{source}: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
         saved = saved | {"missing": blanks(section, saved)}
         left = bool(saved["missing"])
         for item in items(section, saved, template.fields, fields):

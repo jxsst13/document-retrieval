@@ -182,6 +182,7 @@ def test_notes_name_statements_and_pages_not_keys():
     saved = {"statements": [statement("S2"), statement("S25", "We will ask you to come to the clinic for three visits.")], "passages": PASSAGES}
     assert named("This says much the same as S25.", saved) == "This says much the same as “We will ask you to come to the …” under “Visits”."
     assert named("P7.2 and P99.1 do not say what S2 says.", saved) == "page 4 and P99.1 do not say what “You will have 3 visits. …” under “Visits” says."
+    assert named("Not given (P7.1, P7.2, and P7.1–P7.2).", saved) == "Not given (page 4)."
 
 
 def test_word_copies():
