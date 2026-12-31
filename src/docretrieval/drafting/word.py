@@ -12,7 +12,7 @@ from docx.enum.text import WD_COLOR_INDEX
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
-from .layout import heading, items
+from .layout import blanks, heading, items
 from .text import sentence_keys
 
 CHECK = "Please check"
@@ -162,12 +162,13 @@ def document(draft, template, review=True):
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
         form.comment(title.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
-        blanks = bool(saved["missing"])
+        saved = saved | {"missing": blanks(section, saved)}
+        left = bool(saved["missing"])
         for item in items(section, saved, template.fields, fields):
             filled = item["type"] != "written" or any(s["block"] == item["block"] for s in saved["statements"])
-            if blanks and item["heading"] and item["type"] == "written" and section.block(item["block"]).optional:         # under a heading of their own, not under the last risk
+            if left and item["heading"] and item["type"] == "written" and section.block(item["block"]).optional:         # under a heading of their own, not under the last risk
                 _blanks(form, section, saved)
-                blanks = False
+                left = False
             if item["heading"] and (filled or not section.block(item["block"]).optional) and (review or item["type"] != "choice" or _has_text(section, item)):
                 doc.add_heading(item["heading"], 2)
             if item["type"] == "text":
@@ -178,7 +179,7 @@ def document(draft, template, review=True):
                 _written(form, section.block(item["block"]), saved, open_problems)
                 if not filled and not section.block(item["block"]).optional and not saved["missing"]:
                     form.blank(doc.add_paragraph(), f"{kind.to_complete}: this part has no text yet")
-        if blanks:
+        if left:
             _blanks(form, section, saved)
     for p in doc.paragraphs:
         if p.style.name.startswith("Heading"):

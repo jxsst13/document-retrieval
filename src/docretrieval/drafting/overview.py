@@ -49,7 +49,7 @@ def page(templates, revisions=2):
                 out += [f"Written last, from the passages that these sections cite: {', '.join(t.section(i).label for i in s.from_sections)}.", ""]
             if fixed := [f"- **{b.id}**: {len(b.text.split())} words" + _condition(b) for b in s.blocks if b.text]:
                 out += ["The template's own text, put in by code:", "", *fixed, ""]
-            if picks := [f"- **{b.id}**: {b.ask} {' / '.join(o.label for o in b.options)}" + (" _(a person decides)_" if b.decided_by == "person" else "") + _condition(b)
+            if picks := [f"- **{b.id}**: {b.ask} {' / '.join(o.label for o in b.options)}" + (" _(a person decides)_" if b.decided_by == "person" else "") + "".join(f" _(follows the choice {k})_" for k in b.follows) + _condition(b)
                          for b in s.blocks if b.options]:
                 out += ["Choices:", "", *picks, ""]
             written = [f"- **{b.id}**{' (optional)' if b.optional else ''}: {b.write}" + (f" Fixed beginning: \"{b.stem} ...\"" if b.stem else "") + _condition(b) for b in s.blocks if b.write]

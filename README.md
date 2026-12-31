@@ -41,8 +41,17 @@ the same question with the same models and settings gives the same result.
 ## Draft a consent form
 
 In the app, choose a protocol, press **Consent form**, and draft it. The form is for the study's patients:
-the app reads from the protocol who they are, and leaves out other groups, such as staff who are interviewed. So far it writes three sections of NIH's model consent for lead sites: purpose, procedures
-and risks. Every draft needs review by a person and then the IRB.
+the app reads from the protocol who they are, and leaves out other groups, such as staff who are interviewed. It fills in all 21 sections of
+NIH's model consent for lead sites. Every draft needs review by a person and then the IRB. The text comes from three places:
+
+| From | What | Who decides |
+|---|---|---|
+| The template | NIH's own wording. Code puts it in, and nobody can change it in the app | where NIH offers several texts, an LLM picks one from the protocol, with the page that shows it. If the protocol does not say, you choose |
+| The protocol | 12 sections with parts written by the LLM: key information, purpose, procedures, duration, number of people, risks, benefits, other options, results given back, early withdrawal, payment, costs | you review every statement |
+| The site | names, telephone numbers, the IRB, local wording. Typed once under **Site details**, used everywhere | you. What is empty stays a marked blank |
+
+Key information comes first in the form but is written last, from the passages that the other sections cite.
+Only purpose, procedures and risks were tested with planted mistakes. The rules of the other sections are first versions.
 
 1. **Find.** The section finder answers the template's questions. For risks, the writer also reads the passages left as unsure.
 2. **Write.** An LLM drafts statements, each with the keys of the protocol sentences behind it. Code puts in the template's own wording.
@@ -63,6 +72,7 @@ and risks. Every draft needs review by a person and then the IRB.
 | `rules/common.toml` | rules for every kind of document: style, accuracy, checking, revising |
 | `rules/consent-form.toml` | rules for every consent form: who the reader is, how to speak to them, never play down a risk |
 | `templates/nih-lead-site.toml` | one form: headings, fixed wording, questions, and the rules of each section |
+| `src/docretrieval/drafting/layout.py` | puts ready-made text, choices, site details and written parts in order, for the page and the Word file |
 | `src/docretrieval/drafting/` | the steps themselves, and the checks that need no model. No rule for consent forms is in the code |
 
 After a change, run `uv run python -m docretrieval.drafting.overview`; a test fails if the page is out of date. Another kind of document

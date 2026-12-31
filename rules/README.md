@@ -349,7 +349,7 @@ The template's own text, put in by code:
 Choices:
 
 - **material**: Does the study collect samples, such as blood or tissue? Yes, samples and data / No, only data
-- **boxes**: Could the study benefit the participant directly, as when it tests a treatment? Then the form must ask for permission with yes/no boxes. Yes: ask for permission with yes/no boxes / No: leave the boxes out
+- **boxes**: Could the study benefit the participant directly, as when it tests a treatment? Then the form must ask for permission with yes/no boxes. Yes: ask for permission with yes/no boxes / No: leave the boxes out _(follows the choice benefit)_
 - **saved**: Might the study team use samples or data that can still be linked to the person in later studies? Yes / No
 - **access**: Who can get the data from the repository? Anyone (open access) / Only researchers with permission (closed or restricted access)
 - **deidentified**: Are samples or data shared without names, such as with a code only? Yes / No
