@@ -20,6 +20,11 @@ The section finder is asked: Which groups of people take part in this study?
 - Then describe the patients, or the healthy volunteers if there are no patients: the people who get the treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or surveyed. _(consent form)_
 - `name`: one to three words, such as Patients. `who`: one plain sentence that says who they are, without the protocol's own labels such as Aim 2. `cites`: the keys of the sentences that show it. _(consent form)_
 
+### Before a section is written: which ready-made text fits
+
+- A consent form has ready-made texts for some points. For each choice, pick the option that the passages of the protocol show to be right, and give the keys of the sentences that show it. _(common)_
+- Pick `unclear` if the passages do not say it. Do not go by what is usual: a person will then decide. _(common)_
+
 ### 1. Draft
 
 The writer gets these rules, the rules of the section (below), and the evidence.
@@ -98,6 +103,43 @@ Every open note must be edited, deleted or accepted before a section can be appr
 
 ### Rules of each section
 
+#### WHO DO YOU CONTACT ABOUT THIS STUDY?
+
+The template's own text, put in by code:
+
+- **contact**: 10 words
+
+#### KEY INFORMATION ABOUT THIS RESEARCH
+
+What belongs in it: Only the few facts that matter most for the decision. The other sections of the form give the details.
+
+Written last, from the passages that these sections cite: Purpose, Procedures, Duration, Risks, Benefits, Other options.
+
+The template's own text, put in by code:
+
+- **opening**: 97 words
+- **closing**: 88 words
+
+Choices:
+
+- **who_consents**: Can children, or adults who cannot decide for themselves, take part in this study? No, only adults who decide for themselves / Yes, children: a parent gives permission / Yes, adults who cannot decide: a representative gives permission _(a person decides)_
+
+The writer is told:
+
+- **summary**: A short overview that helps the reader decide, not a shorter copy of the whole form. Give what matters most to this group: what is studied and why, what they would do, how long it takes, the main risks, possible benefits, and other choices. 6 to 12 statements, the most important first. Leave `group` empty.
+
+The writer and the checker both get:
+
+- **short**: Is the overview short, with only what helps the reader decide, and not every detail of the study?
+- **decision**: Does the overview say what is studied, what the reader would do, how long it takes, and the main risks, as far as the passages say?
+- **no_promise**: Does the overview avoid saying or hinting that the treatment under study is already known to work?
+
+#### IT IS YOUR CHOICE TO TAKE PART IN THE STUDY
+
+The template's own text, put in by code:
+
+- **choice**: 72 words
+
 #### WHY IS THIS STUDY BEING DONE?
 
 What belongs in it: Only why the study is done. How it is done belongs in the section 'What will happen during the study': visits, sessions, tests, questionnaires, schedules, how people are put into groups. Even one such detail is too much, such as the number or length of sessions. Naming the treatment or program under study, what kind of thing it is, and what it is compared with is part of the why.
@@ -150,6 +192,41 @@ The writer and the checker both get:
 - **samples**: If samples such as blood or tissue are collected, does the section say which, and whether whole genome sequencing will or might be done? Not applicable without samples. If the protocol does not say, a blank: whether samples will be used for whole genome sequencing.
 - **hospital_stay**: If the study requires a stay in a hospital, does the section say so? Not applicable without one.
 
+#### HOW LONG WILL THE STUDY TAKE?
+
+What belongs in it: Only how long taking part lasts, the number and length of visits, and the time between them. What happens at the visits belongs in the section 'What will happen during the study'.
+
+The section finder is asked:
+
+- What will participants go through in this study (visits, tests, questionnaires, randomization)?
+
+The writer is told:
+
+- **duration**: Complete the sentence with how long one participant is in the study. Then say how many visits or contacts there are, about how long each takes, how far apart they are, and any longer follow-up, even if it only uses medical records. Two to four statements. Fixed beginning: "If you agree to take part in this study, your involvement is expected to last for ..."
+
+The writer and the checker both get:
+
+- **total_time**: Does the section say how long one participant is in the study, including follow-up? If the protocol does not say, a blank: how long one participant is in the study.
+- **visits**: Does the section say how many visits or contacts there are, and about how long each takes? If the protocol does not say, a blank: how many visits there are and how long each takes.
+
+#### HOW MANY PEOPLE WILL PARTICIPATE IN THIS STUDY?
+
+The section finder is asked:
+
+- How many people will take part in this study, in total and at each site?
+
+The template's own text, put in by code:
+
+- **site**: 13 words
+
+The writer is told:
+
+- **total**: One statement with the number of people of the reader's own group who are planned in the whole study, at all sites together, and at how many sites. Do not count people of other groups.
+
+The writer and the checker both get:
+
+- **total**: Does the section give the planned number of people of the reader's own group in the whole study? If the protocol does not say, a blank: number of people planned in the whole study.
+
 #### WHAT ARE THE RISKS AND DISCOMFORTS OF BEING IN THE STUDY?
 
 The section finder is asked:
@@ -177,3 +254,206 @@ Always noted for the person when the part has text:
 
 - **pregnancy**: This text was written from the protocol. NIH has approved wording for pregnancy risks in its Consent Library, which this app does not have. Compare the two, or use your own IRB's wording.
 - **radiation**: This text was written from the protocol. NIH requires its own approved radiation wording, from its Consent Library, which this app does not have. Replace the text with it, or with your own IRB's wording if the study does not follow NIH's rules.
+
+#### WHAT ARE THE BENEFITS OF BEING IN THE STUDY?
+
+The section finder is asked:
+
+- What benefits could participants or others get from this study?
+
+Choices:
+
+- **benefit**: Could a participant benefit from the study itself? No / Possibly, but not surely
+
+The writer is told:
+
+- **possible**: Complete the sentence with the possible benefit and, if the passages say it, how likely it is. Do not claim that the treatment under study works. Payment and free tests are not benefits. One or two statements. Fixed beginning: "However, the potential benefit to you might be ..." _(only if benefit is might_not)_
+- **others**: Complete the sentence with what the study may teach and whom that could help. One statement. Fixed beginning: "In the future, other people might benefit from this study because ..."
+
+The writer and the checker both get:
+
+- **no_promise**: Does the section avoid saying or hinting that the treatment under study is already known to work?
+- **no_payment**: Is the section free of payment, reimbursement and free tests as benefits?
+
+#### WHAT OTHER OPTIONS ARE THERE FOR YOU?
+
+The section finder is asked:
+
+- What other treatments or care could people choose instead of taking part in this study?
+
+The template's own text, put in by code:
+
+- **discuss**: 21 words
+
+The writer is told:
+
+- **options**: Complete the sentence with the other treatments or care the reader could choose. If the reader could get the treatment under study without joining, say so. One to three statements. Fixed beginning: "Instead of being in this study, you could ..."
+
+The writer and the checker both get:
+
+- **alternatives**: Does the section name the other treatments or care that the protocol gives? If the protocol does not say, a blank: other treatments or care that people could choose instead.
+- **same_treatment**: If the protocol says that the treatment under study can also be had outside the study, does the section say so? Not applicable otherwise.
+
+#### DISCUSSION OF FINDINGS
+
+The section finder is asked:
+
+- Will participants get their own test results, findings that matter for their health, or the outcome of the study?
+
+The template's own text, put in by code:
+
+- **new**: 55 words
+
+The writer is told:
+
+- **results**: Say whether and how participants get their own results, results found by chance that matter for their health, and the outcome of the whole study. If the protocol says that no results are given, say that. One to three statements.
+
+The writer and the checker both get:
+
+- **results**: Does the section say whether participants get results? If the protocol does not say, a blank: whether and how participants get their results.
+
+#### EARLY WITHDRAWAL FROM THE STUDY
+
+What belongs in it: Only stopping early by decision of the study team, and what follows. That the reader may leave at any time stands in another section.
+
+The section finder is asked:
+
+- When can participants be taken off the treatment or out of the study, and how are they followed afterwards?
+
+The writer is told:
+
+- **reasons**: The reasons for which the study team may stop the study treatment or end the reader's participation, even if the reader wants to go on. Then say whether the reader is still followed for safety, and for how long. Use `group` for sub-headings such as 'Reasons we may stop your participation' and 'What happens then'.
+
+The writer and the checker both get:
+
+- **reasons**: Does the section give the reasons for which the study team may stop a person's participation? If the protocol does not say, a blank: reasons for which the study team may end a person's participation.
+- **after**: Does the section say whether, and for how long, people are followed after they stop? If the protocol does not say, a blank: whether and how long people are followed after they stop early.
+
+#### STORAGE, SHARING AND FUTURE RESEARCH USING YOUR SPECIMENS AND DATA
+
+The section finder is asked:
+
+- How are samples and data stored, shared with others, or kept for future research?
+- Which samples are collected, and is genetic testing done on them?
+
+The template's own text, put in by code:
+
+- **permit_saved**: 30 words _(only if boxes is yes)_ _(only if saved is yes)_
+- **shared**: 154 words
+- **permit_deidentified**: 27 words _(only if boxes is yes)_ _(only if deidentified is yes)_
+- **permit_identifiable**: 27 words _(only if boxes is yes)_ _(only if identifiable is yes)_
+- **sharing_risks**: 99 words
+- **change_mind**: 92 words
+- **how_long**: 11 words
+
+Choices:
+
+- **material**: Does the study collect samples, such as blood or tissue? Yes, samples and data / No, only data
+- **boxes**: Could the study benefit the participant directly, as when it tests a treatment? Then the form must ask for permission with yes/no boxes. Yes: ask for permission with yes/no boxes / No: leave the boxes out
+- **saved**: Might the study team use samples or data that can still be linked to the person in later studies? Yes / No
+- **access**: Who can get the data from the repository? Anyone (open access) / Only researchers with permission (closed or restricted access)
+- **deidentified**: Are samples or data shared without names, such as with a code only? Yes / No
+- **identifiable**: May other researchers also get samples or data with the person's identity? Yes / No
+- **genomic**: Does the study fall under the NIH Genomic Data Sharing policy, and does it create genomic summary results? No / Yes, and the results are not sensitive / Yes, and the results are sensitive
+- **anonymized**: Might samples or data be used or shared after every link to the person is removed? Yes, or the data goes into NIH's BTRIS database / No, never
+
+#### PAYMENT
+
+The section finder is asked:
+
+- Are participants paid or reimbursed, and what does taking part cost them?
+
+The template's own text, put in by code:
+
+- **partial**: 17 words _(only if payment is paid)_
+
+Choices:
+
+- **payment**: Are participants paid for taking part? No / Yes
+- **tax**: Could one person get $2,000 or more in a calendar year? No / Yes _(only if payment is paid)_
+
+The writer is told:
+
+- **amount**: Say what kind of payment the reader gets, how much, for what and when. One to three statements. _(only if payment is paid)_
+
+The writer and the checker both get:
+
+- **amount**: If participants are paid, does the section give the kind, the amount and the time of the payment? Not applicable without payment. If the protocol does not say, a blank: kind, amount and time of the payment.
+
+#### COSTS
+
+What belongs in it: Only costs for the reader and costs that are paid back. Payment for taking part belongs in the section 'Payment'.
+
+The section finder is asked:
+
+- Are participants paid or reimbursed, and what does taking part cost them?
+
+The writer is told:
+
+- **costs**: Say which study drugs, tests or procedures are free for the reader, what the reader or an insurance company may have to pay, and whether travel or similar costs are paid back. One to three statements.
+
+The writer and the checker both get:
+
+- **costs**: Does the section say what is free and what the reader may have to pay? If the protocol does not say, a blank: what is free for participants and what they or their insurance may have to pay.
+
+#### CONFLICT OF INTEREST
+
+The template's own text, put in by code:
+
+- **conflict**: 1 words
+
+#### WHAT WILL HAPPEN TO THE RESULTS OF THE RESEARCH STUDY?
+
+The template's own text, put in by code:
+
+- **published**: 30 words
+
+Choices:
+
+- **registered**: Is the study registered on ClinicalTrials.gov? Yes / No _(a person decides)_
+
+#### CONFIDENTIALITY PROTECTIONS PROVIDED IN THIS STUDY
+
+The section finder is asked:
+
+- Is the study drug or device approved by the FDA, and for what use?
+
+The template's own text, put in by code:
+
+- **private**: 35 words
+- **groups**: 27 words
+- **laws**: 80 words
+- **exceptions**: 55 words _(only if domestic is yes)_
+- **certificate_end**: 41 words _(only if domestic is yes)_
+
+Choices:
+
+- **company**: Does a company make or supply the study drug or device? Yes / No, or the study has no drug or device
+- **domestic**: Is this site in the United States? Yes / No: leave this part out _(a person decides)_
+- **privacy_act**: Does this site send data that can identify people to NIH? Yes / No: leave this part out _(a person decides)_
+
+#### RESEARCH-RELATED INJURIES
+
+The section finder is asked:
+
+- Who pays for medical care if a participant is injured by the study?
+
+The template's own text, put in by code:
+
+- **rights**: 53 words
+
+Choices:
+
+- **sponsor_pays**: Will the study sponsors pay for medical treatment of an injury from the study? Yes / No
+
+#### PROBLEMS OR QUESTIONS
+
+The template's own text, put in by code:
+
+- **questions**: 56 words
+
+#### CONSENT DOCUMENT
+
+The template's own text, put in by code:
+
+- **copy**: 16 words

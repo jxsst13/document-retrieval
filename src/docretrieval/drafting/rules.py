@@ -3,7 +3,7 @@
 No rule is written in code, except the checks that code does itself (see checker.CODE_CHECKS).
 
     kind = load_kind("rules", "consent-form")
-    kind.writer(grade=8), kind.reviser(grade=8), kind.checker(), kind.reader()       # the system prompts, one per step
+    kind.writer(grade=8), kind.reviser(grade=8), kind.checker(), kind.reader(), kind.chooser()       # the system prompts, one per step
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ class Kind:
     repeat_share: float             # when two statements count as a repeat
     repeat_min_words: int
     minor_problems: tuple[str, ...]         # kinds of problems that do not decide which version is kept
-    steps: dict[str, tuple[Rule, ...]]          # "reader", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions"
+    steps: dict[str, tuple[Rule, ...]]          # "reader", "choose", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions"
 
     def _lines(self, step, grade=None, bullet="- "):
         text = "\n".join(bullet + r.text for r in self.steps[step])
@@ -45,6 +45,9 @@ class Kind:
 
     def reader(self):
         return self._lines("reader", bullet="") + "\n" + DOCUMENT_IS_DATA
+
+    def chooser(self):
+        return self._lines("choose", bullet="") + "\n" + DOCUMENT_IS_DATA
 
     def writer(self, grade):
         return f"{self._lines('draft.role', bullet='')}\n{self._lines('draft', grade)}\n{self._lines('draft.answer_format')}\n{DOCUMENT_IS_DATA}"
@@ -72,7 +75,7 @@ def load_kind(folder, kind) -> Kind:
             given = files[name].get(step, {}).get(key, [])
             found += [Rule(name, text) for text in ([given] if isinstance(given, str) else given)]
         return tuple(found)
-    steps = {"reader": rules("reader"), "draft.role": rules("draft", "role"), "draft": rules("draft"),
+    steps = {"reader": rules("reader"), "choose": rules("choose"), "draft.role": rules("draft", "role"), "draft": rules("draft"),
              "draft.answer_format": rules("draft", "answer_format"), "revise": rules("revise"),
              "check.role": rules("check", "role")} | {f"check.{part}": rules("check", part, (COMMON, kind)) for part in CHECK_PARTS}
     try:

@@ -29,6 +29,7 @@ from starlette.responses import HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
 from .drafting import template as drafting_template
+from .drafting.layout import heading, items, undecided
 from .drafting.word import document as word_file
 from .drafting.writer import Drafter
 from .finder import Finder
@@ -224,15 +225,24 @@ def questions_of(body):
     return given
 
 
-def ready(section):
-    """Approved, and no note from the checker is still open."""
-    return section["approved"] and all(p.get("accepted") for p in section["problems"])
+def ready(section, plan=None):
+    """Approved, and no note from the checker and no choice between texts is still open. plan: the template's section."""
+    return section["approved"] and all(p.get("accepted") for p in section["problems"]) and not (plan and undecided(plan, section))
 
 
-def edited(section, body):
+def shown_draft(draft, template):
+    """The draft as the page shows it: with the parts of every section in order."""
+    def one(s):
+        plan = template.section(s["id"])
+        return {k: v for k, v in s.items() if k != "rounds"} | {"heading": heading(plan, s.get("choices")), "label": plan.label or plan.id,
+                                                                 "items": items(plan, s, template.fields, draft.get("fields", {})), "undecided": undecided(plan, s)}
+    return draft | {"fields": draft.get("fields", {}), "sections": [one(s) for s in draft["sections"]]}
+
+
+def edited(section, body, plan=None):
     """Takes over a person's edits: texts, blanks, accepted problems and the approval. Citations and evidence are not theirs to send."""
     texts, answers, accepted = body.get("texts", {}), body.get("answers", {}), body.get("accepted", [])
-    if not all(isinstance(d, dict) and all(isinstance(t, str) and len(t) <= 5000 for t in d.values()) for d in (texts, answers)) or not isinstance(accepted, list):
+    if not all(isinstance(d, dict) and all(isinstance(t, str) and len(t) <= 5000 for t in d.values()) for d in (texts, answers)) or not isinstance(accepted, list) or not isinstance(body.get("choices", {}), dict):
         raise Bad("The edits do not have the expected form.")
     kept = []
     for s in section["statements"]:
@@ -250,8 +260,12 @@ def edited(section, body):
     for p in section["problems"]:
         if [p["statement"], p["text"]] in accepted:
             p["accepted"] = True
+    for block, option in body.get("choices", {}).items():
+        if not plan or option not in {o.id for b in plan.blocks if b.id == block for o in b.options}:
+            raise Bad("There is no such choice.")
+        section.setdefault("choices", {})[block] = {"option": option, "by": "person", "cites": []}
     section["approved"] = body.get("approved") is True
-    section["approved"] = ready(section)
+    section["approved"] = ready(section, plan)
 
 
 def build(settings="settings.toml", use_cases="use_cases", folder="workspace", templates="templates"):
@@ -278,8 +292,7 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
         tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens, "effort": m.effort} for m in models.values()]
         return {"decision": tell(s.decision), "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
                 "efforts": EFFORTS, "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents(),
-                "templates": [{"id": t.id, "name": t.name, "sections": [{"id": s.id, "heading": s.heading, "blanks": s.blanks,
-                               "blocks": [{"id": b.id, "heading": b.heading, "review": b.review} for b in s.blocks]} for s in t.sections]} for t in app.templates().values()]}
+                "templates": [{"id": t.id, "name": t.name, "fields": t.fields, "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in app.templates().values()]}
 
     async def upload(request):
         if int(request.headers.get("content-length") or 0) > MAX_BYTES:
@@ -327,22 +340,43 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
 
         def work(progress):
             draft = form.draft(app.parsed(doc_id), group, title=title, progress=progress)
-            return app.save_draft(doc_id, draft | {"id": str(time.time_ns())}, new=True)
+            return show(app.save_draft(doc_id, draft | {"id": str(time.time_ns())}, new=True))
         return {"job": app.start(work)}
 
+    def show(draft):
+        return shown_draft(draft, app.templates()[draft["template"]])
+
     async def consent(request):
-        return app.draft(request.path_params["doc"]) if app.drafts(request.path_params["doc"]) else {}
+        return show(app.draft(request.path_params["doc"])) if app.drafts(request.path_params["doc"]) else {}
 
     async def consent_edit(request):
-        body = await request.json()
-        return await run_in_threadpool(app.edit, request.path_params["doc"], body.get("draft"), request.path_params["section"], lambda s: edited(s, body))
+        body, doc_id, section_id = await request.json(), request.path_params["doc"], request.path_params["section"]
+        plan = app.templates()[app.draft(doc_id)["template"]].section(section_id)
+        await run_in_threadpool(app.edit, doc_id, body.get("draft"), section_id, lambda s: edited(s, body, plan))
+        return next(s for s in show(app.draft(doc_id))["sections"] if s["id"] == section_id)
+
+    async def consent_fields(request):
+        """Names, telephone numbers and other facts of the site: typed once, used in every section. -> the whole draft"""
+        body, doc_id = await request.json(), request.path_params["doc"]
+        given, known = body.get("fields"), app.templates()[app.draft(doc_id)["template"]].fields
+        if not isinstance(given, dict) or not all(k in known and isinstance(v, str) and len(v) <= 5000 for k, v in given.items()):
+            raise Bad("The site details do not have the expected form.")
+
+        def save():
+            with app.draft_lock:
+                draft = app.draft(doc_id)
+                if draft["id"] != body.get("draft"):
+                    raise Bad("There is a newer draft. Reload the page to see it.")
+                draft["fields"] = draft.get("fields", {}) | {k: " ".join(v.split()) for k, v in given.items()}
+                return app.save_draft(doc_id, draft)
+        return show(await run_in_threadpool(save))
 
     async def consent_check(request):
         """Checks a section as it reads now. Problems that a person accepted stay accepted while their text is the same."""
         body, doc_id, section_id = await request.json(), request.path_params["doc"], request.path_params["section"]
         before = app.edit(doc_id, body.get("draft"), section_id, lambda s: None)
         draft = app.draft(doc_id)
-        form = app.form(doc_id, body, draft["template"])
+        form, plan = app.form(doc_id, body, draft["template"]), app.templates()[draft["template"]].section(section_id)
 
         def work(progress):
             progress("Checking the section")
@@ -353,16 +387,18 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
                     raise Bad("The text was changed during the check. Please check again.")
                 accepted = [(p["statement"], p["text"]) for p in section["problems"] if p.get("accepted")]
                 section.update(problems=[p | {"accepted": True} if (p["statement"], p["text"]) in accepted else p for p in problems], unchecked=False)
-                section["approved"] = ready(section)
-            return app.edit(doc_id, body.get("draft"), section_id, change)
+                section["approved"] = ready(section, plan)
+            app.edit(doc_id, body.get("draft"), section_id, change)
+            return next(s for s in show(app.draft(doc_id))["sections"] if s["id"] == section_id)
         return {"job": app.start(work)}
 
     async def consent_word(request):
         draft, review = app.draft(request.path_params["doc"]), request.query_params.get("copy") != "clean"
-        waiting = [s for s in draft["sections"] if not ready(s)]
+        template = app.templates()[draft["template"]]
+        waiting = [s for s in draft["sections"] if not ready(s, template.section(s["id"]))]
         if not review and waiting:
             raise Bad(f"Every section must be approved, with no open notes. {len(waiting)} still waiting.")
-        data = await run_in_threadpool(word_file, draft, app.templates()[draft["template"]], review)
+        data = await run_in_threadpool(word_file, draft, template, review)
         return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         headers={"Content-Disposition": f'attachment; filename="consent form, {"review" if review else "clean"} copy.docx"'})
 
@@ -378,6 +414,7 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
         Route("/api/documents/{doc}/find", api(find), methods=["POST"]), Route("/api/documents/{doc}/answer", api(answer), methods=["POST"]),
         Route("/api/documents/{doc}/consent", api(consent)),
         Route("/api/documents/{doc}/consent/draft", api(consent_draft), methods=["POST"]), Route("/api/documents/{doc}/consent/word", api(consent_word)),
+        Route("/api/documents/{doc}/consent/fields", api(consent_fields), methods=["PUT"]),
         Route("/api/documents/{doc}/consent/{section}", api(consent_edit), methods=["PUT"]),
         Route("/api/documents/{doc}/consent/{section}/check", api(consent_check), methods=["POST"]),
         Route("/api/jobs/{job}", api(job))],

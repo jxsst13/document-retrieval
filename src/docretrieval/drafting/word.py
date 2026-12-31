@@ -12,6 +12,7 @@ from docx.enum.text import WD_COLOR_INDEX
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
+from .layout import heading, items
 from .text import sentence_keys
 
 CHECK = "Please check"
@@ -90,6 +91,55 @@ def _blanks(form, section, saved):
             form.comment([run], "Checker", [f"The {kind.source} passages do not say this, or say it only in part."])
 
 
+def _ready_made(form, item):
+    """The template's own text, with what the site filled in."""
+    for parts in item["paragraphs"]:
+        paragraph = form.doc.add_paragraph(style="List Bullet" if item["style"] == "bullets" else None)
+        for part in parts:
+            if "text" in part or part["value"]:
+                paragraph.add_run(part.get("text") or part["value"])
+            else:
+                form.blank(paragraph, f"{form.kind.to_complete}: {part['label']}")
+
+
+def _choice(form, item, saved):
+    """Nothing in the clean copy. In the review copy, why this text was picked, or that a person must still choose."""
+    if not form.review:
+        return
+    source, labels = form.kind.source, {o["id"]: o["label"] for o in item["options"]}
+    if not item["option"]:
+        form.blank(form.doc.add_paragraph(), f"To choose in the app: {item['ask']} {' / '.join(labels.values())}")
+        return
+    run = form.doc.add_paragraph().add_run(f"[{item['ask']} {labels[item['option']]}]")
+    run.italic = True
+    form.comment([run], "Evidence", ["Chosen by a person."] if item["by"] == "person" else quotes(item, saved["passages"], source.capitalize()))
+
+
+def _written(form, block, saved, problems):
+    """The writer's statements, each with its evidence and the open notes of the checker."""
+    source, paragraph, group = form.kind.source.capitalize(), None, ""
+    own = [s for s in saved["statements"] if s["block"] == block.id]
+    for s in own:
+        if s["group"] != group:
+            group = s["group"]
+            if group:
+                form.doc.add_heading(group, 3)
+        if block.style == "bullets":
+            paragraph = form.doc.add_paragraph(style="List Bullet")
+        elif paragraph is None:
+            paragraph = form.doc.add_paragraph()
+        else:
+            paragraph.add_run(" ")
+        run = paragraph.add_run(s["text"])
+        evidence = quotes(s, saved["passages"], source)
+        if s.get("edited"):
+            evidence.append("The wording was changed by a person after drafting.")
+        form.comment([run], "Evidence", evidence)
+        form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in problems if p["statement"] == s["id"] and p["kind"] != "reading"])
+        if block.review and s is own[-1]:
+            form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
+
+
 def document(draft, template, review=True):
     kind = template.kind
     form = _Form(review, kind)
@@ -97,52 +147,48 @@ def document(draft, template, review=True):
     head = doc.sections[0].header.paragraphs[0]
     head.text = f"DRAFT, {'review copy with evidence' if review else kind.unapproved}. " + template.notice
     head.runs[0].font.size = Pt(9)
-    known = {"title": draft["title"], "group": draft["group"].split(":")[0]}
+    fields = draft.get("fields", {})
+    known = fields | {"title": draft["title"], "group": draft["group"].split(":")[0]}
     for label, value in ((label, known.get(value)) for label, value in template.cover):
         p = doc.add_paragraph()
         p.add_run(f"{label}: ").bold = True
         p.add_run(value) if value else form.blank(p, kind.to_complete)
     for saved in draft["sections"]:
         section = template.section(saved["id"])
-        heading = doc.add_heading(section.heading, 1)
+        title = doc.add_heading(heading(section, saved.get("choices")), 1)
         open_problems = [p for p in saved["problems"] if not p.get("accepted")]
         whole = [p for p in open_problems if not p["statement"]]
         if hard := sum(p["kind"] == "reading" for p in open_problems):         # one comment, not one on every statement
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
-        form.comment(heading.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
-        for block in [*section.blocks, None]:
-            if saved["missing"] and (block is None or block.heading):           # under a heading of their own, not under the last risk
+        form.comment(title.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
+        blanks = bool(saved["missing"])
+        for item in items(section, saved, template.fields, fields):
+            filled = item["type"] != "written" or any(s["block"] == item["block"] for s in saved["statements"])
+            if blanks and item["heading"] and item["type"] == "written" and section.block(item["block"]).optional:         # under a heading of their own, not under the last risk
                 _blanks(form, section, saved)
-                saved = saved | {"missing": []}
-            if block is None:
-                break
-            own = [s for s in saved["statements"] if s["block"] == block.id]
-            if own and block.heading:
-                doc.add_heading(block.heading, 2)
-            paragraph, group = None, ""
-            for s in own:
-                if s["group"] != group:
-                    group = s["group"]
-                    if group:
-                        doc.add_heading(group, 3)
-                if block.style == "bullets":
-                    paragraph = doc.add_paragraph(style="List Bullet")
-                elif paragraph is None:
-                    paragraph = doc.add_paragraph()
-                else:
-                    paragraph.add_run(" ")
-                run = paragraph.add_run(s["text"])
-                evidence = quotes(s, saved["passages"], source)
-                if s.get("edited"):
-                    evidence.append("The wording was changed by a person after drafting.")
-                form.comment([run], "Evidence", evidence)
-                form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in open_problems if p["statement"] == s["id"] and p["kind"] != "reading"])
-                if block.review and s is own[-1]:
-                    form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
+                blanks = False
+            if item["heading"] and (filled or not section.block(item["block"]).optional) and (review or item["type"] != "choice" or _has_text(section, item)):
+                doc.add_heading(item["heading"], 2)
+            if item["type"] == "text":
+                _ready_made(form, item)
+            elif item["type"] == "choice":
+                _choice(form, item, saved)
+            else:
+                _written(form, section.block(item["block"]), saved, open_problems)
+                if not filled and not section.block(item["block"]).optional and not saved["missing"]:
+                    form.blank(doc.add_paragraph(), f"{kind.to_complete}: this part has no text yet")
+        if blanks:
+            _blanks(form, section, saved)
     for p in doc.paragraphs:
         if p.style.name.startswith("Heading"):
             p.paragraph_format.keep_with_next = True
     out = io.BytesIO()
     doc.save(out)
     return out.getvalue()
+
+
+def _has_text(section, item):
+    """Whether the chosen option puts a text under its heading, or a later part belongs to it."""
+    chosen = next((o for o in section.block(item["block"]).options if o.id == item["option"]), None)
+    return bool(chosen and chosen.text) or any(b.only_if.get(item["block"]) == item["option"] for b in section.blocks)

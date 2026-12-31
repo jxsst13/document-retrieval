@@ -16,6 +16,7 @@ from docretrieval import app as app_module  # noqa: E402
 from docretrieval.drafting import overview  # noqa: E402
 from docretrieval.drafting import template as templates  # noqa: E402
 from docretrieval.drafting import text  # noqa: E402
+from docretrieval.drafting import layout  # noqa: E402
 from docretrieval.drafting.checker import Checker  # noqa: E402
 from docretrieval.drafting.word import document, named  # noqa: E402
 from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
@@ -137,10 +138,10 @@ def test_the_patients_are_read_from_the_protocol():
     def form(cites):
         out = Drafter(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge, KIND))
         out.evidence = lambda *a: (PASSAGES, [])
-        out.section = lambda section, passages, group, say: {"id": section.id, "group": group}
+        out.section = lambda section, passages, group, say: {"id": section.id, "group": group, "statements": [], "passages": {}}
         return out
     draft = form(["P9.1"]).draft({})
-    assert (draft["title"], draft["group"], draft["sections"][0]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
+    assert (draft["title"], draft["group"], draft["sections"][-1]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
     assert form(["P9.1"]).draft({}, "Children")["group"] == "Children"
     with pytest.raises(ValueError):
         form(["P77.1"]).draft({})
@@ -169,6 +170,60 @@ def test_word_copies():
     lines = [p.text for p in Document(io.BytesIO(document(draft, TEMPLATE))).paragraphs]
     blank = next(n for n, line in enumerate(lines) if "loss of privacy" in line)
     assert lines[blank - 1] == "Other information" and blank < lines.index("What are the risks of radiation from being in the study?")
+
+
+def pick(**options):
+    return {b: {"option": o, "by": "person", "cites": []} for b, o in options.items()}
+
+
+def test_choices_decide_which_ready_made_text_stands():
+    data, words = TEMPLATE.section("data"), lambda choices: json.dumps(layout.items(data, {"choices": choices}, TEMPLATE.fields, {}))
+    both, only = pick(material="both", boxes="yes", saved="yes"), pick(material="data", boxes="yes", saved="no")
+    assert "Your specimens and data" in words(both) and "I give permission for my identifiable specimens and data to be stored" in words(both)
+    assert "specimen" not in words(only).lower().replace('"specimens', "").split("does the study collect")[-1] and "permission for my identifiable" not in words(only)
+    assert layout.heading(data, only).endswith("USING YOUR DATA")
+    payment = TEMPLATE.section("payment")
+    assert layout.undecided(payment, {"choices": pick(payment=None)}) == ["payment"] and layout.undecided(payment, {"choices": pick(payment="none")}) == []
+    assert layout.undecided(payment, {"choices": pick(payment="paid")}) == ["tax"]
+    assert [b.id for b in layout.to_write(payment, pick(payment="none")).blocks] == [] and [b.id for b in layout.to_write(payment, pick(payment=None)).blocks] == ["amount"]
+
+
+def test_a_choice_needs_a_sentence_that_shows_it():
+    def choose(cites, option="none"):
+        ask = lambda system, prompt, schema: {b: {"cites": cites, "option": option} for b in schema["required"]}
+        return Drafter(None, TEMPLATE, ask, None).choices(TEMPLATE.section("payment"), PASSAGES, "patients")["payment"]
+    assert choose(["P7.1", "P99.1"]) == {"option": "none", "by": "model", "cites": ["P7.1"]}
+    assert choose(["P99.1"])["option"] is choose(["P7.1"], "unclear")["option"] is None
+
+
+def test_ready_made_sections_need_no_model():
+    out = Drafter(None, TEMPLATE, None, None).section(TEMPLATE.section("choice"), {}, "patients")
+    assert out["approved"] and out["statements"] == out["missing"] == []
+    out = Drafter(None, TEMPLATE, None, None).section(TEMPLATE.section("questions"), {}, "patients")           # it has names to fill in
+    assert not out["approved"]
+    # nothing found: blanks for the site, no invented text
+    out = Drafter(None, TEMPLATE, None, None).section(TEMPLATE.section("costs"), {}, "patients")
+    assert [m["rule"] for m in out["missing"]] == ["costs"] and out["statements"] == []
+
+
+def test_site_details_stand_everywhere():
+    section = lambda i: Drafter(None, TEMPLATE, None, None).section(TEMPLATE.section(i), {}, "patients") | {"warnings": []}
+    draft = {"template": TEMPLATE.id, "title": "A study", "group": "Patients: adults", "reading_grade": 8, "fields": {"pi": "Dr. Lee"}, "sections": [section("contact"), section("questions"), section("results")]}
+    for review in (True, False):
+        doc = Document(io.BytesIO(document(draft, TEMPLATE, review)))
+        lines = [p.text for p in doc.paragraphs]
+        assert "SITE PRINCIPAL INVESTIGATOR: Dr. Lee" in lines and sum("Dr. Lee" in line for line in lines) == 3
+        assert any(r.font.highlight_color and "telephone number of the reviewing IRB" in r.text for p in doc.paragraphs for r in p.runs)
+        assert any("To choose in the app: Is the study registered" in line for line in lines) == review
+
+
+def test_mistakes_in_a_template_are_named(tmp_path):
+    good = (ROOT / "templates/nih-lead-site.toml").read_text()
+    for old, new, told in (('only_if = { payment = "paid" }', 'only_if = { payment = "maybe" }', "only_if"), ("{storage_time}", "{storage}", "storage"), ('from_sections = ["purpose"', 'from_sections = ["porpoise"', "porpoise")):
+        assert old in good
+        (tmp_path / "bad.toml").write_text(good.replace(old, new, 1))
+        with pytest.raises(ValueError, match=told):
+            templates.load(tmp_path / "bad.toml", ROOT / "rules")
 
 
 def test_a_repeat_note_goes_when_the_other_statement_is_deleted():
@@ -206,6 +261,8 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     assert web.put(at + "/risks", json={"draft": "1", "approved": True}).json()["approved"]
     clean = web.get(at + "/word?copy=clean")
     assert clean.status_code == 200 and "Ask us." in [p.text for p in Document(io.BytesIO(clean.content)).paragraphs]
+    assert web.put(at + "/fields", json={"draft": "1", "fields": {"pi": "Dr. Lee"}}).json()["fields"] == {"pi": "Dr. Lee"}
+    assert web.put(at + "/fields", json={"draft": "1", "fields": {"made_up": "x"}}).status_code == web.put(at + "/risks", json={"draft": "1", "choices": {"risks": "x"}}).status_code == 400
     assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403
 
 
@@ -271,3 +328,12 @@ check = "Does the section give the main finding?"
 
 def test_the_page_with_all_rules_is_up_to_date():
     assert (ROOT / "rules/README.md").read_text(encoding="utf-8") == overview.current(), "run: uv run python -m docretrieval.drafting.overview"
+
+
+def test_a_section_with_an_open_choice_cannot_be_approved():
+    plan = TEMPLATE.section("results")
+    section = Drafter(None, TEMPLATE, None, None).section(plan, {}, "patients")
+    app_module.edited(section, {"approved": True}, plan)
+    assert not section["approved"]
+    app_module.edited(section, {"approved": True, "choices": {"registered": "yes"}}, plan)
+    assert section["approved"]

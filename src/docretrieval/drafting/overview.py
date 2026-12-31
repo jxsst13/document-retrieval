@@ -29,6 +29,7 @@ def page(templates, revisions=2):
             return [f"- {r.text.replace('{document}', kind.document).replace('{source}', kind.source).replace('{grade}', f'{t.reading_grade:g}')} "
                     f"_({'common' if r.origin == COMMON else kind.document})_" for r in kind.steps[step]]
         out += [f"## {t.name}", "", f"### Before drafting: who the {kind.document} is for", "", f"The section finder is asked: {kind.question}", "", *rules("reader"), "",
+                "### Before a section is written: which ready-made text fits", "", *rules("choose"), "",
                 "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
                 "How to fill in the answer, which has fixed fields:", "", *rules("draft.answer_format"), "",
                 "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
@@ -42,12 +43,27 @@ def page(templates, revisions=2):
                 "\"Check again\" runs step 2 on the person's text and never rewrites it.", "", "### Rules of each section", ""]
         for s in t.sections:
             out += [f"#### {s.heading}", ""] + ([f"What belongs in it: {s.scope}", ""] if s.scope else [])
-            out += ["The section finder is asked:", "", *[f"- {q}" for q in s.questions.values()], "", "The writer is told:", ""]
-            out += [f"- **{b.id}**{' (optional)' if b.optional else ''}: {b.write}" + (f" Fixed beginning: \"{b.stem} ...\"" if b.stem else "") for b in s.blocks]
+            if s.questions:
+                out += ["The section finder is asked:", "", *[f"- {q}" for q in s.questions.values()], ""]
+            if s.from_sections:
+                out += [f"Written last, from the passages that these sections cite: {', '.join(t.section(i).label for i in s.from_sections)}.", ""]
+            if fixed := [f"- **{b.id}**: {len(b.text.split())} words" + _condition(b) for b in s.blocks if b.text]:
+                out += ["The template's own text, put in by code:", "", *fixed, ""]
+            if picks := [f"- **{b.id}**: {b.ask} {' / '.join(o.label for o in b.options)}" + (" _(a person decides)_" if b.decided_by == "person" else "") + _condition(b)
+                         for b in s.blocks if b.options]:
+                out += ["Choices:", "", *picks, ""]
+            written = [f"- **{b.id}**{' (optional)' if b.optional else ''}: {b.write}" + (f" Fixed beginning: \"{b.stem} ...\"" if b.stem else "") + _condition(b) for b in s.blocks if b.write]
+            if not written:
+                continue
+            out += ["The writer is told:", "", *written]
             out += ["", "The writer and the checker both get:", "", *[f"- **{r.id}**: {r.check}" + (f" If the {kind.source} does not say, a blank: {r.blank}." if r.blank else "") for r in s.rules], ""]
             if notes := [f"- **{b.id}**: {b.review}" for b in s.blocks if b.review]:
                 out += ["Always noted for the person when the part has text:", "", *notes, ""]
     return "\n".join(out).rstrip() + "\n"
+
+
+def _condition(block):
+    return "".join(f" _(only if {k} is {v})_" for k, v in block.only_if.items())
 
 
 def current():
