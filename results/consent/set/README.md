@@ -16,6 +16,8 @@ git history, and what was wrong with them is below. The other half of the test s
   the chemotherapy in NCT05108805. The person adds those risks; the writer is not asked to.
 - Planted mistakes with GPT-6.1 Sol: 30 of 31 caught with 5 complaints about correct text (first rules: 30 and 9), and 22 of 22 with 8.
   Outputs: `../checker-anakinra-sol-second-rules.txt`, `../checker-orthopedic-sol-second-rules.txt`.
+- Of the 9 notes "Not in the cited sentences" in NCT05108805, 8 were false: "16:30" against "4:30 p.m.", "day + 30" against "Day 30", or days that
+  stand in the heading. The code check now knows these; the ninth is a number the writer worked out. The drafts here were made before that.
 - An attempt in between cut the risks of NCT03990571 to 8 statements and lost birth control for men and several side effects. A rule on birth
   control fixed the first. The number of risk statements still differs from run to run (8 and 32), so length is not settled.
 - Still open: 44 statements on procedures in NCT05108805; NCT03990571 leaves out severe low blood counts and NCT05108805 bladder bleeding from the

@@ -47,6 +47,7 @@ class Draft:
     section: object
     statements: list
     keys: dict                  # {"P42.1": sentence}
+    headings: dict              # {"P42": heading}
     kind: object
     reading_grade: float
 
@@ -66,11 +67,12 @@ def leftover(d):
 
 
 def number(d):
-    """Every number, and every number with a unit of time, stands in the cited sentences."""
+    """Every number, and every number with a unit of time, stands in the cited sentences or in the headings above them ("Day 1 – Day 14")."""
     out = []
     for s in d.statements:
         if cites := d.cites(s):
-            source = " ".join(d.keys[c] for c in cites)
+            above = {d.headings[c.split(".")[0]] for c in cites}
+            source = " ".join([d.keys[c] for c in cites] + [re.sub(r"(^|> )[\d.]+ ", r"\1", h) for h in sorted(above)])    # not the section's own number
             odd = sorted(numbers(s["text"]) - numbers(source))
             wrong = [f"{n:g} {unit}s" for n, unit in sorted(times(s["text"]) - times(source)) if n not in odd]
             if odd or wrong:
@@ -132,7 +134,7 @@ class Checker:
         return self.by_code(section, statements, passages) + self.by_judge(section, statements, missing, passages, group)
 
     def by_code(self, section, statements, passages):
-        draft = Draft(section, statements, sentence_keys(passages), self.kind, self.reading_grade)
+        draft = Draft(section, statements, sentence_keys(passages), {k: p["heading"] for k, p in passages.items()}, self.kind, self.reading_grade)
         return [found for check in CODE_CHECKS for found in check(draft)]
 
     # --- what needs judgement ---

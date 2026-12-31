@@ -7,6 +7,7 @@ WORDS = {w: n for n, w in enumerate("zero one two three four five six seven eigh
                                     "seventeen eighteen nineteen twenty".split())} | {w: 10 * n for n, w in enumerate(
                                         "thirty forty fifty sixty seventy eighty ninety".split(), 3)}
 TENS, ONES = "|".join(w for w, n in WORDS.items() if n > 19), "|".join(w for w, n in WORDS.items() if 0 < n < 10)
+SIGN = r"(?:[+–-] ?)?"                                     # "day +30", "days -5 to -3"
 CITATION = re.compile(r"\^\d[\d,–\s-]*\d|\^\d")        # reference numbers such as ^23, 24
 
 
@@ -27,9 +28,17 @@ def sentence_keys(passages):
     return {f"{k}.{n}": s for k, p in passages.items() for n, s in enumerate(sentences(p["text"]), 1)}
 
 
+def clock(text):
+    """Times of day in one form: "16:30" -> "4:30", "22:00" -> "10"."""
+    def one(m):
+        hour, minute = int(m[1]), m[2]
+        return f"{(hour - 1) % 12 + 1}" + (f":{minute}" if minute != "00" else "")
+    return re.sub(r"(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])", one, text)
+
+
 def numbers(text):
     """The numbers in a text, written as digits or as words. "one" and "two" as words are left out: "one of two groups" is mostly no quotation."""
-    text = CITATION.sub(" ", text)
+    text = clock(CITATION.sub(" ", text))
     found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", re.sub(r"(?<=\d),(?=\d{3}\b)", "", text))}
     for tens, ones, word in re.findall(rf"\b(?:({TENS})[- ]({ONES})|([a-z]+))\b", text.lower()):
         if tens or word in WORDS and WORDS[word] > 2:
@@ -38,11 +47,11 @@ def numbers(text):
 
 
 def times(text):
-    """Numbers with their unit of time: "45-minute", "1 to 2 months", "weeks 4 and 8" -> {(45, "minute"), (1, "month"), (2, "month"), (4, "week"), (8, "week")}."""
+    """Numbers with their unit of time: "45-minute", "1 to 2 months", "weeks 4 and 8", "day +30", "days 14 – 21" -> {(45, "minute"), (1, "month"), ...}."""
     text = CITATION.sub(" ", text.lower())
     text = re.sub(rf"\b({'|'.join(WORDS)})\b", lambda m: str(WORDS[m.group()]), text)
     found = re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|–|to|or|and)\s*(\d+(?:\.\d+)?))?[\s-]*(second|minute|hour|day|week|month|year)", text)
-    after = re.findall(r"\b(second|minute|hour|day|week|month|year)s? (\d+(?:(?:, \d+)*,?(?: and | or | to |-|–)\d+)?)\b", text)
+    after = re.findall(rf"\b(second|minute|hour|day|week|month|year)s? ({SIGN}\d+(?:(?:, ?{SIGN}\d+)*,?(?: and | or | to | through | ?[-–] ?){SIGN}\d+|(?:, ?{SIGN}\d+){{2,}})?)\b", text)
     return {(float(n), unit) for *pair, unit in found for n in pair if n} | {(float(n), unit) for unit, row in after for n in re.findall(r"\d+", row)}
 
 
