@@ -316,7 +316,7 @@ function review() {
       if (t.group != group) { group = t.group; if (group) rows.push(make('h3', {textContent: group})) }
       rows.push(make('div', {className: 'st'}, make('textarea', {value: t.text, id: 'text-' + t.id, rows: Math.ceil(t.text.length / 75), ariaLabel: 'Statement'}),
         make('div', {className: 'bar'}, ...cites(t.cites), t.edited ? make('span', {className: 'soft', textContent: 'changed by you'}) : null),
-        make('p', {className: 'quote', hidden: true}), ...problems(s.problems.filter(p => p.statement == t.id))));
+        make('p', {className: 'quote', hidden: true}), ...problems(s.problems.filter(p => p.near == t.id))));
     }
     return rows;
   };
@@ -340,7 +340,7 @@ function review() {
       left ? make('button', {className: 'jump', textContent: 'Show the next one', onclick: () => { const all = [...document.querySelectorAll('.problem.open')]; go(all[seen++ % all.length]) }}) : null),
     make('p', {className: 'soft', textContent: (s.items.some(i => i.type == 'text') ? 'Text with a grey bar is the template\'s own and cannot be changed here. ' : '') + (s.statements.length ? 'Text on blue was written by the app. You can change it. To delete a statement, clear its box.' : '')}),
     ...s.warnings.map(w => make('p', {className: 'error', textContent: w})),
-    ...problems(s.problems.filter(p => !p.statement)), ...rows,
+    ...problems(s.problems.filter(p => !p.near)), ...rows,
     ...(s.missing.length ? [make('h3', {textContent: 'Not in the protocol, for the site to fill in'})] : []),
     ...s.missing.map(m => make('label', {className: 'field'}, blanks[m.rule], make('textarea', {className: 'gap', id: 'blank-' + m.rule, value: m.answer, placeholder: 'Stays a marked blank if empty'}))),
     make('div', {className: 'bar'},

@@ -72,6 +72,15 @@ def leftover(d):
             if (left := LEFTOVER.search(s["text"]))]
 
 
+def around(text, n, words=4):
+    """The words around a number, so that a reader finds it."""
+    parts = text.split()
+    at = next((i for i, w in enumerate(parts) if n in numbers(w) or n in {float(x) for x in re.findall(r"\d+", w)}), None)
+    if at is None:
+        return " ".join(parts[:8]) + " …"
+    return ("… " if at > words else "") + " ".join(parts[max(0, at - words):at + words + 1]) + (" …" if at + words + 1 < len(parts) else "")
+
+
 def number(d):
     """Every number, and every number with a unit of time, stands in the cited sentences or in the headings above them ("Day 1 – Day 14")."""
     out = []
@@ -82,7 +91,9 @@ def number(d):
             odd = sorted(numbers(s["text"]) - numbers(source))
             wrong = [f"{n:g} {unit}s" for n, unit in sorted(times(s["text"]) - times(source)) if n not in odd]
             if odd or wrong:
-                out.append(problem(s["id"], "number", f"Not in the cited sentences: {', '.join([f'{n:g}' for n in odd] + wrong)}."))
+                where = [f"“{around(s['text'], n)}”" for n in dict.fromkeys([*odd, *(n for n, unit in times(s["text"]) - times(source))])]
+                out.append(problem(s["id"], "number", f"Confirm {', '.join([f'{n:g}' for n in odd] + wrong)} in {', '.join(where)}. The {d.kind.source} sentences "
+                                                      "that this statement cites do not give it. It may be calculated, or stand elsewhere."))
     return out
 
 

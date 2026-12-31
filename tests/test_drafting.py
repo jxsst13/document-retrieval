@@ -18,6 +18,7 @@ from docretrieval.drafting import overview  # noqa: E402
 from docretrieval.drafting import template as templates  # noqa: E402
 from docretrieval.drafting import text  # noqa: E402
 from docretrieval.drafting import layout  # noqa: E402
+from docretrieval.drafting.layout import near  # noqa: E402
 from docretrieval.drafting.checker import Checker  # noqa: E402
 from docretrieval.drafting.word import document, named, note  # noqa: E402
 from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
@@ -176,7 +177,7 @@ def test_notes_name_statements_and_pages_not_keys():
 def test_word_copies():
     review, clean = (Document(io.BytesIO(document(saved(), TEMPLATE, r))) for r in (True, False))
     notes = [c.text for c in review.comments]
-    assert any(n.startswith("Protocol p. 4, Visits: “Subjects will attend three visits") for n in notes) and any("Please check: Not in the cited sentences: 9" in n for n in notes)
+    assert any(n.startswith("Protocol p. 4, Visits: “Subjects will attend three visits") for n in notes) and any("Please check: Confirm 9 in" in n for n in notes)
     assert not list(clean.comments)
     assert [p.text for p in review.paragraphs] == [p.text for p in clean.paragraphs]
     assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
@@ -342,6 +343,20 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403
 
 
+def test_a_note_stands_where_it_belongs():
+    saved = {"statements": [statement("S1", cites=["P7.1"]), statement("S2", cites=["P9.1"]), statement("S3", cites=["P9.4"])], "passages": PASSAGES}
+    whole = lambda **more: {"statement": None, "kind": "rule", "text": "Add this."} | more
+    assert near(whole(kind="omission", sentence="P9.3"), saved) == "S3" and near(whole(kind="omission", sentence="P8.1"), saved) is None
+    assert near(whole(among=["S2", "S3"]), saved) == "S2" and near(whole(detail="S3 leaves it out."), saved) == "S3" and near(whole(), saved) is None
+    assert near(whole(among=["S2", "S3"], points=["a", "b"]), saved) is None
+    assert near({"statement": "S1", "text": ""}, saved) == "S1"
+
+
+def test_a_number_note_shows_where_the_number_is():
+    found = Checker(None, KIND, 99).by_code(RISKS, [statement(text="Each morning you will make one call, 15 in all, to the nurse at the clinic.", cites=["P7.1"])], PASSAGES)
+    assert found[0]["text"].startswith("Confirm 15 in “… will make one call, 15 in all, to the …”.")
+
+
 def test_the_judge_names_repeats_once_and_only_real_statements():
     two = [statement(), statement("S2", "You will come for 3 visits.")]
     said = [{"statement": "S1", "same_as": "S2"}, {"statement": "S2", "same_as": "S1"}, {"statement": "S2", "same_as": "S2"}, {"statement": "S2", "same_as": "S9"}]
@@ -351,7 +366,7 @@ def test_the_judge_names_repeats_once_and_only_real_statements():
 
 def test_a_note_is_what_to_do_then_the_list_then_why():
     saved = {"statements": [statement()], "passages": PASSAGES}
-    p = {"text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "The draft leaves them out (P9.1)."}
+    p = {"statement": None, "kind": "rule", "text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "The draft leaves them out (P9.1)."}
     assert note(p, saved) == ["Please check: Add the risks of these.", "• Drug A: see its package insert", "Why: The draft leaves them out (page 6)."]
 
 

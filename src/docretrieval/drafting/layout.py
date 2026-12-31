@@ -72,6 +72,24 @@ def items(section, saved, labels, fields):
     return out
 
 
+def near(problem, saved):
+    """The statement at which a person should read a note on the whole section: one that the note names, or for a missing fact the one that cites
+    the closest sentence of the same passage. A list of several things stays at the heading. -> its id, or None for the heading"""
+    if problem["statement"]:
+        return problem["statement"]
+    if problem.get("points"):
+        return None
+    ids, detail = [s["id"] for s in saved["statements"]], problem["text"] + " " + problem.get("detail", "")
+    if named := [i for i in problem.get("among") or re.findall(r"\bS\d+\b", detail) if i in ids]:
+        return named[0]
+    for key in [problem["sentence"]] if "sentence" in problem else re.findall(r"\bP\d+\.\d+\b", detail):
+        passage, n = key.split(".")
+        same = [(abs(int(c.split(".")[1]) - int(n)), ids.index(s["id"])) for s in saved["statements"] for c in s["cites"] if c.split(".")[0] == passage]
+        if same:
+            return ids[min(same)[1]]
+    return None
+
+
 def blanks(section, saved):
     """What the source does not say and the site must fill in, under the choices as they are now."""
     chosen, rules = picked(saved.get("choices")), {r.id: r for r in section.rules}
