@@ -56,6 +56,14 @@ max_questions = 1000
 topics_per_request = 1
 tokens_per_minute = 45000
 
+[decision.luna]                       # OpenAI. $0.10 per million tokens read, December 2026. Not tested yet
+provider = "openai"
+model = "gpt-6-luna"
+max_input_tokens = 30000
+max_questions = 400
+topics_per_request = 1
+tokens_per_minute = 900000            # the lowest paid tier allows 2,000,000
+
 [decision.strands]                    # runs on your own computer: uv run --with strands-decider section-finder
 provider = "strands"
 model = "StrandsAgents/strands-decider-2B-hobson-v21"
@@ -78,6 +86,20 @@ provider = "anthropic"
 model = "claude-haiku-5-5"
 effort = "medium"
 price = [0.10, 0.50]                  # for requests of up to 100,000 tokens
+max_input_tokens = 100000
+
+[llm.sol]
+provider = "openai"
+model = "gpt-6.1-sol"
+effort = "medium"
+price = [2.00, 10.00]
+max_input_tokens = 100000
+
+[llm.luna]
+provider = "openai"
+model = "gpt-6-luna"
+effort = "medium"
+price = [0.10, 0.50]
 max_input_tokens = 100000
 
 [llm.gemini-flash]

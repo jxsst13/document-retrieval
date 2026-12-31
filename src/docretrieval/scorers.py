@@ -13,24 +13,30 @@ from .keys import check_scores
 class Hosted:
     """What Gemini's and Microsoft's decision models share: a text, named yes/no questions, a probability for each."""
 
-    text_field = key_header = key_name = ""
+    text_field = key_header = key_name = key_prefix = ""
 
     def __init__(self, model, url, key=None, per_minute=None, tries=5):
         self.model, self.url, self.key, self.tries, self.pace, self.tokens = model, url, key, tries, Pace(per_minute), 0
 
+    def body(self, text, questions):
+        return {"model": self.model, self.text_field: text, "questions": {n: {"type": "noul", "instructions": q} for n, q in questions.items()}}
+
+    def scores(self, reply):
+        return {n: a["noul"] for n, a in reply["answers"].items()}
+
     def __call__(self, text, questions):
         names = {f"q{n}": k for n, k in enumerate(questions)}          # providers restrict which characters a name may hold
-        body = {"model": self.model, self.text_field: text,
-                "questions": {n: {"type": "noul", "instructions": questions[k]} for n, k in names.items()}}
+        body = self.body(text, {n: questions[k] for n, k in names.items()})
         size = (len(text) + sum(len(q) for q in questions.values())) // 4
         for attempt in (1, 2):                                         # a reply that fails the check is asked for once more
             entry = self.pace.wait(size)
-            reply = post(self.url, body, {self.key_header: self.key} if self.key else {}, tries=self.tries)
+            reply = post(self.url, body, {self.key_header: self.key_prefix + self.key} if self.key else {}, tries=self.tries)
             try:
-                scores = {names.get(n, n): a["noul"] for n, a in reply["answers"].items()}
+                scores = {names.get(n, n): p for n, p in self.scores(reply).items()}
             except (KeyError, TypeError, AttributeError):
                 raise ModelError(f"unexpected reply: {str(reply)[:300]}") from None
-            used = (reply.get("usage") or {}).get("total_input_tokens") or size
+            usage = reply.get("usage") or {}
+            used = usage.get("total_input_tokens") or usage.get("input_tokens") or size
             self.tokens += used
             self.pace.used(entry, used)
             problems = check_scores(questions, scores)
@@ -62,6 +68,21 @@ class Microsoft(Hosted):
         super().__init__(model, url, key or os.environ.get(self.key_name), per_minute, tries)
 
 
+class OpenAI(Hosted):
+    """OpenAI's Decisions API. Only gpt-6-luna. At most 400 questions per request. A refused question has no probability, so the check catches it."""
+
+    text_field, key_header, key_name, key_prefix = "input", "Authorization", "OPENAI_API_KEY", "Bearer "
+
+    def __init__(self, model="gpt-6-luna", url=None, key=None, per_minute=None, tries=5):
+        super().__init__(model, url or "https://api.openai.com/v1/decisions", key or os.environ.get(self.key_name), per_minute, tries)
+
+    def body(self, text, questions):
+        return {"model": self.model, "input": text, "questions": [{"type": "predicate", "name": n, "instructions": q} for n, q in questions.items()]}
+
+    def scores(self, reply):
+        return {a["name"]: a["probability"] for a in reply["answers"] if a["type"] == "predicate"}
+
+
 class Strands:
     """Strands Decider 2B, local. Reads at most 4,096 tokens, question included."""
 
@@ -80,4 +101,4 @@ class Strands:
         return {k: a.noul for k, a in answers.items()}
 
 
-PROVIDERS = {"gemini": Gemini, "microsoft": Microsoft, "strands": Strands}
+PROVIDERS = {"gemini": Gemini, "microsoft": Microsoft, "openai": OpenAI, "strands": Strands}

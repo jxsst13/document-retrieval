@@ -123,7 +123,7 @@ class OpenAICompatible:
                 "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}}
         if self.effort:
             body["reasoning_effort"] = self.effort
-        reply = post(self.url, body, {"Authorization": f"Bearer {self.key}"} if self.key else {}, tries=4, timeout=120)
+        reply = post(self.url, body, {"Authorization": f"Bearer {self.key}"} if self.key else {}, tries=4, timeout=300)
         used = reply.get("usage") or {}
         METER.add(self.model, used.get("prompt_tokens"), used.get("completion_tokens"))
         try:

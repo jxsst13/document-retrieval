@@ -18,6 +18,14 @@ from docretrieval.settings import ModelSettings, load
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def save(draft, form, folder):
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in ("review", "clean"):
+        (folder / f"{name} copy.docx").write_bytes(document(draft, form, name == "review"))
+    (folder / "draft.json").write_text(json.dumps(draft, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     given = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     given.add_argument("document")
@@ -39,11 +47,7 @@ def main():
     doc, say = json.loads(Path(given.document).read_text(encoding="utf-8")), lambda text: print(text, flush=True)
     draft = maker.draft(doc, given.group, progress=say) | {
         "models": {"finder": finder.decision.model, "unsure passages": finder.llm.model, "writer": maker.write.model.model, "checker": maker.checker.ask.model.model}}
-    folder = Path(given.folder)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / "draft.json").write_text(json.dumps(draft, indent=1, ensure_ascii=False), encoding="utf-8")
-    for name in ("review", "clean"):
-        (folder / f"{name} copy.docx").write_bytes(document(draft, form, name == "review"))
+    save(draft, form, given.folder)
     for s in draft["sections"]:
         print(f"{s['id']}: {len(s['statements'])} statements, problems per round {[len(r['problems']) for r in s['rounds']]}, round {s['kept'] + 1} kept")
 
