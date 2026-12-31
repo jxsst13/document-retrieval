@@ -98,6 +98,12 @@ def wording(d):
             if b.stem and b.id in first and not first[b.id]["text"].startswith(b.stem)]
 
 
+def source(d):
+    """No statement speaks about the source instead of to the reader ("The protocol does not say ...")."""
+    return [problem(s["id"], "source", f"The reader does not know the {d.kind.source}. Say it without mentioning it, or leave it out.") for s in d.statements
+            if re.search(rf"\b{re.escape(d.kind.source)}s?\b", s["text"], re.I)]
+
+
 def fragment(d):
     """Only the first statement of a part continues the template's fixed beginning. The others are sentences of their own."""
     stems, first = {b.id for b in d.section.blocks if b.stem}, {s["block"]: s["id"] for s in reversed(d.statements)}
@@ -115,7 +121,7 @@ def reading(d):
                                   "Use shorter sentences and everyday words, without losing facts.") for g, i in hard if g > d.reading_grade]
 
 
-CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, fragment, reading)
+CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, source, fragment, reading)
 
 
 class Checker:

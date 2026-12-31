@@ -56,7 +56,7 @@ def page(templates, revisions=2):
             if not written:
                 continue
             out += ["The writer is told:", "", *written]
-            out += ["", "The writer and the checker both get:", "", *[f"- **{r.id}**: {r.check}" + (f" If the {kind.source} does not say, a blank: {r.blank}." if r.blank else "") for r in s.rules], ""]
+            out += ["", "The writer and the checker both get:", "", *[f"- **{r.id}**: {r.check}" + (f" If the {kind.source} does not say, a blank: {r.blank}." if r.blank else "") + (" _(only the checker: a note for the person)_" if r.for_person else "") for r in s.rules], ""]
             if notes := [f"- **{b.id}**: {b.review}" for b in s.blocks if b.review]:
                 out += ["Always noted for the person when the part has text:", "", *notes, ""]
     return "\n".join(out).rstrip() + "\n"

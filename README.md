@@ -85,7 +85,7 @@ Every finished step is saved, so if a run stops, draft again with the same setti
 for each run, from the prices in `settings.toml`.
 
 `uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes (31 in other sections with `--study anakinra`) and counts
-how many the checker catches. Results: `results/consent`.
+how many the checker catches. Results: `results/consent`. Drafts of five public studies: `results/consent/set`.
 
 Google's small Flash-Lite model caught 19 of 22 planted mistakes and made 6 complaints about text meant to be correct. An earlier version of
 the test with Claude Sonnet 5.6 is in `results/consent/checker-sonnet-first-text.md`: it noticed much more than Flash-Lite, and most of its

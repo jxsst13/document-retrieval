@@ -136,7 +136,7 @@ def test_the_loop_is_capped_and_changes_only_what_is_wrong():
 def test_sections_are_written_together_but_wait_for_what_they_build_on():
     lock, running, most, order = threading.Lock(), set(), [], []
 
-    def section(section, passages, group, settled):
+    def section(section, passages, group, settled, only_choices):
         with lock:
             running.add(section.id)
             most.append(len(running))
@@ -163,7 +163,7 @@ def test_the_patients_are_read_from_the_protocol():
     def form(cites):
         out = Drafter(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge, KIND))
         out.evidence = lambda *a: (PASSAGES, [])
-        out.section = lambda section, passages, group, settled: {"id": section.id, "group": group, "statements": [], "passages": {}}
+        out.section = lambda section, passages, group, settled, only_choices: {"id": section.id, "group": group, "statements": [], "passages": {}}
         return out
     draft = form(["P9.1"]).draft({})
     assert (draft["title"], draft["group"], draft["sections"][-1]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
@@ -232,6 +232,36 @@ def test_a_choice_needs_a_sentence_that_shows_it():
         return Drafter(None, TEMPLATE, ask, None).choices(TEMPLATE.section("payment"), PASSAGES, "patients")["payment"]
     assert choose(["P7.1", "P99.1"]) == {"option": "none", "by": "model", "cites": ["P7.1"]}
     assert choose(["P99.1"])["option"] is choose(["P7.1"], "unclear")["option"] is None
+
+
+def test_a_summary_reads_other_passages_for_its_choices_only():
+    seen = []
+
+    def ask(system, prompt, schema):
+        if "who_consents" in schema["required"]:
+            return {"who_consents": {"cites": ["P9.1"], "option": "children"}}
+        seen.append(prompt)
+        return {"statements": [{"block": "summary", "group": "", "text": "You will have 3 visits.", "cites": ["P7.1"]}], "missing": []}
+    made = Drafter(None, TEMPLATE, ask, Checker(judge, KIND, 99), revisions=0)
+    extra = {"P9": PASSAGES["P9"], "P11": PASSAGES["P9"]}
+    out = made.section(TEMPLATE.section("key_information"), {"P7": PASSAGES["P7"]}, "patients", only_choices=extra)
+    assert out["choices"]["who_consents"]["option"] == "children" and list(out["passages"]) == ["P7", "P9"] and "P11" not in seen[0]
+
+
+def test_what_the_protocol_leaves_out_is_a_note_for_the_person_and_not_for_the_writer():
+    seen, name = [], next(r for r in RISKS.rules if r.for_person)
+
+    def write(system, prompt, schema):
+        seen.append(prompt)
+        return {"statements": [{"block": "risks", "group": "Visits", "text": "You will have 3 visits.", "cites": ["P7.1"]}], "missing": []}
+    checker = Checker(lambda *a: judge(*a, **{name.id: "The drug has no risks here."}), KIND, 99)
+    out = Drafter(None, TEMPLATE, write, checker).section(RISKS, PASSAGES, "patients")
+    assert len(seen) == 1 and name.check not in seen[0] and [p["rule"] for p in out["problems"]] == [name.id]
+
+
+def test_remarks_about_the_source_are_problems():
+    check = lambda words: kinds(Checker(judge, KIND, 99).by_code(RISKS, [statement(text=words)], PASSAGES))
+    assert "source" in check("The protocol does not say how often this happens.") and "source" not in check("You will have 3 visits.")
 
 
 def test_a_choice_can_follow_an_earlier_section():

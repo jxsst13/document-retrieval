@@ -121,17 +121,18 @@ class Drafter:
         found = {}
         for n, section in enumerate(chosen, 1):             # one after the other, so that a question two sections share is asked once
             say = lambda text: progress(f"Finding passages for section {n} of {len(chosen)}, {section.label or section.id}. {text}")
-            found[section.id] = self.evidence(doc, section.questions, section.include_unsure, say) if section.questions and not section.from_sections else ({}, [])
+            found[section.id] = self.evidence(doc, section.questions, section.include_unsure, say) if section.questions else ({}, [])
         done, counted = {}, threading.Lock()
 
         def write(section):
-            passages, warnings = found[section.id]
+            (passages, warnings), only_choices = found[section.id], {}
             if section.from_sections:
+                only_choices = passages
                 passages = self._cited([done[i] for i in section.from_sections if i in done])
             settled = self._settled(section, list(done.values()))
             for given, source in settled.values():
                 passages = source | passages
-            out = self.section(section, passages, group, settled={b: given for b, (given, _) in settled.items()}) | {"warnings": warnings}
+            out = self.section(section, passages, group, settled={b: given for b, (given, _) in settled.items()}, only_choices=only_choices) | {"warnings": warnings}
             with counted:
                 done[section.id] = out
                 progress(f"Writing and checking, {len(done)} of {len(chosen)} sections done")
@@ -189,27 +190,32 @@ class Drafter:
                 raise ModelError("the reply on the choices does not have the expected form") from None
         return out
 
-    def section(self, section, passages, group, progress=lambda text: None, settled=None):
-        """settled: choices that an earlier section has decided. One draft and at most `revisions` rewrites. -> the best round, with its problems and the history."""
+    def section(self, section, passages, group, progress=lambda text: None, settled=None, only_choices=()):
+        """settled: choices that an earlier section has decided. only_choices: passages read for the choices, not for the text. One draft and at most `revisions` rewrites. -> the best round, with its problems and the history."""
         if any(b.options for b in section.blocks):
             progress("Choosing between the template's texts")
-        choices, whole = self.choices(section, passages, group) | (settled or {}), section
+        both = passages | dict(only_choices)
+        choices, whole = self.choices(section, both, group) | (settled or {}), section
+        shown_for = {c.split(".")[0] for one in choices.values() for c in one["cites"]}
+        passages = {k: both[k] for k in sorted(both, key=lambda k: int(k[1:])) if k in passages or k in shown_for}
         section, rounds = to_write(section, choices), []
         if not section.blocks or not passages:          # nothing to write, or nothing to write it from: then every fact is a blank for the site
             problems = self.checker.by_code(section, [], passages) if section.blocks and not section.blanks else []
             return {"id": section.id, "statements": [], "missing": [{"rule": m, "answer": ""} for m in section.blanks] if section.blocks else [], "problems": problems,
                     "passages": passages, "choices": choices, "rounds": [], "kept": 0, "approved": not (section.blocks or choices or any(b.text and "{" in b.text for b in active(whole, choices)))}
+        for_person = {r.id for r in section.rules if r.for_person}
+        to_fix = lambda problems: [p for p in problems if p.get("rule") not in for_person]
         for turn in range(self.revisions + 1):
             progress("Writing" if not turn else f"Revising, {turn} of at most {self.revisions}")
-            statements, missing = self._write(section, passages, group, rounds[-1] if rounds else None)
+            statements, missing = self._write(section, passages, group, rounds[-1] | {"problems": to_fix(rounds[-1]["problems"])} if rounds else None)
             progress(f"Checking{f' revision {turn}' if turn else ''}")
             rounds.append({"statements": statements, "missing": missing,
                            "problems": self.checker.check(section, statements, missing, passages, group)})
-            if not rounds[-1]["problems"]:
+            if not to_fix(rounds[-1]["problems"]):
                 break
         # The latest of the rounds with the fewest serious problems: it has also answered what the checker overlooked in earlier rounds.
         minor = self.template.kind.minor_problems
-        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in r["problems"]))
+        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in to_fix(r["problems"])))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
                 "problems": best["problems"], "passages": passages, "choices": choices, "rounds": rounds, "kept": rounds.index(best), "approved": False}
 
@@ -217,7 +223,7 @@ class Drafter:
         blocks = {b.id: b for b in section.blocks}
         parts = [f"[{b.id}] {'Optional. ' if b.optional else ''}{b.write}" + (f"\nFixed beginning: {b.stem} ..." if b.stem else "") for b in section.blocks]
         prompt = [f"{self.template.kind.intro}: {group}", section.shown, "# Parts to write\n" + "\n".join(parts),
-                  "# The section must pass these checks\n" + "\n".join(f"- {r.check}" for r in section.rules),
+                  "# The section must pass these checks\n" + "\n".join(f"- {r.check}" for r in section.rules if not r.for_person),
                   "# Possible blanks\n" + ("\n".join(f"[{k}] {v}" for k, v in section.blanks.items()) or "none")]
         full = _object({"block": {"type": "string", "enum": list(blocks)}, **STATEMENT})
         if last:

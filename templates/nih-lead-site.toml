@@ -10,7 +10,7 @@
 #   label               a short name for the page
 #   scope               optional: what belongs here and what belongs in another section, for the writer and the checker
 #   include_unsure      true: the writer and the checker also read the passages the section finder left as unsure
-#   from_sections       instead of questions: written last, from the passages that these sections cite. For a summary
+#   from_sections       written last, from the passages that these sections cite. For a summary. Its questions, if any, only serve its choices
 #   [[section.question]]  what the section finder is asked, word for word. (tested) = tested against an answer key, the others are drafts.
 #                         The same words in two sections cost only once, because the reply is saved
 #   [[section.block]]     the parts of the section, in order. Each has one of `write`, `text` and `options`
@@ -30,6 +30,7 @@
 #   [[section.rule]]      a yes/no question for the checker
 #     blank               if the protocol does not say it, this marked blank goes in for the site to fill
 #     only_if             the blank is shown only when that option is chosen
+#     for_person          true: only the checker gets it, and what it finds is a note for the person. For what the writer cannot fix from the protocol
 
 kind = "consent-form"          # rules/consent-form.toml, whose rules hold for every consent form
 name = "NIH lead site model consent (January 2026)"
@@ -132,6 +133,10 @@ label = "Key information"
 scope = "Only the few facts that matter most for the decision. The other sections of the form give the details."
 from_sections = ["purpose", "procedures", "duration", "risks", "benefits", "options"]
 
+[[section.question]]
+label = "Who gives permission"
+ask = "Can children, or adults who cannot decide for themselves, take part, and who gives permission for them?"
+
 [[section.block]]
 id = "opening"
 text = """
@@ -153,17 +158,19 @@ The remaining document will now describe the research study in more detail. This
 [[section.block]]
 id = "who_consents"
 ask = "Can children, or adults who cannot decide for themselves, take part in this study?"
-decided_by = "person"
 [[section.block.options]]
 id = "adults"
 label = "No, only adults who decide for themselves"
+when = "The protocol says that only adults can take part and that each of them gives their own consent. It mentions no parent, guardian or representative who acts for a participant."
 [[section.block.options]]
 id = "children"
 label = "Yes, children: a parent gives permission"
+when = "The protocol says that people under 18 can take part."
 text = "If the individual being enrolled is a minor then the term “you” refers to “you and/or your child” throughout the remainder of this document."
 [[section.block.options]]
 id = "represented"
 label = "Yes, adults who cannot decide: a representative gives permission"
+when = "The protocol mentions a legally authorized representative (LAR), surrogate or relative who can be informed or give consent in place of an adult."
 text = "If the individual being asked to participate in this research study is not able to give consent for themselves, you, as the Legally Authorized Representative, will be their decision-maker and you are being asked to give permission for this person to be in this study. For the remainder of this document, the term “you” refers to you as the decision-maker and/or the individual being asked to participate in this research."
 
 [[section.rule]]
@@ -271,7 +278,7 @@ write = "Continue the sentence with a short overview of what the participant doe
 [[section.block]]
 id = "steps"
 style = "bullets"
-write = "Everything the study does with or asks of the participant, step by step in the order it happens. Give each statement a `group`: a short sub-heading such as 'Before you start', 'If you are in the ... group' or 'Follow-up'. Say what is done, how often, how long it takes and where, as far as the passages say. Say which parts are optional. Do not describe care the participant would get anyway in detail."
+write = "Everything the study does with or asks of the participant, step by step in the order it happens. Give each statement a `group`: a short sub-heading such as 'Before you start', 'If you are in the ... group' or 'Follow-up'. Say what is done, how often, how long it takes and where, as far as the passages say. Say which parts are optional. Put what is done at the same visit together. Leave out what only the staff needs to know, and do not describe care the participant would get anyway in detail."
 
 [[section.rule]]
 id = "all_procedures"
@@ -372,10 +379,15 @@ ask = "What are the risks in pregnancy, and is birth control required?"
 label = "Radiation"
 ask = "Which study procedures use radiation?"
 
+[[section.question]]
+label = "Risks described elsewhere"
+ask = "For which drugs, devices or procedures does the protocol refer to another document, such as a package insert or an investigator's brochure?"
+
 [[section.block]]
 id = "risks"
 style = "bullets"
-write = "The risks and discomforts, both physical and other (emotional, legal, money, privacy). Give each statement a `group`: the test or treatment the risk comes from, such as 'Questionnaires'. For physical risks say how likely and how serious they are, as far as the passages say. Say what the study team does if the risk happens, if the passages say so. If death is a foreseeable result, include: Some risks described in this consent document, if severe, may cause death."
+write = "The risks and discomforts, both physical and other (emotional, legal, money, privacy). Give each statement a `group`: the test or treatment the risk comes from, such as 'Questionnaires'. For each drug, device or procedure, give the serious risks first, then the common ones. Put risks that are about equally likely and serious into one statement. For physical risks say how likely and how serious they are, as far as the passages say. If several studies give numbers for the same risk, use those closest to this study. Say what the study team does if the risk happens, if the passages say so. If death is a foreseeable result, include: Some risks described in this consent document, if severe, may cause death."
+review = "A protocol often leaves out the known risks of an approved drug or a standard procedure, such as a blood draw. Compare this part with the package insert or investigator's brochure and with your site's own approved wording."
 
 [[section.block]]
 id = "pregnancy"
@@ -399,8 +411,17 @@ check = "Is each risk listed under the test or treatment that it comes from?"
 
 [[section.rule]]
 id = "how_likely"
-check = "For every physical risk, does the section say how likely and how serious it is?"
-blank = "how likely and how serious each physical risk is"
+check = "For every physical risk, does the section say how likely and how serious it is, as far as the protocol says?"
+blank = "how likely and how serious the physical risks are, where the text does not say"
+
+[[section.rule]]
+id = "each_treatment"
+for_person = true
+check = "Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, name each one without risks, and the document that the protocol refers to for them, if any."
+
+[[section.rule]]
+id = "birth_control"
+check = "If the protocol warns about pregnancy or breastfeeding, or requires birth control, does the section say so, for women and for men as far as it applies to each, and for how long? Not applicable otherwise."
 
 [[section.rule]]
 id = "other_harms"

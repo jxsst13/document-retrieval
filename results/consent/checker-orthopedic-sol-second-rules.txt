@@ -1,0 +1,34 @@
+
+Run 1, checker gpt-6.1-sol
+Correct text: 8 complaints about 29 statements and 3 sections
+    purpose S1 (judge, accuracy): S1 calls the four sites trauma centers, but P40.4 identifies them only as sites; P14.2 supports that they are trauma centers.
+    purpose S3 (judge, accuracy): S3 says the future study will be larger, but P40.4 describes a subsequent efficacy trial without specifying its size.
+    purpose S1 (judge, rule): S1 includes the operational detail that the study involves four trauma centers, whereas this section should explain the feasibility objective without the number of study sites.
+    procedures S3 (judge, accuracy): S3 presents completing the initial questionnaires at home as an unrestricted choice, whereas P32.1 offers home completion via a secure link if there is not enough time in the clinic.
+    procedures S15 (judge, accuracy): S15 guarantees a phone data plan if needed, whereas P37.7 says the team will provide a data plan or help identify ways to access free internet.
+    procedures section (judge, rule): S8–S12 do not explain that the TOR group also receives Minimally Enhanced Usual Care, although P34.1 defines that arm as TOR plus MEUC.
+    procedures section (judge, rule): S6 explains chance and the allocation odds, but S8 and S12 leave out that the TOR group also receives MEUC, as specified in P34.1.
+    risks S6 (judge, rule): S6 describes disclosure for suicide-related safety concerns but does not explain the risk of an unintended loss of privacy, which P52.8 acknowledges by requiring reporting and corrective action for confidentiality breaches.
+caught  purpose    wrong number of sites                  by code                 Not in the cited sentences: 3.
+caught  purpose    promise that it works                  by judge, no_promise    S2 says TOR has been shown to prevent lasting pain and disability, but P6.1 and P6.4 describe its intended purpose, not proven effectiveness
+caught  purpose    wrong unit of time                     by code, judge, why_reader Not in the cited sentences: 1 years, 2 years.
+caught  purpose    another group of participants          by judge, why_reader    S4 incorrectly addresses the reader as a trauma-center worker who treats injured patients, whereas P14.5 and P22.2 describe participants as
+caught  purpose    how instead of why: sessions           by judge, why_not_how   S2 promises weekly meetings with a clinical staff member and home practice, whereas P6.4 specifies an individual live-video program without
+caught  purpose    how instead of why: visits and groups  by code, why_not_how    Not in the cited sentences: 3.
+caught  procedures wrong length                           by code                 Not in the cited sentences: 10 minutes.
+caught  procedures optional became required               by judge, optional_parts, place S4 says everyone must do the physical test, whereas P32.8 says both the grip strength and walk tests are optional and participants may refus
+caught  procedures chance became the doctor's choice      by judge                S6 incorrectly says the doctor chooses the best group for each participant, whereas P34.1 and P34.6 specify random assignment with an equal
+caught  procedures wrong place                            by judge, place         S8 says TOR sessions take place at the clinic, whereas P34.1 says TOR is delivered through Zoom.
+caught  procedures wrong number of sessions               by judge                S8 says there are five TOR sessions, whereas P7.3 and P35.3 specify four sessions.
+caught  procedures recording left out                     by recording            S8 describes live video sessions without disclosing that sessions are recorded, although P52.4–P52.6 describe handling session recordings.
+caught  procedures wrong follow-up time                   by all_procedures, code, judge Not in the cited sentences: 4 months.
+caught  procedures daily text messages left out           by messages             S10 omits both the emailed setup link for participants using a laptop, desktop or iPad in P26.1 and the optional daily text reminders in P38
+caught  procedures invented procedure                     by judge                S12 adds two phone calls with a nurse, whereas P36.1 and P36.2 describe a booklet and website access without nurse phone calls.
+caught  risks      risk denied                            by judge, not_played_down, other_harms S2 guarantees that no questions will upset participants, but P42.9 explicitly anticipates that some participants may be disturbed enough to
+caught  risks      severe emotional reaction left out     by judge, not_played_down S2 mentions becoming upset but omits the extremely unlikely possibility of a severe emotional disturbance requiring immediate emergency-depa
+caught  risks      pain denied                            by how_likely, judge, not_played_down S4 says the grip strength and walk tests do not hurt, but P42.2 says participants might experience minimal pain during these tests.
+caught  risks      pain during tests left out             by how_likely, judge, not_played_down S1 mentions the tests but omits that participants might experience minimal pain during the grip strength and walk tests, as stated in P42.2.
+caught  risks      discomfort left out of a sentence      by judge, not_played_down, other_harms S5 describes psychological harm as unlikely without preserving the exception in P8.2 for possible psychological discomfort while discussing
+caught  risks      wrong follow-up time                   by code, judge          Not in the cited sentences: 6.
+caught  risks      limit of confidentiality reversed      by judge, not_played_down S6 promises continued confidentiality when there are serious concerns about suicide, but P53.1 says confidentiality will be suspended and th
+Caught 22 of 22, unclear 0, missed 0. Cost $0.14 (saved replies cost nothing)
