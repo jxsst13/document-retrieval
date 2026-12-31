@@ -38,11 +38,12 @@ def numbers(text):
 
 
 def times(text):
-    """Numbers with their unit of time: "45-minute", "1 to 2 months" -> {(45, "minute"), (1, "month"), (2, "month")}."""
+    """Numbers with their unit of time: "45-minute", "1 to 2 months", "weeks 4 and 8" -> {(45, "minute"), (1, "month"), (2, "month"), (4, "week"), (8, "week")}."""
     text = CITATION.sub(" ", text.lower())
     text = re.sub(rf"\b({'|'.join(WORDS)})\b", lambda m: str(WORDS[m.group()]), text)
     found = re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|–|to|or|and)\s*(\d+(?:\.\d+)?))?[\s-]*(second|minute|hour|day|week|month|year)", text)
-    return {(float(n), unit) for *pair, unit in found for n in pair if n}
+    after = re.findall(r"\b(second|minute|hour|day|week|month|year)s? (\d+(?:(?:, \d+)*,?(?: and | or | to |-|–)\d+)?)\b", text)
+    return {(float(n), unit) for *pair, unit in found for n in pair if n} | {(float(n), unit) for unit, row in after for n in re.findall(r"\d+", row)}
 
 
 # Words that most statements of a form have in common, so sharing them says nothing.

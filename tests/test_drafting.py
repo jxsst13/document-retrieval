@@ -48,6 +48,7 @@ def kinds(problems):
 def test_words_and_numbers():
     assert text.numbers("forty-five minutes, 3 visits, twenty weeks^23, 24 and one more, 1,200 mg") == {45, 3, 20, 1200}
     assert text.times("a 45-minute visit, one to two months^3. Then 1-2 weeks") == {(45, "minute"), (1, "month"), (2, "month"), (1, "week"), (2, "week")}
+    assert text.times("visits at weeks 16 and 24 (4 and 12 weeks after). Day 3, 5 people") == {(16, "week"), (24, "week"), (4, "week"), (12, "week"), (3, "day")}
     assert text.grade("We will ask you to walk. It takes ten minutes.") < 4 < 12 < text.grade("Participation necessitates comprehensive psychological questionnaires administered longitudinally.")
     assert text.sentence_keys(PASSAGES)["P7.2"] == "Each visit takes 45 minutes of time."
     assert with_stem("If you decide to join, you will be asked to", "If you decide to join, you will answer questions.") == "If you decide to join, you will be asked to answer questions."

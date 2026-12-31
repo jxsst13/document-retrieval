@@ -84,7 +84,7 @@ in `settings.toml` you choose the writer, the checker, the reading grade and the
 Every finished step is saved, so if a run stops, draft again with the same settings and it goes on from there. The app shows what Claude cost
 for each run, from the prices in `settings.toml`.
 
-`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes and counts
+`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes (31 in other sections with `--study anakinra`) and counts
 how many the checker catches. Results: `results/consent`.
 
 Google's small Flash-Lite model caught 19 of 22 planted mistakes and made 6 complaints about text meant to be correct. An earlier version of
