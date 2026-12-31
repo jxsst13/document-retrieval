@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval import http, scorers  # noqa: E402
+from docretrieval import http, llms, scorers  # noqa: E402
 from docretrieval.finder import Finder, shown  # noqa: E402
 from docretrieval.http import ModelError, TooLong  # noqa: E402
 from docretrieval.llms import Claude  # noqa: E402
@@ -242,3 +242,11 @@ def test_a_decision_model_can_have_its_own_question_and_thresholds():
     settings = load(ROOT / "settings.toml")
     luna, gemini = (Finder.from_settings(settings, name).settings for name in ("luna", "gemini"))
     assert gemini == settings.finder and (luna.evidence_from, luna.ask) == (0.9, settings.decision["luna"].ask) and luna.passage_chars == gemini.passage_chars
+
+
+def test_openai_llm_does_not_pay_for_storing_prompts(monkeypatch):
+    sent = []
+    monkeypatch.setattr(llms, "post", lambda url, body, headers, **_: sent.append(body) or {"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]})
+    llms.OpenAICompatible("gpt-6-luna", url="https://api.openai.com/v1")("s", "p", {})
+    llms.OpenAICompatible("gpt-6-luna", url="http://localhost:8000/v1")("s", "p", {})
+    assert sent[0]["prompt_cache_options"] == {"mode": "explicit"} and "prompt_cache_options" not in sent[1]
