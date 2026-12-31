@@ -17,7 +17,7 @@ def page(templates, revisions=2):
     out = ["# All rules, by step", "",
            "This page is made from the rule files and the code. Change the files, then run `uv run python -m docretrieval.drafting.overview`.", "",
            "| Where | What it holds |", "|---|---|",
-           "| [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, how to revise, what to check, limits |",
+           "| [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, what to check, how to revise |",
            *[f"| [`{k.id}.toml`]({k.id}.toml) | rules for every {k.document}, whichever template it follows |" for k in {t.kind.id: t.kind for t in templates}.values()],
            *[f"| [`{t.id}.toml`](../templates/{t.id}.toml) | {t.name}: headings, fixed wording, questions, and the rules of each section |" for t in templates],
            "| [`checker.py`](../src/docretrieval/drafting/checker.py) | the checks that code does without a model |",
@@ -31,12 +31,12 @@ def page(templates, revisions=2):
         out += [f"## {t.name}", "", f"### Before drafting: who the {kind.document} is for", "", f"The section finder is asked: {kind.question}", "", *rules("reader"), "",
                 "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
                 "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
-                f"Two statements count as a repeat from {kind.limits['repeat_share']:.0%} shared words. Minor problems, which do not decide which round is kept: "
-                f"{', '.join(kind.limits['minor'])}.", "",
+                f"Two statements count as a repeat when they share {kind.repeat_share:.0%} of the shorter one's words.", "",
                 "Another model request, separate from the writer, judges:", "", *rules("check.role"), "",
                 "Each statement:", "", *rules("check.statements"), "", "The rules of the section:", "", *rules("check.rules"), "", "What was left out:", "", *rules("check.omissions"), "",
                 "### 3. Revise", "", f"At most {revisions} times by default (`settings.toml`), and only statements with problems. The writer gets the rules of step 1 again, and:", "",
-                *rules("revise"), "", "After each revision, step 2 runs again. The latest round with the fewest serious problems is kept.", "",
+                *rules("revise"), "", "After each revision, step 2 runs again. The version with the fewest serious problems is kept, and of equals the latest. "
+                f"Not counted as serious: {', '.join(kind.minor_problems)}.", "",
                 "### 4. Review by a person", "", "Every open note must be edited, deleted or accepted before a section can be approved. The clean copy needs all sections approved. "
                 "\"Check again\" runs step 2 on the person's text and never rewrites it.", "", "### Rules of each section", ""]
         for s in t.sections:

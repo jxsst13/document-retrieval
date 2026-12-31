@@ -109,7 +109,7 @@ def main():
         checker = Checker(Asker(settings.llm[given.llm], Cache(ROOT / f"results/compare/cache/consent-{given.llm}-{run}")), form.kind, form.reading_grade)
 
         def check(section, change=None):
-            return [p for p in checker.check(form.section(section), statements(section, change), MISSING[section], evidence[section], GROUP) if p["kind"] not in form.kind.limits["minor"]]
+            return [p for p in checker.check(form.section(section), statements(section, change), MISSING[section], evidence[section], GROUP) if p["kind"] not in form.kind.minor_problems]
         with ThreadPoolExecutor(2) as pool:
             correct = dict(zip(CORRECT, pool.map(check, CORRECT)))
             replies = list(pool.map(lambda m: check(m[0], m), MISTAKES))

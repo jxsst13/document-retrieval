@@ -132,7 +132,7 @@ class Drafter:
             if not rounds[-1]["problems"]:
                 break
         # The latest of the rounds with the fewest serious problems: it has also answered what the checker overlooked in earlier rounds.
-        minor = self.template.kind.limits["minor"]
+        minor = self.template.kind.minor_problems
         best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in r["problems"]))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
                 "problems": best["problems"], "passages": passages, "rounds": rounds, "kept": rounds.index(best), "approved": False}
