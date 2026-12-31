@@ -5,6 +5,7 @@
 
 0. Reader. Who the document is for, read from the source. For a consent form: the study's patients.
    Evidence. For each section, the section finder answers the template's questions.
+   Choices. Where the template has several ready-made texts, the writer LLM picks one, or leaves the choice to the person (layout.py).
 1. Draft. The writer LLM gives statements, each with the keys of the source sentences behind it.
 2. Check. The checker lists problems (checker.py).
 3. Revise. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
@@ -18,6 +19,7 @@ import re
 from ..finder import Cache, Finder, _built, _identity, key
 from ..http import ModelError
 from .checker import Checker, shown
+from .layout import active, to_write
 from .text import sentence_keys
 
 class Asker:
@@ -112,17 +114,54 @@ class Drafter:
             group, title = group.strip() or about["group"], title.strip() or about["title"]
         if not group:
             raise ValueError(f"The {self.template.kind.source} does not clearly say who the {self.template.kind.document} is for.")
-        chosen = [self.template.section(i) for i in sections] if sections else self.template.sections
-        out = []
-        for n, section in enumerate(chosen, 1):
-            say = lambda text: progress(f"Section {n} of {len(chosen)}, {section.id}. {text}")
-            passages, warnings = self.evidence(doc, section.questions, section.include_unsure, say)
-            out.append(self.section(section, passages, group, say) | {"warnings": warnings})
-        return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "sections": out}
+        chosen = [s for s in self.template.sections if not sections or s.id in sections]
+        done = {}
+        for n, section in enumerate(sorted(chosen, key=lambda s: bool(s.from_sections)), 1):           # a summary comes last
+            say = lambda text: progress(f"Section {n} of {len(chosen)}, {section.label or section.id}. {text}")
+            passages, warnings = {}, []
+            if section.from_sections:
+                passages = self._cited([done[i] for i in section.from_sections if i in done])
+            elif section.questions:
+                passages, warnings = self.evidence(doc, section.questions, section.include_unsure, say)
+            done[section.id] = self.section(section, passages, group, say) | {"warnings": warnings}
+        return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "fields": {},
+                "sections": [done[s.id] for s in chosen]}
+
+    @staticmethod
+    def _cited(sections):
+        """The passages that finished sections cite, in document order."""
+        found = {c.split(".")[0]: s["passages"][c.split(".")[0]] for s in sections for x in s["statements"] for c in x["cites"]}
+        return dict(sorted(found.items(), key=lambda i: int(i[0][1:])))
+
+    def choices(self, section, passages, group):
+        """{block: {"option", "by", "cites"}}. Without a sentence that shows it, a choice stays open for the person."""
+        asked = [b for b in section.blocks if b.options and b.decided_by == "model"] if passages else []
+        out = {b.id: {"option": None, "by": "", "cites": []} for b in section.blocks if b.options}
+        if asked:
+            text = "\n\n".join(f"[{b.id}] {b.ask}\n" + "\n".join(f"- {o.id}: {o.when or o.label}" for o in b.options) for b in asked)
+            reply = self.write(self.template.kind.chooser(), "\n\n".join([
+                f"{self.template.kind.intro}: {group}", f"Section: {section.heading}", "# Choices\n" + text, f"# {self.template.kind.source.capitalize()} passages\n\n" + shown(passages)]),
+                _object({b.id: _object({"cites": TEXTS, "option": {"type": "string", "enum": [*(o.id for o in b.options), "unclear"]}}) for b in asked}))
+            keys = sentence_keys(passages)
+            try:
+                for b in asked:
+                    cites = [c for c in dict.fromkeys(reply[b.id]["cites"]) if c in keys]
+                    if cites and reply[b.id]["option"] in {o.id for o in b.options}:
+                        out[b.id] = {"option": reply[b.id]["option"], "by": "model", "cites": cites}
+            except (KeyError, TypeError, AttributeError):
+                raise ModelError("the reply on the choices does not have the expected form") from None
+        return out
 
     def section(self, section, passages, group, progress=lambda text: None):
         """One draft and at most `revisions` rewrites. -> the best round, with its problems and the history."""
-        rounds = []
+        if any(b.options for b in section.blocks):
+            progress("Choosing between the template's texts")
+        choices, whole = self.choices(section, passages, group), section
+        section, rounds = to_write(section, choices), []
+        if not section.blocks or not passages:          # nothing to write, or nothing to write it from: then every fact is a blank for the site
+            problems = self.checker.by_code(section, [], passages) if section.blocks and not section.blanks else []
+            return {"id": section.id, "statements": [], "missing": [{"rule": m, "answer": ""} for m in section.blanks] if section.blocks else [], "problems": problems,
+                    "passages": passages, "choices": choices, "rounds": [], "kept": 0, "approved": not (section.blocks or choices or any(b.text and "{" in b.text for b in active(whole, choices)))}
         for turn in range(self.revisions + 1):
             progress("Writing" if not turn else f"Revising, {turn} of at most {self.revisions}")
             statements, missing = self._write(section, passages, group, rounds[-1] if rounds else None)
@@ -135,7 +174,7 @@ class Drafter:
         minor = self.template.kind.minor_problems
         best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in r["problems"]))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
-                "problems": best["problems"], "passages": passages, "rounds": rounds, "kept": rounds.index(best), "approved": False}
+                "problems": best["problems"], "passages": passages, "choices": choices, "rounds": rounds, "kept": rounds.index(best), "approved": False}
 
     def _write(self, section, passages, group, last):
         blocks = {b.id: b for b in section.blocks}
@@ -195,5 +234,7 @@ class Drafter:
 
     def check(self, saved, group):
         """The problems of a saved section as it reads now. Nothing is rewritten."""
-        section = self.template.section(saved["id"])
+        section = to_write(self.template.section(saved["id"]), saved.get("choices"))
+        if not section.blocks or not saved["passages"]:
+            return []
         return self.checker.check(section, saved["statements"], [m["rule"] for m in saved["missing"] if not m["answer"].strip()], saved["passages"], group)
