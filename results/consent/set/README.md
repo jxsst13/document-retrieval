@@ -43,6 +43,22 @@ notes that say what to do. Only this study was drafted again ($1.03). The file i
 - Tests with GPT-6.1 Sol: 9 of 9 planted repeats, right on 8 of 10 pairs that word counting had flagged (`../checker-repeats-sol.txt`); planted
   mistakes 29 of 31 with 2 unclear, and 22 of 22, with 8 and 9 complaints about correct text (`../checker-*-sol-short-notes.txt`).
 
+## Third drafts of the other four
+
+The rules that came from the review of NCT05108805, tried on the four studies they were not made on ($2.52). Second draft → third draft:
+
+| Study | Notes to answer | Longest note in words | Statements | Reading level |
+|---|---|---|---|---|
+| NCT03990571 | 15 → 10 | 53 → 19 | 85 → 74 | 9.4 → 9.8 |
+| NCT04089761 | 3 → 3 | 36 → 18 | 56 → 49 | 8.8 → 8.4 |
+| NCT06030206 | 7 → 5 | 33 → 18 | 63 → 61 | 8.9 → 9.3 |
+| NCT07231380 | 6 → 4 | 35 → 21 | 32 → 30 | 7.6 → 9.4 |
+
+- No false notes on repeats. FDA status is right for the two devices; for the cancer drugs it stays a blank.
+- NCT03990571 lost two important facts that its second draft had: a death from heart inflammation and birth control for men. Both have a note.
+- Two notes are about the app's own blanks ("Correct the protocol-gap listing"), which says nothing to a person. One statement said "The passages
+  do not give how often ...": code finds that now. Times such as "60 min." and "2 hr." are no longer false alarms. The notes here include both.
+
 # The first drafts
 
 GPT-6 Luna finds the passages and writes, GPT-6.1 Sol checks. Read by Claude against the consent form that each study really used; no

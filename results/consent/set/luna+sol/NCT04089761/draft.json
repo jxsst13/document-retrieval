@@ -24,95 +24,93 @@
      "id": "S1",
      "block": "summary",
      "group": "",
-     "text": "We are studying whether Nerivio can safely treat migraine attacks in adolescents. The device sends electrical signals through the skin of your upper arm.",
+     "text": "Nerivio is authorized for migraine treatment in adults. In this study, it is for research use only because it is not approved for adolescents.",
      "cites": [
-      "P4.3",
-      "P58.1"
+      "P16.2",
+      "P30.1"
      ]
     },
     {
      "id": "S2",
      "block": "summary",
      "group": "",
-     "text": "Nerivio is not approved by the Food and Drug Administration for use in adolescents. This study is testing its use for migraine treatment in people aged 12 to 17.",
+     "text": "Nerivio sends electrical pulses through the skin on your upper arm. You control the device with a smartphone app and use it yourself.",
      "cites": [
-      "P30.1",
-      "P16.4"
+      "P4.3",
+      "P4.5"
      ]
     },
     {
      "id": "S3",
      "block": "summary",
      "group": "",
-     "text": "After a 4-week diary period, if you meet the study rules, you will treat 4 migraine attacks with Nerivio over up to 8 weeks. Start each treatment within 60 minutes after symptoms begin, and use the device for at least 30 minutes; 45 minutes is recommended. If possible, do not take rescue medicine for 2 hours after treatment starts.",
+     "text": "You will first use an app to track your migraine attacks for 4 weeks. If you meet the study requirements, we will train you to use the device. Then you will use it to treat 4 migraine attacks that meet the study rules, starting within 60 minutes of when each begins, over up to 8 weeks.",
      "cites": [
-      "P67.1",
-      "P67.4",
-      "P70.1",
-      "P69.1",
-      "P69.3",
-      "P69.4"
+      "P7.3",
+      "P7.4",
+      "P7.5",
+      "P7.6",
+      "P68.1",
+      "P68.3"
      ]
     },
     {
      "id": "S4",
      "block": "summary",
      "group": "",
-     "text": "At your first visit, we will train you to use the diary app on your smartphone. At a later visit, we will train you and your parent or guardian to use the device. You will record your pain before treatment and 2 and 24 hours later, and your migraine symptoms before treatment and 2 hours later.",
+     "text": "You will use the app to record your pain and migraine symptoms after treatment. The main study lasts about 12 weeks. After that, you may choose to use the device for 8 more weeks as part of your usual care.",
      "cites": [
-      "P66.3",
-      "P66.6",
-      "P68.3",
-      "P70.5"
-     ]
-    },
-    {
-     "id": "S5",
-     "block": "summary",
-     "group": "",
-     "text": "The main part of the study is expected to take about 12 weeks. If you finish it, you may choose to use the device for another 8 weeks as part of your usual care.",
-     "cites": [
+      "P7.7",
+      "P70.5",
       "P75.1",
       "P74.2",
       "P74.3"
      ]
     },
     {
-     "id": "S6",
+     "id": "S5",
      "block": "summary",
      "group": "",
-     "text": "Possible side effects include numbness, itching, muscle spasms, redness, warmth, tingling, or pain in your arm. If these happen, they should go away shortly after treatment.",
+     "text": "The electrical stimulation may cause numbness in your hand or arm, itching, muscle spasms, redness, warmth, tingling, or arm pain. If these effects happen, they are temporary and should go away shortly after treatment.",
      "cites": [
       "P127.1",
       "P127.2"
      ]
     },
     {
+     "id": "S6",
+     "block": "summary",
+     "group": "",
+     "text": "The device may help your migraine, but it may not. We are studying its safety and how well it works for adolescents.",
+     "cites": [
+      "P55.2",
+      "P58.1"
+     ]
+    },
+    {
      "id": "S7",
      "block": "summary",
      "group": "",
-     "text": "The device may help your migraine, but it is not known whether it will help adolescents. The study is testing its safety and how well it works in this age group.",
+     "text": "You may treat attacks without the device and use your usual care instead.",
      "cites": [
-      "P13.2",
-      "P58.1",
-      "P55.2"
+      "P71.6"
      ]
     },
     {
      "id": "S8",
      "block": "summary",
      "group": "",
-     "text": "For attacks you do not treat with Nerivio, you may use your usual care. Options for adolescents include ibuprofen, acetaminophen, and sumatriptan nasal spray.",
+     "text": "Your parent or guardian must give written permission, and you must agree to take part.",
      "cites": [
-      "P71.6",
-      "P12.3"
+      "P61.8",
+      "P61.9"
      ]
     },
     {
      "id": "S9",
      "block": "summary",
      "group": "",
-     "text": "The study includes up to 4 visits, and a parent or guardian must be with you at each visit.",
+     "text": "You will have up to 4 study visits, and a parent or guardian must be present at each one.",
      "cites": [
       "P66.1",
       "P66.2"
@@ -122,9 +120,11 @@
      "id": "S10",
      "block": "summary",
      "group": "",
-     "text": "Use the device only on your upper arm. Using it on your head, neck, chest, heart, or another place can cause severe muscle spasms. These spasms can close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure.",
+     "text": "Each treatment should last at least 30 minutes; 45 minutes is recommended. If possible, avoid rescue medicines for 2 hours after treatment starts.",
      "cites": [
-      "P63.9"
+      "P69.3",
+      "P69.4",
+      "P70.3"
      ]
     }
    ],
@@ -323,23 +323,6 @@
       ]
      ]
     },
-    "P13": {
-     "heading": "2. Background",
-     "section": "2-background",
-     "page": 11,
-     "text": "Non-invasive neuromodulation is safe, well-tolerated, and may have fewer adverse effects than drugs [12,13]. However, the efficacy of current neuromodulation devices approved for migraine acute treatment in adults (above the age of 18 years) has not been established in adolescents. Thus, new non-pharmacological alternative acute migraine treatments are needed. Remote electrical neuromodulation (REN) [14] is a novel acute migraine treatment which stimulates upper arm peripheral nerves to induce conditioned pain modulation (CPM) - an endogenous analgesia mechanism in which conditioning stimulation inhibits pain in remote body regions [15].",
-     "places": [
-      [
-       11,
-       [
-        90.0,
-        375.1,
-        522.2,
-        488.1
-       ]
-      ]
-     ]
-    },
     "P16": {
      "heading": "3. Identification and description of the device information > 3.1. Intended use",
      "section": "31-intended-use",
@@ -414,6 +397,66 @@
         557.3,
         522.3,
         612.1
+       ]
+      ]
+     ]
+    },
+    "P40": {
+     "heading": "4. Preliminary investigations and justification for the study design > 4.2. Previous clinical experience > 4.2.2. TCH-003 Pivotal study (NCT03361423) > Participants",
+     "section": "participants-1",
+     "page": 19,
+     "text": "Eligible patients were 18–75 years old females and males who met the International Classification of Headache Disorders (ICHD) third edition criteria for migraine with or without aura, with at least two and no more than eight migraine headaches per month, with no more than 12 headache days per month, and with stable (or no) migraine preventive medications in the last two months prior to recruitment. Exclusion criteria were:\npregnancy, nursing, trying to conceive; 2) pure menstrual migraine (excluded because these attacks are often longer); 3) implanted electrical device(s); 4) treatment with OnabotulinumtoxinA in the prior month; 5) nerve blocks in the preceding two weeks; 6) current use of cannabis; 7) uncontrolled epilepsy; 8) receiving parenteral infusions for migraine in the preceding two weeks; 9) other significant pain, medical or psychiatric illness that in the opinion of the investigator may confound the study assessments; 10) unable to use a smartphone; 11) previous experience with REN in clinical trials for migraine.",
+     "places": [
+      [
+       19,
+       [
+        90.0,
+        375.8,
+        522.0,
+        445.1
+       ]
+      ],
+      [
+       19,
+       [
+        90.0,
+        448.5,
+        522.3,
+        561.5
+       ]
+      ]
+     ]
+    },
+    "P52": {
+     "heading": "4. Preliminary investigations and justification for the study design > 4.2. Previous clinical experience > 4.2.2. TCH-003 Pivotal study (NCT03361423) > Results",
+     "section": "results",
+     "page": 24,
+     "text": "Table 5: Incidence of adverse events and device-related adverse events in the ITT population  | Active (n=126) | Sham (n=126) | P value Patients reporting at least one adverse event, % (n/N) | 15.1% (19/126) | 11.9% (15/126) | 0.58 Device-related adverse events, % (n/N) | 4.8% (6/126) | 2.4% (3/126) | 0.49 Device-related adverse events incidence |  |  | Warmth sensation, % (n/N) | 2.4% (3/126) | 0.8% (1/126) | 0.62 Numbness in the arm/hand, % (n/N) | 0.8% (1/126) | 0% (0/126) | 1.00 Redness, % (n/N) | 1.6% (2/126) | 0.8% (1/126) | 1.00 Itching, % (n/N) | 0.8% (1/126) | 0% (0/126) | 1.00 Neck and shoulder pain, % (n/N) | 0% (0/126) | 0.8% (1/126) | 1.00 Pain in the arm, % (n/N) | 1.6% (2/126) | 0% (0/126) | 0.49 Tingling, % (n/N) | 0% (0/126) | 0.8% (1/126) | 1.00 Muscle spasms, % (n/N) | 0.8% (1/126) | 0% (0/126) | 1.00",
+     "places": [
+      [
+       24,
+       [
+        90.5,
+        217.8,
+        521.5,
+        411.2
+       ]
+      ]
+     ]
+    },
+    "P53": {
+     "heading": "4. Preliminary investigations and justification for the study design > 4.2. Previous clinical experience > 4.2.2. TCH-003 Pivotal study (NCT03361423) > Results",
+     "section": "results",
+     "page": 24,
+     "text": "Safety analyses were performed on all 252 participants (ITT population). The percentage of participants experiencing at least one adverse event was 13.5% (34/252) and was comparable across treatment groups (15.1% [19/126] active and 11.9% [15/126] sham, p=0.58). 23 device-related adverse events were reported during 773 treatments (2.7%), 14 in the active group and 9 in the sham group. The incidence of device-related adverse events was low (3.6%), and similar between treatment groups (6/126 [4.8%] vs. 3/126 [2.4%]; p=0.49). Device-related adverse events included warmth sensation, temporary arm/hand numbness, redness, itching, tingling, muscle spasm and pain in the arm, shoulders or neck (Table 5). All device-related adverse events were mild, resolved within 24 hours and did not require medical treatment. There were no device-related serious adverse events, no unanticipated adverse device effects and none of the participants withdrew from the study due to adverse events.",
+     "places": [
+      [
+       24,
+       [
+        90.0,
+        427.5,
+        522.2,
+        598.7
        ]
       ]
      ]
@@ -1029,9 +1072,8 @@
      "by": "model",
      "cites": [
       "P5.5",
-      "P5.12",
-      "P5.13",
-      "P119.1"
+      "P61.8",
+      "P61.9"
      ]
     }
    },
@@ -1042,10 +1084,10 @@
        "id": "S1",
        "block": "summary",
        "group": "",
-       "text": "We are studying whether Nerivio is safe and helps treat migraine attacks in adolescents. It sends electrical stimulation through the skin of your upper arm.",
+       "text": "We are studying whether Nerivio is safe and helps treat migraine attacks in adolescents. It is authorized for migraine treatment in adults, but it is labeled for research use only in this study because it is not approved for adolescents.",
        "cites": [
-        "P4.3",
-        "P7.7",
+        "P16.2",
+        "P30.1",
         "P58.1"
        ]
       },
@@ -1053,21 +1095,24 @@
        "id": "S2",
        "block": "summary",
        "group": "",
-       "text": "Nerivio is not approved by the Food and Drug Administration for use in adolescents. This study is testing its use for migraine treatment in people aged 12 to 17.",
+       "text": "Nerivio sends electrical pulses through the skin on your upper arm. You control the device with a smartphone app and use it yourself.",
        "cites": [
-        "P30.1",
-        "P16.4"
+        "P4.3",
+        "P4.5"
        ]
       },
       {
        "id": "S3",
        "block": "summary",
        "group": "",
-       "text": "You will first use a smartphone app to record your migraine attacks for 4 weeks. If you meet the study requirements, you will use the device to treat 4 qualifying attacks during a period of up to 8 weeks, starting each treatment within 60 minutes of symptoms beginning.",
+       "text": "First, you will use an app to record your migraine attacks for 4 weeks. If you meet the study requirements, you will be trained to use the device and asked to treat 4 qualifying attacks within 60 minutes of when they start, over a period of up to 8 weeks.",
        "cites": [
-        "P67.1",
-        "P67.2",
-        "P67.4",
+        "P7.3",
+        "P7.4",
+        "P7.5",
+        "P7.6",
+        "P68.1",
+        "P68.3",
         "P70.1"
        ]
       },
@@ -1075,224 +1120,106 @@
        "id": "S4",
        "block": "summary",
        "group": "",
-       "text": "You will be trained to use the device and app. You will use the app to record your pain and migraine symptoms before treatment and after it.",
+       "text": "You will use the app to record your pain and migraine symptoms after treatment. The study is expected to take about 12 weeks; after that, you may choose to use the device for another 8 weeks as part of your usual care.",
        "cites": [
-        "P68.3",
-        "P70.5"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "summary",
-       "group": "",
-       "text": "The main part of the study is expected to take about 12 weeks. If you finish it, you may choose to use the device for another 8 weeks as part of your usual care.",
-       "cites": [
+        "P7.7",
+        "P70.5",
         "P75.1",
         "P74.2",
         "P74.3"
        ]
       },
       {
-       "id": "S6",
+       "id": "S5",
        "block": "summary",
        "group": "",
-       "text": "Possible side effects include numbness, itching, muscle spasms, redness, warmth, tingling, or pain in your arm. If these happen, they should go away shortly after treatment.",
+       "text": "Possible effects of the electrical stimulation include numbness in your hand or arm, itching, muscle spasms, redness, warmth, tingling, or arm pain. These expected effects, if they occur, are temporary and should go away shortly after treatment.",
        "cites": [
         "P127.1",
         "P127.2"
        ]
       },
       {
-       "id": "S7",
+       "id": "S6",
        "block": "summary",
        "group": "",
-       "text": "The device may help your migraine, but it is not known whether it will help adolescents. The study is testing its safety and how well it works in this age group.",
+       "text": "The device may help your migraine, but it may not. We are studying its safety and how well it works for adolescents.",
        "cites": [
-        "P13.2",
-        "P58.1",
-        "P55.2"
-       ]
-      },
-      {
-       "id": "S8",
-       "block": "summary",
-       "group": "",
-       "text": "You may use usual care for attacks you do not treat with the device. Acute treatment options for adolescents include ibuprofen, acetaminophen, and sumatriptan nasal spray.",
-       "cites": [
-        "P71.6",
-        "P12.3"
-       ]
-      }
-     ],
-     "missing": [],
-     "problems": [
-      {
-       "statement": "S4",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S3."
-      },
-      {
-       "statement": "S4",
-       "kind": "accuracy",
-       "by": "judge",
-       "text": "The cited sentences support device training and app-based recording but not app training, which is supported by P66.6."
-      },
-      {
-       "statement": null,
-       "kind": "rule",
-       "by": "judge",
-       "text": "The participation overview in S3–S4 omits important burdens: up to four visits (P66.1), treatments lasting at least 30 minutes with 45 minutes recommended (P69.4), and instructions to avoid rescue medication for two hours after treatment starts (P69.3).",
-       "rule": "decision",
-       "among": [
-        "S3",
-        "S4"
-       ]
-      }
-     ]
-    },
-    {
-     "statements": [
-      {
-       "id": "S1",
-       "block": "summary",
-       "group": "",
-       "text": "We are studying whether Nerivio is safe and helps treat migraine attacks in adolescents. It sends electrical stimulation through the skin of your upper arm.",
-       "cites": [
-        "P4.3",
-        "P7.7",
+        "P55.2",
         "P58.1"
        ]
       },
       {
-       "id": "S2",
-       "block": "summary",
-       "group": "",
-       "text": "Nerivio is not approved by the Food and Drug Administration for use in adolescents. This study is testing its use for migraine treatment in people aged 12 to 17.",
-       "cites": [
-        "P30.1",
-        "P16.4"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "summary",
-       "group": "",
-       "text": "After a 4-week diary period, if you meet the study requirements, you will use Nerivio for 4 qualifying migraine attacks over up to 8 weeks. Start each treatment within 60 minutes after symptoms begin, use the device for at least 30 minutes (45 minutes is recommended), and avoid rescue medicines for 2 hours after treatment starts, if possible.",
-       "cites": [
-        "P67.1",
-        "P67.4",
-        "P70.1",
-        "P69.1",
-        "P69.3",
-        "P69.4"
-       ]
-      },
-      {
-       "id": "S4",
-       "block": "summary",
-       "group": "",
-       "text": "At your first visit, we will train you and your parent or guardian to use the diary app. At a later visit, we will train you to use the device. You will record pain before treatment and 2 and 24 hours later, and migraine symptoms before treatment and 2 hours later.",
-       "cites": [
-        "P66.3",
-        "P66.6",
-        "P68.3",
-        "P70.5"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "summary",
-       "group": "",
-       "text": "The main part of the study is expected to take about 12 weeks. If you finish it, you may choose to use the device for another 8 weeks as part of your usual care.",
-       "cites": [
-        "P75.1",
-        "P74.2",
-        "P74.3"
-       ]
-      },
-      {
-       "id": "S6",
-       "block": "summary",
-       "group": "",
-       "text": "Possible side effects include numbness, itching, muscle spasms, redness, warmth, tingling, or pain in your arm. If these happen, they should go away shortly after treatment.",
-       "cites": [
-        "P127.1",
-        "P127.2"
-       ]
-      },
-      {
        "id": "S7",
        "block": "summary",
        "group": "",
-       "text": "The device may help your migraine, but it is not known whether it will help adolescents. The study is testing its safety and how well it works in this age group.",
+       "text": "You may treat attacks without the device and use your usual care instead.",
        "cites": [
-        "P13.2",
-        "P58.1",
-        "P55.2"
+        "P71.6"
        ]
       },
       {
        "id": "S8",
        "block": "summary",
        "group": "",
-       "text": "You may use usual care for attacks you do not treat with the device. Acute treatment options for adolescents include ibuprofen, acetaminophen, and sumatriptan nasal spray.",
+       "text": "Your parent or guardian must give written permission, and you must agree to take part.",
        "cites": [
-        "P71.6",
-        "P12.3"
-       ]
-      },
-      {
-       "id": "S9",
-       "block": "summary",
-       "group": "",
-       "text": "The study includes up to 4 visits, and a parent or guardian must be with you at each visit.",
-       "cites": [
-        "P66.1",
-        "P66.2"
-       ]
-      },
-      {
-       "id": "S10",
-       "block": "summary",
-       "group": "",
-       "text": "Use the device only on your upper arm. Using it on your head, neck, chest, heart, or elsewhere can cause severe muscle spasms that may close your airway, make breathing difficult, or affect your heart rhythm or blood pressure.",
-       "cites": [
-        "P63.9"
+        "P61.8",
+        "P61.9"
        ]
       }
      ],
      "missing": [],
      "problems": [
       {
-       "statement": "S3",
+       "statement": "S5",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 14.2. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S8",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.3. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.7. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.6. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.8. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S10",
+       "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.1. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9.5. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S4",
-       "kind": "accuracy",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 8.3. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": null,
+       "kind": "rule",
        "by": "judge",
-       "text": "S4 says the parent or guardian will receive diary-app training, but P66.3 and P66.6 describe diary-app training for participants only, while P68.3 specifies parent or guardian training for the device."
+       "text": "Add the main treatment and visit commitments to the overview.",
+       "detail": "These commitments could affect whether an adolescent and family choose to participate.",
+       "where": [
+        "P66.1",
+        "P66.2",
+        "P69.3",
+        "P69.4",
+        "P70.3"
+       ],
+       "must_fix": true,
+       "points": [
+        "Avoid rescue medication for two hours after starting treatment, if possible.",
+        "Each treatment lasts at least 30 minutes; 45 minutes is recommended.",
+        "There are up to four visits, each with a parent or guardian present."
+       ],
+       "rule": "decision",
+       "among": []
       }
      ]
     },
@@ -1302,95 +1229,93 @@
        "id": "S1",
        "block": "summary",
        "group": "",
-       "text": "We are studying whether Nerivio can safely treat migraine attacks in adolescents. The device sends electrical signals through the skin of your upper arm.",
+       "text": "Nerivio is authorized for migraine treatment in adults. In this study, it is for research use only because it is not approved for adolescents.",
        "cites": [
-        "P4.3",
-        "P58.1"
+        "P16.2",
+        "P30.1"
        ]
       },
       {
        "id": "S2",
        "block": "summary",
        "group": "",
-       "text": "Nerivio is not approved by the Food and Drug Administration for use in adolescents. This study is testing its use for migraine treatment in people aged 12 to 17.",
+       "text": "Nerivio sends electrical pulses through the skin on your upper arm. You control the device with a smartphone app and use it yourself.",
        "cites": [
-        "P30.1",
-        "P16.4"
+        "P4.3",
+        "P4.5"
        ]
       },
       {
        "id": "S3",
        "block": "summary",
        "group": "",
-       "text": "After a 4-week diary period, if you meet the study rules, you will treat 4 migraine attacks with Nerivio over up to 8 weeks. Start each treatment within 60 minutes after symptoms begin, and use the device for at least 30 minutes; 45 minutes is recommended. If possible, do not take rescue medicine for 2 hours after treatment starts.",
+       "text": "You will first use an app to track your migraine attacks for 4 weeks. If you meet the study requirements, we will train you to use the device. Then you will use it to treat 4 migraine attacks that meet the study rules, starting within 60 minutes of when each begins, over up to 8 weeks.",
        "cites": [
-        "P67.1",
-        "P67.4",
-        "P70.1",
-        "P69.1",
-        "P69.3",
-        "P69.4"
+        "P7.3",
+        "P7.4",
+        "P7.5",
+        "P7.6",
+        "P68.1",
+        "P68.3"
        ]
       },
       {
        "id": "S4",
        "block": "summary",
        "group": "",
-       "text": "At your first visit, we will train you to use the diary app on your smartphone. At a later visit, we will train you and your parent or guardian to use the device. You will record your pain before treatment and 2 and 24 hours later, and your migraine symptoms before treatment and 2 hours later.",
+       "text": "You will use the app to record your pain and migraine symptoms after treatment. The main study lasts about 12 weeks. After that, you may choose to use the device for 8 more weeks as part of your usual care.",
        "cites": [
-        "P66.3",
-        "P66.6",
-        "P68.3",
-        "P70.5"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "summary",
-       "group": "",
-       "text": "The main part of the study is expected to take about 12 weeks. If you finish it, you may choose to use the device for another 8 weeks as part of your usual care.",
-       "cites": [
+        "P7.7",
+        "P70.5",
         "P75.1",
         "P74.2",
         "P74.3"
        ]
       },
       {
-       "id": "S6",
+       "id": "S5",
        "block": "summary",
        "group": "",
-       "text": "Possible side effects include numbness, itching, muscle spasms, redness, warmth, tingling, or pain in your arm. If these happen, they should go away shortly after treatment.",
+       "text": "The electrical stimulation may cause numbness in your hand or arm, itching, muscle spasms, redness, warmth, tingling, or arm pain. If these effects happen, they are temporary and should go away shortly after treatment.",
        "cites": [
         "P127.1",
         "P127.2"
        ]
       },
       {
+       "id": "S6",
+       "block": "summary",
+       "group": "",
+       "text": "The device may help your migraine, but it may not. We are studying its safety and how well it works for adolescents.",
+       "cites": [
+        "P55.2",
+        "P58.1"
+       ]
+      },
+      {
        "id": "S7",
        "block": "summary",
        "group": "",
-       "text": "The device may help your migraine, but it is not known whether it will help adolescents. The study is testing its safety and how well it works in this age group.",
+       "text": "You may treat attacks without the device and use your usual care instead.",
        "cites": [
-        "P13.2",
-        "P58.1",
-        "P55.2"
+        "P71.6"
        ]
       },
       {
        "id": "S8",
        "block": "summary",
        "group": "",
-       "text": "For attacks you do not treat with Nerivio, you may use your usual care. Options for adolescents include ibuprofen, acetaminophen, and sumatriptan nasal spray.",
+       "text": "Your parent or guardian must give written permission, and you must agree to take part.",
        "cites": [
-        "P71.6",
-        "P12.3"
+        "P61.8",
+        "P61.9"
        ]
       },
       {
        "id": "S9",
        "block": "summary",
        "group": "",
-       "text": "The study includes up to 4 visits, and a parent or guardian must be with you at each visit.",
+       "text": "You will have up to 4 study visits, and a parent or guardian must be present at each one.",
        "cites": [
         "P66.1",
         "P66.2"
@@ -1400,9 +1325,154 @@
        "id": "S10",
        "block": "summary",
        "group": "",
-       "text": "Use the device only on your upper arm. Using it on your head, neck, chest, heart, or another place can cause severe muscle spasms. These spasms can close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure.",
+       "text": "Each treatment should last at least 30 minutes; 45 minutes is recommended. You should avoid rescue medicines for 2 hours after treatment, if possible.",
        "cites": [
-        "P63.9"
+        "P69.3",
+        "P69.4",
+        "P70.3"
+       ]
+      }
+     ],
+     "missing": [],
+     "problems": [
+      {
+       "statement": "S10",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Change the rescue-medicine waiting period to two hours from the start of treatment, if possible.",
+       "detail": "The protocol explicitly counts this interval from treatment start, not completion.",
+       "where": [
+        "S10",
+        "P69.3",
+        "P70.3"
+       ],
+       "must_fix": true
+      },
+      {
+       "statement": "S10",
+       "kind": "rule",
+       "by": "judge",
+       "text": "Correct when the rescue-medicine waiting period begins.",
+       "detail": "The current wording could make participants delay rescue medicine longer than the protocol requests.",
+       "where": [
+        "S10",
+        "P69.3"
+       ],
+       "must_fix": true,
+       "rule": "decision",
+       "among": [
+        "S10"
+       ]
+      }
+     ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "summary",
+       "group": "",
+       "text": "Nerivio is authorized for migraine treatment in adults. In this study, it is for research use only because it is not approved for adolescents.",
+       "cites": [
+        "P16.2",
+        "P30.1"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "summary",
+       "group": "",
+       "text": "Nerivio sends electrical pulses through the skin on your upper arm. You control the device with a smartphone app and use it yourself.",
+       "cites": [
+        "P4.3",
+        "P4.5"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "summary",
+       "group": "",
+       "text": "You will first use an app to track your migraine attacks for 4 weeks. If you meet the study requirements, we will train you to use the device. Then you will use it to treat 4 migraine attacks that meet the study rules, starting within 60 minutes of when each begins, over up to 8 weeks.",
+       "cites": [
+        "P7.3",
+        "P7.4",
+        "P7.5",
+        "P7.6",
+        "P68.1",
+        "P68.3"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "summary",
+       "group": "",
+       "text": "You will use the app to record your pain and migraine symptoms after treatment. The main study lasts about 12 weeks. After that, you may choose to use the device for 8 more weeks as part of your usual care.",
+       "cites": [
+        "P7.7",
+        "P70.5",
+        "P75.1",
+        "P74.2",
+        "P74.3"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "summary",
+       "group": "",
+       "text": "The electrical stimulation may cause numbness in your hand or arm, itching, muscle spasms, redness, warmth, tingling, or arm pain. If these effects happen, they are temporary and should go away shortly after treatment.",
+       "cites": [
+        "P127.1",
+        "P127.2"
+       ]
+      },
+      {
+       "id": "S6",
+       "block": "summary",
+       "group": "",
+       "text": "The device may help your migraine, but it may not. We are studying its safety and how well it works for adolescents.",
+       "cites": [
+        "P55.2",
+        "P58.1"
+       ]
+      },
+      {
+       "id": "S7",
+       "block": "summary",
+       "group": "",
+       "text": "You may treat attacks without the device and use your usual care instead.",
+       "cites": [
+        "P71.6"
+       ]
+      },
+      {
+       "id": "S8",
+       "block": "summary",
+       "group": "",
+       "text": "Your parent or guardian must give written permission, and you must agree to take part.",
+       "cites": [
+        "P61.8",
+        "P61.9"
+       ]
+      },
+      {
+       "id": "S9",
+       "block": "summary",
+       "group": "",
+       "text": "You will have up to 4 study visits, and a parent or guardian must be present at each one.",
+       "cites": [
+        "P66.1",
+        "P66.2"
+       ]
+      },
+      {
+       "id": "S10",
+       "block": "summary",
+       "group": "",
+       "text": "Each treatment should last at least 30 minutes; 45 minutes is recommended. If possible, avoid rescue medicines for 2 hours after treatment starts.",
+       "cites": [
+        "P69.3",
+        "P69.4",
+        "P70.3"
        ]
       }
      ],
@@ -1433,7 +1503,7 @@
      "id": "S1",
      "block": "purpose",
      "group": "",
-     "text": "The purpose of this research study is to learn whether Nerivio, a device that uses electrical stimulation on your upper arm, is safe and can help treat migraine attacks in adolescents.",
+     "text": "The purpose of this research study is to learn whether Nerivio is safe and can ease migraine attacks in adolescents. Nerivio is a device that sends electrical signals through the skin on your upper arm.",
      "cites": [
       "P4.3",
       "P58.1"
@@ -1443,7 +1513,7 @@
      "id": "S2",
      "block": "purpose",
      "group": "",
-     "text": "Adolescents have limited effective treatment options for migraine, and we do not yet know whether Nerivio is safe and effective for them.",
+     "text": "There are few effective treatment choices for adolescents with migraine. We do not yet know if Nerivio is safe or can ease their attacks. What we learn may show whether it could be another treatment that does not use medicine.",
      "cites": [
       "P57.6",
       "P58.1"
@@ -1451,78 +1521,39 @@
     },
     {
      "id": "S3",
-     "block": "purpose",
+     "block": "why_you",
      "group": "",
-     "text": "The results may help show whether Nerivio could be another treatment option for adolescents with migraine.",
+     "text": "We are asking you to join this research study because you are 12 to 17 years old and have migraine.",
      "cites": [
-      "P16.4",
-      "P57.6"
+      "P5.3",
+      "P61.1",
+      "P61.2"
      ]
     },
     {
      "id": "S4",
-     "block": "why_you",
+     "block": "investigational",
      "group": "",
-     "text": "We are asking you to join this research study because you are 12 to 17 years old and have migraine attacks at least 3 times a month.",
+     "text": "Nerivio is FDA-authorized to treat migraine attacks in people 18 or older who have migraine with or without aura and do not have chronic migraine.",
      "cites": [
-      "P5.3",
-      "P61.1",
-      "P61.3"
+      "P4.2",
+      "P16.2"
      ]
     },
     {
      "id": "S5",
      "block": "investigational",
      "group": "",
-     "text": "Nerivio is considered investigational, which means the U.S. Food and Drug Administration has not approved it to treat migraine in adolescents. The agency has authorized Nerivio for acute treatment of migraine with or without aura in adults age 18 or older who do not have chronic migraine. It is being studied in adolescents to see whether it is safe and effective for treating migraine attacks in this age group.",
+     "text": "For adolescents ages 12 to 17, Nerivio is investigational. This means the FDA has not approved it to treat migraine in adolescents. We are studying it to learn whether it is safe and effective for their migraine attacks.",
      "cites": [
-      "P30.1",
-      "P4.2",
-      "P16.2",
       "P16.4",
+      "P30.1",
       "P58.1"
      ]
     }
    ],
    "missing": [],
-   "problems": [
-    {
-     "statement": "S5",
-     "kind": "repeat",
-     "by": "code",
-     "text": "This statement says much the same as S2."
-    },
-    {
-     "statement": "S1",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 15.9. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S2",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 12.8. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S3",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 11.3. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S5",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 10.3. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S4",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 9.4. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    }
-   ],
+   "problems": [],
    "passages": {
     "P4": {
      "heading": "1. Synopsis",
@@ -2425,8 +2456,9 @@
        "id": "S1",
        "block": "purpose",
        "group": "",
-       "text": "The purpose of this research study is to learn whether Nerivio, a device that gives electrical stimulation, is safe and effective for treating migraine attacks when they happen in adolescents.",
+       "text": "The purpose of this research study is to learn whether Nerivio, a device that uses electrical stimulation, is safe and effective for treating migraine attacks in adolescents.",
        "cites": [
+        "P4.2",
         "P4.3",
         "P4.7",
         "P58.1"
@@ -2436,130 +2468,33 @@
        "id": "S2",
        "block": "purpose",
        "group": "",
-       "text": "Migraine treatment options for adolescents are limited, and Nerivio’s safety and effectiveness for this age group are not yet established.",
+       "text": "Migraine treatment options for adolescents are limited. What we learn may help determine whether Nerivio could be an additional non-drug treatment option for adolescents with migraine.",
        "cites": [
-        "P16.4",
         "P57.6",
-        "P58.1"
+        "P16.4"
        ]
       },
       {
        "id": "S3",
-       "block": "purpose",
+       "block": "why_you",
        "group": "",
-       "text": "The results may help determine whether Nerivio can be used for acute migraine treatment in adolescents.",
+       "text": "We are asking you to join this research study because you have migraine with or without aura and are between 12 and 17 years old.",
        "cites": [
-        "P16.4",
-        "P58.1"
+        "P5.3",
+        "P61.1",
+        "P61.2"
        ]
       },
       {
        "id": "S4",
-       "block": "why_you",
-       "group": "",
-       "text": "We are asking you to join this research study because you because you are an adolescent with migraine and have at least three migraine attacks a month.",
-       "cites": [
-        "P5.3"
-       ]
-      },
-      {
-       "id": "S5",
        "block": "investigational",
        "group": "",
-       "text": "Nerivio is considered investigational, which means it has not been approved by the U.S. Food and Drug Administration (FDA) to treat migraine in adolescents. It is authorized for acute treatment of migraine with or without aura in adults 18 years or older who do not have chronic migraine, and it is being studied for use in adolescents.",
+       "text": "Nerivio has FDA authorization for acute treatment of migraine with or without aura in people 18 or older who do not have chronic migraine. For adolescents, Nerivio is considered investigational, which means it has not been approved by the FDA to treat migraine in people ages 12–17; we are studying it to assess its use for acute migraine treatment in adolescents.",
        "cites": [
         "P4.2",
         "P16.2",
         "P16.4",
-        "P30.1"
-       ]
-      }
-     ],
-     "missing": [],
-     "problems": [
-      {
-       "statement": "S1",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 16.6. The section is at 12.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 14.6. The section is at 12.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S4",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.5. The section is at 12.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.3. The section is at 12.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 10.5. The section is at 12.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      }
-     ]
-    },
-    {
-     "statements": [
-      {
-       "id": "S1",
-       "block": "purpose",
-       "group": "",
-       "text": "The purpose of this research study is to learn if Nerivio, a device that sends electrical stimulation through the skin on your upper arm, is safe and can help treat migraine attacks in adolescents.",
-       "cites": [
-        "P4.3",
-        "P58.1"
-       ]
-      },
-      {
-       "id": "S2",
-       "block": "purpose",
-       "group": "",
-       "text": "There are few effective treatment options for adolescents with migraine. We do not yet know if Nerivio is safe and effective for adolescents.",
-       "cites": [
-        "P57.6",
-        "P58.1"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "purpose",
-       "group": "",
-       "text": "The results may help show whether Nerivio could be used to treat migraine in adolescents.",
-       "cites": [
-        "P16.4",
-        "P58.1"
-       ]
-      },
-      {
-       "id": "S4",
-       "block": "why_you",
-       "group": "",
-       "text": "We are asking you to join this research study because you are 12 to 17 years old and have migraine attacks at least 3 times a month.",
-       "cites": [
-        "P5.3"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "investigational",
-       "group": "",
-       "text": "Nerivio is considered investigational, which means the U.S. Food and Drug Administration (FDA) has not approved it to treat migraine in adolescents. The FDA has authorized it for acute treatment of migraine with or without aura in adults 18 or older who do not have chronic migraine. It is being studied to see if it can safely and effectively treat migraine in adolescents.",
-       "cites": [
         "P30.1",
-        "P4.2",
-        "P16.2",
-        "P16.4",
         "P58.1"
        ]
       }
@@ -2570,31 +2505,29 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 15.7. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9.8. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 16.4. The section is at 13.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S4",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.4. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 8.4. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 15.7. The section is at 13.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.4. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.7. The section is at 13.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.7. The section is at 13.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -2604,7 +2537,7 @@
        "id": "S1",
        "block": "purpose",
        "group": "",
-       "text": "The purpose of this research study is to learn whether Nerivio, a device that uses electrical stimulation on your upper arm, is safe and can help treat migraine attacks in adolescents.",
+       "text": "The purpose of this research study is to learn whether Nerivio, a device that sends electrical signals through the skin, is safe and can ease migraine attacks in adolescents.",
        "cites": [
         "P4.3",
         "P58.1"
@@ -2614,43 +2547,44 @@
        "id": "S2",
        "block": "purpose",
        "group": "",
-       "text": "Adolescents have limited effective treatment options for migraine, and we do not yet know whether Nerivio is safe and effective for them.",
+       "text": "Migraine treatment choices for adolescents are limited. We do not yet know whether Nerivio is safe and works for adolescents. The results may help show whether it could be another non-drug option for adolescents with migraine.",
        "cites": [
+        "P16.4",
         "P57.6",
         "P58.1"
        ]
       },
       {
        "id": "S3",
-       "block": "purpose",
-       "group": "",
-       "text": "The results may help show whether Nerivio could be another treatment option for adolescents with migraine.",
-       "cites": [
-        "P16.4",
-        "P57.6"
-       ]
-      },
-      {
-       "id": "S4",
        "block": "why_you",
        "group": "",
        "text": "We are asking you to join this research study because you are 12 to 17 years old and have migraine attacks at least 3 times a month.",
        "cites": [
         "P5.3",
         "P61.1",
+        "P61.2",
         "P61.3"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "investigational",
+       "group": "",
+       "text": "Nerivio is FDA-approved to treat migraine with or without aura in people age 18 and older who do not have chronic migraine.",
+       "cites": [
+        "P4.2",
+        "P14.9",
+        "P16.2"
        ]
       },
       {
        "id": "S5",
        "block": "investigational",
        "group": "",
-       "text": "Nerivio is considered investigational, which means the U.S. Food and Drug Administration has not approved it to treat migraine in adolescents. The agency has authorized Nerivio for acute treatment of migraine with or without aura in adults age 18 or older who do not have chronic migraine. It is being studied in adolescents to see whether it is safe and effective for treating migraine attacks in this age group.",
+       "text": "For adolescents ages 12 to 17, Nerivio is investigational. This means the FDA has not approved it to treat migraine in adolescents. We are studying it to learn whether it is safe and effective for their migraine attacks.",
        "cites": [
-        "P30.1",
-        "P4.2",
-        "P16.2",
         "P16.4",
+        "P30.1",
         "P58.1"
        ]
       }
@@ -2658,42 +2592,92 @@
      "missing": [],
      "problems": [
       {
-       "statement": "S5",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S2."
-      },
-      {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 15.9. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12.8. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.3. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 10.3. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 14. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S4",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.4. The section is at 11.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.2. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.4. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 8.8. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "purpose",
+       "group": "",
+       "text": "The purpose of this research study is to learn whether Nerivio is safe and can ease migraine attacks in adolescents. Nerivio is a device that sends electrical signals through the skin on your upper arm.",
+       "cites": [
+        "P4.3",
+        "P58.1"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "purpose",
+       "group": "",
+       "text": "There are few effective treatment choices for adolescents with migraine. We do not yet know if Nerivio is safe or can ease their attacks. What we learn may show whether it could be another treatment that does not use medicine.",
+       "cites": [
+        "P57.6",
+        "P58.1"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "why_you",
+       "group": "",
+       "text": "We are asking you to join this research study because you are 12 to 17 years old and have migraine.",
+       "cites": [
+        "P5.3",
+        "P61.1",
+        "P61.2"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "investigational",
+       "group": "",
+       "text": "Nerivio is FDA-authorized to treat migraine attacks in people 18 or older who have migraine with or without aura and do not have chronic migraine.",
+       "cites": [
+        "P4.2",
+        "P16.2"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "investigational",
+       "group": "",
+       "text": "For adolescents ages 12 to 17, Nerivio is investigational. This means the FDA has not approved it to treat migraine in adolescents. We are studying it to learn whether it is safe and effective for their migraine attacks.",
+       "cites": [
+        "P16.4",
+        "P30.1",
+        "P58.1"
+       ]
+      }
+     ],
+     "missing": [],
+     "problems": []
     }
    ],
    "kept": 2,
@@ -2707,10 +2691,9 @@
      "id": "S1",
      "block": "overview",
      "group": "",
-     "text": "If you decide to take part in this study, you will be asked to use a migraine diary app on your smartphone for 4 weeks. If you meet the requirements, use Nerivio to treat 4 qualifying migraine attacks over up to 8 weeks. If you complete that phase, you may choose to use the device for another 8 weeks.",
+     "text": "If you decide to take part in this study, you will be asked to use a smartphone diary for 4 weeks, then use Nerivio to treat 4 migraine attacks over up to 8 weeks and record information about your attacks and treatment. If you complete that phase, you may choose to use the device for another 8 weeks.",
      "cites": [
       "P7.3",
-      "P7.4",
       "P7.6",
       "P8.4"
      ]
@@ -2731,19 +2714,21 @@
      "id": "S3",
      "block": "steps",
      "group": "First visit",
-     "text": "We will check whether you can take part, including with a urine pregnancy test. You and your parent or guardian will have an enrollment interview.",
+     "text": "At your first visit, we will check if you can take part. This includes a urine pregnancy test.",
      "cites": [
-      "P66.4",
-      "P66.5"
+      "P66.3",
+      "P66.4"
      ]
     },
     {
      "id": "S17",
      "block": "steps",
      "group": "First visit",
-     "text": "You will answer questions about how often and how severe your migraines are, your usual symptoms and migraine medicines, and how migraines affect your daily life and quality of life.",
+     "text": "You and your parent or guardian will have an enrollment interview. You will answer questions about your migraines, symptoms, medicines, daily activities, and quality of life.",
      "cites": [
-      "P66.8"
+      "P66.5",
+      "P66.8",
+      "P66.2"
      ]
     },
     {
@@ -2760,8 +2745,8 @@
     {
      "id": "S5",
      "block": "steps",
-     "group": "After the diary period",
-     "text": "To continue, you must report at least 3 migraine attacks that lasted at least 3 hours if they were untreated or not successfully treated. For at least 66.7% of the attacks you report, you must report the attack within 1 hour of when it starts and record your pain level 2 hours after treatment.",
+     "group": "After the 4-week diary",
+     "text": "To continue, you must report at least 3 migraine attacks that lasted at least 3 hours if they were not treated or were not successfully treated. You must report attacks within 1 hour of when they start and report your pain level 2 hours after treatment for at least 66.7% of the attacks you report.",
      "cites": [
       "P7.4",
       "P67.4",
@@ -2772,7 +2757,7 @@
      "id": "S6",
      "block": "steps",
      "group": "Device training visit",
-     "text": "If you meet the diary requirements, you will return to the clinic for device training and receive a Nerivio device. We will pair it with your smartphone using Bluetooth, a wireless connection, and train you and your parent or guardian to use it and choose a level you can feel but that does not hurt.",
+     "text": "If you meet the requirements, you will return for a device training visit and receive a Nerivio device. We will connect it to your smartphone using Bluetooth and train you and your parent or guardian to use it, including how to choose a stimulation level that you can feel but that is not painful.",
      "cites": [
       "P68.1",
       "P68.2",
@@ -2790,35 +2775,16 @@
      ]
     },
     {
-     "id": "S18",
-     "block": "steps",
-     "group": "Device training visit",
-     "text": "Nerivio sends electrical stimulation through the skin of your upper arm.",
-     "cites": [
-      "P4.3"
-     ]
-    },
-    {
      "id": "S8",
      "block": "steps",
      "group": "Using Nerivio",
-     "text": "Over up to 8 weeks, you will be asked to use Nerivio to treat 4 qualifying migraine attacks. A qualifying attack is one that was not preceded by another headache or migraine, or by acute migraine medicine, in the previous 24 hours.",
+     "text": "For up to 8 weeks, you will be asked to use Nerivio for 4 qualifying migraine attacks. A qualifying attack is one that did not follow another headache or migraine, or use of acute migraine medicine, in the previous 24 hours. You must be able to start a full treatment within 60 minutes of the attack starting and complete the diary 2 hours after treatment.",
      "cites": [
       "P7.6",
-      "P8.6",
-      "P8.7",
       "P70.1",
+      "P73.1",
       "P73.2",
-      "P73.3"
-     ]
-    },
-    {
-     "id": "S19",
-     "block": "steps",
-     "group": "Using Nerivio",
-     "text": "You must be able to start a full treatment within 60 minutes after the attack begins and complete the diary 2 hours after treatment.",
-     "cites": [
-      "P8.8",
+      "P73.3",
       "P73.4"
      ]
     },
@@ -2826,20 +2792,12 @@
      "id": "S9",
      "block": "steps",
      "group": "Using Nerivio",
-     "text": "For each attack, start treatment as soon as possible, and no later than 60 minutes after your headache or aura starts. Use the level chosen during training, within 5 units higher or lower, so you can feel the stimulation but it does not hurt.",
+     "text": "Nerivio sends electrical stimulation through the skin of your upper arm. Start treatment as soon as possible and within 60 minutes after your headache or aura begins. Use the stimulation level chosen during training, within 5 units above or below it, so you can feel it but it is not painful; use the device for at least 30 minutes, with 45 minutes recommended.",
      "cites": [
+      "P4.3",
       "P69.1",
-      "P70.1",
+      "P69.4",
       "P70.2"
-     ]
-    },
-    {
-     "id": "S20",
-     "block": "steps",
-     "group": "Using Nerivio",
-     "text": "Use the device for at least 30 minutes. A 45-minute treatment is recommended.",
-     "cites": [
-      "P69.4"
      ]
     },
     {
@@ -2858,18 +2816,10 @@
      "id": "S11",
      "block": "steps",
      "group": "Using Nerivio",
-     "text": "In the app, record your pain and how well you can do schoolwork or your usual activities before treatment and 2 and 24 hours later. Before treatment and 2 hours later, record whether you have nausea, light sensitivity, or sound sensitivity.",
+     "text": "In the app, you will record your pain level and how well you can do schoolwork or your usual activities before treatment, and 2 and 24 hours after treatment. You will record whether you have nausea or sensitivity to light or sound before treatment and 2 hours after treatment. At the start of each treatment, you will also record how long the attack has been going on.",
      "cites": [
       "P70.5",
-      "P71.1"
-     ]
-    },
-    {
-     "id": "S21",
-     "block": "steps",
-     "group": "Using Nerivio",
-     "text": "At the start of each treatment, you will record how long the attack has been going on.",
-     "cites": [
+      "P71.1",
       "P71.2"
      ]
     },
@@ -2877,9 +2827,10 @@
      "id": "S12",
      "block": "steps",
      "group": "Using Nerivio",
-     "text": "If possible, do not take rescue medicine during the 2 hours after treatment starts. If you take medicine, record its name and when you took it in the app. Report side effects or other unwanted effects during this phase.",
+     "text": "If possible, avoid rescue medicine for 2 hours from the start of treatment. If you take medicine, record which medicine and when you took it in the app. Report any unwanted effects during this phase.",
      "cites": [
       "P69.3",
+      "P70.3",
       "P70.4",
       "P71.3"
      ]
@@ -2899,9 +2850,19 @@
      "id": "S14",
      "block": "steps",
      "group": "End of treatment phase",
-     "text": "After the 8-week treatment period, you will return to the clinic and give back the device. You will fill out questionnaires about your satisfaction and experience using it.",
+     "text": "After the 8-week treatment period, you will return to the clinic and return the device. You will answer questions about your satisfaction and experience using it.",
      "cites": [
       "P74.1"
+     ]
+    },
+    {
+     "id": "S15",
+     "block": "steps",
+     "group": "Optional free-use phase",
+     "text": "If you complete the treatment phase, you will be offered an optional additional 8-week period. If you choose to take part, you may use Nerivio as you prefer to treat your migraine attacks as part of your usual care.",
+     "cites": [
+      "P74.2",
+      "P74.3"
      ]
     },
     {
@@ -2912,55 +2873,56 @@
      "cites": [
       "P74.4"
      ]
-    },
-    {
-     "id": "S23",
-     "block": "steps",
-     "group": "Optional free-use phase",
-     "text": "If you choose the optional 8-week free-use phase, you may use the device according to your preferences to treat migraine attacks.",
-     "cites": [
-      "P74.2",
-      "P74.3"
-     ]
     }
    ],
-   "missing": [],
+   "missing": [
+    {
+     "rule": "samples",
+     "answer": ""
+    }
+   ],
    "problems": [
     {
-     "statement": "S23",
-     "kind": "repeat",
+     "statement": "S9",
+     "kind": "number",
      "by": "code",
-     "text": "This statement says much the same as S1."
-    },
-    {
-     "statement": "S17",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 14.2. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Confirm 60 in “… as possible and within 60 minutes after your headache …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+     "must_fix": true
     },
     {
      "statement": "S6",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 11.7. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 12. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S1",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 11.6. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S9",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": "S5",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 11.2. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": "S13",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 11.1. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S19",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 11. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -3684,55 +3646,74 @@
        "statement": "S5",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 4."
+       "text": "Confirm 4 in “To continue after the 4-week diary period, you must …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S9",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 60."
-      },
-      {
-       "statement": "S15",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S1."
+       "text": "Confirm 60 in “… as possible and within 60 minutes after the headache …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 14.3. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 14.3. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S11",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 14.3. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 14.3. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S14",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S9",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S8",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.9. The section is at 10.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S12",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Change the rescue-medicine waiting period to two hours from the start of treatment.",
+       "detail": "The current wording could make participants wait two hours after the session ends, delaying rescue medicine longer than intended.",
+       "where": [
+        "S12",
+        "P69.3"
+       ],
+       "must_fix": true
       },
       {
        "statement": "S3",
        "kind": "rule",
        "by": "judge",
-       "text": "S3 identifies urine pregnancy testing but does not address whether whole genome sequencing will or might be performed; P66.4 specifies a urine pregnancy test, and the supplied passages do not address sequencing.",
+       "text": "Confirm whether whole genome sequencing could be performed on the urine sample, and state the confirmed position.",
+       "detail": "The pregnancy test is described, but neither the section nor the supplied protocol passages address whole genome sequencing.",
+       "where": [
+        "S3",
+        "P66.4"
+       ],
+       "must_fix": true,
        "rule": "samples",
        "among": [
         "S3"
@@ -3742,15 +3723,13 @@
        "statement": null,
        "kind": "omission",
        "by": "judge",
-       "text": "The section does not explain that Nerivio delivers electrical stimulation through the skin of the upper arm, as P4.3 describes.",
+       "text": "Add that Nerivio delivers electrical stimulation through the skin of the upper arm.",
+       "detail": "Participants should understand what the treatment physically involves and where it is applied.",
+       "where": [
+        "P4.3"
+       ],
+       "must_fix": true,
        "sentence": "P4.3"
-      },
-      {
-       "statement": null,
-       "kind": "omission",
-       "by": "judge",
-       "text": "The section does not clarify that the two-hour period for avoiding rescue medicine is measured from the start of treatment, as P69.3 explicitly specifies.",
-       "sentence": "P69.3"
       }
      ]
     },
@@ -3783,19 +3762,21 @@
        "id": "S3",
        "block": "steps",
        "group": "First visit",
-       "text": "We will check whether you can take part, including with a urine pregnancy test. You and your parent or guardian will have an enrollment interview.",
+       "text": "At your first visit, we will check if you can take part. This includes a urine pregnancy test.",
        "cites": [
-        "P66.4",
-        "P66.5"
+        "P66.3",
+        "P66.4"
        ]
       },
       {
        "id": "S17",
        "block": "steps",
        "group": "First visit",
-       "text": "You will fill out questionnaires about how often and how badly you get migraines, your usual migraine symptoms and medicines, and how migraines affect your daily life and quality of life.",
+       "text": "You and your parent or guardian will have an enrollment interview. You will answer questions about your migraines, symptoms, medicines, daily activities, and quality of life.",
        "cites": [
-        "P66.8"
+        "P66.5",
+        "P66.8",
+        "P66.2"
        ]
       },
       {
@@ -3812,8 +3793,8 @@
       {
        "id": "S5",
        "block": "steps",
-       "group": "After the diary period",
-       "text": "To continue, you must report at least 3 migraine attacks that lasted at least 3 hours if they were untreated or not successfully treated. For at least 66.7% of the attacks you report, you must report the attack within 1 hour of when it starts and record your pain level 2 hours after treatment.",
+       "group": "After the 4-week diary",
+       "text": "To continue, you must report at least 3 migraine attacks that lasted at least 3 hours if they were not treated or were not successfully treated. You must report attacks within 1 hour of when they start and report your pain level 2 hours after treatment for at least 66.7% of the attacks you report.",
        "cites": [
         "P7.4",
         "P67.4",
@@ -3842,35 +3823,16 @@
        ]
       },
       {
-       "id": "S18",
-       "block": "steps",
-       "group": "Device training visit",
-       "text": "Nerivio sends electrical stimulation through the skin of your upper arm.",
-       "cites": [
-        "P4.3"
-       ]
-      },
-      {
        "id": "S8",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "Over up to 8 weeks, you will be asked to use Nerivio to treat 4 qualifying migraine attacks. A qualifying attack is one that was not preceded by another headache or migraine, or by acute migraine medicine, in the previous 24 hours.",
+       "text": "For up to 8 weeks, you will be asked to use Nerivio for 4 qualifying migraine attacks. A qualifying attack is one that did not follow another headache or migraine, or use of acute migraine medicine, in the previous 24 hours. You must be able to start a full treatment within 60 minutes of the attack starting and complete the diary 2 hours after treatment.",
        "cites": [
         "P7.6",
-        "P8.6",
-        "P8.7",
         "P70.1",
+        "P73.1",
         "P73.2",
-        "P73.3"
-       ]
-      },
-      {
-       "id": "S19",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "You must be able to start a full treatment within 60 minutes after the attack begins and complete the diary 2 hours after treatment.",
-       "cites": [
-        "P8.8",
+        "P73.3",
         "P73.4"
        ]
       },
@@ -3878,20 +3840,12 @@
        "id": "S9",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "For each attack, start treatment as soon as you can and within 60 minutes after the headache or aura begins. Use the intensity level chosen during training, within 5 units above or below that level, and keep the stimulation noticeable but not painful.",
+       "text": "Nerivio sends electrical stimulation through the skin of your upper arm. Start treatment as soon as possible and within 60 minutes after your headache or aura begins. Use the stimulation level chosen during training, within 5 units above or below it, so you can feel it but it is not painful; use the device for at least 30 minutes, with 45 minutes recommended.",
        "cites": [
+        "P4.3",
         "P69.1",
-        "P70.1",
+        "P69.4",
         "P70.2"
-       ]
-      },
-      {
-       "id": "S20",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "Use the device for at least 30 minutes. A 45-minute treatment is recommended.",
-       "cites": [
-        "P69.4"
        ]
       },
       {
@@ -3910,18 +3864,10 @@
        "id": "S11",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "In the app, you will record your pain level and how well you can do schoolwork or your usual activities before treatment and 2 and 24 hours after treatment. You will record whether you have nausea, light sensitivity, or sound sensitivity before treatment and 2 hours after treatment.",
+       "text": "In the app, you will record your pain level and how well you can do schoolwork or your usual activities before treatment, and 2 and 24 hours after treatment. You will record whether you have nausea or sensitivity to light or sound before treatment and 2 hours after treatment. At the start of each treatment, you will also record how long the attack has been going on.",
        "cites": [
         "P70.5",
-        "P71.1"
-       ]
-      },
-      {
-       "id": "S21",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "At the start of each treatment, you will record how long the attack has been going on.",
-       "cites": [
+        "P71.1",
         "P71.2"
        ]
       },
@@ -3929,7 +3875,7 @@
        "id": "S12",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "Try to avoid rescue medicine for 2 hours after treatment. If you take medicine, record which medicine and when you took it in the app; report any side effects or other unwanted effects during this phase.",
+       "text": "If possible, avoid rescue medicine for 2 hours from the start of treatment. If you take medicine, record which medicine and when you took it in the app. Report any unwanted effects during this phase.",
        "cites": [
         "P69.3",
         "P70.3",
@@ -3949,23 +3895,22 @@
        ]
       },
       {
-       "id": "S22",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "If possible, avoid taking rescue medicine for 2 hours from the start of treatment. If you take medicine, record which medicine you took and when in the app.",
-       "cites": [
-        "P69.3",
-        "P70.3",
-        "P70.4"
-       ]
-      },
-      {
        "id": "S14",
        "block": "steps",
        "group": "End of treatment phase",
-       "text": "After the 8-week treatment period, you will return to the clinic and give back the device. You will fill out questionnaires about your satisfaction and experience using it.",
+       "text": "After the 8-week treatment period, you will return to the clinic and return the device. You will answer questions about your satisfaction and experience using it.",
        "cites": [
         "P74.1"
+       ]
+      },
+      {
+       "id": "S15",
+       "block": "steps",
+       "group": "Optional free-use phase",
+       "text": "If you complete the treatment phase, you will be offered an optional additional 8-week period. If you choose to take part, you may use Nerivio as you prefer to treat your migraine attacks as part of your usual care.",
+       "cites": [
+        "P74.2",
+        "P74.3"
        ]
       },
       {
@@ -3983,46 +3928,46 @@
      ],
      "problems": [
       {
-       "statement": "S22",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S12."
-      },
-      {
-       "statement": "S17",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 14.4. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
        "statement": "S9",
-       "kind": "reading",
+       "kind": "number",
        "by": "code",
-       "text": "Reading level: grade 12. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Confirm 60 in “… as possible and within 60 minutes after your headache …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S6",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S11",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.6. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.6. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S12",
-       "kind": "accuracy",
-       "by": "judge",
-       "text": "S12 says to avoid rescue medicine for 2 hours after treatment, but P69.3 explicitly measures those 2 hours from the start of treatment, as S22 correctly states."
+       "statement": "S9",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S5",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S13",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.1. The section is at 9 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -4032,10 +3977,9 @@
        "id": "S1",
        "block": "overview",
        "group": "",
-       "text": "If you decide to take part in this study, you will be asked to use a migraine diary app on your smartphone for 4 weeks. If you meet the requirements, use Nerivio to treat 4 qualifying migraine attacks over up to 8 weeks. If you complete that phase, you may choose to use the device for another 8 weeks.",
+       "text": "If you decide to take part in this study, you will be asked to use a smartphone app to record your migraine attacks for 4 weeks. Then you will use Nerivio to treat 4 qualifying migraine attacks over up to 8 weeks and record information about your attacks and treatment. If you complete this phase, you can choose to use Nerivio for another 8 weeks.",
        "cites": [
         "P7.3",
-        "P7.4",
         "P7.6",
         "P8.4"
        ]
@@ -4056,19 +4000,21 @@
        "id": "S3",
        "block": "steps",
        "group": "First visit",
-       "text": "We will check whether you can take part, including with a urine pregnancy test. You and your parent or guardian will have an enrollment interview.",
+       "text": "At your first visit, we will check if you can take part. This includes a urine pregnancy test.",
        "cites": [
-        "P66.4",
-        "P66.5"
+        "P66.3",
+        "P66.4"
        ]
       },
       {
        "id": "S17",
        "block": "steps",
        "group": "First visit",
-       "text": "You will answer questions about how often and how severe your migraines are, your usual symptoms and migraine medicines, and how migraines affect your daily life and quality of life.",
+       "text": "You and your parent or guardian will have an enrollment interview. You will answer questions about your migraines, symptoms, medicines, daily activities, and quality of life.",
        "cites": [
-        "P66.8"
+        "P66.5",
+        "P66.8",
+        "P66.2"
        ]
       },
       {
@@ -4083,10 +4029,19 @@
        ]
       },
       {
+       "id": "S18",
+       "block": "steps",
+       "group": "First visit",
+       "text": "You will also fill out baseline questionnaires.",
+       "cites": [
+        "P66.8"
+       ]
+      },
+      {
        "id": "S5",
        "block": "steps",
-       "group": "After the diary period",
-       "text": "To continue, you must report at least 3 migraine attacks that lasted at least 3 hours if they were untreated or not successfully treated. For at least 66.7% of the attacks you report, you must report the attack within 1 hour of when it starts and record your pain level 2 hours after treatment.",
+       "group": "After the 4-week diary",
+       "text": "To continue, you need to report at least 3 migraine attacks that last 3 hours or more if you do not treat them or the treatment does not work. You must report attacks within 1 hour of when they start. For at least 66.7% of the attacks you report, you must record your pain level 2 hours after treatment.",
        "cites": [
         "P7.4",
         "P67.4",
@@ -4097,7 +4052,7 @@
        "id": "S6",
        "block": "steps",
        "group": "Device training visit",
-       "text": "If you meet the diary requirements, you will return to the clinic for device training and receive a Nerivio device. We will pair it with your smartphone using Bluetooth, a wireless connection, and train you and your parent or guardian to use it and choose a level you can feel but that does not hurt.",
+       "text": "If you meet the requirements, you will return for a visit to learn how to use Nerivio and get a device. We will connect it to your smartphone with Bluetooth, a wireless connection. You and your parent or guardian will learn to choose a level of stimulation that you can feel but that does not hurt.",
        "cites": [
         "P68.1",
         "P68.2",
@@ -4115,35 +4070,16 @@
        ]
       },
       {
-       "id": "S18",
-       "block": "steps",
-       "group": "Device training visit",
-       "text": "Nerivio sends electrical stimulation through the skin of your upper arm.",
-       "cites": [
-        "P4.3"
-       ]
-      },
-      {
        "id": "S8",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "Over up to 8 weeks, you will be asked to use Nerivio to treat 4 qualifying migraine attacks. A qualifying attack is one that was not preceded by another headache or migraine, or by acute migraine medicine, in the previous 24 hours.",
+       "text": "For up to 8 weeks, you will be asked to use Nerivio for 4 qualifying migraine attacks. A qualifying attack is one that did not follow another headache or migraine, or use of acute migraine medicine, in the previous 24 hours. You must be able to start a full treatment within 60 minutes of the attack starting and complete the diary 2 hours after treatment.",
        "cites": [
         "P7.6",
-        "P8.6",
-        "P8.7",
         "P70.1",
+        "P73.1",
         "P73.2",
-        "P73.3"
-       ]
-      },
-      {
-       "id": "S19",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "You must be able to start a full treatment within 60 minutes after the attack begins and complete the diary 2 hours after treatment.",
-       "cites": [
-        "P8.8",
+        "P73.3",
         "P73.4"
        ]
       },
@@ -4151,20 +4087,12 @@
        "id": "S9",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "For each attack, start treatment as soon as possible, and no later than 60 minutes after your headache or aura starts. Use the level chosen during training, within 5 units higher or lower, so you can feel the stimulation but it does not hurt.",
+       "text": "Nerivio sends electrical signals through the skin of your upper arm. Start as soon as possible, and within 60 minutes after your migraine headache or aura starts; use the level chosen during training, within 5 units above or below it, so you can feel the signals but they do not hurt. Use the device for at least 30 minutes; 45 minutes is recommended.",
        "cites": [
+        "P4.3",
         "P69.1",
-        "P70.1",
+        "P69.4",
         "P70.2"
-       ]
-      },
-      {
-       "id": "S20",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "Use the device for at least 30 minutes. A 45-minute treatment is recommended.",
-       "cites": [
-        "P69.4"
        ]
       },
       {
@@ -4183,18 +4111,10 @@
        "id": "S11",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "In the app, record your pain and how well you can do schoolwork or your usual activities before treatment and 2 and 24 hours later. Before treatment and 2 hours later, record whether you have nausea, light sensitivity, or sound sensitivity.",
+       "text": "In the app, you will record your pain level and how well you can do schoolwork or your usual activities before treatment, and 2 and 24 hours after treatment. You will record whether you have nausea or sensitivity to light or sound before treatment and 2 hours after treatment. At the start of each treatment, you will also record how long the attack has been going on.",
        "cites": [
         "P70.5",
-        "P71.1"
-       ]
-      },
-      {
-       "id": "S21",
-       "block": "steps",
-       "group": "Using Nerivio",
-       "text": "At the start of each treatment, you will record how long the attack has been going on.",
-       "cites": [
+        "P71.1",
         "P71.2"
        ]
       },
@@ -4202,9 +4122,10 @@
        "id": "S12",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "If possible, do not take rescue medicine during the 2 hours after treatment starts. If you take medicine, record its name and when you took it in the app. Report side effects or other unwanted effects during this phase.",
+       "text": "If possible, avoid rescue medicine for 2 hours from the start of treatment. If you take medicine, record which medicine and when you took it in the app. Report any unwanted effects during this phase.",
        "cites": [
         "P69.3",
+        "P70.3",
         "P70.4",
         "P71.3"
        ]
@@ -4213,7 +4134,7 @@
        "id": "S13",
        "block": "steps",
        "group": "Using Nerivio",
-       "text": "If you do not get satisfactory relief after 2 hours, you may use Nerivio again or use your usual care then or later if the headache continues. You may also use the device if a headache returns; you may use your usual care for attacks you do not treat with the device.",
+       "text": "If you do not get satisfactory relief 2 hours after treatment, you may use Nerivio again or use your usual care then or later if your headache continues. You may also use the device if your headache returns, and use your usual care for attacks you do not treat with the device.",
        "cites": [
         "P71.4",
         "P71.5",
@@ -4224,9 +4145,19 @@
        "id": "S14",
        "block": "steps",
        "group": "End of treatment phase",
-       "text": "After the 8-week treatment period, you will return to the clinic and give back the device. You will fill out questionnaires about your satisfaction and experience using it.",
+       "text": "After the 8-week treatment period, you will return to the clinic and return the device. You will answer questions about your satisfaction and experience using it.",
        "cites": [
         "P74.1"
+       ]
+      },
+      {
+       "id": "S15",
+       "block": "steps",
+       "group": "Optional free-use phase",
+       "text": "If you complete the treatment phase, you will be offered an optional additional 8-week period. If you choose to take part, you may use Nerivio as you prefer to treat your migraine attacks as part of your usual care.",
+       "cites": [
+        "P74.2",
+        "P74.3"
        ]
       },
       {
@@ -4237,60 +4168,79 @@
        "cites": [
         "P74.4"
        ]
-      },
-      {
-       "id": "S23",
-       "block": "steps",
-       "group": "Optional free-use phase",
-       "text": "If you choose the optional 8-week free-use phase, you may use the device according to your preferences to treat migraine attacks.",
-       "cites": [
-        "P74.2",
-        "P74.3"
-       ]
       }
      ],
      "missing": [],
      "problems": [
       {
-       "statement": "S23",
-       "kind": "repeat",
+       "statement": "S9",
+       "kind": "number",
        "by": "code",
-       "text": "This statement says much the same as S1."
-      },
-      {
-       "statement": "S17",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 14.2. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S6",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.7. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.2. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Confirm 60 in “… as possible, and within 60 minutes after your migraine …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S13",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.1. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.3. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S19",
+       "statement": "S10",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.9. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S9",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 10. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 10. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S8",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.9. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "rule",
+       "by": "judge",
+       "text": "Confirm whether whole genome sequencing could be done on the urine sample, and state this in the section.",
+       "detail": "The urine pregnancy test is described, but neither the draft nor the supplied protocol passages address whole genome sequencing.",
+       "where": [
+        "S3",
+        "P66.4"
+       ],
+       "must_fix": true,
+       "rule": "samples",
+       "among": [
+        "S3"
+       ]
+      },
+      {
+       "statement": "S18",
+       "kind": "repeat",
+       "by": "judge",
+       "text": "This statement says much the same as S17.",
+       "must_fix": false
       }
      ]
     }
    ],
-   "kept": 2,
+   "kept": 1,
    "approved": false,
    "warnings": []
   },
@@ -4301,23 +4251,25 @@
      "id": "S1",
      "block": "duration",
      "group": "",
-     "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks for the first two phases. If you choose the optional free-use phase, your study will last 8 more weeks.",
+     "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks. If you choose the optional free-use phase, your involvement will last an additional 8 weeks.",
      "cites": [
       "P75.1",
-      "P8.4"
+      "P74.2",
+      "P74.3"
      ]
     },
     {
-     "id": "S2",
+     "id": "S3",
      "block": "duration",
      "group": "",
-     "text": "You will have up to 4 visits. Your second visit is after the 4-week run-in, and your third is after the treatment phase, which lasts up to 8 weeks. If you choose the optional 8-week free-use phase, your fourth visit will be after it ends.",
+     "text": "You will have up to 4 visits. The second visit is after the 4-week run-in, the third is after the 8-week treatment phase, and, if you choose the optional free-use phase, the fourth is after that 8-week phase.",
      "cites": [
       "P66.1",
       "P67.1",
       "P68.1",
       "P70.1",
       "P74.1",
+      "P74.2",
       "P74.4"
      ]
     }
@@ -4330,14 +4282,18 @@
    ],
    "problems": [
     {
-     "statement": "S2",
+     "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "The listing of visit numbers and lengths as absent from the protocol is only partly correct: P66.1 specifies up to four visits, correctly reported in S2, although the passages do not specify how long visits take.",
+     "text": "Correct the protocol-gap listing: only visit lengths are unspecified, not the number of visits.",
+     "detail": "The draft already gives the visit count specified in the protocol, so no draft change is needed for that point.",
+     "where": [
+      "S3",
+      "P66.1"
+     ],
+     "must_fix": false,
      "rule": "visits",
-     "among": [
-      "S2"
-     ]
+     "among": []
     }
    ],
    "passages": {
@@ -4912,17 +4868,22 @@
        "statement": "S1",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 20."
+       "text": "Confirm 20 in “… 8 weeks, for about 20 weeks total.”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
-       "statement": "S2",
+       "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "The designation that visit numbers and lengths are not in the protocol is partly incorrect: P66.1 specifies up to four visits, as S2 correctly reports, although the passages do not specify visit lengths.",
+       "text": "Correct the protocol-gap listing: the number of visits is specified and already included in the draft; only visit lengths are unstated.",
+       "detail": "",
+       "where": [
+        "S2",
+        "P66.1"
+       ],
+       "must_fix": false,
        "rule": "visits",
-       "among": [
-        "S2"
-       ]
+       "among": []
       }
      ]
     },
@@ -4932,19 +4893,37 @@
        "id": "S1",
        "block": "duration",
        "group": "",
-       "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks for the run-in and treatment phases. If you choose the optional free-use phase, your involvement will last an additional 8 weeks.",
+       "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks. If you choose the optional free-use phase, your involvement will last an additional 8 weeks, for about 20 weeks total.",
        "cites": [
-        "P75.1"
+        "P75.1",
+        "P74.2",
+        "P74.3"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "duration",
+       "group": "",
+       "text": "You will have up to 4 visits. The second visit is after the 4-week run-in, the third is after the 8-week treatment phase, and, if you choose the optional free-use phase, the fourth is after that 8-week phase.",
+       "cites": [
+        "P66.1",
+        "P67.1",
+        "P68.1",
+        "P70.1",
+        "P74.1",
+        "P74.2",
+        "P74.4"
        ]
       },
       {
        "id": "S2",
        "block": "duration",
        "group": "",
-       "text": "You will have up to 4 visits. The second visit is after the 4-week run-in phase, the third is after the treatment phase of up to 8 weeks, and the fourth, if you choose the optional free-use phase, is after that additional 8-week phase.",
+       "text": "You will have up to 4 visits. The second visit is after the 4-week run-in, the third is after the treatment phase of up to 8 weeks, and, if you choose the optional free-use phase, the fourth is after that 8-week phase.",
        "cites": [
         "P66.1",
         "P67.1",
+        "P68.1",
         "P70.1",
         "P74.1",
         "P74.2",
@@ -4958,25 +4937,32 @@
      "problems": [
       {
        "statement": "S1",
-       "kind": "reading",
+       "kind": "number",
        "by": "code",
-       "text": "Reading level: grade 9.3. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Confirm 20 in “… 8 weeks, for about 20 weeks total.”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 8.3. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S2",
+       "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "The item listed as not in the protocol is partly incorrect: P66.1 specifies up to four visits, as S2 states, although the passages do not specify how long each visit takes.",
+       "text": "Correct the missing-information designation: the protocol specifies up to four visits; only visit lengths are unspecified.",
+       "detail": "The draft already gives the visit count, so no participant-facing addition is needed for that point.",
+       "where": [
+        "S3",
+        "S2",
+        "P66.1"
+       ],
+       "must_fix": true,
        "rule": "visits",
-       "among": [
-        "S2"
-       ]
+       "among": []
+      },
+      {
+       "statement": "S2",
+       "kind": "repeat",
+       "by": "judge",
+       "text": "This statement says much the same as S3.",
+       "must_fix": false
       }
      ]
     },
@@ -4986,23 +4972,25 @@
        "id": "S1",
        "block": "duration",
        "group": "",
-       "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks for the first two phases. If you choose the optional free-use phase, your study will last 8 more weeks.",
+       "text": "If you agree to take part in this study, your involvement is expected to last for about 12 weeks. If you choose the optional free-use phase, your involvement will last an additional 8 weeks.",
        "cites": [
         "P75.1",
-        "P8.4"
+        "P74.2",
+        "P74.3"
        ]
       },
       {
-       "id": "S2",
+       "id": "S3",
        "block": "duration",
        "group": "",
-       "text": "You will have up to 4 visits. Your second visit is after the 4-week run-in, and your third is after the treatment phase, which lasts up to 8 weeks. If you choose the optional 8-week free-use phase, your fourth visit will be after it ends.",
+       "text": "You will have up to 4 visits. The second visit is after the 4-week run-in, the third is after the 8-week treatment phase, and, if you choose the optional free-use phase, the fourth is after that 8-week phase.",
        "cites": [
         "P66.1",
         "P67.1",
         "P68.1",
         "P70.1",
         "P74.1",
+        "P74.2",
         "P74.4"
        ]
       }
@@ -5012,14 +5000,18 @@
      ],
      "problems": [
       {
-       "statement": "S2",
+       "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "The listing of visit numbers and lengths as absent from the protocol is only partly correct: P66.1 specifies up to four visits, correctly reported in S2, although the passages do not specify how long visits take.",
+       "text": "Correct the protocol-gap listing: only visit lengths are unspecified, not the number of visits.",
+       "detail": "The draft already gives the visit count specified in the protocol, so no draft change is needed for that point.",
+       "where": [
+        "S3",
+        "P66.1"
+       ],
+       "must_fix": false,
        "rule": "visits",
-       "among": [
-        "S2"
-       ]
+       "among": []
       }
      ]
     }
@@ -5147,7 +5139,7 @@
      "id": "S1",
      "block": "risks",
      "group": "Nerivio device",
-     "text": "Use the device only on your upper arm. Using it on your heart, chest, neck, head, or anywhere else could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure.",
+     "text": "Using the device anywhere other than your upper arm could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure. The chance of this happening is not known.",
      "cites": [
       "P63.9"
      ]
@@ -5156,10 +5148,15 @@
      "id": "S2",
      "block": "risks",
      "group": "Nerivio device",
-     "text": "Possible side effects include numbness in your arm or hand, itching, muscle spasms, redness, warmth, tingling, or arm pain. These effects are temporary and should go away shortly after treatment.",
+     "text": "In an adult study, 6 of 126 people using the active device (4.8%) had a side effect linked to the device. These included warmth (3 of 126, 2.4%), redness and arm pain (2 of 126, 1.6% each), and numbness, itching, or muscle spasms (1 of 126, 0.8% each). No adults using the active device reported tingling, but tingling is also a possible side effect. The side effects seen in adults were mild, went away within 24 hours, and did not need medical care. These adult results may not show how often these effects happen or how serious they may be in adolescents.",
      "cites": [
+      "P52.1",
+      "P53.5",
+      "P53.6",
+      "P6.2",
       "P127.1",
-      "P127.2"
+      "P127.2",
+      "P40.1"
      ]
     },
     {
@@ -5176,23 +5173,11 @@
      "id": "S5",
      "block": "risks",
      "group": "Nerivio device",
-     "text": "Do not use the device over open wounds, rashes, swollen, red, infected, or inflamed areas, skin eruptions, or fragile skin on your upper arm. Do not share the device; it is meant for one person to help prevent skin or other contagious diseases from spreading.",
+     "text": "Do not use the device on upper-arm skin with open wounds, rashes, eruptions, swelling, redness, infection, inflammation, or fragile skin. Do not share the device, because skin or other diseases could spread.",
      "cites": [
       "P63.6",
       "P63.7",
       "P63.8"
-     ]
-    },
-    {
-     "id": "S6",
-     "block": "risks",
-     "group": "Nerivio device",
-     "text": "Do not use Nerivio if you have congestive heart failure, severe heart or brain blood vessel disease, or uncontrolled epilepsy. Do not use it if you have an active implanted medical device, such as a pacemaker, hearing aid implant, or other implanted electronic device. Using Nerivio with one of these devices could cause electric shock, electrical interference, serious injury, or a serious medical condition.",
-     "cites": [
-      "P63.1",
-      "P63.2",
-      "P63.3",
-      "P63.4"
      ]
     },
     {
@@ -5208,32 +5193,61 @@
    ],
    "missing": [
     {
-     "rule": "how_likely",
-     "answer": ""
-    },
-    {
      "rule": "privacy",
      "answer": ""
     }
    ],
    "problems": [
     {
-     "statement": "S6",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 14.1. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
      "statement": "S5",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 10.8. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 9.8. The section is at 8.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": "S2",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 8.7. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 9. The section is at 8.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": null,
+     "kind": "rule",
+     "by": "judge",
+     "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+     "detail": "The protocol allows rescue medication and usual migraine treatment but does not identify the medicines or describe their risks.",
+     "where": [
+      "P70.4",
+      "P71.4",
+      "P71.6"
+     ],
+     "must_fix": true,
+     "points": [
+      "Usual care, confirm if needed: Rescue medication and other usual migraine medicines."
+     ],
+     "rule": "each_treatment",
+     "among": []
+    },
+    {
+     "statement": null,
+     "kind": "rule",
+     "by": "judge",
+     "text": "Add the risk that other people could see participants’ private information.",
+     "detail": "",
+     "where": [
+      "S1",
+      "S2",
+      "S3",
+      "S5",
+      "S4",
+      "P70.4",
+      "P70.5"
+     ],
+     "must_fix": true,
+     "rule": "privacy",
+     "among": []
     }
    ],
    "passages": {
@@ -6944,103 +6958,103 @@
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.1. The section is at 8.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.1. The section is at 8.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.5. The section is at 8.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 8.5. The section is at 8.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Change the claim that likelihood and seriousness are unstated to distinguish available adult safety findings from unknown adolescent risks.",
+       "detail": "The protocol reports adult side-effect frequencies and describes those events as mild, resolving within 24 hours without medical treatment.",
+       "where": [
+        "S2",
+        "P40.1",
+        "P52.1",
+        "P53.6"
+       ],
+       "must_fix": true
+      },
+      {
+       "statement": "S2",
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add the available adult side-effect frequencies and severity findings, clearly identifying them as adult results rather than adolescent estimates.",
+       "detail": "Adolescent uncertainty does not mean that the protocol provides no information about frequency or severity.",
+       "where": [
+        "S2",
+        "P40.1",
+        "P52.1",
+        "P53.6"
+       ],
+       "must_fix": true,
+       "points": [
+        "Adult side-effect frequencies are available.",
+        "Adult device-related events were mild and resolved within 24 hours without medical treatment."
+       ],
+       "rule": "how_likely",
+       "among": [
+        "S2"
+       ]
       },
       {
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "The section omits the restrictions on applying the device over affected or fragile skin and on sharing it, which P63.6–P63.8 give as precautions against harm, including disease transmission.",
-       "rule": "not_played_down",
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The protocol permits rescue medicines and usual-care treatment but does not identify the medicines participants will use.",
+       "where": [
+        "P70.4",
+        "P71.4",
+        "P71.6"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: Rescue and other acute migraine medicines."
+       ],
+       "rule": "each_treatment",
        "among": []
-      }
-     ]
-    },
-    {
-     "statements": [
-      {
-       "id": "S1",
-       "block": "risks",
-       "group": "Nerivio device",
-       "text": "Use the device only on your upper arm. Using it on your heart, chest, neck, head, or anywhere else could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure.",
-       "cites": [
-        "P63.9"
-       ]
       },
       {
-       "id": "S2",
-       "block": "risks",
-       "group": "Nerivio device",
-       "text": "Possible side effects include numbness in your arm or hand, itching, muscle spasms, redness, warmth, tingling, or arm pain. These effects are temporary and should go away shortly after treatment.",
-       "cites": [
-        "P127.1",
-        "P127.2"
-       ]
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add a statement that private study information could be seen by others.",
+       "detail": "Participants record migraine and treatment information in a smartphone app.",
+       "where": [
+        "P7.7",
+        "P70.4",
+        "P70.5"
+       ],
+       "must_fix": true,
+       "rule": "privacy",
+       "among": []
       },
       {
-       "id": "S3",
-       "block": "risks",
-       "group": "Nerivio device",
-       "text": "The stimulation should feel noticeable but not painful. If you cannot tolerate it, the study team may withdraw you from the study.",
-       "cites": [
-        "P68.3",
-        "P68.6"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "risks",
-       "group": "Nerivio device",
-       "text": "Do not use the device over open wounds, rashes, swollen, red, infected, or inflamed areas, skin eruptions, or fragile skin on your upper arm. Do not share the device; it is meant for one person to help prevent skin or other contagious diseases from spreading.",
-       "cites": [
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add the device's skin-use and no-sharing precautions.",
+       "detail": "These precautions affect safe use, and sharing can transmit skin or other diseases.",
+       "where": [
         "P63.6",
         "P63.7",
         "P63.8"
-       ]
-      },
-      {
-       "id": "S4",
-       "block": "pregnancy",
-       "group": "",
-       "text": "Nerivio has not been evaluated for use during pregnancy. You cannot take part if you are pregnant or breastfeeding.",
-       "cites": [
-        "P63.10",
-        "P6.11"
-       ]
-      }
-     ],
-     "missing": [
-      "how_likely",
-      "privacy"
-     ],
-     "problems": [
-      {
-       "statement": null,
-       "kind": "rule",
-       "by": "judge",
-       "text": "The section omits the warning that using Nerivio with an active implanted medical device could cause electric shock, electrical interference, or serious injuries or medical conditions, as stated in P63.3–P63.4.",
+       ],
+       "must_fix": true,
+       "points": [
+        "Do not apply the device over damaged, irritated, infected, inflamed or fragile skin.",
+        "Do not share the device because diseases could be transmitted."
+       ],
        "rule": "not_played_down",
        "among": []
-      },
-      {
-       "statement": null,
-       "kind": "omission",
-       "by": "judge",
-       "text": "The section omits the warning that Nerivio should not be used by people with congestive heart failure or severe cardiac or cerebrovascular disease.",
-       "sentence": "P63.1"
-      },
-      {
-       "statement": null,
-       "kind": "omission",
-       "by": "judge",
-       "text": "The section omits the warning that Nerivio should not be used by people with uncontrolled epilepsy.",
-       "sentence": "P63.2"
       }
      ]
     },
@@ -7050,7 +7064,7 @@
        "id": "S1",
        "block": "risks",
        "group": "Nerivio device",
-       "text": "Use the device only on your upper arm. Using it on your heart, chest, neck, head, or anywhere else could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure.",
+       "text": "Using the device anywhere other than your upper arm could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure. The chance of this happening is not known.",
        "cites": [
         "P63.9"
        ]
@@ -7059,10 +7073,12 @@
        "id": "S2",
        "block": "risks",
        "group": "Nerivio device",
-       "text": "Possible side effects include numbness in your arm or hand, itching, muscle spasms, redness, warmth, tingling, or arm pain. These effects are temporary and should go away shortly after treatment.",
+       "text": "In an adult study, 4.8% (6 of 126) of people using the active device had a device-related side effect. These included warmth (2.4%, 3 of 126), redness and arm pain (1.6%, 2 of 126 each), and numbness, itching, or muscle spasms (0.8%, 1 of 126 each); no one in that group had tingling. All device-related side effects in adults were mild, went away within 24 hours, and did not need medical treatment. These adult results may not show how often these effects happen or how serious they may be for adolescents.",
        "cites": [
-        "P127.1",
-        "P127.2"
+        "P40.1",
+        "P52.1",
+        "P53.6",
+        "P6.2"
        ]
       },
       {
@@ -7079,7 +7095,7 @@
        "id": "S5",
        "block": "risks",
        "group": "Nerivio device",
-       "text": "Do not use the device over open wounds, rashes, swollen, red, infected, or inflamed areas, skin eruptions, or fragile skin on your upper arm. Do not share the device; it is meant for one person to help prevent skin or other contagious diseases from spreading.",
+       "text": "Do not use the device over damaged, irritated, infected, swollen, red, inflamed, or fragile skin. Do not share the device, because skin or other diseases could spread.",
        "cites": [
         "P63.6",
         "P63.7",
@@ -7089,13 +7105,12 @@
       {
        "id": "S6",
        "block": "risks",
-       "group": "Nerivio device",
-       "text": "Do not use Nerivio if you have congestive heart failure, severe heart or brain blood vessel disease, or uncontrolled epilepsy. Do not use it if you have an active implanted medical device, such as a pacemaker, hearing aid implant, or other implanted electronic device. Using Nerivio with one of these devices could cause electric shock, electrical interference, serious injury, or a serious medical condition.",
+       "group": "Smartphone app",
+       "text": "Migraine and treatment information you enter in the app could be seen by others.",
        "cites": [
-        "P63.1",
-        "P63.2",
-        "P63.3",
-        "P63.4"
+        "P7.7",
+        "P70.4",
+        "P70.5"
        ]
       },
       {
@@ -7110,27 +7125,186 @@
       }
      ],
      "missing": [
-      "how_likely",
-      "privacy"
+      "how_likely"
      ],
      "problems": [
       {
-       "statement": "S6",
+       "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 14.1. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.4. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S5",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 10.8. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 8.5. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S6",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Confirm the app privacy risk against study privacy information.",
+       "detail": "The cited passages describe information recorded in the app but do not establish that others could see it.",
+       "where": [
+        "S6",
+        "P7.7",
+        "P70.4",
+        "P70.5"
+       ],
+       "must_fix": true
+      },
+      {
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The protocol permits rescue medicines and usual migraine care, but these passages do not identify the specific treatments or their risks.",
+       "where": [
+        "P70.4",
+        "P71.4",
+        "P71.6"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: Rescue medicines and other usual migraine treatments."
+       ],
+       "rule": "each_treatment",
+       "among": []
+      },
+      {
+       "statement": "S2",
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add tingling as a possible device side effect, rather than mentioning it only as absent in the adult active-treatment group.",
+       "detail": "The protocol anticipates tingling even though no adults receiving active treatment reported it.",
+       "where": [
+        "S2",
+        "P52.1",
+        "P127.1"
+       ],
+       "must_fix": true,
+       "rule": "not_played_down",
+       "among": [
+        "S2"
+       ]
+      }
+     ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "risks",
+       "group": "Nerivio device",
+       "text": "Using the device anywhere other than your upper arm could cause severe muscle spasms that close your airway, make it hard to breathe, or affect your heart rhythm or blood pressure. The chance of this happening is not known.",
+       "cites": [
+        "P63.9"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "risks",
+       "group": "Nerivio device",
+       "text": "In an adult study, 6 of 126 people using the active device (4.8%) had a side effect linked to the device. These included warmth (3 of 126, 2.4%), redness and arm pain (2 of 126, 1.6% each), and numbness, itching, or muscle spasms (1 of 126, 0.8% each). No adults using the active device reported tingling, but tingling is also a possible side effect. The side effects seen in adults were mild, went away within 24 hours, and did not need medical care. These adult results may not show how often these effects happen or how serious they may be in adolescents.",
+       "cites": [
+        "P52.1",
+        "P53.5",
+        "P53.6",
+        "P6.2",
+        "P127.1",
+        "P127.2",
+        "P40.1"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "risks",
+       "group": "Nerivio device",
+       "text": "The stimulation should feel noticeable but not painful. If you cannot tolerate it, the study team may withdraw you from the study.",
+       "cites": [
+        "P68.3",
+        "P68.6"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "risks",
+       "group": "Nerivio device",
+       "text": "Do not use the device on upper-arm skin with open wounds, rashes, eruptions, swelling, redness, infection, inflammation, or fragile skin. Do not share the device, because skin or other diseases could spread.",
+       "cites": [
+        "P63.6",
+        "P63.7",
+        "P63.8"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "pregnancy",
+       "group": "",
+       "text": "Nerivio has not been evaluated for use during pregnancy. You cannot take part if you are pregnant or breastfeeding.",
+       "cites": [
+        "P63.10",
+        "P6.11"
+       ]
+      }
+     ],
+     "missing": [
+      "privacy"
+     ],
+     "problems": [
+      {
+       "statement": "S5",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.8. The section is at 8.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.7. The section is at 9.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9. The section is at 8.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The protocol allows rescue medication and usual migraine treatment but does not identify the medicines or describe their risks.",
+       "where": [
+        "P70.4",
+        "P71.4",
+        "P71.6"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: Rescue medication and other usual migraine medicines."
+       ],
+       "rule": "each_treatment",
+       "among": []
+      },
+      {
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add the risk that other people could see participants’ private information.",
+       "detail": "",
+       "where": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S4",
+        "P70.4",
+        "P70.5"
+       ],
+       "must_fix": true,
+       "rule": "privacy",
+       "among": []
       }
      ]
     }
@@ -7149,27 +7323,19 @@
      "text": "However, the potential benefit to you might be relief from migraine pain and related symptoms. We do not know whether you will have this benefit.",
      "cites": [
       "P55.2",
-      "P58.1"
-     ]
-    },
-    {
-     "id": "S3",
-     "block": "possible",
-     "group": "",
-     "text": "It may also reduce how much you rely on migraine medicines and lower your risk of overusing them.",
-     "cites": [
-      "P57.6"
+      "P58.1",
+      "P55.1"
      ]
     },
     {
      "id": "S2",
      "block": "others",
      "group": "",
-     "text": "In the future, other people might benefit from this study because we may learn whether Nerivio is safe and can ease migraine attacks in adolescents. What we learn could help guide treatment choices for other adolescents with migraine.",
+     "text": "In the future, other people might benefit from this study because we may learn whether Nerivio can ease migraine attacks in adolescents and what side effects it may cause. This may help guide treatment choices for other adolescents with migraine.",
      "cites": [
       "P58.1",
-      "P12.4",
-      "P13.2"
+      "P58.2",
+      "P12.4"
      ]
     }
    ],
@@ -7179,13 +7345,8 @@
      "statement": "S2",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 10.5. The section is at 9.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S3",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 9.8. The section is at 9.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 10.8. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -7708,7 +7869,8 @@
        "text": "However, the potential benefit to you might be relief from migraine pain and related symptoms. We do not know whether you will have this benefit.",
        "cites": [
         "P55.2",
-        "P58.1"
+        "P58.1",
+        "P55.1"
        ]
       },
       {
@@ -7729,14 +7891,8 @@
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12.5. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": null,
-       "kind": "omission",
-       "by": "judge",
-       "text": "The section omits the potential benefit of reducing reliance on migraine medicines and reducing the risk of medication overuse, which the protocol describes for adolescents.",
-       "sentence": "P57.6"
+       "text": "Reading level: grade 12.5. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -7749,43 +7905,30 @@
        "text": "However, the potential benefit to you might be relief from migraine pain and related symptoms. We do not know whether you will have this benefit.",
        "cites": [
         "P55.2",
-        "P58.1"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "possible",
-       "group": "",
-       "text": "It may also reduce how much you rely on migraine medicines and lower your risk of medication overuse.",
-       "cites": [
-        "P57.6"
+        "P58.1",
+        "P55.1"
        ]
       },
       {
        "id": "S2",
        "block": "others",
        "group": "",
-       "text": "In the future, other people might benefit from this study because we may learn whether Nerivio is safe and helps treat migraine attacks in adolescents. This could help guide future treatment choices for other adolescents with migraine.",
+       "text": "In the future, other people might benefit from this study because we may learn whether Nerivio can ease migraine attacks in adolescents and what side effects it may cause. This may help guide treatment choices for other adolescents with migraine.",
        "cites": [
         "P58.1",
-        "P12.4",
-        "P13.2"
+        "P58.2",
+        "P12.4"
        ]
       }
      ],
      "missing": [],
      "problems": [
       {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 11.1. The section is at 9.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 10.8. The section is at 9.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.8. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -7798,27 +7941,19 @@
        "text": "However, the potential benefit to you might be relief from migraine pain and related symptoms. We do not know whether you will have this benefit.",
        "cites": [
         "P55.2",
-        "P58.1"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "possible",
-       "group": "",
-       "text": "It may also reduce how much you rely on migraine medicines and lower your risk of overusing them.",
-       "cites": [
-        "P57.6"
+        "P58.1",
+        "P55.1"
        ]
       },
       {
        "id": "S2",
        "block": "others",
        "group": "",
-       "text": "In the future, other people might benefit from this study because we may learn whether Nerivio is safe and can ease migraine attacks in adolescents. What we learn could help guide treatment choices for other adolescents with migraine.",
+       "text": "In the future, other people might benefit from this study because we may learn whether Nerivio can ease migraine attacks in adolescents and what side effects it may cause. This may help guide treatment choices for other adolescents with migraine.",
        "cites": [
         "P58.1",
-        "P12.4",
-        "P13.2"
+        "P58.2",
+        "P12.4"
        ]
       }
      ],
@@ -7828,18 +7963,13 @@
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 10.5. The section is at 9.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9.8. The section is at 9.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.8. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     }
    ],
-   "kept": 2,
+   "kept": 1,
    "approved": false,
    "warnings": []
   },
@@ -7862,7 +7992,8 @@
      "statement": "S1",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 9.4. The section is at 9.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 9.4. The section is at 9.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -7955,7 +8086,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.5. The section is at 13.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.5. The section is at 13.5 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -7977,7 +8109,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.6. The section is at 13.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.6. The section is at 13.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -7999,7 +8132,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.4. The section is at 9.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9.4. The section is at 9.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     }
@@ -8032,8 +8166,9 @@
      "id": "S1",
      "block": "reasons",
      "group": "Reasons we may stop your participation",
-     "text": "We may stop your participation if we cannot reach you, if you refuse treatment or follow-up checks, or if you have a serious medical problem.",
+     "text": "The study doctor or study sponsor may stop your participation if we cannot reach you, if you refuse to continue treatment or follow-up checks, or if you have a serious medical event.",
      "cites": [
+      "P64.2",
       "P64.3",
       "P64.4"
      ]
@@ -8042,10 +8177,12 @@
      "id": "S3",
      "block": "reasons",
      "group": "Reasons we may stop your participation",
-     "text": "We may end your participation if you have trouble using the device, cannot tolerate the treatment, or cannot use the app. We may also stop if the device does not work properly.",
+     "text": "We may stop your participation if you cannot tolerate the treatment or cannot use the app. We may also stop it if you or the study team do not follow an important study rule, or if the device stops working.",
      "cites": [
+      "P64.2",
       "P64.5",
       "P64.6",
+      "P64.7",
       "P64.8"
      ]
     },
@@ -8053,9 +8190,9 @@
      "id": "S4",
      "block": "reasons",
      "group": "Reasons we may stop your participation",
-     "text": "We may end your participation if you or the investigator seriously breaks a study rule or does not follow study requirements. The investigator may also stop your participation if they think it is best for your health, or for other ethical or medical reasons.",
+     "text": "The study doctor may stop your participation if they think it is best for your health. They may also do so for another medical or ethical reason.",
      "cites": [
-      "P64.7",
+      "P64.2",
       "P64.8",
       "P64.9"
      ]
@@ -8064,7 +8201,7 @@
      "id": "S5",
      "block": "reasons",
      "group": "Reasons we may stop your participation",
-     "text": "We may end the study for company reasons. A committee that reviews study results may recommend ending the study after an interim review. If the study’s lead doctor thinks it creates an unreasonable medical risk, they may close the site they are responsible for.",
+     "text": "The study sponsor may end the study for company reasons. For example, a group that reviews study data may recommend ending it after reviewing data partway through the study. The study doctor may close the study site if they think the study poses an unreasonable medical risk.",
      "cites": [
       "P129.1",
       "P129.2",
@@ -8076,62 +8213,58 @@
      "id": "S2",
      "block": "reasons",
      "group": "What happens then",
-     "text": "If the study ends early or is put on hold, we will follow you according to the institution’s standards and guidelines.",
+     "text": "If you still have a device-related side effect at your last visit, we will monitor it for about 2 weeks, until it goes away or becomes stable.",
      "cites": [
-      "P129.5",
-      "P129.7"
+      "P126.5"
      ]
     },
     {
      "id": "S6",
      "block": "reasons",
      "group": "What happens then",
-     "text": "If you still have a side effect linked to the device at your last visit, we will monitor it for about 2 weeks, until it goes away or becomes stable.",
+     "text": "If the study ends early or is paused, you will be followed according to the study center's usual standards and guidelines.",
      "cites": [
-      "P126.5"
-     ]
-    },
-    {
-     "id": "S7",
-     "block": "reasons",
-     "group": "What happens then",
-     "text": "We will arrange an on-site visit to check a side effect if the principal investigator decides one is needed.",
-     "cites": [
-      "P126.3"
+      "P129.5",
+      "P129.7"
      ]
     }
    ],
    "missing": [],
    "problems": [
     {
-     "statement": "S4",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 13.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
      "statement": "S1",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 12.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S6",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 11.8. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-    },
-    {
-     "statement": "S7",
-     "kind": "reading",
-     "by": "code",
-     "text": "Reading level: grade 11.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 15.3. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": "S2",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 10.6. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 12.9. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S6",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 10.6. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S5",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 10.1. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S3",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 9. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -8516,19 +8649,46 @@
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13. The section is at 12.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13. The section is at 12.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12.7. The section is at 12.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.7. The section is at 12.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Change serious side effects to serious medical events, including events not caused by the device.",
+       "detail": "The protocol allows withdrawal for a serious adverse event without requiring a connection to the device.",
+       "where": [
+        "S1",
+        "P64.4"
+       ],
+       "must_fix": true
       },
       {
        "statement": "S1",
        "kind": "rule",
        "by": "judge",
-       "text": "S1 omits that participation may end because the sponsor discontinues the study for company considerations, as stated in P129.2.",
+       "text": "Add sponsor termination as a stopping reason and clarify that serious medical events need not be device-related.",
+       "detail": "",
+       "where": [
+        "S1",
+        "P64.4",
+        "P129.1",
+        "P129.2",
+        "P129.3"
+       ],
+       "must_fix": true,
+       "points": [
+        "The sponsor may stop the study for company considerations.",
+        "Serious adverse events need not be caused by the device."
+       ],
        "rule": "reasons",
        "among": [
         "S1"
@@ -8538,7 +8698,14 @@
        "statement": "S2",
        "kind": "rule",
        "by": "judge",
-       "text": "S2 describes follow-up for an ongoing device-related adverse event but omits that participants in a discontinued or suspended study will be followed according to institutional standards and guidelines under P129.7, which gives no fixed duration.",
+       "text": "Add that participants will be followed according to institutional standards and guidelines if the study stops early.",
+       "detail": "This follow-up is separate from monitoring ongoing device-related side effects; its duration is not specified.",
+       "where": [
+        "S2",
+        "P129.5",
+        "P129.7"
+       ],
+       "must_fix": true,
        "rule": "after",
        "among": [
         "S2"
@@ -8552,7 +8719,141 @@
        "id": "S1",
        "block": "reasons",
        "group": "Reasons we may stop your participation",
-       "text": "We may end your participation if we cannot reach you for follow-up, you refuse to continue treatment or follow-up checks, or you have a serious medical problem.",
+       "text": "We or the study sponsor may stop your participation if we cannot reach you, if you refuse treatment or follow-up checks, or if you have a serious medical event, whether or not it is linked to the device.",
+       "cites": [
+        "P64.2",
+        "P64.3",
+        "P64.4"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "reasons",
+       "group": "",
+       "text": "We may also stop your participation if you have trouble tolerating the treatment or using the device or app, if you or the study team do not follow an important study rule, or if the device stops working.",
+       "cites": [
+        "P64.2",
+        "P64.5",
+        "P64.6",
+        "P64.7",
+        "P64.8"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "reasons",
+       "group": "",
+       "text": "The study doctor may stop your participation if they think it is best for your health or for another ethical or medical reason.",
+       "cites": [
+        "P64.2",
+        "P64.8",
+        "P64.9"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "reasons",
+       "group": "",
+       "text": "The sponsor may stop the study for company reasons, including if a group that reviews study data recommends stopping after an interim review. The study doctor may close the study site if they think the study poses an unreasonable medical risk.",
+       "cites": [
+        "P129.1",
+        "P129.2",
+        "P129.3",
+        "P129.4"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "reasons",
+       "group": "What happens then",
+       "text": "If you still have a device-related side effect at your last visit, we will check on it for about 2 weeks, until it goes away or becomes stable.",
+       "cites": [
+        "P126.5"
+       ]
+      },
+      {
+       "id": "S6",
+       "block": "reasons",
+       "group": "What happens then",
+       "text": "If the study ends early or is paused, we will follow you according to the usual standards and guidelines at the study center.",
+       "cites": [
+        "P129.5",
+        "P129.7"
+       ]
+      }
+     ],
+     "missing": [
+      "after"
+     ],
+     "problems": [
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 16.9. The section is at 13 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 16.3. The section is at 13 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S5",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 12.3. The section is at 13 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 12.2. The section is at 13 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S4",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.8. The section is at 13 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "Correct the designation that follow-up is absent from the protocol; the draft already includes the specified conditional follow-up.",
+       "detail": "The protocol specifies side-effect monitoring and institutional follow-up, although it gives no general follow-up duration after individual withdrawal.",
+       "where": [
+        "S2",
+        "S6",
+        "P126.5",
+        "P129.5",
+        "P129.7"
+       ],
+       "must_fix": false,
+       "points": [
+        "Ongoing device-related side effects: monitoring for approximately two weeks, until resolution or stability.",
+        "Early study termination or suspension: follow-up under institutional standards and guidelines."
+       ],
+       "rule": "after",
+       "among": [
+        "S2",
+        "S6"
+       ]
+      }
+     ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "reasons",
+       "group": "Reasons we may stop your participation",
+       "text": "The study doctor or study sponsor may stop your participation if we cannot reach you, if you refuse to continue treatment or follow-up checks, or if you have a serious medical event.",
        "cites": [
         "P64.2",
         "P64.3",
@@ -8563,10 +8864,12 @@
        "id": "S3",
        "block": "reasons",
        "group": "Reasons we may stop your participation",
-       "text": "We may end your participation if you have trouble using the device, cannot tolerate the treatment, or cannot use the app. We may also stop if the device does not work properly.",
+       "text": "We may stop your participation if you cannot tolerate the treatment or cannot use the app. We may also stop it if you or the study team do not follow an important study rule, or if the device stops working.",
        "cites": [
+        "P64.2",
         "P64.5",
         "P64.6",
+        "P64.7",
         "P64.8"
        ]
       },
@@ -8574,9 +8877,9 @@
        "id": "S4",
        "block": "reasons",
        "group": "Reasons we may stop your participation",
-       "text": "We may end your participation for a major study rule violation or failure to follow study requirements by you or the investigator. The investigator may also end it if they think stopping is best for your health, or for other ethical or medical reasons.",
+       "text": "The study doctor may stop your participation if they think it is best for your health. They may also do so for another medical or ethical reason.",
        "cites": [
-        "P64.7",
+        "P64.2",
         "P64.8",
         "P64.9"
        ]
@@ -8585,7 +8888,7 @@
        "id": "S5",
        "block": "reasons",
        "group": "Reasons we may stop your participation",
-       "text": "The sponsor may stop the study for company reasons. The study may also stop if a monitoring committee recommends stopping after an interim review of the results, or if the lead study doctor thinks the study poses an unreasonable medical risk.",
+       "text": "The study sponsor may end the study for company reasons. For example, a group that reviews study data may recommend ending it after reviewing data partway through the study. The study doctor may close the study site if they think the study poses an unreasonable medical risk.",
        "cites": [
         "P129.1",
         "P129.2",
@@ -8597,19 +8900,19 @@
        "id": "S2",
        "block": "reasons",
        "group": "What happens then",
-       "text": "If the study is stopped or put on hold, we will follow you according to the institution’s standards and guidelines.",
+       "text": "If you still have a device-related side effect at your last visit, we will monitor it for about 2 weeks, until it goes away or becomes stable.",
        "cites": [
-        "P129.5",
-        "P129.7"
+        "P126.5"
        ]
       },
       {
        "id": "S6",
        "block": "reasons",
        "group": "What happens then",
-       "text": "If you have an ongoing side effect linked to the device at your last visit, we will monitor you for about 2 weeks, until it goes away or becomes stable.",
+       "text": "If the study ends early or is paused, you will be followed according to the study center's usual standards and guidelines.",
        "cites": [
-        "P126.5"
+        "P129.5",
+        "P129.7"
        ]
       }
      ],
@@ -8619,153 +8922,36 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.7. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S4",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12.8. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12.6. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S6",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12.2. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 15.3. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.9. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S5",
-       "kind": "accuracy",
-       "by": "judge",
-       "text": "S5 says the lead study doctor may stop the study because of unreasonable medical risk, but P129.4 authorizes the principal investigator to close only the site under their responsibility."
-      },
-      {
-       "statement": null,
-       "kind": "omission",
-       "by": "judge",
-       "text": "The section does not say that monitoring an adverse event will include an on-site visit if the principal investigator determines one is needed.",
-       "sentence": "P126.3"
-      }
-     ]
-    },
-    {
-     "statements": [
-      {
-       "id": "S1",
-       "block": "reasons",
-       "group": "Reasons we may stop your participation",
-       "text": "We may stop your participation if we cannot reach you, if you refuse treatment or follow-up checks, or if you have a serious medical problem.",
-       "cites": [
-        "P64.3",
-        "P64.4"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "reasons",
-       "group": "Reasons we may stop your participation",
-       "text": "We may end your participation if you have trouble using the device, cannot tolerate the treatment, or cannot use the app. We may also stop if the device does not work properly.",
-       "cites": [
-        "P64.5",
-        "P64.6",
-        "P64.8"
-       ]
-      },
-      {
-       "id": "S4",
-       "block": "reasons",
-       "group": "Reasons we may stop your participation",
-       "text": "We may end your participation if you or the investigator seriously breaks a study rule or does not follow study requirements. The investigator may also stop your participation if they think it is best for your health, or for other ethical or medical reasons.",
-       "cites": [
-        "P64.7",
-        "P64.8",
-        "P64.9"
-       ]
-      },
-      {
-       "id": "S5",
-       "block": "reasons",
-       "group": "Reasons we may stop your participation",
-       "text": "We may end the study for company reasons. A committee that reviews study results may recommend ending the study after an interim review. If the study’s lead doctor thinks it creates an unreasonable medical risk, they may close the site they are responsible for.",
-       "cites": [
-        "P129.1",
-        "P129.2",
-        "P129.3",
-        "P129.4"
-       ]
-      },
-      {
-       "id": "S2",
-       "block": "reasons",
-       "group": "What happens then",
-       "text": "If the study ends early or is put on hold, we will follow you according to the institution’s standards and guidelines.",
-       "cites": [
-        "P129.5",
-        "P129.7"
-       ]
-      },
-      {
-       "id": "S6",
-       "block": "reasons",
-       "group": "What happens then",
-       "text": "If you still have a side effect linked to the device at your last visit, we will monitor it for about 2 weeks, until it goes away or becomes stable.",
-       "cites": [
-        "P126.5"
-       ]
-      },
-      {
-       "id": "S7",
-       "block": "reasons",
-       "group": "What happens then",
-       "text": "We will arrange an on-site visit to check a side effect if the principal investigator decides one is needed.",
-       "cites": [
-        "P126.3"
-       ]
-      }
-     ],
-     "missing": [],
-     "problems": [
-      {
-       "statement": "S4",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 13.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S1",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 12.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.9. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S6",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.8. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.6. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S7",
+       "statement": "S5",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.1. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 10.1. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S2",
+       "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 10.6. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     }

@@ -23,91 +23,124 @@
     {
      "id": "S1",
      "block": "summary",
-     "group": "",
-     "text": "This study compares two ways to use suction during thrombectomy, a procedure that removes a clot from a blocked brain blood vessel: steady suction and the Plunger method, which repeatedly pulls and releases suction.",
+     "group": "summary",
+     "text": "We are comparing two ways to use suction to remove a clot from a blocked artery in your brain during thrombectomy, a procedure to remove a clot. We want to learn how often each way opens the artery on the first try and how safe each way is.",
      "cites": [
+      "P0.6",
       "P18.2",
-      "P12.1",
-      "P14.3"
+      "P19.1"
      ]
     },
     {
      "id": "S2",
      "block": "summary",
-     "group": "",
-     "text": "A computer tool will assign you by chance to one of these methods. You will have at least one attempt with the method assigned to you.",
+     "group": "summary",
+     "text": "By chance, you will be assigned to steady suction or to the Plunger method, which uses repeated pulling back and releasing of the syringe plunger. Suction will be used for at least 1 minute, and we will try your assigned method at least once unless the catheter cannot reach the clot. If the catheter cannot reach the clot, or suction does not open the artery enough, the doctor may use another clot-removal device.",
      "cites": [
-      "P43.1",
-      "P43.2",
-      "P21.2"
+      "P12.2",
+      "P13.1",
+      "P14.2",
+      "P14.3",
+      "P15.3",
+      "P16.2",
+      "P21.2",
+      "P21.7",
+      "P21.9",
+      "P43.1"
      ]
     },
     {
      "id": "S3",
      "block": "summary",
-     "group": "",
-     "text": "If suction does not restore blood flow after at least one attempt, or the catheter cannot reach the clot, the study doctor may use another approved clot-removal device.",
+     "group": "summary",
+     "text": "Both suction methods are used in regular thrombectomy care. Your thrombectomy will follow usual care; the planned difference is which suction method is used.",
      "cites": [
-      "P16.1",
-      "P16.2",
-      "P21.7",
-      "P21.9"
+      "P6.5",
+      "P22.5",
+      "P22.6"
      ]
     },
     {
      "id": "S4",
      "block": "summary",
      "group": "",
-     "text": "We will check you about 24 hours after the procedure, within 6 hours before or after that time, and call you at 90 days, within 30 days before or after.",
+     "text": "The procedure can cause bleeding in the brain or damage to a blood vessel. The catheter may not reach the clot, and death is also a risk.",
      "cites": [
-      "P31.12",
-      "P31.14",
-      "P31.15",
-      "P33.1"
+      "P20.1",
+      "P45.10",
+      "P45.11"
      ]
     },
     {
      "id": "S5",
      "block": "summary",
      "group": "",
-     "text": "The study team expects no added risk beyond routine stroke treatment. Risks of stroke treatment can include bleeding in the brain, injury to a blood vessel, and death.",
+     "text": "You may or may not benefit from taking part. The study may help show whether one suction method opens the artery more successfully on the first try and how safe each method is.",
      "cites": [
-      "P22.4",
-      "P22.5",
-      "P22.7",
-      "P22.9",
-      "P20.1",
-      "P45.2",
-      "P45.10"
+      "P18.2",
+      "P19.1"
      ]
     },
     {
      "id": "S6",
      "block": "summary",
      "group": "",
-     "text": "It is not known whether one method works better. The study may show whether one restores blood flow more often on the first attempt; faster blood flow may improve outcomes, but this is not certain.",
+     "text": "We will check you about 24 hours after the procedure, within 6 hours of that time. We will call you about 90 days later, within 30 days of that date.",
      "cites": [
-      "P18.2",
-      "P1.3",
-      "P2.2",
-      "P2.5"
+      "P31.12",
+      "P31.15"
      ]
     },
     {
      "id": "S7",
      "block": "summary",
      "group": "",
-     "text": "Both methods are used in routine care. Outside this study, doctors generally choose between them based on their preference and training.",
+     "text": "Both suction methods are standard treatments, and your care team can discuss treatment choices with you.",
      "cites": [
       "P6.5",
-      "P6.6",
-      "P23.6",
-      "P23.7"
+      "P26.4"
      ]
     }
    ],
    "missing": [],
-   "problems": [],
+   "problems": [
+    {
+     "statement": "S2",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 11.5. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S1",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 9.7. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S3",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 8.8. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Add that you can receive standard thrombectomy care without joining the study.",
+     "detail": "The treatment decision precedes study participation, but the overview does not clearly distinguish access to treatment from joining research.",
+     "where": [
+      "S3",
+      "S7",
+      "P27.5",
+      "P6.5"
+     ],
+     "must_fix": true,
+     "sentence": "P27.5"
+    }
+   ],
    "passages": {
     "P0": {
      "heading": "The PLUNGER Stroke Trial",
@@ -603,6 +636,23 @@
       ]
      ]
     },
+    "P19": {
+     "heading": "Objective and endpoints > Primary effectiveness endpoint",
+     "section": "primary-effectiveness-endpoint",
+     "page": 7,
+     "text": "The primary endpoint is the first pass effect (FPE), defined as TICI 2c or 3 after the first attempt of direct aspiration thrombectomy, as determined by core lab assessment (see p. 16)",
+     "places": [
+      [
+       7,
+       [
+        72.0,
+        471.2,
+        540.1,
+        498.1
+       ]
+      ]
+     ]
+    },
     "P20": {
      "heading": "Objective and endpoints > Primary safety endpoint",
      "section": "primary-safety-endpoint",
@@ -792,6 +842,59 @@
         163.6,
         540.1,
         278.4
+       ]
+      ]
+     ]
+    },
+    "P25": {
+     "heading": "Investigational plan",
+     "section": "investigational-plan",
+     "page": 9,
+     "text": "All consent form versions will be managed using the REDCap version control system. Each version of the consent form will be automatically archived upon participant signature. If a new version of the consent form is required, the previous version will be deactivated, and the new version will be submitted to the IRB for approval before use in the study.\nThe e-Consent(s) will include the complete and exact contents of the most current, IRB approved study consent(s).\nPotential participants will participate in the consent process by :\nBeing approached in-person at a Vanderbilt Clinic and accessing the REDCap survey via iPad or other portable electronic device (OR)\nDuring the in-person consent process, patients will be consented by a member of the key study personnel. Participant signatures will be obtained using a typed signature or, written signature – via stylus/cursor, etc.",
+     "places": [
+      [
+       9,
+       [
+        72.0,
+        295.5,
+        540.1,
+        351.7
+       ]
+      ],
+      [
+       9,
+       [
+        72.0,
+        368.7,
+        540.1,
+        395.6
+       ]
+      ],
+      [
+       9,
+       [
+        72.0,
+        412.7,
+        384.4,
+        424.9
+       ]
+      ],
+      [
+       9,
+       [
+        72.0,
+        427.3,
+        539.9,
+        454.2
+       ]
+      ],
+      [
+       9,
+       [
+        72.0,
+        471.2,
+        540.0,
+        512.8
        ]
       ]
      ]
@@ -1424,41 +1527,6 @@
        ]
       ]
      ]
-    },
-    "P47": {
-     "heading": "Adverse events > Event Reporting Requirements",
-     "section": "event-reporting-requirements",
-     "page": 15,
-     "text": "Any adverse event that occurs during the course of the study must be recorded and reported using the appropriate Adverse Event eCRF. These will include events occurring from the point of consent until a subject exits the study. The Investigator must sign each AE eCRF report. Investigators must obtain all information available to determine the causality and outcome of the AE and to assess whether it meets the criteria for classification as serious and the relationship of each adverse event to the procedure or device.\nPre-existing medical conditions or symptoms occurring prior to the start of the procedure should not be reported as adverse events. In the situation where there is a worsening of a pre-existing medical condition or symptom due to a study related procedure, an adverse event should be reported.\nThe Investigator is required to report all SAEs within 72 hours after first learning of the event. The primary method of reporting SAEs will be through the eCRFs. All SAEs will also be reported to the local IRB.",
-     "places": [
-      [
-       15,
-       [
-        72.0,
-        224.2,
-        540.2,
-        309.6
-       ]
-      ],
-      [
-       15,
-       [
-        72.0,
-        312.1,
-        540.1,
-        368.2
-       ]
-      ],
-      [
-       15,
-       [
-        72.0,
-        370.6,
-        540.1,
-        412.1
-       ]
-      ]
-     ]
     }
    },
    "choices": {
@@ -1477,94 +1545,124 @@
        "id": "S1",
        "block": "summary",
        "group": "",
-       "text": "This study compares two ways to use suction during thrombectomy, a procedure that removes a clot from a blocked brain blood vessel: steady suction and the Plunger method, which repeatedly pulls and releases suction.",
+       "text": "This study compares two ways of using suction during thrombectomy, a procedure that removes a clot from a blocked brain artery. We want to learn how well and how safely each way opens the artery, especially on the first try.",
        "cites": [
-        "P18.2",
-        "P12.1",
-        "P14.3"
+        "P0.6",
+        "P19.1",
+        "P18.2"
        ]
       },
       {
        "id": "S2",
        "block": "summary",
        "group": "",
-       "text": "A computer will assign you by chance to one of these methods. You will have at least one attempt with the method assigned to you.",
+       "text": "If you join, chance will decide which method is used: steady suction or the Plunger method, which uses repeated pulls on the syringe. You will have at least one attempt with your assigned method before another clot-removal device may be used if needed.",
        "cites": [
-        "P43.1",
-        "P21.2"
+        "P12.2",
+        "P14.2",
+        "P14.3",
+        "P21.2",
+        "P16.2"
        ]
       },
       {
        "id": "S3",
        "block": "summary",
        "group": "",
-       "text": "If suction does not restore blood flow after at least one attempt, or the catheter cannot reach the clot, the study doctor may use another approved clot-removal device.",
+       "text": "Both methods are used in standard thrombectomy care. The study uses the usual thrombectomy procedure, with the suction method as the difference.",
        "cites": [
-        "P16.1",
-        "P16.2",
-        "P21.7",
-        "P21.9"
+        "P6.5",
+        "P22.5",
+        "P22.6"
        ]
       },
       {
        "id": "S4",
        "block": "summary",
        "group": "",
-       "text": "We will check you about 24 hours after the procedure, within 6 hours before or after that time, and call you at 90 days, within 30 days before or after.",
+       "text": "Possible serious problems include bleeding in the brain, damage to a blood vessel, not being able to reach the clot, and death.",
        "cites": [
-        "P31.12",
-        "P31.14",
-        "P31.15",
-        "P33.1"
+        "P20.1",
+        "P45.10",
+        "P45.11",
+        "P45.2"
        ]
       },
       {
        "id": "S5",
        "block": "summary",
        "group": "",
-       "text": "The study team expects no added risk beyond routine stroke treatment. Risks of stroke treatment can include bleeding in the brain, injury to a blood vessel, and death.",
+       "text": "You may or may not benefit from taking part. The study may help show whether one suction method opens the artery more successfully on the first try and how safe each method is.",
        "cites": [
-        "P22.4",
-        "P22.5",
-        "P22.7",
-        "P22.9",
-        "P20.1",
-        "P45.2",
-        "P45.10"
+        "P18.2",
+        "P19.1"
        ]
       },
       {
        "id": "S6",
        "block": "summary",
        "group": "",
-       "text": "It is not known whether one method works better. The study may show whether one restores blood flow more often on the first attempt; faster blood flow may improve outcomes, but this is not certain.",
+       "text": "Study checks include one about 24 hours after the procedure and a phone call about 90 days later, which may take place within 30 days before or after that time.",
        "cites": [
-        "P18.2",
-        "P1.3",
-        "P2.2",
-        "P2.5"
+        "P31.12",
+        "P31.15",
+        "P34.1"
        ]
       },
       {
        "id": "S7",
        "block": "summary",
        "group": "",
-       "text": "Both methods are used in routine care. Outside this study, doctors generally choose between them based on their preference and training.",
+       "text": "Both suction methods are standard treatments, and your care team can discuss treatment choices with you.",
        "cites": [
         "P6.5",
-        "P6.6",
-        "P23.6",
-        "P23.7"
+        "P26.4"
        ]
       }
      ],
      "missing": [],
      "problems": [
       {
+       "statement": "S6",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 12.2. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 10.2. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S4",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.6. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.6. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
        "statement": "S2",
        "kind": "accuracy",
        "by": "judge",
-       "text": "The claim that a computer assigns the method is not supported by P43.1, which states only that patients are randomized 1:1; P43.2 supplies the supporting detail that the REDCap randomization tool is used."
+       "text": "Add the exception allowing another device if the suction catheter cannot reach the clot.",
+       "detail": "The protocol allows rescue treatment without a suction attempt when the catheter cannot reach the clot.",
+       "where": [
+        "S2",
+        "P21.2",
+        "P21.7",
+        "P21.9"
+       ],
+       "must_fix": true
       }
      ]
     },
@@ -1574,93 +1672,248 @@
        "id": "S1",
        "block": "summary",
        "group": "",
-       "text": "This study compares two ways to use suction during thrombectomy, a procedure that removes a clot from a blocked brain blood vessel: steady suction and the Plunger method, which repeatedly pulls and releases suction.",
+       "text": "We are comparing two ways to use suction to remove a clot during thrombectomy, a procedure to remove a clot from a blocked brain artery. We want to learn how often each method opens the artery on the first try and how safe each method is.",
        "cites": [
+        "P0.6",
         "P18.2",
-        "P12.1",
-        "P14.3"
+        "P19.1"
        ]
       },
       {
        "id": "S2",
        "block": "summary",
        "group": "",
-       "text": "A computer tool will assign you by chance to one of these methods. You will have at least one attempt with the method assigned to you.",
+       "text": "Chance will assign you to steady suction (static aspiration) or to repeated pulling and releasing of the syringe (the Plunger method). With either method, suction lasts at least 1 minute. You will have at least one attempt with your assigned method unless the catheter cannot reach the clot; the doctor may use another clot-removal device if the catheter cannot reach the clot or if suction does not open the artery enough.",
        "cites": [
-        "P43.1",
-        "P43.2",
-        "P21.2"
+        "P12.2",
+        "P13.1",
+        "P14.2",
+        "P14.3",
+        "P15.3",
+        "P16.2",
+        "P21.2",
+        "P21.7",
+        "P21.9",
+        "P43.1"
        ]
       },
       {
        "id": "S3",
        "block": "summary",
        "group": "",
-       "text": "If suction does not restore blood flow after at least one attempt, or the catheter cannot reach the clot, the study doctor may use another approved clot-removal device.",
+       "text": "Both methods are used in regular thrombectomy care. The procedure is the usual thrombectomy procedure; the suction method is the planned difference.",
        "cites": [
-        "P16.1",
-        "P16.2",
-        "P21.7",
-        "P21.9"
+        "P6.5",
+        "P22.5",
+        "P22.6"
        ]
       },
       {
        "id": "S4",
        "block": "summary",
        "group": "",
-       "text": "We will check you about 24 hours after the procedure, within 6 hours before or after that time, and call you at 90 days, within 30 days before or after.",
+       "text": "The procedure can cause bleeding in the brain or damage to a blood vessel. The catheter may not reach the clot, and death is also a risk.",
        "cites": [
-        "P31.12",
-        "P31.14",
-        "P31.15",
-        "P33.1"
+        "P20.1",
+        "P45.10",
+        "P45.11"
        ]
       },
       {
        "id": "S5",
        "block": "summary",
        "group": "",
-       "text": "The study team expects no added risk beyond routine stroke treatment. Risks of stroke treatment can include bleeding in the brain, injury to a blood vessel, and death.",
+       "text": "You may or may not benefit from taking part. The study may help show whether one suction method opens the artery more successfully on the first try and how safe each method is.",
        "cites": [
-        "P22.4",
-        "P22.5",
-        "P22.7",
-        "P22.9",
-        "P20.1",
-        "P45.2",
-        "P45.10"
+        "P18.2",
+        "P19.1"
        ]
       },
       {
        "id": "S6",
        "block": "summary",
        "group": "",
-       "text": "It is not known whether one method works better. The study may show whether one restores blood flow more often on the first attempt; faster blood flow may improve outcomes, but this is not certain.",
+       "text": "We will check you about 24 hours after the procedure, within 6 hours of that time. We will call you about 90 days later, within 30 days of that date.",
        "cites": [
-        "P18.2",
-        "P1.3",
-        "P2.2",
-        "P2.5"
+        "P31.12",
+        "P31.15"
        ]
       },
       {
        "id": "S7",
        "block": "summary",
        "group": "",
-       "text": "Both methods are used in routine care. Outside this study, doctors generally choose between them based on their preference and training.",
+       "text": "Both suction methods are standard treatments, and your care team can discuss treatment choices with you.",
        "cites": [
         "P6.5",
-        "P6.6",
-        "P23.6",
-        "P23.7"
+        "P26.4"
        ]
       }
      ],
      "missing": [],
-     "problems": []
+     "problems": [
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 12.3. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 10.2. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 10.1. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "accuracy",
+       "by": "judge",
+       "text": "Change repeated pulling and releasing of the syringe to repeated pulling and releasing of the syringe plunger.",
+       "detail": "The plunger moves within the syringe; the technique does not involve repeatedly pulling and releasing the whole syringe.",
+       "where": [
+        "S2",
+        "P14.2",
+        "P14.3"
+       ],
+       "must_fix": true
+      }
+     ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "summary",
+       "group": "summary",
+       "text": "We are comparing two ways to use suction to remove a clot from a blocked artery in your brain during thrombectomy, a procedure to remove a clot. We want to learn how often each way opens the artery on the first try and how safe each way is.",
+       "cites": [
+        "P0.6",
+        "P18.2",
+        "P19.1"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "summary",
+       "group": "summary",
+       "text": "By chance, you will be assigned to steady suction or to the Plunger method, which uses repeated pulling back and releasing of the syringe plunger. Suction will be used for at least 1 minute, and we will try your assigned method at least once unless the catheter cannot reach the clot. If the catheter cannot reach the clot, or suction does not open the artery enough, the doctor may use another clot-removal device.",
+       "cites": [
+        "P12.2",
+        "P13.1",
+        "P14.2",
+        "P14.3",
+        "P15.3",
+        "P16.2",
+        "P21.2",
+        "P21.7",
+        "P21.9",
+        "P43.1"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "summary",
+       "group": "summary",
+       "text": "Both suction methods are used in regular thrombectomy care. Your thrombectomy will follow usual care; the planned difference is which suction method is used.",
+       "cites": [
+        "P6.5",
+        "P22.5",
+        "P22.6"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "summary",
+       "group": "",
+       "text": "The procedure can cause bleeding in the brain or damage to a blood vessel. The catheter may not reach the clot, and death is also a risk.",
+       "cites": [
+        "P20.1",
+        "P45.10",
+        "P45.11"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "summary",
+       "group": "",
+       "text": "You may or may not benefit from taking part. The study may help show whether one suction method opens the artery more successfully on the first try and how safe each method is.",
+       "cites": [
+        "P18.2",
+        "P19.1"
+       ]
+      },
+      {
+       "id": "S6",
+       "block": "summary",
+       "group": "",
+       "text": "We will check you about 24 hours after the procedure, within 6 hours of that time. We will call you about 90 days later, within 30 days of that date.",
+       "cites": [
+        "P31.12",
+        "P31.15"
+       ]
+      },
+      {
+       "id": "S7",
+       "block": "summary",
+       "group": "",
+       "text": "Both suction methods are standard treatments, and your care team can discuss treatment choices with you.",
+       "cites": [
+        "P6.5",
+        "P26.4"
+       ]
+      }
+     ],
+     "missing": [],
+     "problems": [
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.5. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.7. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 8.8. The section is at 8.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": null,
+       "kind": "omission",
+       "by": "judge",
+       "text": "Add that you can receive standard thrombectomy care without joining the study.",
+       "detail": "The treatment decision precedes study participation, but the overview does not clearly distinguish access to treatment from joining research.",
+       "where": [
+        "S3",
+        "S7",
+        "P27.5",
+        "P6.5"
+       ],
+       "must_fix": true,
+       "sentence": "P27.5"
+      }
+     ]
     }
    ],
-   "kept": 1,
+   "kept": 2,
    "approved": false,
    "warnings": []
   },
@@ -1683,37 +1936,45 @@
      "id": "S1",
      "block": "purpose",
      "group": "",
-     "text": "The purpose of this research study is compare two ways to remove a clot by suction: the Plunger technique and static aspiration. We want to learn whether they differ in how well and safely they work with the Raptor catheter, a tube used for suction.",
+     "text": "The purpose of this research study is to compare the Plunger technique, which uses repeated suction, with steady suction during clot-removal treatment (thrombectomy) using the Raptor catheter. We want to learn whether the methods differ in how often they restore blood flow after the first attempt and in safety.",
      "cites": [
       "P0.6",
-      "P12.1",
-      "P12.2",
-      "P18.2"
+      "P18.2",
+      "P19.1"
      ]
     },
     {
      "id": "S2",
      "block": "purpose",
      "group": "",
-     "text": "A large-vessel blockage can cause an ischemic stroke, which happens when blood flow to part of the brain is blocked. Both suction methods are used in usual care, but medical research has not often reported differences between them. What we learn may add information about these methods for treating this kind of stroke.",
+     "text": "A blockage in a large blood vessel can cause a stroke by cutting off blood flow to part of the brain. Both suction methods are used in routine care, but research has not often reported how they compare. The results will add evidence about these methods for treating this kind of stroke.",
      "cites": [
       "P12.1",
       "P6.5",
       "P6.9",
-      "P18.2"
+      "P0.6"
      ]
     },
     {
      "id": "S3",
      "block": "why_you",
      "group": "",
-     "text": "We are asking you to join this research study because you are an adult with an ischemic stroke caused by a blockage in a large blood vessel in the front part of your brain. A decision has already been made that thrombectomy, a procedure to remove the blockage, is appropriate for you.",
+     "text": "We are asking you to join this research study because you have a recent stroke caused by a blockage in a large blood vessel in the front part of your brain, and doctors think clot-removal treatment is right for you.",
      "cites": [
       "P23.4",
       "P27.1",
-      "P27.5",
-      "P28.1",
-      "P28.2"
+      "P28.1"
+     ]
+    },
+    {
+     "id": "S4",
+     "block": "investigational",
+     "group": "",
+     "text": "The Raptor catheter and VacLok syringe are cleared by the U.S. Food and Drug Administration and are used in routine clot-removal care. These devices are not investigational.",
+     "cites": [
+      "P23.8",
+      "P22.8",
+      "P23.9"
      ]
     }
    ],
@@ -1723,13 +1984,22 @@
      "statement": "S3",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 11.3. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 15.4. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
-     "statement": "S2",
+     "statement": "S1",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 8.9. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 13.7. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S4",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 8.3. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -2867,33 +3137,129 @@
        "id": "S1",
        "block": "purpose",
        "group": "",
-       "text": "The purpose of this research study is to learn whether cyclic manual direct aspiration thrombectomy, called the Plunger technique, differs from static manual direct aspiration thrombectomy in how well and safely it works with the Raptor aspiration catheter.",
+       "text": "The purpose of this research study is to compare the Plunger technique, a cyclic manual suction method, with static manual suction for clot-removal treatment using the Raptor aspiration catheter. We want to learn whether the methods differ in how often they restore blood flow well after the first attempt, and in safety.",
        "cites": [
         "P0.6",
-        "P18.2"
+        "P18.2",
+        "P19.1"
        ]
       },
       {
        "id": "S2",
        "block": "purpose",
        "group": "",
-       "text": "Both techniques are used in usual care, but their differences are not often reported in medical research. This study will add information about how well and safely they work.",
+       "text": "Acute ischemic stroke can be caused by a blockage in a large blood vessel. Both methods are used in medical care, but which method is more effective and whether their safety differs are not often reported in medical research. The comparison will help us assess these differences.",
        "cites": [
+        "P12.1",
         "P6.5",
+        "P6.6",
         "P6.9",
-        "P6.10",
-        "P18.2"
+        "P0.6"
        ]
       },
       {
        "id": "S3",
        "block": "why_you",
        "group": "",
-       "text": "We are asking you to join this research study because you have an acute ischemic stroke caused by a blockage in a large blood vessel in the front part of your brain and are considered suitable for thrombectomy, a procedure to remove a blockage.",
+       "text": "We are asking you to join this research study because you have an acute ischemic stroke caused by a blockage in a large blood vessel in the front part of your brain, and thrombectomy is appropriate for you.",
        "cites": [
         "P23.4",
         "P27.1",
         "P28.1"
+       ]
+      }
+     ],
+     "missing": [],
+     "problems": [
+      {
+       "statement": "S3",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 15.4. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S1",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 13.8. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S2",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 9.3. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": null,
+       "kind": "rule",
+       "by": "judge",
+       "text": "Add that the Raptor catheter and VacLok syringe are FDA-cleared devices used in routine clot-removal care, not investigational devices.",
+       "detail": "Describing the techniques as standard care does not explain the devices’ regulatory status.",
+       "where": [
+        "S1",
+        "S2",
+        "P12.1",
+        "P12.3",
+        "P23.8",
+        "P23.9"
+       ],
+       "must_fix": true,
+       "rule": "fda_status",
+       "among": [
+        "S1",
+        "S2"
+       ]
+      }
+     ]
+    },
+    {
+     "statements": [
+      {
+       "id": "S1",
+       "block": "purpose",
+       "group": "",
+       "text": "The purpose of this research study is to compare the Plunger technique, a repeated-suction method, with steady suction for removing a clot using the Raptor catheter. We want to learn whether they differ in how often they restore blood flow after the first attempt and in safety.",
+       "cites": [
+        "P0.6",
+        "P18.2",
+        "P19.1"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "purpose",
+       "group": "",
+       "text": "A blockage in a large blood vessel can cause a stroke by cutting off blood flow to part of the brain. Both suction methods are used in routine care, but research has not often reported how they compare. The results will add evidence about these methods for treating this kind of stroke.",
+       "cites": [
+        "P12.1",
+        "P6.5",
+        "P6.9",
+        "P0.6"
+       ]
+      },
+      {
+       "id": "S3",
+       "block": "why_you",
+       "group": "",
+       "text": "We are asking you to join this research study because you have a stroke caused by a blockage in a large blood vessel in the front part of your brain. Doctors think clot-removal treatment (thrombectomy) is right for you.",
+       "cites": [
+        "P23.4",
+        "P27.1",
+        "P28.1"
+       ]
+      },
+      {
+       "id": "S4",
+       "block": "investigational",
+       "group": "",
+       "text": "The Raptor catheter and VacLok syringe are cleared by the FDA and are used in routine clot-removal care. They are not investigational devices.",
+       "cites": [
+        "P12.3",
+        "P23.8",
+        "P23.9"
        ]
       }
      ],
@@ -2903,19 +3269,22 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 21.3. The section is at 14.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.2. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S4",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 8.9. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 18.7. The section is at 14.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9.6. The section is at 14.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 8.1. The section is at 8.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -2925,106 +3294,45 @@
        "id": "S1",
        "block": "purpose",
        "group": "",
-       "text": "The purpose of this research study is compare two ways to remove a clot by suction: the Plunger technique and static aspiration. We want to learn whether they differ in how well and safely they work with the Raptor catheter, a tube used for suction.",
+       "text": "The purpose of this research study is to compare the Plunger technique, which uses repeated suction, with steady suction during clot-removal treatment (thrombectomy) using the Raptor catheter. We want to learn whether the methods differ in how often they restore blood flow after the first attempt and in safety.",
        "cites": [
         "P0.6",
-        "P12.1",
-        "P12.2",
-        "P18.2"
+        "P18.2",
+        "P19.1"
        ]
       },
       {
        "id": "S2",
        "block": "purpose",
        "group": "",
-       "text": "A blockage in a large blood vessel can cause an ischemic stroke, which happens when blood flow to part of the brain is blocked. Both suction methods are used in usual care, but differences between them are not often reported in medical research. The study’s findings will add information about these methods for treating this kind of stroke.",
+       "text": "A blockage in a large blood vessel can cause a stroke by cutting off blood flow to part of the brain. Both suction methods are used in routine care, but research has not often reported how they compare. The results will add evidence about these methods for treating this kind of stroke.",
        "cites": [
         "P12.1",
         "P6.5",
-        "P6.9"
+        "P6.9",
+        "P0.6"
        ]
       },
       {
        "id": "S3",
        "block": "why_you",
        "group": "",
-       "text": "We are asking you to join this research study because you have a stroke caused by a blockage in a large blood vessel in the front part of your brain, and thrombectomy, a procedure to remove the blockage, may be appropriate for you.",
+       "text": "We are asking you to join this research study because you have a recent stroke caused by a blockage in a large blood vessel in the front part of your brain, and doctors think clot-removal treatment is right for you.",
        "cites": [
         "P23.4",
         "P27.1",
         "P28.1"
        ]
-      }
-     ],
-     "missing": [],
-     "problems": [
-      {
-       "statement": "S3",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 17.1. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
       },
       {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "accuracy",
-       "by": "judge",
-       "text": "S3 says thrombectomy only 'may be appropriate,' whereas P27.1 requires patients to be clinically appropriate for thrombectomy and P27.5 clarifies that the treatment decision has already been made."
-      },
-      {
-       "statement": "S3",
-       "kind": "rule",
-       "by": "judge",
-       "text": "S3 presents suitability for thrombectomy as uncertain, whereas P27.1 and P27.5 say these patients are clinically appropriate and the treatment decision has already been made.",
-       "rule": "why_reader",
-       "among": [
-        "S3"
-       ]
-      }
-     ]
-    },
-    {
-     "statements": [
-      {
-       "id": "S1",
-       "block": "purpose",
+       "id": "S4",
+       "block": "investigational",
        "group": "",
-       "text": "The purpose of this research study is compare two ways to remove a clot by suction: the Plunger technique and static aspiration. We want to learn whether they differ in how well and safely they work with the Raptor catheter, a tube used for suction.",
+       "text": "The Raptor catheter and VacLok syringe are cleared by the U.S. Food and Drug Administration and are used in routine clot-removal care. These devices are not investigational.",
        "cites": [
-        "P0.6",
-        "P12.1",
-        "P12.2",
-        "P18.2"
-       ]
-      },
-      {
-       "id": "S2",
-       "block": "purpose",
-       "group": "",
-       "text": "A large-vessel blockage can cause an ischemic stroke, which happens when blood flow to part of the brain is blocked. Both suction methods are used in usual care, but medical research has not often reported differences between them. What we learn may add information about these methods for treating this kind of stroke.",
-       "cites": [
-        "P12.1",
-        "P6.5",
-        "P6.9",
-        "P18.2"
-       ]
-      },
-      {
-       "id": "S3",
-       "block": "why_you",
-       "group": "",
-       "text": "We are asking you to join this research study because you are an adult with an ischemic stroke caused by a blockage in a large blood vessel in the front part of your brain. A decision has already been made that thrombectomy, a procedure to remove the blockage, is appropriate for you.",
-       "cites": [
-        "P23.4",
-        "P27.1",
-        "P27.5",
-        "P28.1",
-        "P28.2"
+        "P23.8",
+        "P22.8",
+        "P23.9"
        ]
       }
      ],
@@ -3034,13 +3342,22 @@
        "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.3. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 15.4. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S2",
+       "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 8.9. The section is at 8.9 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.7. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S4",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 8.3. The section is at 9.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     }
@@ -3056,22 +3373,32 @@
      "id": "S1",
      "block": "overview",
      "group": "",
-     "text": "If you decide to take part in this study, you will be asked to review and sign an electronic consent form and have a thrombectomy. Chance will choose which of two suction methods is used. We will do study checks during and after treatment.",
+     "text": "If you decide to take part in this study, you will be asked to review and sign an electronic consent form, have a thrombectomy using one of two suction methods chosen by chance, and have follow-up by phone 90 days later.",
      "cites": [
+      "P24.5",
       "P24.6",
       "P12.1",
       "P12.2",
-      "P43.1",
-      "P43.2",
-      "P34.1",
-      "P34.2"
+      "P21.4"
+     ]
+    },
+    {
+     "id": "S2",
+     "block": "steps",
+     "group": "Consent",
+     "text": "You will review and sign the consent form online at a Vanderbilt Clinic, using an iPad or another portable electronic device.",
+     "cites": [
+      "P24.5",
+      "P24.6",
+      "P25.6",
+      "P25.8"
      ]
     },
     {
      "id": "S3",
      "block": "steps",
      "group": "Before and during thrombectomy",
-     "text": "At the time of your thrombectomy, we will record your age, health history, and the clot’s location. We will record the results of your head scan and your scores on two stroke scales: the National Institutes of Health Stroke Scale and the modified Rankin Scale.",
+     "text": "At the time of your thrombectomy, we will record information such as your medical history, the location of the clot, and results from your stroke assessments and head scan. The stroke assessments include the modified Rankin Scale, which measures disability, and the National Institutes of Health Stroke Scale, which measures stroke effects.",
      "cites": [
       "P31.1",
       "P31.2",
@@ -3082,22 +3409,33 @@
     {
      "id": "S4",
      "block": "steps",
-     "group": "Before thrombectomy",
-     "text": "After the decision to do your thrombectomy, chance will assign you to one of two suction methods. You have an equal chance of either: static suction, held on the clot for at least 1 minute, or the Plunger method, which repeatedly pulls back and releases the syringe plunger.",
+     "group": "Before and during thrombectomy",
+     "text": "After the decision is made to proceed with thrombectomy, chance will assign you equally to one of two groups: 1 in 2 chance of static suction or 1 in 2 chance of cyclic suction, also called the Plunger technique.",
      "cites": [
-      "P43.1",
-      "P43.2",
       "P12.2",
-      "P13.1",
-      "P14.3"
+      "P43.1",
+      "P43.2"
+     ]
+    },
+    {
+     "id": "S5",
+     "block": "steps",
+     "group": "Thrombectomy",
+     "text": "In either group, we will use a thin tube, called a catheter, to reach the clot and apply suction to remove it. If you are assigned static suction, suction will be held on the clot for at least 1 minute.",
+     "cites": [
+      "P12.1",
+      "P12.5",
+      "P13.1"
      ]
     },
     {
      "id": "S6",
      "block": "steps",
-     "group": "If you are assigned the Plunger method",
-     "text": "We will pull back and release the syringe plunger for at least 30 seconds at a time. Pauses will be no longer than 30 seconds. Total suction time, including pauses, will be at least 1 minute.",
+     "group": "Thrombectomy",
+     "text": "If you are assigned the Plunger technique, the syringe plunger will be repeatedly pulled back and released for at least 30 seconds at a time, with pauses of no more than 30 seconds. The total suction time, including pauses, will be at least 1 minute.",
      "cites": [
+      "P14.2",
+      "P14.3",
       "P15.1",
       "P15.2",
       "P15.3"
@@ -3107,28 +3445,20 @@
      "id": "S7",
      "block": "steps",
      "group": "Thrombectomy",
-     "text": "We will try your assigned suction method at least once. If the catheter cannot reach the clot, or suction does not restore blood flow, the study physician may use another approved device to remove the clot.",
+     "text": "We will try the assigned suction method at least once before using another thrombectomy device, if needed. If the catheter cannot be guided to the clot, or suction does not restore blood flow successfully, the study physician may use another approved thrombectomy device.",
      "cites": [
+      "P16.1",
+      "P16.2",
       "P21.2",
       "P21.7",
-      "P21.9",
-      "P16.2"
-     ]
-    },
-    {
-     "id": "S10",
-     "block": "steps",
-     "group": "Thrombectomy",
-     "text": "During the procedure, we will check for health problems called adverse events.",
-     "cites": [
-      "P34.2"
+      "P21.9"
      ]
     },
     {
      "id": "S8",
      "block": "steps",
-     "group": "About 24 hours after thrombectomy",
-     "text": "Within 6 hours before or after the 24-hour mark, we will assess your stroke effects using a stroke scale. We will also review a head scan for bleeding.",
+     "group": "After thrombectomy",
+     "text": "About 24 hours after the procedure, within 6 hours before or after that time, we will assess your stroke effects and review a head computed tomography (CT) scan for bleeding.",
      "cites": [
       "P31.12",
       "P31.13",
@@ -3140,46 +3470,12 @@
      "id": "S9",
      "block": "steps",
      "group": "Follow-up",
-     "text": "About 90 days after your thrombectomy, within 30 days before or after that time, we will call you to ask about your ability to function and your quality of life. We will use the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily functioning.",
+     "text": "About 90 days after the procedure, within 30 days before or after that time, we will call you to assess your function and quality of life. This includes the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily functioning.",
      "cites": [
-      "P21.3",
-      "P21.4",
       "P31.15",
       "P32.1",
-      "P33.1"
-     ]
-    },
-    {
-     "id": "S11",
-     "block": "steps",
-     "group": "After thrombectomy",
-     "text": "Right after your thrombectomy, we will record which catheters and wires were used, whether the catheter reached the clot, and how long suction was used. If you are assigned the Plunger method, we will also record how long it was used.",
-     "cites": [
-      "P31.4",
-      "P31.5",
-      "P31.6",
-      "P31.7",
-      "P31.8"
-     ]
-    },
-    {
-     "id": "S12",
-     "block": "steps",
-     "group": "After thrombectomy",
-     "text": "We will record how well blood flow returned after each attempt, whether none, some, or all of the clot entered the catheter, and the times of key steps in the procedure. We will also record whether another device was used and, if so, which device and how many attempts were made.",
-     "cites": [
-      "P31.9",
-      "P31.10",
-      "P31.11"
-     ]
-    },
-    {
-     "id": "S13",
-     "block": "steps",
-     "group": "Study checks",
-     "text": "We will check for health problems about 24 hours and about 90 days after your thrombectomy.",
-     "cites": [
-      "P34.2"
+      "P33.1",
+      "P34.1"
      ]
     }
    ],
@@ -3191,33 +3487,87 @@
    ],
    "problems": [
     {
-     "statement": "S6",
+     "statement": "S4",
      "kind": "number",
      "by": "code",
-     "text": "Not in the cited sentences: 30 seconds."
-    },
-    {
-     "statement": "S13",
-     "kind": "number",
-     "by": "code",
-     "text": "Not in the cited sentences: 24, 90."
+     "text": "Confirm 2 in “… two groups: 1 in 2 chance of static suction …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+     "must_fix": true
     },
     {
      "statement": "S1",
-     "kind": "rule",
-     "by": "judge",
-     "text": "S1 does not give the location of the consent process, although P25.6–P25.7 describe in-person consent at a Vanderbilt Clinic.",
-     "rule": "place",
-     "among": [
-      "S1"
-     ]
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 17.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S8",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 14.2. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S3",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 13.8. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S2",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 13.4. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S7",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 13.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": null,
-     "kind": "omission",
+     "kind": "rule",
      "by": "judge",
-     "text": "The section omits that, if the participant is unavailable, a family member, relative, caregiver, or legally authorized representative will be asked to provide the follow-up information.",
-     "sentence": "P33.2"
+     "text": "Add adverse-event monitoring and explain who will be contacted for follow-up information if you are unavailable.",
+     "detail": "",
+     "where": [
+      "S7",
+      "S8",
+      "S9",
+      "P34.2",
+      "P33.2"
+     ],
+     "must_fix": true,
+     "points": [
+      "Recording health problems or complications around thrombectomy, at 24 hours, and at 90 days.",
+      "Requesting follow-up information from family, a caregiver, or a legally authorized representative if the participant is unavailable."
+     ],
+     "rule": "all_procedures",
+     "among": [
+      "S7",
+      "S8",
+      "S9"
+     ]
+    },
+    {
+     "statement": "S2",
+     "kind": "rule",
+     "by": "judge",
+     "text": "Correct the designation that location is absent from the protocol; a Vanderbilt Clinic is specified for in-person consent and already included.",
+     "detail": "",
+     "where": [
+      "S2",
+      "P25.6"
+     ],
+     "must_fix": false,
+     "rule": "place",
+     "among": [
+      "S2"
+     ]
     }
    ],
    "passages": {
@@ -4270,53 +4620,71 @@
        "statement": "S4",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 2."
+       "text": "Confirm 2 in “… two groups: 1 in 2 chance of static suction …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S6",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 30 seconds."
+       "text": "Confirm 30 seconds in “… released for at least 30 seconds at a time, …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 17.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 17.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S8",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 14.2. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 14.2. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.8. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.8. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.4. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.4. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S7",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.1. The section is at 11.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "The procedure and follow-up descriptions in S5–S9 omit adverse-event assessments, which P34.2 schedules during the procedure, at 24 hours, and at 90 days.",
+       "text": "Add adverse-event monitoring and explain who will be contacted for follow-up information if you are unavailable.",
+       "detail": "",
+       "where": [
+        "S7",
+        "S8",
+        "S9",
+        "P34.2",
+        "P33.2"
+       ],
+       "must_fix": true,
+       "points": [
+        "Recording health problems or complications around thrombectomy, at 24 hours, and at 90 days.",
+        "Requesting follow-up information from family, a caregiver, or a legally authorized representative if the participant is unavailable."
+       ],
        "rule": "all_procedures",
        "among": [
-        "S5",
-        "S6",
         "S7",
         "S8",
         "S9"
@@ -4326,7 +4694,13 @@
        "statement": "S2",
        "kind": "rule",
        "by": "judge",
-       "text": "The designation of location as absent from the protocol is incorrect because P25.6 specifies in-person consent at a Vanderbilt Clinic, as S2 correctly states.",
+       "text": "Correct the designation that location is absent from the protocol; a Vanderbilt Clinic is specified for in-person consent and already included.",
+       "detail": "",
+       "where": [
+        "S2",
+        "P25.6"
+       ],
+       "must_fix": false,
        "rule": "place",
        "among": [
         "S2"
@@ -4340,23 +4714,20 @@
        "id": "S1",
        "block": "overview",
        "group": "",
-       "text": "If you decide to take part in this study, you will be asked to review and sign an electronic consent form, have a thrombectomy using one of two suction methods chosen by chance, and have study checks during and after the procedure. We will also call you about 90 days later to ask about your health and daily life.",
+       "text": "If you decide to take part in this study, you will be asked to review and sign an electronic consent form, have a thrombectomy using one of two suction methods chosen by chance, and have a follow-up phone call about 90 days later.",
        "cites": [
         "P24.5",
         "P24.6",
         "P12.1",
         "P12.2",
-        "P21.4",
-        "P31.15",
-        "P32.1",
-        "P33.1"
+        "P21.4"
        ]
       },
       {
        "id": "S2",
        "block": "steps",
        "group": "Consent",
-       "text": "You will meet in person with a study team member at a Vanderbilt Clinic. You will review and sign the electronic consent form using an iPad or another portable device.",
+       "text": "We will meet with you in person at a Vanderbilt Clinic. You will review and sign the consent form online using an iPad or another portable electronic device.",
        "cites": [
         "P24.6",
         "P25.6",
@@ -4368,7 +4739,7 @@
        "id": "S3",
        "block": "steps",
        "group": "Before and during thrombectomy",
-       "text": "At the time of your thrombectomy, we will record your age, medical history, and the clot’s location. We will record information from your head scan and two stroke assessments: the National Institutes of Health Stroke Scale, which measures stroke effects, and the modified Rankin Scale, which measures disability.",
+       "text": "At the time of your thrombectomy, we will collect your age, medical history, and information about your stroke, including the side and location of the blocked blood vessel. We will record results from the modified Rankin Scale, which measures disability, and the National Institutes of Health Stroke Scale, which measures stroke effects. We will also record results from your head scan, including the ASPECTS score and whether a blood vessel looks bright on the scan.",
        "cites": [
         "P31.1",
         "P31.2",
@@ -4379,8 +4750,8 @@
       {
        "id": "S4",
        "block": "steps",
-       "group": "Before thrombectomy",
-       "text": "After the decision is made to do your thrombectomy, chance will decide which suction method you get. You have an equal chance—1 in 2—of getting static suction or cyclic suction, also called the Plunger technique.",
+       "group": "Before and during thrombectomy",
+       "text": "After the decision is made to do thrombectomy, chance will put you in one of two groups. The chance is equal: 1 in 2 for static suction and 1 in 2 for cyclic suction, called the Plunger technique.",
        "cites": [
         "P12.2",
         "P43.1",
@@ -4388,10 +4759,21 @@
        ]
       },
       {
+       "id": "S5",
+       "block": "steps",
+       "group": "Thrombectomy",
+       "text": "In either group, we will use a thin tube, called a catheter, to reach the clot and apply suction to remove it. If you are assigned static suction, suction will be held on the clot for at least 1 minute.",
+       "cites": [
+        "P12.1",
+        "P12.5",
+        "P13.1"
+       ]
+      },
+      {
        "id": "S6",
        "block": "steps",
-       "group": "If you are assigned the Plunger technique",
-       "text": "We will repeatedly pull back and release the syringe plunger for at least 30 seconds at a time. Pauses will be no longer than 30 seconds, and the total suction time, including pauses, will be at least 1 minute.",
+       "group": "Thrombectomy",
+       "text": "If you are in the Plunger group, we will pull back and release the syringe plunger again and again for at least 30 seconds at a time. Pauses will be no longer than 30 seconds, and total suction time, including pauses, will be at least 1 minute.",
        "cites": [
         "P14.2",
         "P14.3",
@@ -4404,55 +4786,32 @@
        "id": "S7",
        "block": "steps",
        "group": "Thrombectomy",
-       "text": "We will try your assigned suction method at least once before using another thrombectomy device, if needed. If the catheter cannot reach the clot or suction does not restore blood flow, the study physician may use another approved device to remove the clot.",
+       "text": "We will try your assigned suction method at least once before using another clot-removal device, if needed. If the catheter cannot reach the clot or suction does not restore blood flow, the study doctor may use another approved clot-removal device.",
        "cites": [
-        "P16.2",
         "P21.2",
         "P21.7",
-        "P21.9"
-       ]
-      },
-      {
-       "id": "S10",
-       "block": "steps",
-       "group": "Thrombectomy",
-       "text": "During the procedure, we will check for health problems called adverse events.",
-       "cites": [
-        "P34.2"
+        "P21.9",
+        "P16.1",
+        "P16.2"
        ]
       },
       {
        "id": "S8",
        "block": "steps",
-       "group": "About 24 hours after thrombectomy",
-       "text": "Within 6 hours before or after the 24-hour mark, we will assess your stroke effects using a stroke scale and review a head computed tomography scan for bleeding. We will also check for health problems, called adverse events.",
+       "group": "After thrombectomy",
+       "text": "About 24 hours after the procedure, within 6 hours before or after that time, we will check your stroke effects and review a head computed tomography (CT) scan for bleeding.",
        "cites": [
         "P31.12",
         "P31.13",
         "P31.14",
-        "P34.1",
-        "P34.2"
+        "P34.1"
        ]
       },
       {
-       "id": "S9",
-       "block": "steps",
-       "group": "Follow-up",
-       "text": "About 90 days after the procedure, within 30 days before or after that time, we will call you to assess your function and quality of life. We will use the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily functioning, and check for health problems called adverse events.",
-       "cites": [
-        "P21.4",
-        "P31.15",
-        "P32.1",
-        "P33.1",
-        "P34.1",
-        "P34.2"
-       ]
-      },
-      {
-       "id": "S11",
+       "id": "S10",
        "block": "steps",
        "group": "After thrombectomy",
-       "text": "Right after the procedure, we will record which devices were used, whether the catheter reached the clot, how long suction was used, whether blood flow was restored, how much clot was removed, and whether another device was needed.",
+       "text": "After the procedure, we will record which devices were used, how the catheter reached the clot, suction times, how much blood flow was restored, whether clot was removed, and whether another device was used.",
        "cites": [
         "P31.4",
         "P31.5",
@@ -4461,86 +4820,129 @@
         "P31.8",
         "P31.9",
         "P31.10",
-        "P31.11"
+        "P31.11",
+        "P34.1",
+        "P34.2"
+       ]
+      },
+      {
+       "id": "S9",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "About 90 days after the procedure, within 30 days before or after that time, we will call you to ask about your ability to function and your quality of life. We will use the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily life.",
+       "cites": [
+        "P31.15",
+        "P32.1",
+        "P33.1",
+        "P34.1"
+       ]
+      },
+      {
+       "id": "S11",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "We will record any health problems or complications at the time of the procedure, about 24 hours later, and at 90 days.",
+       "cites": [
+        "P34.2"
+       ]
+      },
+      {
+       "id": "S12",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "If you are not available for the follow-up call, we may ask your family member, caregiver, or legally authorized representative to provide the information.",
+       "cites": [
+        "P33.2"
        ]
       }
      ],
-     "missing": [],
+     "missing": [
+      "place"
+     ],
      "problems": [
       {
        "statement": "S4",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 2."
+       "text": "Confirm 2 in “… is equal: 1 in 2 for static suction and …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S6",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 30 seconds."
-      },
-      {
-       "statement": "S8",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S10."
-      },
-      {
-       "statement": "S9",
-       "kind": "repeat",
-       "by": "code",
-       "text": "This statement says much the same as S10."
+       "text": "Confirm 30 seconds in “… again for at least 30 seconds at a time. …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S11",
-       "kind": "reading",
+       "kind": "number",
        "by": "code",
-       "text": "Reading level: grade 16.6. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Confirm 24, 90 in “… of the procedure, about 24 hours later, and at …”, “… hours later, and at 90 days.”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 12.5. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 17.9. The section is at 10.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S9",
+       "statement": "S12",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.8. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 16.9. The section is at 10.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S7",
+       "statement": "S10",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.5. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 15. The section is at 10.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S8",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 13.8. The section is at 10.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S3",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.8. The section is at 10.2 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 12.4. The section is at 10.7 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": "S4",
-       "kind": "rule",
+       "statement": "S10",
+       "kind": "accuracy",
        "by": "judge",
-       "text": "S4 names static suction without explaining what that group receives in plain words, whereas P13.1 describes suction held on the clot for at least one minute.",
-       "rule": "randomization",
-       "among": [
-        "S4"
-       ]
+       "text": "Change the catheter navigation description to say you will record whether the catheter successfully reached the clot.",
+       "detail": "The protocol records successful navigation, not how the catheter reached the clot.",
+       "where": [
+        "S10",
+        "P31.6",
+        "P34.1"
+       ],
+       "must_fix": true
       },
       {
-       "statement": null,
+       "statement": "S2",
        "kind": "rule",
        "by": "judge",
-       "text": "S2 identifies a Vanderbilt Clinic as the consent location but the section gives no location for thrombectomy or the 24-hour checks, which P12.1 and P31.12–P31.14 require without specifying their location.",
+       "text": "Correct the designation that location is absent from the protocol; it specifies a Vanderbilt Clinic for in-person consent, as the draft already states.",
+       "detail": "",
+       "where": [
+        "S2",
+        "P25.6"
+       ],
+       "must_fix": false,
        "rule": "place",
        "among": [
-        "S2",
-        "S7",
-        "S8"
+        "S2"
        ]
       }
      ]
@@ -4551,22 +4953,30 @@
        "id": "S1",
        "block": "overview",
        "group": "",
-       "text": "If you decide to take part in this study, you will be asked to review and sign an electronic consent form and have a thrombectomy. Chance will choose which of two suction methods is used. We will do study checks during and after treatment.",
+       "text": "If you decide to take part in this study, you will be asked to review and sign an online consent form, have a clot-removal procedure using one of two suction methods chosen by chance, and take a follow-up phone call about 90 days later.",
        "cites": [
         "P24.6",
         "P12.1",
         "P12.2",
-        "P43.1",
-        "P43.2",
-        "P34.1",
-        "P34.2"
+        "P21.4"
+       ]
+      },
+      {
+       "id": "S2",
+       "block": "steps",
+       "group": "Consent",
+       "text": "We will meet with you in person at a Vanderbilt Clinic. You will review and sign the consent form online using an iPad or another portable electronic device.",
+       "cites": [
+        "P25.6",
+        "P25.7",
+        "P25.8"
        ]
       },
       {
        "id": "S3",
        "block": "steps",
        "group": "Before and during thrombectomy",
-       "text": "At the time of your thrombectomy, we will record your age, health history, and the clot’s location. We will record the results of your head scan and your scores on two stroke scales: the National Institutes of Health Stroke Scale and the modified Rankin Scale.",
+       "text": "When you have your thrombectomy, we will collect your age, medical history, and details about your stroke, including which blood vessel is blocked and on which side. We will check your stroke symptoms and how they affect you, and review your head scan for an ASPECTS score and a bright-looking blood vessel.",
        "cites": [
         "P31.1",
         "P31.2",
@@ -4577,22 +4987,33 @@
       {
        "id": "S4",
        "block": "steps",
-       "group": "Before thrombectomy",
-       "text": "After the decision to do your thrombectomy, chance will assign you to one of two suction methods. You have an equal chance of either: static suction, held on the clot for at least 1 minute, or the Plunger method, which repeatedly pulls back and releases the syringe plunger.",
+       "group": "Before and during thrombectomy",
+       "text": "After the decision to do thrombectomy, chance will decide which suction method you get. You have an equal chance of getting static suction or cyclic suction, also called the Plunger technique.",
        "cites": [
-        "P43.1",
-        "P43.2",
         "P12.2",
-        "P13.1",
-        "P14.3"
+        "P43.1",
+        "P43.2"
+       ]
+      },
+      {
+       "id": "S5",
+       "block": "steps",
+       "group": "Thrombectomy",
+       "text": "In either group, we will use a thin tube, called a catheter, to reach the clot and apply suction to remove it. If you are assigned static suction, suction will be held on the clot for at least 1 minute.",
+       "cites": [
+        "P12.1",
+        "P12.5",
+        "P13.1"
        ]
       },
       {
        "id": "S6",
        "block": "steps",
-       "group": "If you are assigned the Plunger method",
-       "text": "We will pull back and release the syringe plunger for at least 30 seconds at a time. Pauses will be no longer than 30 seconds. Total suction time, including pauses, will be at least 1 minute.",
+       "group": "Thrombectomy",
+       "text": "If you are in the Plunger group, we will repeatedly pull back and release the syringe plunger. We will do this for at least 30 seconds at a time, with pauses of no more than 30 seconds; total suction time, including pauses, will be at least 1 minute.",
        "cites": [
+        "P14.2",
+        "P14.3",
         "P15.1",
         "P15.2",
         "P15.3"
@@ -4602,28 +5023,20 @@
        "id": "S7",
        "block": "steps",
        "group": "Thrombectomy",
-       "text": "We will try your assigned suction method at least once. If the catheter cannot reach the clot, or suction does not restore blood flow, the study physician may use another approved device to remove the clot.",
+       "text": "We will try your assigned suction method at least once before using another clot-removal device, if needed. If the catheter cannot reach the clot or suction does not restore blood flow, the study doctor may use another approved clot-removal device.",
        "cites": [
         "P21.2",
         "P21.7",
         "P21.9",
+        "P16.1",
         "P16.2"
-       ]
-      },
-      {
-       "id": "S10",
-       "block": "steps",
-       "group": "Thrombectomy",
-       "text": "During the procedure, we will check for health problems called adverse events.",
-       "cites": [
-        "P34.2"
        ]
       },
       {
        "id": "S8",
        "block": "steps",
-       "group": "About 24 hours after thrombectomy",
-       "text": "Within 6 hours before or after the 24-hour mark, we will assess your stroke effects using a stroke scale. We will also review a head scan for bleeding.",
+       "group": "After thrombectomy",
+       "text": "About 24 hours after the procedure, within 6 hours before or after that time, we will check your stroke symptoms and review a head scan for bleeding.",
        "cites": [
         "P31.12",
         "P31.13",
@@ -4632,49 +5045,69 @@
        ]
       },
       {
-       "id": "S9",
-       "block": "steps",
-       "group": "Follow-up",
-       "text": "About 90 days after your thrombectomy, within 30 days before or after that time, we will call you to ask about your ability to function and your quality of life. We will use the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily functioning.",
-       "cites": [
-        "P21.3",
-        "P21.4",
-        "P31.15",
-        "P32.1",
-        "P33.1"
-       ]
-      },
-      {
-       "id": "S11",
+       "id": "S10",
        "block": "steps",
        "group": "After thrombectomy",
-       "text": "Right after your thrombectomy, we will record which catheters and wires were used, whether the catheter reached the clot, and how long suction was used. If you are assigned the Plunger method, we will also record how long it was used.",
+       "text": "After the procedure, we will record which guide catheter and Raptor catheter were used, whether the catheter reached the clot, and how long suction lasted. If you are in the Plunger group, we will also record how long the plunger was used.",
        "cites": [
         "P31.4",
         "P31.5",
         "P31.6",
         "P31.7",
-        "P31.8"
-       ]
-      },
-      {
-       "id": "S12",
-       "block": "steps",
-       "group": "After thrombectomy",
-       "text": "We will record how well blood flow returned after each attempt, whether none, some, or all of the clot entered the catheter, and the times of key steps in the procedure. We will also record whether another device was used and, if so, which device and how many attempts were made.",
-       "cites": [
-        "P31.9",
-        "P31.10",
-        "P31.11"
+        "P31.8",
+        "P34.1"
        ]
       },
       {
        "id": "S13",
        "block": "steps",
-       "group": "Study checks",
-       "text": "We will check for health problems about 24 hours and about 90 days after your thrombectomy.",
+       "group": "After thrombectomy",
+       "text": "We will record blood flow after each attempt, whether the clot was removed fully or partly, and whether another clot-removal device was used. If one was used, we will record which device and how many attempts were made.",
+       "cites": [
+        "P31.9",
+        "P31.10",
+        "P31.11",
+        "P34.1",
+        "P34.2"
+       ]
+      },
+      {
+       "id": "S14",
+       "block": "steps",
+       "group": "After thrombectomy",
+       "text": "We will also record the times of the groin puncture, when the catheter reached the clot, and when blood flow was restored.",
+       "cites": [
+        "P31.10"
+       ]
+      },
+      {
+       "id": "S9",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "About 90 days after the procedure, within 30 days before or after that time, we will call you to ask about your ability to function and your quality of life. We will use the modified Rankin Scale and the PROMIS-10, a questionnaire about your health and daily life.",
+       "cites": [
+        "P31.15",
+        "P32.1",
+        "P33.1",
+        "P34.1"
+       ]
+      },
+      {
+       "id": "S11",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "We will record health problems or complications at the time of your procedure, about 24 hours later, and about 90 days later.",
        "cites": [
         "P34.2"
+       ]
+      },
+      {
+       "id": "S12",
+       "block": "steps",
+       "group": "Follow-up",
+       "text": "If you are not available for the 90-day phone call, we may ask your family member, caregiver, or a person legally allowed to act for you to provide the information.",
+       "cites": [
+        "P33.2"
        ]
       }
      ],
@@ -4686,35 +5119,75 @@
        "statement": "S6",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 30 seconds."
+       "text": "Confirm 30 seconds in “… this for at least 30 seconds at a time, …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
-       "statement": "S13",
+       "statement": "S11",
        "kind": "number",
        "by": "code",
-       "text": "Not in the cited sentences: 24, 90."
+       "text": "Confirm 24, 90 in “… of your procedure, about 24 hours later, and about …”, “… hours later, and about 90 days later.”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
+      },
+      {
+       "statement": "S12",
+       "kind": "number",
+       "by": "code",
+       "text": "Confirm 90 in “… not available for the 90-day phone call, we may …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere.",
+       "must_fix": true
       },
       {
        "statement": "S1",
-       "kind": "rule",
-       "by": "judge",
-       "text": "S1 does not give the location of the consent process, although P25.6–P25.7 describe in-person consent at a Vanderbilt Clinic.",
-       "rule": "place",
-       "among": [
-        "S1"
-       ]
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 18.2. The section is at 10.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
-       "statement": null,
-       "kind": "omission",
+       "statement": "S12",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 14.6. The section is at 10.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S7",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.7. The section is at 10.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S8",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11.1. The section is at 10.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S9",
+       "kind": "reading",
+       "by": "code",
+       "text": "Reading level: grade 11. The section is at 10.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
+      },
+      {
+       "statement": "S13",
+       "kind": "accuracy",
        "by": "judge",
-       "text": "The section omits that, if the participant is unavailable, a family member, relative, caregiver, or legally authorized representative will be asked to provide the follow-up information.",
-       "sentence": "P33.2"
+       "text": "Change clot removal wording to describe whether the clot entered the catheter partly, passed completely into the syringe, or did not enter.",
+       "detail": "The protocol records clot ingestion into the catheter or syringe, not how completely the clot was removed from the blood vessel.",
+       "where": [
+        "S13",
+        "P31.10",
+        "P21.11"
+       ],
+       "must_fix": true
       }
      ]
     }
    ],
-   "kept": 2,
+   "kept": 0,
    "approved": false,
    "warnings": []
   },
@@ -4754,7 +5227,8 @@
      "statement": "S1",
      "kind": "reading",
      "by": "code",
-     "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+     "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     }
    ],
    "passages": {
@@ -5719,7 +6193,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -5755,7 +6230,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },
@@ -5791,7 +6267,8 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9.5. The section is at 8.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     }
@@ -5807,7 +6284,7 @@
      "id": "S1",
      "block": "total",
      "group": "",
-     "text": "We plan to enroll at least 500 people in the whole study. Enrollment can be completed in one year if there are 20 sites, but the sites have not yet been decided.",
+     "text": "We plan to enroll at least 500 people across 20 sites.",
      "cites": [
       "P38.2",
       "P1.2"
@@ -6179,13 +6656,25 @@
        "statement": "S1",
        "kind": "accuracy",
        "by": "judge",
-       "text": "S1 states a definite total of 500 participants at 20 sites, but P38.2 plans a minimum of 500 participants, and P1.2 describes enrollment conditional on having 20 sites, with sites still to be decided."
+       "text": "Change the enrollment figure to a planned minimum of 500 people, rather than an exact, guaranteed total.",
+       "detail": "",
+       "where": [
+        "S1",
+        "P38.2"
+       ],
+       "must_fix": true
       },
       {
        "statement": "S1",
        "kind": "rule",
        "by": "judge",
-       "text": "S1 gives 500 as the fixed total rather than the planned minimum of 500 specified in P38.2.",
+       "text": "State that the study plans to enroll at least 500 people overall.",
+       "detail": "The protocol specifies a minimum enrollment target, not an exact total.",
+       "where": [
+        "S1",
+        "P38.2"
+       ],
+       "must_fix": true,
        "rule": "total",
        "among": [
         "S1"
@@ -6199,7 +6688,7 @@
        "id": "S1",
        "block": "total",
        "group": "",
-       "text": "We plan to enroll at least 500 people in the whole study. Enrollment can be completed in one year if there are 20 sites, but the sites have not yet been decided.",
+       "text": "We plan to enroll at least 500 people across 20 sites.",
        "cites": [
         "P38.2",
         "P1.2"
@@ -6221,21 +6710,24 @@
      "id": "S1",
      "block": "risks",
      "group": "Mechanical thrombectomy and aspiration",
-     "text": "You will have a standard procedure to remove the blood clot. It uses suction. You will be assigned to either steady suction or suction turned on and off. Both methods are used in routine care and have similar risks.",
+     "text": "You will have a standard mechanical thrombectomy, using either the static or cyclic suction technique. Both techniques are used in routine care and have comparable safety profiles; the study does not add risks beyond those of routine stroke care.",
      "cites": [
       "P22.5",
       "P22.6",
       "P22.7",
+      "P22.9",
       "P23.6",
-      "P23.8"
+      "P23.7",
+      "P23.10"
      ]
     },
     {
      "id": "S2",
      "block": "risks",
      "group": "Mechanical thrombectomy and aspiration",
-     "text": "Serious problems can include bleeding in the brain that causes new symptoms, a hole or tear in a blood vessel, or being unable to guide the tube to the clot. A symptomatic brain bleed is a new bleed on a head scan along with a worsening of 4 or more points on a stroke scale.",
+     "text": "Possible problems include bleeding in the brain that causes new symptoms, a hole or tear in a blood vessel, or being unable to guide the catheter to the target. Brain bleeding is defined here as new bleeding on a head scan along with worsening neurologic symptoms by 4 or more points on a stroke scale.",
      "cites": [
+      "P1.4",
       "P20.1",
       "P45.10",
       "P45.11"
@@ -6248,18 +6740,7 @@
      "text": "Some risks described in this consent document, if severe, may cause death.",
      "cites": [
       "P45.2",
-      "P45.10"
-     ]
-    },
-    {
-     "id": "S4",
-     "block": "risks",
-     "group": "Privacy",
-     "text": "Information about you will be recorded in electronic study forms. There is a risk that someone who should not see this information could see it.",
-     "cites": [
-      "P47.1",
-      "P47.2",
-      "P47.3"
+      "P22.9"
      ]
     }
    ],
@@ -6267,20 +6748,48 @@
     {
      "rule": "how_likely",
      "answer": ""
+    },
+    {
+     "rule": "privacy",
+     "answer": ""
     }
    ],
    "problems": [
     {
-     "statement": "S4",
-     "kind": "accuracy",
-     "by": "judge",
-     "text": "The cited passages support recording adverse events in electronic study forms but do not describe the added risk of unauthorized access to participants' information."
+     "statement": "S2",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 11.9. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
+    },
+    {
+     "statement": "S1",
+     "kind": "reading",
+     "by": "code",
+     "text": "Reading level: grade 11.1. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+     "must_fix": false
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "S1–S3 cover thrombectomy and aspiration risks but give no risks for the head CT scans listed in P34.1 or the non-ionic contrast identified in P46.3, and the passages reference no separate risk document for either.",
+     "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+     "detail": "The passages also describe imaging, contrast, adjunct devices and possible rescue treatment whose risks are not addressed separately.",
+     "where": [
+      "S1",
+      "S2",
+      "S3",
+      "P34.1",
+      "P46.3",
+      "P1.8"
+     ],
+     "must_fix": true,
+     "points": [
+      "Usual care, confirm if needed: head CT.",
+      "Non-ionic contrast.",
+      "Access devices, delivery microcatheters and guidewires.",
+      "Rescue treatment with stent-retrievers, if needed."
+     ],
      "rule": "each_treatment",
      "among": [
       "S1",
@@ -7033,38 +7542,43 @@
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.9. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 11.9. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 11.1. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S3",
-       "kind": "accuracy",
-       "by": "judge",
-       "text": "P45.2 defines a serious adverse event and P22.9 addresses additional study risk, but neither establishes that the described procedural risks may cause death; P45.10 is the study-specific sentence identifying death after the procedure."
+       "text": "Reading level: grade 11.1. The section is at 10.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "S1–S2 cover aspiration thrombectomy but give no risks for non-ionic contrast (P46.3), head CT (P34.1), or rescue stent-retriever treatment if needed (P1.8 and P34.2), and the passages refer to no separate risk document for these.",
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The passages also describe imaging, contrast, adjunct devices and possible rescue treatment whose risks are not addressed separately.",
+       "where": [
+        "S1",
+        "S2",
+        "S3",
+        "P34.1",
+        "P46.3",
+        "P1.8"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: head CT.",
+        "Non-ionic contrast.",
+        "Access devices, delivery microcatheters and guidewires.",
+        "Rescue treatment with stent-retrievers, if needed."
+       ],
        "rule": "each_treatment",
        "among": [
         "S1",
-        "S2"
+        "S2",
+        "S3"
        ]
-      },
-      {
-       "statement": null,
-       "kind": "rule",
-       "by": "judge",
-       "text": "The section does not mention the possibility that private information could be seen by others, which the rule requires in the site's own wording even though the passages do not describe it.",
-       "rule": "privacy",
-       "among": []
       }
      ]
     },
@@ -7074,21 +7588,24 @@
        "id": "S1",
        "block": "risks",
        "group": "Mechanical thrombectomy and aspiration",
-       "text": "You will have a standard thrombectomy, a procedure that uses suction to remove a blood clot. We will use either steady suction or suction turned on and off; both methods are used in routine care and have similar risk profiles.",
+       "text": "You will have a standard procedure called mechanical thrombectomy to remove the clot. We will use either steady suction or suction in cycles. Both methods are used in routine care and have similar safety profiles. Taking part does not add risks beyond those of routine stroke care.",
        "cites": [
         "P22.5",
         "P22.6",
         "P22.7",
+        "P22.9",
         "P23.6",
-        "P23.8"
+        "P23.7",
+        "P23.10"
        ]
       },
       {
        "id": "S2",
        "block": "risks",
        "group": "Mechanical thrombectomy and aspiration",
-       "text": "Possible problems include a brain bleed with new symptoms, a hole or tear in a blood vessel, or not being able to guide the tube to the clot. A symptomatic brain bleed means a new bleed on a head scan with a worsening of 4 or more points on a stroke scale.",
+       "text": "Bleeding in your brain can happen. It is counted as symptomatic if a head scan shows new bleeding and your stroke score worsens by 4 or more points. A blood vessel may be punctured or split, or the catheter may not reach its target.",
        "cites": [
+        "P1.4",
         "P20.1",
         "P45.10",
         "P45.11"
@@ -7098,9 +7615,10 @@
        "id": "S3",
        "block": "risks",
        "group": "Mechanical thrombectomy and aspiration",
-       "text": "Death is also a possible risk after the procedure.",
+       "text": "Some risks described in this consent document, if severe, may cause death.",
        "cites": [
-        "P45.10"
+        "P45.2",
+        "P22.9"
        ]
       }
      ],
@@ -7110,22 +7628,26 @@
      ],
      "problems": [
       {
-       "statement": "S1",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9.3. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
-       "statement": "S2",
-       "kind": "reading",
-       "by": "code",
-       "text": "Reading level: grade 9.1. The section is at 8.3 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
-      },
-      {
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "S1–S3 describe thrombectomy and aspiration risks but do not address risks from non-ionic contrast or the additional access devices, delivery microcatheters, guidewires and adjunctive neurovascular devices identified in P46.3, which references no separate document for their risks.",
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The passages also identify imaging, contrast, vascular devices and possible rescue treatment, whose risks are not covered.",
+       "where": [
+        "S1",
+        "S2",
+        "S3",
+        "P34.1",
+        "P46.3",
+        "P1.8",
+        "P34.2"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: Head CT and non-ionic contrast.",
+        "Vascular access devices, delivery microcatheters and guidewires.",
+        "Rescue treatment with stent-retrievers, if needed."
+       ],
        "rule": "each_treatment",
        "among": [
         "S1",
@@ -7137,7 +7659,14 @@
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "S1–S3 do not mention that private information could be seen by others, as this rule requires in the site's own wording even though the protocol passages do not describe that risk.",
+       "text": "Add that private information could be seen by others, using the site's wording.",
+       "detail": "",
+       "where": [
+        "S1",
+        "S2",
+        "S3"
+       ],
+       "must_fix": true,
        "rule": "privacy",
        "among": [
         "S1",
@@ -7153,20 +7682,19 @@
        "id": "S1",
        "block": "risks",
        "group": "Mechanical thrombectomy and aspiration",
-       "text": "You will have a standard procedure to remove the blood clot. It uses suction. You will be assigned to either steady suction or suction turned on and off. Both methods are used in routine care and have similar risks.",
+       "text": "You will have a standard mechanical thrombectomy to remove the clot. During it, we will use one of two suction methods: steady suction or suction in cycles. Both are used in routine care and have comparable safety profiles, and taking part does not add risks beyond routine stroke care.",
        "cites": [
         "P22.5",
         "P22.6",
         "P22.7",
-        "P23.6",
-        "P23.8"
+        "P22.9"
        ]
       },
       {
        "id": "S2",
        "block": "risks",
        "group": "Mechanical thrombectomy and aspiration",
-       "text": "Serious problems can include bleeding in the brain that causes new symptoms, a hole or tear in a blood vessel, or being unable to guide the tube to the clot. A symptomatic brain bleed is a new bleed on a head scan along with a worsening of 4 or more points on a stroke scale.",
+       "text": "Risks include bleeding in your brain that is linked with worsening of your stroke symptoms. This is counted as symptomatic bleeding if a head scan shows new bleeding and your stroke score worsens by 4 or more points. A blood vessel may be punctured or split, or the catheter may not reach the clot.",
        "cites": [
         "P20.1",
         "P45.10",
@@ -7182,35 +7710,52 @@
         "P45.2",
         "P45.10"
        ]
-      },
-      {
-       "id": "S4",
-       "block": "risks",
-       "group": "Privacy",
-       "text": "Information about you will be recorded in electronic study forms. There is a risk that someone who should not see this information could see it.",
-       "cites": [
-        "P47.1",
-        "P47.2",
-        "P47.3"
-       ]
       }
      ],
      "missing": [
-      "how_likely"
+      "how_likely",
+      "privacy"
      ],
      "problems": [
       {
-       "statement": "S4",
-       "kind": "accuracy",
+       "statement": null,
+       "kind": "rule",
        "by": "judge",
-       "text": "The cited passages support recording adverse events in electronic study forms but do not describe the added risk of unauthorized access to participants' information."
+       "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+       "detail": "The passages also identify scans, contrast, and possible rescue treatment, whose risks are not addressed.",
+       "where": [
+        "S1",
+        "S2",
+        "S3",
+        "P34.1",
+        "P46.3",
+        "P1.8"
+       ],
+       "must_fix": true,
+       "points": [
+        "Usual care, confirm if needed: Head CT and non-ionic contrast.",
+        "Usual care, confirm if needed: Rescue treatment with stent-retrievers."
+       ],
+       "rule": "each_treatment",
+       "among": [
+        "S1",
+        "S2",
+        "S3"
+       ]
       },
       {
        "statement": null,
        "kind": "rule",
        "by": "judge",
-       "text": "S1–S3 cover thrombectomy and aspiration risks but give no risks for the head CT scans listed in P34.1 or the non-ionic contrast identified in P46.3, and the passages reference no separate risk document for either.",
-       "rule": "each_treatment",
+       "text": "Add that private information could be seen by others.",
+       "detail": "",
+       "where": [
+        "S1",
+        "S2",
+        "S3"
+       ],
+       "must_fix": true,
+       "rule": "privacy",
        "among": [
         "S1",
         "S2",
@@ -7220,7 +7765,7 @@
      ]
     }
    ],
-   "kept": 2,
+   "kept": 0,
    "approved": false,
    "warnings": []
   },
@@ -8062,13 +8607,15 @@
        "statement": "S1",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 13.9. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 13.9. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       },
       {
        "statement": "S2",
        "kind": "reading",
        "by": "code",
-       "text": "Reading level: grade 9. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+       "text": "Reading level: grade 9. The section is at 11.6 and the aim is 8. Use shorter sentences and everyday words, without losing facts.",
+       "must_fix": false
       }
      ]
     },

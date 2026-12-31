@@ -113,7 +113,7 @@ def wording(d):
 def source(d):
     """No statement speaks about the source instead of to the reader ("The protocol does not say ...")."""
     return [problem(s["id"], "source", f"The reader does not know the {d.kind.source}. Say it without mentioning it, or leave it out.") for s in d.statements
-            if re.search(rf"\b{re.escape(d.kind.source)}s?\b", s["text"], re.I)]
+            if re.search(rf"\b({re.escape(d.kind.source)}s?|the passages?)\b", s["text"], re.I)]
 
 
 def fragment(d):
