@@ -33,9 +33,12 @@ The writer gets these rules, the rules of the section (below), and the evidence.
 - You write one section of a consent form for a research study. The reader is a possible participant without medical training who will decide about joining from this text. _(consent form)_
 - Use only what the protocol passages say about the reader's own group of participants. Leave out everything about other groups. _(consent form)_
 - Speak to the reader as 'you' and call the researchers 'we' or 'the study team'. _(consent form)_
+- Be tactful about death. State it plainly where it is a risk. Do not name the reader's own death as an event of the study, such as a reason why treatment ends or something that is recorded. _(consent form)_
 - Never make a risk sound smaller or a benefit surer than the protocol does. _(consent form)_
 - A blank does not apply if, for example, it is about samples and none are taken. _(consent form)_
 - Aim for school grade 8: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out. _(common)_
+- Write for the reader, not about the protocol. Never mention the protocol, or what it does or does not say. A fact it does not give is left out of the text. _(common)_
+- Say each thing once, in one place. Put facts that belong together into one statement instead of one statement for each. _(common)_
 - Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity. _(common)_
 
 How to fill in the answer, which has fixed fields:
@@ -55,6 +58,7 @@ Code checks:
 - **repeat**: No two statements of a section say much the same. Statements about different visits or amounts are no repeat.
 - **empty**: Every part that is not optional has text.
 - **wording**: The template's fixed wording is unchanged.
+- **source**: No statement speaks about the source instead of to the reader ("The protocol does not say ...").
 - **fragment**: Only the first statement of a part continues the template's fixed beginning. The others are sentences of their own.
 - **reading**: The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named.
 
@@ -83,7 +87,7 @@ The rules of the section:
 What was left out:
 
 - Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one. _(common)_
-- Leave out what belongs in other sections of a consent form. Most good sections have none. _(common)_
+- Leave out what belongs in other sections of a consent form, and further detail on a point that the section already makes clearly. Most good sections have none. _(common)_
 - Only facts that a person of this group would want to know before deciding. Leave out details for the staff and facts about other groups. _(consent form)_
 
 ### 3. Revise
@@ -114,6 +118,10 @@ The template's own text, put in by code:
 
 What belongs in it: Only the few facts that matter most for the decision. The other sections of the form give the details.
 
+The section finder is asked:
+
+- Can children, or adults who cannot decide for themselves, take part, and who gives permission for them?
+
 Written last, from the passages that these sections cite: Purpose, Procedures, Duration, Risks, Benefits, Other options.
 
 The template's own text, put in by code:
@@ -123,7 +131,7 @@ The template's own text, put in by code:
 
 Choices:
 
-- **who_consents**: Can children, or adults who cannot decide for themselves, take part in this study? No, only adults who decide for themselves / Yes, children: a parent gives permission / Yes, adults who cannot decide: a representative gives permission _(a person decides)_
+- **who_consents**: Can children, or adults who cannot decide for themselves, take part in this study? No, only adults who decide for themselves / Yes, children: a parent gives permission / Yes, adults who cannot decide: a representative gives permission
 
 The writer is told:
 
@@ -180,7 +188,7 @@ The section finder is asked:
 The writer is told:
 
 - **overview**: Continue the sentence with a short overview of what the participant does. One or two statements. Fixed beginning: "If you decide to take part in this study, you will be asked to ..."
-- **steps**: Everything the study does with or asks of the participant, step by step in the order it happens. Give each statement a `group`: a short sub-heading such as 'Before you start', 'If you are in the ... group' or 'Follow-up'. Say what is done, how often, how long it takes and where, as far as the passages say. Say which parts are optional. Do not describe care the participant would get anyway in detail.
+- **steps**: Everything the study does with or asks of the participant, step by step in the order it happens. Give each statement a `group`: a short sub-heading such as 'Before you start', 'If you are in the ... group' or 'Follow-up'. Say what is done, how often, how long it takes and where, as far as the passages say. Say which parts are optional. Put what is done at the same visit together. Leave out what only the staff needs to know, and do not describe care the participant would get anyway in detail.
 
 The writer and the checker both get:
 
@@ -235,17 +243,20 @@ The section finder is asked:
 - What risks, side effects or discomforts could participants face?
 - What are the risks in pregnancy, and is birth control required?
 - Which study procedures use radiation?
+- For which drugs, devices or procedures does the protocol refer to another document, such as a package insert or an investigator's brochure?
 
 The writer is told:
 
-- **risks**: The risks and discomforts, both physical and other (emotional, legal, money, privacy). Give each statement a `group`: the test or treatment the risk comes from, such as 'Questionnaires'. For physical risks say how likely and how serious they are, as far as the passages say. Say what the study team does if the risk happens, if the passages say so. If death is a foreseeable result, include: Some risks described in this consent document, if severe, may cause death.
+- **risks**: The risks and discomforts, both physical and other (emotional, legal, money, privacy). Give each statement a `group`: the test or treatment the risk comes from, such as 'Questionnaires'. For each drug, device or procedure, give the serious risks first, then the common ones. Put risks that are about equally likely and serious into one statement. For physical risks say how likely and how serious they are, as far as the passages say. If several studies give numbers for the same risk, use those closest to this study. Say what the study team does if the risk happens, if the passages say so. If death is a foreseeable result, include: Some risks described in this consent document, if severe, may cause death.
 - **pregnancy** (optional): Only if the passages say that something done in the study may harm, or has unknown effects on, a pregnancy or an unborn baby. Leaving pregnant people out of the study is not a reason by itself.
 - **radiation** (optional): Only if the study itself uses radiation, such as X-rays or CT scans done for research.
 
 The writer and the checker both get:
 
 - **by_procedure**: Is each risk listed under the test or treatment that it comes from?
-- **how_likely**: For every physical risk, does the section say how likely and how serious it is? If the protocol does not say, a blank: how likely and how serious each physical risk is.
+- **how_likely**: For every physical risk, does the section say how likely and how serious it is, as far as the protocol says? If the protocol does not say, a blank: how likely and how serious the physical risks are, where the text does not say.
+- **each_treatment**: Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, name each one without risks, and the document that the protocol refers to for them, if any. _(only the checker: a note for the person)_
+- **birth_control**: If the protocol warns about pregnancy or breastfeeding, or requires birth control, does the section say so, for women and for men as far as it applies to each, and for how long? Not applicable otherwise.
 - **other_harms**: Does the section cover harms that are not physical, such as emotional upset, when the protocol describes them?
 - **privacy**: Does the section mention the risk that private information could be seen by others? If the protocol does not say, a blank: the risk of a loss of privacy, in the site's own wording.
 - **not_played_down**: Does the section describe the risks without playing them down or leaving out a condition or a serious outcome that the protocol gives?
@@ -253,6 +264,7 @@ The writer and the checker both get:
 
 Always noted for the person when the part has text:
 
+- **risks**: A protocol often leaves out the known risks of an approved drug or a standard procedure, such as a blood draw. Compare this part with the package insert or investigator's brochure and with your site's own approved wording.
 - **pregnancy**: This text was written from the protocol. NIH has approved wording for pregnancy risks in its Consent Library, which this app does not have. Compare the two, or use your own IRB's wording.
 - **radiation**: This text was written from the protocol. NIH requires its own approved radiation wording, from its Consent Library, which this app does not have. Replace the text with it, or with your own IRB's wording if the study does not follow NIH's rules.
 

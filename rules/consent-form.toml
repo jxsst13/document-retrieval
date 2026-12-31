@@ -22,6 +22,7 @@ role = "You write one section of a consent form for a research study. The reader
 rules = [
   "Use only what the protocol passages say about the reader's own group of participants. Leave out everything about other groups.",
   "Speak to the reader as 'you' and call the researchers 'we' or 'the study team'.",
+  "Be tactful about death. State it plainly where it is a risk. Do not name the reader's own death as an event of the study, such as a reason why treatment ends or something that is recorded.",
   "Never make a risk sound smaller or a benefit surer than the protocol does.",
   "A blank does not apply if, for example, it is about samples and none are taken.",
 ]

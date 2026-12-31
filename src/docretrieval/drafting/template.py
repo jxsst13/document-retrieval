@@ -47,6 +47,7 @@ class Rule:
     check: str
     blank: str = ""             # what the site must fill in when the protocol does not say it
     only_if: dict[str, str] = field(default_factory=dict)       # the blank is shown only when that option is chosen
+    for_person: bool = False    # the writer never sees it: what the checker finds is a note for the person
 
 
 @dataclass(frozen=True)
@@ -59,7 +60,7 @@ class Section:
     include_unsure: bool = False
     scope: str = ""             # what belongs here and what belongs in another section
     label: str = ""             # a short name for the page
-    from_sections: tuple[str, ...] = ()         # written last, from the passages that these sections cite, instead of from questions
+    from_sections: tuple[str, ...] = ()         # written last, from the passages that these sections cite. Questions then only serve the choices
     around: str = ""            # ready-made text beside the parts to write (see layout.to_write)
 
     def block(self, block_id):

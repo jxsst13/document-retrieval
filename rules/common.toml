@@ -17,6 +17,8 @@ rules = [
 [draft]
 rules = [
   "Aim for school grade {grade}: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out.",
+  "Write for the reader, not about the {source}. Never mention the {source}, or what it does or does not say. A fact it does not give is left out of the text.",
+  "Say each thing once, in one place. Put facts that belong together into one statement instead of one statement for each.",
   "Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity.",
 ]
 
@@ -54,7 +56,7 @@ rules = [
 # 3. Which important facts did the writer leave out? The checker reports them, and the writer adds them.
 omissions = [
   "Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one.",
-  "Leave out what belongs in other sections of a {document}. Most good sections have none.",
+  "Leave out what belongs in other sections of a {document}, and further detail on a point that the section already makes clearly. Most good sections have none.",
 ]
 
 # When code calls two statements of a section a repeat.

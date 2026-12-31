@@ -1,4 +1,28 @@
-# The development half, first drafts, 31 December 2026
+# The development half, 31 December 2026
+
+Second drafts of the same five studies, after general changes to the rules. The files here are the second drafts; the first drafts are in the
+git history, and what was wrong with them is below. The other half of the test set has not been read or drafted.
+
+| Study | Statements | Words | On risks | On procedures | Serious notes left | Who gives permission |
+|---|---|---|---|---|---|---|
+| NCT03990571 | 108 → 85 | 3394 → 2977 | 38 → 32 | 28 → 20 | 23 → 15 | open → adults |
+| NCT05108805 | 96 → 86 | 3171 → 2941 | 19 → 11 | 48 → 44 | 29 → 22 | open → adults |
+| NCT04089761 | 65 → 56 | 1981 → 1859 | 6 → 6 | 27 → 21 | 7 → 3 | open → a parent |
+| NCT06030206 | 84 → 63 | 2677 → 2260 | 17 → 11 | 25 → 23 | 12 → 7 | open → adults |
+| NCT07231380 | 40 → 32 | 1207 → 1085 | 4 → 4 | 14 → 11 | 4 → 6 | open → a representative |
+
+- Statements that mention the protocol: 18 → 0. Code checks this now.
+- A note names the treatments and procedures whose risks the protocol leaves out, and the document it refers to, such as the package inserts for
+  the chemotherapy in NCT05108805. The person adds those risks; the writer is not asked to.
+- Planted mistakes with GPT-6.1 Sol: 30 of 31 caught with 5 complaints about correct text (first rules: 30 and 9), and 22 of 22 with 8.
+  Outputs: `../checker-anakinra-sol-second-rules.txt`, `../checker-orthopedic-sol-second-rules.txt`.
+- An attempt in between cut the risks of NCT03990571 to 8 statements and lost birth control for men and several side effects. A rule on birth
+  control fixed the first. The number of risk statements still differs from run to run (8 and 32), so length is not settled.
+- Still open: 44 statements on procedures in NCT05108805; NCT03990571 leaves out severe low blood counts and NCT05108805 bladder bleeding from the
+  chemotherapy (both have a note).
+- These are the studies that the rules were changed on, so the numbers do not show how the rules do on new protocols. The other half will.
+
+# The first drafts
 
 GPT-6 Luna finds the passages and writes, GPT-6.1 Sol checks. Read by Claude against the consent form that each study really used; no
 person has reviewed them. Costs are those of the LLMs, without the decision model.
