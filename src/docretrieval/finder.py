@@ -115,7 +115,7 @@ class Finder:
         if writer and effort and writer.effort:                 # a model without an effort setting keeps none
             writer = replace(writer, effort=effort)
         return cls(chosen(settings.decision, decision or settings.use_decision, decision_tokens),
-                   writer, finder or settings.finder, cache)
+                   writer, finder or settings.finder_for(decision or settings.use_decision), cache)
 
     def passages(self, doc):
         """All passages except the list of references."""

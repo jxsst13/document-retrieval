@@ -134,8 +134,9 @@ function setup(use = {}) {
   }
   $('effort').replaceChildren(...options.efforts.map(e => make('option', {value: e, textContent: e})));
   effort(use.effort);
-  for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || options[f];
+  for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || limit(f);
 }
+const limit = f => options.decision.find(m => m.name == $('decision').value)?.[f];
 const size = kind => options[kind].find(m => m.name == $(kind).value)?.tokens || '';
 function effort(value) {
   const own = options.llm.find(m => m.name == $('llm').value)?.effort;
@@ -421,6 +422,7 @@ $('case').onchange = () => { localStorage.setItem('case', $('case').value); topi
 $('llm').addEventListener('change', () => effort());
 $('reset').onclick = () => { localStorage.removeItem('models'); setup() };
 for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
+$('decision').addEventListener('change', () => { for (const f of ['evidence_from', 'unsure_from']) $(f).value = limit(f) });
 $('settings').addEventListener('change', remember);
 call('/api/options').then(o => {
   options = o;

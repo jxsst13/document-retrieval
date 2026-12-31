@@ -7,13 +7,14 @@ from __future__ import annotations
 import os
 
 from .http import ModelError, Pace, post
-from .keys import check_scores
+from .keys import ALL_ZERO, check_scores
 
 
 class Hosted:
     """What Gemini's and Microsoft's decision models share: a text, named yes/no questions, a probability for each."""
 
     text_field = key_header = key_name = key_prefix = ""
+    may_be_zero = False             # whether to believe a reply that is zero throughout when it comes twice
 
     def __init__(self, model, url, key=None, per_minute=None, tries=5):
         self.model, self.url, self.key, self.tries, self.pace, self.tokens = model, url, key, tries, Pace(per_minute), 0
@@ -40,7 +41,7 @@ class Hosted:
             self.tokens += used
             self.pace.used(entry, used)
             problems = check_scores(questions, scores)
-            if not problems:
+            if not problems or attempt == 2 and self.may_be_zero and problems == [ALL_ZERO]:
                 return scores
         raise ModelError("the reply failed the check twice: " + "; ".join(problems))
 
@@ -69,9 +70,10 @@ class Microsoft(Hosted):
 
 
 class OpenAI(Hosted):
-    """OpenAI's Decisions API. Only gpt-6-luna. At most 400 questions per request. A refused question has no probability, so the check catches it."""
+    """OpenAI's Decisions API. Only gpt-6-luna. At most 400 questions per request. It rounds to two decimals, so a part without anything relevant is zero throughout. A refused question has no probability, so the check catches it."""
 
     text_field, key_header, key_name, key_prefix = "input", "Authorization", "OPENAI_API_KEY", "Bearer "
+    may_be_zero = True
 
     def __init__(self, model="gpt-6-luna", url=None, key=None, per_minute=None, tries=5):
         super().__init__(model, url or "https://api.openai.com/v1/decisions", key or os.environ.get(self.key_name), per_minute, tries)

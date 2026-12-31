@@ -32,6 +32,7 @@ at_once = 6                   # sections written at the same time. 1 = one after
 # topics_per_request   1 sends the text once per question asked, so a question gets the same result whatever else is asked with it.
 #                      4 found the same in our test with less than half the tokens, but the picks can shift a little with the company.
 #                      0 sends all questions together
+# ask, evidence_from, unsure_from   what suits this model better than the values under [finder]. Each model reads the same question differently
 # tokens_per_minute    wait to stay under the provider's rate limit. Leave out for no limit
 
 [decision.microsoft]
@@ -57,7 +58,11 @@ max_questions = 1000
 topics_per_request = 1
 tokens_per_minute = 45000
 
-[decision.luna]                       # OpenAI. $0.10 per million tokens read, December 2026. Not tested yet
+[decision.luna]                       # OpenAI. $0.10 per million tokens read, December 2026
+# With the strict question of [finder] it found only 46% of the needed passages, with this one and the LLM for the unsure ones 99%.
+ask = "Does passage [{id}] contain information that belongs in a complete answer to this question: {question}"
+evidence_from = 0.9
+unsure_from = 0.1
 provider = "openai"
 model = "gpt-6-luna"
 max_input_tokens = 30000

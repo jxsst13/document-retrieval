@@ -137,7 +137,9 @@ class App:
         settings = self.settings()
         limits = {k: number(wish.get(k), k) for k in ("evidence_from", "unsure_from")}
         tokens = {k: number(wish.get(k), k, int) for k in ("decision_tokens", "llm_tokens")}
-        finder = replace(settings.finder, **{k: v for k, v in limits.items() if v is not None})
+        name = wish.get("decision") or settings.use_decision
+        own = settings.finder_for(name) if name in settings.decision else settings.finder         # an unknown name is refused below
+        finder = replace(own, **{k: v for k, v in limits.items() if v is not None})
         return Finder.from_settings(settings, wish.get("decision"), wish.get("llm"), self.path(doc_id) / "cache", finder=finder, effort=wish.get("effort") or None, **tokens)
 
     # --- consent forms ---
@@ -291,8 +293,9 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
     async def options(request):
         s = app.settings()
         tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens, "effort": m.effort} for m in models.values()]
-        return {"decision": tell(s.decision), "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
-                "efforts": EFFORTS, "evidence_from": s.finder.evidence_from, "unsure_from": s.finder.unsure_from, "use_cases": app.use_cases(), "documents": app.documents(),
+        limits = lambda name: {k: getattr(s.finder_for(name), k) for k in ("evidence_from", "unsure_from")}
+        return {"decision": [m | limits(m["name"]) for m in tell(s.decision)], "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
+                "efforts": EFFORTS, "use_cases": app.use_cases(), "documents": app.documents(),
                 "templates": [{"id": t.id, "name": t.name, "fields": t.fields, "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in app.templates().values()]}
 
     async def upload(request):

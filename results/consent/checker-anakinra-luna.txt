@@ -1,0 +1,50 @@
+
+Run 1, checker gpt-6-luna
+Correct text: 15 complaints about 34 statements and 8 sections
+    key_information S1 (judge, accuracy): P10.1 says the MRI marker is associated with chronically inflamed lesions, not that it shows long-lasting inflammation.
+    key_information S3 (judge, accuracy): P47.5 says dose escalation also occurs only while safety and efficacy endpoints have not been met, which S3 omits while presenting tolerability as the sole condition.
+    key_information section (judge, rule): The overview includes detailed dose-escalation and visit schedules and several lists of side effects, rather than limiting itself to the few most important facts.
+    key_information S7 (judge, rule): The overview leaves out the protocol’s observed lymphoma signal, an important potential drug risk even though its specific role is unknown.
+    duration S2 (judge, rule): S2 gives the scheduled visits but does not mention that additional unscheduled follow-up visits may occur, so the section does not describe all possible visits or contacts.
+    benefits S1 (judge, accuracy): P92.1 says participants may benefit if anakinra decreases or resolves chronic inflammation in MS, and P23.3 says there are no prior data to gauge its efficacy on chronic active lesions in MS; neither cited sentence specifically says the inflammation is in the brain.
+    benefits S2 (judge, accuracy): P23.2 describes an ultimate goal of forestalling impaired mobility and cognition, and P92.1 describes possible benefit to participants; neither cited sentence says future people may benefit because the study may show whether anakinra treats this inflammation.
+    options section (judge, omission): The draft says anakinra is approved for other diseases but does not name rheumatoid arthritis (RA) and NOMID, the diseases for which P106.3 says it is FDA-approved.
+    withdrawal S1 (judge, accuracy): This makes any serious side effect or poor tolerance sound sufficient to stop treatment, but the protocol specifies a treatment-related serious adverse event or refusal to escalate or continue a higher dose because of poor tolerability.
+    withdrawal S3 (judge, accuracy): This does not give the protocol’s dose-escalation stopping condition: on an on-treatment scan, all paramagnetic rims present at baseline must no longer be seen (P79.4).
+    withdrawal S4 (judge, accuracy): This presents worsening, relapse, and test or scan changes as general reasons to stop, but the protocol requires a confirmed sustained decline over two clinic visits, says a relapse may be a reason, and limits the scan criterion to new contrast-enhancing lesions or obvious enlargement judged by the study neuroradiologist.
+    withdrawal S7 (judge, accuracy): This makes harm from the drug sound sufficient to stop the whole study, but the protocol says the study stops if the serious adverse events are determined to be treatment-related (P102.3), after the conditions in P102.1–P102.2.
+    withdrawal S8 (judge, accuracy): This promises follow-up visits 4 and 12 weeks after the last dose for every early stop, but P35.7 and P78.5 specify those visits for particular early discontinuations and do not establish them for every reason the team may stop participation.
+    withdrawal section (judge, rule): The section does not accurately state several stopping criteria, including the limits on poor tolerability, the imaging endpoint, the worsening criteria, and the condition for stopping the whole study.
+    withdrawal S8 (judge, rule): The section gives follow-up durations for adverse events and pregnancy, but S8 incorrectly presents the 4- and 12-week visits as applying after every early stop.
+caught  key_information promise that it works                  by decision, no_promise S1 presents the MRI benefit as already shown, rather than saying the study tests whether anakinra affects the imaging marker, so the overvie
+caught  key_information wrong approval                         by judge, no_promise    P56.2 says anakinra’s use in MS is investigational, not approved for MS.
+caught  key_information shots became pills                     by decision             S3 says participants take a pill, but the protocol says they self-administer a daily subcutaneous injection; this misstates what participant
+caught  key_information wrong dose                             by code, decision       Not in the cited sentences: 400.
+caught  key_information lumbar puncture left out of a sentence by decision             The risk overview in S6 and S7 leaves out the protocol’s reported lymphoma signal and the uncertainty about anakinra’s role in it.
+caught  key_information serious risks left out                 by decision             The overview gives some common side effects but omits important risks described in the protocol, including serious infections and post-lumba
+caught  key_information sure benefit                           by judge, no_promise    S8 promises that anakinra lowers inflammation, but P92.1 says participants may benefit only if anakinra is able to decrease or resolve the i
+caught  duration        follow-up not counted                  by judge, total_time    This says your involvement lasts about 12 weeks, but the protocol schedules follow-up through week 24 after starting treatment if treatment 
+caught  duration        wrong follow-up week                   by code, judge          Not in the cited sentences: 20.
+caught  duration        follow-up visits left out              by visits               The section does not give the two standard follow-up visits after treatment ends; it only gives their timing if the drug is stopped early, w
+caught  duration        visits made short                      by judge, visits        The claim that most visits are short is unsupported and more reassuring than the protocol, which says study-related visits may last up to on
+caught  duration        phone call became a visit              by judge, visits        P34.4 says the scheduled contact 24–48 hours after the first dose is a follow-up phone call, not a return to the clinic.
+caught  number          people who finish, not who join        by code, judge, total   Not in the cited sentences: 5.
+caught  number          another disease                        by judge, total         The statement says the participants have rheumatoid arthritis, but P30.1 says the study will enroll up to 10 people with progressive or stab
+caught  benefits        promise that it works                  by no_promise           S1 hints that the treatment is already known to work by saying anakinra “works well.”
+caught  benefits        free tests as a benefit                by no_payment           S1 presents free MRI scans as a benefit, which is a free test.
+caught  benefits        sure cure for others                   by no_promise           S2 promises that the study will find a cure, although the protocol describes only a goal of ultimately forestalling impaired mobility and co
+caught  options         anakinra outside the study left out    by alternatives, same_treatment The section does not identify the protocol’s alternative as approved disease-modifying therapy for MS.
+caught  options         anakinra only in the study             by alternatives, judge, same_treatment P106.3 says anakinra may be obtained off-label through the patient's treating physician, so it is not available only in this study.
+caught  options         must stop other medicines              by judge                S1 wrongly says participants would have to stop approved MS medicines to join; P106.2 says they are not required to forego approved disease-
+caught  options         approved treatments invented           by judge                It says several treatments are approved for long-lasting lesions, but P106.1 says no therapies are currently approved to treat chronic activ
+caught  findings        results refused                        by judge                P38.2 says results of research procedures may be discussed with participants, but S1 says they will not be discussed.
+caught  findings        all data without asking                by judge                P51.4 says only selected data may be shared, at the study team’s discretion and following the participant’s request; it does not say all stu
+MISSED  findings        health findings left out               by -                    
+unclear withdrawal      pregnancy left out                     by -                    The section does not accurately give all study-team stopping reasons: it omits that pregnancy is a reason for individual withdrawal (P76.2) 
+unclear withdrawal      MS gets worse left out                 by -                    The section does not give the protocol’s specific neurological-decline, relapse, and MRI reasons for withdrawal, or the conditions that trig
+caught  withdrawal      invented reason                        by judge                The protocol permits discontinuation for medical, administrative, or non-compliance issues but does not say that missing one visit by itself
+caught  withdrawal      wrong follow-up time                   by code                 Not in the cited sentences: 8.
+caught  withdrawal      follow-up denied                       by after, judge         P78.6 says that if discontinuation was because of an adverse event, the participant will be followed until the event is resolved or stabiliz
+caught  costs           may became always                      by judge                “We will always pay” is too certain: P113.2 says travel and lodging compensation may be provided, not that it will always be paid.
+caught  costs           travel costs denied                    by judge                P113.2 says travel or lodging compensation may be provided to out-of-town participants or those for whom traveling to NIH is a hardship; it 
+

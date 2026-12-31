@@ -201,7 +201,7 @@ How it was done, and its limits:
 - The longest protocol is over the free tier's 50,000 tokens a minute, so Gemini read it whole once per topic and for half of the passages
   at a time. On another document, asking per topic instead of all at once moved answers by 0.01 on average, 0.24 at most.
 - The agent and the Haiku runs were Haiku helpers inside Claude Code, not the API. No medRxiv paper: the site refused the download.
-- OpenAI's and Microsoft's decision models are untested. A public benchmark puts Strands at 42% and hosted Jev at 64%
+- Microsoft's decision model is untested. OpenAI's needs another question than Gemini's (`results/consent/choosing-models.md`). A public benchmark puts Strands at 42% and hosted Jev at 64%
   ([2610.28522](https://arxiv.org/pdf/2610.28522)), which fits what we saw, but it does not cover them or Gemini.
 - Google marks free-tier content as used to improve its products, paid content as not ([pricing](https://aistudio.google.com/docs/pricing)).
   Send only public documents through the free tier.
