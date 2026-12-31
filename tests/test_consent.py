@@ -15,7 +15,7 @@ from docretrieval import app as app_module  # noqa: E402
 from docretrieval.consent import template as templates  # noqa: E402
 from docretrieval.consent import text  # noqa: E402
 from docretrieval.consent.checker import Checker  # noqa: E402
-from docretrieval.consent.word import document  # noqa: E402
+from docretrieval.consent.word import document, named  # noqa: E402
 from docretrieval.consent.writer import ConsentForm, with_stem  # noqa: E402
 from docretrieval.http import ModelError  # noqa: E402
 
@@ -128,6 +128,12 @@ def test_the_patients_are_read_from_the_protocol():
 def saved():
     return {"id": "1", "template": TEMPLATE.id, "title": "A study", "group": "Patients: adults", "reading_grade": 8, "sections": [
         ConsentForm(None, TEMPLATE, Writer(False), Checker(judge), 0).section(RISKS, PASSAGES, "patients") | {"warnings": []}]}
+
+
+def test_notes_name_statements_and_pages_not_keys():
+    saved = {"statements": [statement("S2"), statement("S25", "We will ask you to come to the clinic for three visits.")], "passages": PASSAGES}
+    assert named("This says much the same as S25.", saved) == "This says much the same as “We will ask you to come to the …”."
+    assert named("P7.2 and P99.1 do not say what S2 says.", saved) == "page 4 and P99.1 do not say what “You will have 3 visits. …” says."
 
 
 def test_word_copies():

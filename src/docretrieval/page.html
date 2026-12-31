@@ -38,7 +38,8 @@ textarea{width:100%;resize:vertical;min-height:64px}
 #modes button{flex:1}#modes .on{background:var(--ink);color:var(--bg)}
 .st{border-top:1px solid var(--line);padding:10px 0}.st textarea{min-height:0;field-sizing:content}.st .bar{margin:6px 0 0}
 .problem span{overflow-wrap:anywhere}.problem{background:var(--amber);border-radius:7px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:10px;justify-content:space-between;align-items:start}.problem.ok{background:var(--side);color:var(--soft)}
-.problem button{flex:none;padding:1px 8px;font-size:13px;white-space:nowrap}.quote{font-size:13px;color:var(--soft);margin:6px 0 0}
+.jump{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}.found{outline:3px solid var(--ink);outline-offset:3px;border-radius:7px}
+.problem>button{flex:none;padding:1px 8px;font-size:13px;white-space:nowrap}.quote{font-size:13px;color:var(--soft);margin:6px 0 0}
 #sheet{position:relative;background:#fff;box-shadow:0 1px 6px #0003}#sheet img{display:block;width:100%}#sheet i{position:absolute;background:#ffd84d66;outline:1.5px solid #d9a400}
 #view .bar{margin:0 0 10px}
 @media(max-width:1100px){html,body{height:auto}body{grid-template-columns:270px minmax(0,1fr)}#view{grid-column:1/-1;order:3}body>*{overflow:visible}#status{top:0}}
@@ -261,11 +262,25 @@ function draft() {
 
 const layout = id => options.templates.find(t => t.id == form.template).sections.find(s => s.id == id);
 
+function named(text, s) {                        // the keys that code and models use (S25, P12.3) as words a person can follow
+  return text.split(/\b([SP]\d+(?:\.\d+)?)\b/).map((part, n) => {
+    const other = n % 2 && s.statements.find(t => t.id == part), passage = n % 2 && s.passages[part.split('.')[0]];
+    if (other) return make('button', {className: 'jump', title: 'Go to this statement', textContent: `“${other.text.split(/\s+/).slice(0, 8).join(' ')} …”`, onclick: () => go($('text-' + other.id).closest('.st'))});
+    return passage?.page ? `page ${passage.page}` : part;
+  });
+}
+
+function go(to) {
+  to.scrollIntoView({block: 'center'});
+  to.classList.add('found'); setTimeout(() => to.classList.remove('found'), 2500);
+}
+
 function review() {
   place = Math.min(place, form.sections.length - 1);
-  const s = form.sections[place], plan = layout(s.id), open = p => !p.accepted;
+  const s = form.sections[place], plan = layout(s.id), left = s.problems.filter(p => !p.accepted).length;
+  let seen = 0;
   $('tabs').replaceChildren(...form.sections.map((x, n) => make('button', {className: n == place ? 'on' : '', textContent: x.id[0].toUpperCase() + x.id.slice(1) + (x.approved ? ' ✓' : ''), onclick: async () => { if (await save_edits()) { place = n; review() } }})));
-  const problems = list => list.map(p => make('div', {className: 'problem' + (p.accepted ? ' ok' : '')}, make('span', {textContent: (p.accepted ? 'Accepted: ' : '') + p.text}),
+  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : '', ...named(p.text, s)),
     p.accepted ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
   const rows = [];
   let group = '', block = '';
@@ -282,7 +297,9 @@ function review() {
   $('results').replaceChildren(
     make('h2', {id: 'question', textContent: plan.heading}),
     make('p', {className: 'soft', textContent: `${form.title || 'No study title found'}. For ${form.group}`}),
-    make('p', {className: 'soft', textContent: s.unchecked ? 'Changed since the last check.' : `${s.problems.filter(open).length} problems open after ${s.rounds.length - 1} revisions. Empty a statement to remove it.`}),
+    make('p', {className: 'soft'}, s.unchecked ? 'Changed since the last check. ' : '', left ? `The checker left ${left} ${left == 1 ? 'note' : 'notes'} for you, in yellow. ` : 'No notes from the checker are open. ',
+      left ? make('button', {className: 'jump', textContent: 'Show the next one', onclick: () => { const all = [...document.querySelectorAll('.problem.open')]; go(all[seen++ % all.length]) }}) : null),
+    make('p', {className: 'soft', textContent: 'You can change any text. To delete a statement, clear its box.'}),
     ...s.warnings.map(w => make('p', {className: 'error', textContent: w})),
     ...problems(s.problems.filter(p => !p.statement)), ...rows,
     ...(s.missing.length ? [make('h3', {textContent: 'Not in the protocol, for the site to fill in'})] : []),

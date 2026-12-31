@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import io
+import re
 
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
@@ -63,6 +64,19 @@ class _Form:
         return run
 
 
+def named(text, saved):
+    """The keys that code and models use (S25, P12.3) as words a reader can follow."""
+    texts, passages = {s["id"]: s["text"] for s in saved["statements"]}, saved["passages"]
+
+    def words(match):
+        key = match.group()
+        if key in texts:
+            return f"“{' '.join(texts[key].split()[:8])} …”"
+        page = passages.get(key.split(".")[0], {}).get("page")
+        return f"page {page}" if page else key
+    return re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text)
+
+
 def document(draft, template, review=True):
     form = _Form(review)
     doc = form.doc
@@ -82,7 +96,7 @@ def document(draft, template, review=True):
         if hard := sum(p["kind"] == "reading" for p in open_problems):         # one comment, not one on every statement
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
-        form.comment(heading.runs, "Checker", [f"{CHECK}: {p['text']}" + (f" Protocol: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
+        form.comment(heading.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" Protocol: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
         for block in section.blocks:
             own = [s for s in saved["statements"] if s["block"] == block.id]
             if own and block.heading:
@@ -104,7 +118,7 @@ def document(draft, template, review=True):
                 if s.get("edited"):
                     source.append("The wording was changed by a person after drafting.")
                 form.comment([run], "Evidence", source)
-                form.comment([run], "Checker", [f"{CHECK}: {p['text']}" for p in open_problems if p["statement"] == s["id"] and p["kind"] != "reading"])
+                form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in open_problems if p["statement"] == s["id"] and p["kind"] != "reading"])
                 if block.review and s is own[-1]:
                     form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
         for m in saved["missing"]:
