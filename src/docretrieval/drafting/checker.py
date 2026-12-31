@@ -80,7 +80,7 @@ def number(d):
 
 def repeat(d):
     """No two statements of a section say much the same. Statements about different visits or amounts are no repeat."""
-    share, least = d.kind.limits["repeat_share"], d.kind.limits["repeat_min_words"]
+    share, least = d.kind.repeat_share, d.kind.repeat_min_words
     return [problem(s["id"], "repeat", f"This statement says much the same as {t['id']}.") for n, s in enumerate(d.statements) for t in d.statements[:n]
             if repeats(s["text"], t["text"], share, least)]
 

@@ -4,7 +4,7 @@ This page is made from the rule files and the code. Change the files, then run `
 
 | Where | What it holds |
 |---|---|
-| [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, how to revise, what to check, limits |
+| [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, what to check, how to revise |
 | [`consent-form.toml`](consent-form.toml) | rules for every consent form, whichever template it follows |
 | [`nih-lead-site.toml`](../templates/nih-lead-site.toml) | NIH lead site model consent (January 2026): headings, fixed wording, questions, and the rules of each section |
 | [`checker.py`](../src/docretrieval/drafting/checker.py) | the checks that code does without a model |
@@ -48,7 +48,7 @@ Code checks:
 - **wording**: The template's fixed wording is unchanged.
 - **reading**: The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named.
 
-Two statements count as a repeat from 60% shared words. Minor problems, which do not decide which round is kept: reading, repeat, blank.
+Two statements count as a repeat when they share 60% of the shorter one's words.
 
 Another model request, separate from the writer, judges:
 
@@ -86,7 +86,7 @@ At most 2 times by default (`settings.toml`), and only statements with problems.
 - The other statements stay as they are, so do not say the same thing again. _(common)_
 - Give the complete `missing` list again. _(common)_
 
-After each revision, step 2 runs again. The latest round with the fewest serious problems is kept.
+After each revision, step 2 runs again. The version with the fewest serious problems is kept, and of equals the latest. Not counted as serious: reading, repeat, blank.
 
 ### 4. Review by a person
 

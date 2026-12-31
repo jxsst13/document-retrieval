@@ -219,13 +219,14 @@ document = "summary"
 source = "paper"
 unapproved = "not yet reviewed"
 to_complete = "To complete"
-limits = {repeat_share = 0.8}
 [reader]
 intro = "The summary is for"
 question = "Who is the paper for?"
 rules = ["Say who reads it."]
 [draft]
 role = "You write one section of a summary."
+[check.repeat]
+share = 0.8
 ''')
     (tmp_path / "templates/short.toml").write_text('''
 kind = "summary"
@@ -253,7 +254,7 @@ check = "Does the section give the main finding?"
     out = Drafter(None, short, writer, Checker(seen, short.kind, 12), 0).section(short.section("finding"), PASSAGES, "doctors")
     assert out["statements"][0]["text"] == "There are 3 visits." and out["problems"] == []
     assert len(asked) == 2 and not any(w in a.lower() for a in asked for w in ("consent", "protocol", "participant"))
-    assert short.kind.limits["repeat_share"] == 0.8 and document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
+    assert (short.kind.repeat_share, short.kind.repeat_min_words) == (0.8, 5) and document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
 
 
 def test_the_page_with_all_rules_is_up_to_date():

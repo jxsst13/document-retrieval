@@ -60,7 +60,7 @@ and risks. Every draft needs review by a person and then the IRB.
 
 | File | Holds |
 |---|---|
-| `rules/common.toml` | rules for every kind of document: style, accuracy, revising, checking, limits |
+| `rules/common.toml` | rules for every kind of document: style, accuracy, checking, revising |
 | `rules/consent-form.toml` | rules for every consent form: who the reader is, how to speak to them, never play down a risk |
 | `templates/nih-lead-site.toml` | one form: headings, fixed wording, questions, and the rules of each section |
 | `src/docretrieval/drafting/` | the steps themselves, and the checks that need no model. No rule for consent forms is in the code |
