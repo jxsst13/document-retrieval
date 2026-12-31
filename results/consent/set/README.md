@@ -34,6 +34,9 @@ notes that say what to do. Only this study was drafted again ($1.03). The file i
 - Reading level by our own estimate: 9.3, and 10.6 for the form the study really used. Over the five studies: drafts 7.6 to 9.4, real forms 8.7 to
   10.6. The real forms include their fixed wording, the drafts only what the app wrote.
 - The notes from code and their places in Word were refreshed afterwards without asking a model.
+- Checked once more with plainer notes ($0.30, `experiments/consent_recheck.py`), the text unchanged: 16 notes instead of 9. The same text
+  gets different notes from one check to the next, and the version kept while drafting is the one with the fewest. A new note is a real conflict
+  in the protocol: a nurse visit at 4:30 p.m. (page 62) or a video visit (page 24).
 - Worse: the note on missing risks no longer lists the two chemotherapy drugs, because the draft now gives some of their risks. The rule was
   changed after this draft (risks given only in part do not count) and has not been run since.
 - Tests with GPT-6.1 Sol: 9 of 9 planted repeats, right on 8 of 10 pairs that word counting had flagged (`../checker-repeats-sol.txt`); planted

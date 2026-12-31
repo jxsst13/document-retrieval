@@ -160,6 +160,21 @@
      "kind": "reading",
      "by": "code",
      "text": "Reading level: grade 8.7. The section is at 8.1 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+    },
+    {
+     "statement": "S3",
+     "kind": "rule",
+     "by": "judge",
+     "text": "Move exact telemedicine appointment times and their timing window to the detailed procedures section; retain the twice-daily frequency here.",
+     "detail": "The frequency conveys the main participation burden without requiring scheduling details in the overview.",
+     "where": [
+      "S3",
+      "P56.11"
+     ],
+     "rule": "short",
+     "among": [
+      "S3"
+     ]
     }
    ],
    "passages": {
@@ -3784,6 +3799,18 @@
      "kind": "reading",
      "by": "code",
      "text": "Reading level: grade 9.6. The section is at 10.4 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Add that researchers will estimate the cost of giving YESCARTA outside the hospital.",
+     "detail": "The draft mentions high costs as background but does not describe the study’s cost objective.",
+     "where": [
+      "S2",
+      "P12.4"
+     ],
+     "sentence": "P12.4"
     }
    ],
    "passages": {
@@ -6308,11 +6335,24 @@
      "text": "Reading level: grade 10.7. The section is at 8.8 and the aim is 8. Use shorter sentences and everyday words, without losing facts."
     },
     {
+     "statement": "S26",
+     "kind": "accuracy",
+     "by": "judge",
+     "text": "Change the brain MRI citation to the passage allowing brain imaging when clinically indicated.",
+     "detail": "The cited passages list brain MRI without making it conditional.",
+     "where": [
+      "S26",
+      "P71.2",
+      "P71.5",
+      "P81.11"
+     ]
+    },
+    {
      "statement": "S33",
      "kind": "accuracy",
      "by": "judge",
-     "text": "Change the heading to Day 1 so it agrees with the morning-after-infusion instructions.",
-     "detail": "This text labels the instructions 'Day 0' but describes the morning after infusion. P55.7 describes obtaining and reporting vital signs the following morning before the 8 a.m. clinic visit.",
+     "text": "Change the heading to Day 1.",
+     "detail": "The morning after the infusion is Day 1, not Day 0.",
      "where": [
       "S33",
       "P55.7"
@@ -6322,63 +6362,65 @@
      "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "Add the missing lumbar punctures, relapse biopsy collection, home monitoring duties, and later research blood collections.",
+     "text": "Add the missing procedures and monitoring requirements.",
      "detail": "",
-     "points": [
-      "Screening, optional paired, and neurological-symptom lumbar punctures",
-      "Efforts to obtain a biopsy at relapse",
-      "Morning and noon vital-sign logs and daily morning reporting calls",
-      "Research blood collections at months 3, 6, and 12"
-     ],
-     "rule": "all_procedures",
-     "among": [
-      "S10",
-      "S20",
-      "S33",
-      "S35"
-     ],
      "where": [
-      "S35",
+      "S9",
       "S10",
       "S20",
+      "S22",
       "S33",
+      "S35",
+      "S38",
+      "S39",
+      "S40",
+      "P56.2",
+      "P56.9",
       "P64.1",
       "P67.6",
       "P67.8",
-      "P67.11",
-      "P68.1",
+      "P67.9",
+      "P72.2",
+      "P76.2",
       "P80.6",
-      "P56.2",
-      "P56.9",
-      "P140.10"
+      "P140.10",
+      "P161.8"
+     ],
+     "points": [
+      "Screening and later spinal taps, and optional paired spinal-fluid samples.",
+      "Possible biopsy at relapse.",
+      "Research blood tests at months 3 and 6, and repeat tests if cell collection is delayed.",
+      "Home vital-sign checks, daily morning reporting, and device use through Day 14.",
+      "Possible repeat chemotherapy if the YESCARTA infusion is substantially delayed."
+     ],
+     "rule": "all_procedures",
+     "among": [
+      "S9",
+      "S10",
+      "S20",
+      "S22",
+      "S33",
+      "S35",
+      "S38",
+      "S39",
+      "S40"
      ]
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "Add that paired spinal fluid collections on Days -5 and +1 are optional.",
-     "detail": "S6 identifies optional bridging treatment and S40 identifies optional tumor biopsies, but the section omits the optional paired spinal fluid samples specified in P67.6.",
-     "rule": "optional_parts",
-     "among": [],
+     "text": "Add the optional paired spinal-fluid collections and explain that participants may choose whether to have them.",
+     "detail": "Optional tumor biopsies are described, but optional spinal-fluid collections are not.",
      "where": [
-      "S6",
+      "S35",
       "S40",
       "P67.6"
-     ]
-    },
-    {
-     "statement": null,
-     "kind": "omission",
-     "by": "judge",
-     "text": "Add that research blood samples will also be collected at 3, 6, and 12 months.",
-     "detail": "S20's research blood schedule ends at Day 30, and S22 does not identify its 12-month blood collection as research sampling. P67.9 and P67.11 specify additional research blood collections at months 3, 6, and 12.",
-     "sentence": "P67.9",
-     "where": [
-      "S20",
-      "S22",
-      "P67.9",
-      "P67.11"
+     ],
+     "rule": "optional_parts",
+     "among": [
+      "S35",
+      "S40"
      ]
     }
    ],
@@ -11412,50 +11454,84 @@
      "text": "Confirm 15 in “… your vital signs, for 15 calls total; the time …”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsewhere."
     },
     {
-     "statement": "S3",
-     "kind": "accuracy",
-     "by": "judge",
-     "text": "Confirm the morning-call date range before stating that there are exactly 15 calls.",
-     "detail": "This text specifies morning calls on Days 0–14, totaling 15, but P55.7, P138.16, and P140.10 do not clearly establish that date range. The twice-daily video schedule is supported by P55.6 and P56.11.",
-     "where": [
-      "S3",
-      "P55.7",
-      "P138.16",
-      "P140.10",
-      "P55.6",
-      "P56.11"
-     ]
-    },
-    {
      "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "Complete the visit and contact schedule with approximate durations and confirmed contact counts.",
-     "detail": "",
-     "points": [
-      "Confirm the morning-call date range and total.",
-      "Obtain approximate screening, cell-collection, chemotherapy, and total Day 0 visit lengths.",
-      "Obtain approximate phone-call, video-visit, Day 30, and later follow-up durations.",
-      "Account for training sessions and potentially repeated practice contacts.",
-      "Clarify attendance for sampling at months 3 and 6, beyond completing surveys."
-     ],
-     "rule": "visits",
-     "among": [
-      "S2",
+     "text": "Add approximate lengths for the visits and contacts whose duration is currently described as unstated.",
+     "detail": "Saying that durations are unavailable does not tell participants how much time to allow.",
+     "where": [
       "S3",
       "S4",
       "S5"
      ],
+     "points": [
+      "Screening and cell-collection visits.",
+      "Chemotherapy visits on Days −5 through −3.",
+      "The full Day 0 clinic visit, beyond post-infusion monitoring.",
+      "Video visits and morning phone calls.",
+      "Follow-up surveys and clinic visits."
+     ],
+     "rule": "visits",
+     "among": [
+      "S3",
+      "S4",
+      "S5"
+     ]
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Add the pre-treatment training sessions and telemedicine practice contacts, explaining that practice may need repeating.",
+     "detail": "These are additional scheduled commitments before chemotherapy, although their number and length are not specified.",
+     "where": [
+      "S2",
+      "P40.1",
+      "P40.2",
+      "P40.4",
+      "P40.5"
+     ],
+     "sentence": "P40.4"
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Confirm whether the 3- and 6-month follow-ups require clinic visits, and include those visits in the schedule.",
+     "detail": "Blood collections are scheduled at these times, but the draft mentions only surveys and a 12-month visit.",
+     "where": [
+      "S5",
+      "P67.9",
+      "P67.11"
+     ],
+     "sentence": "P67.9"
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Add the initial survey contact scheduled 14 days before chemotherapy, with a five-day window either way.",
+     "detail": "The draft lists follow-up surveys but leaves out this earlier survey commitment.",
      "where": [
       "S2",
       "S5",
+      "P81.7"
+     ],
+     "sentence": "P81.7"
+    },
+    {
+     "statement": null,
+     "kind": "omission",
+     "by": "judge",
+     "text": "Confirm whether afternoon monitoring involves video calls or apartment nurse visits before finalizing the contact schedule.",
+     "detail": "The appendix describes daily apartment nurse visits, whereas the main protocol describes afternoon telemedicine visits.",
+     "where": [
       "S3",
-      "S4",
-      "P40.1",
-      "P40.4",
-      "P67.9",
-      "P67.11"
-     ]
+      "P55.6",
+      "P56.11",
+      "P140.6"
+     ],
+     "sentence": "P140.6"
     }
    ],
    "passages": {
@@ -15678,28 +15754,56 @@
      "statement": "S11",
      "kind": "accuracy",
      "by": "judge",
-     "text": "Change the admission-evaluation triggers to unresolved fever after antibiotics or new or worsening infection signs not attributable to other causes.",
-     "detail": "This text says evaluation follows fever not improving or symptoms worsening; P150.5–P150.7 specify failure of fever to resolve and new or progressive infection signs not attributable to other causes. Standard febrile neutropenia treatment and an intravenous antibiotic are supported by P144.3 and P149.4.",
+     "text": "Change the symptom-based admission trigger to new or worsening signs of infection, including CRS or ICANS, not attributable to other causes.",
+     "detail": "The protocol limits this trigger to infection-related signs but includes new signs as well as worsening ones.",
      "where": [
       "S11",
       "P150.5",
-      "P150.7",
-      "P144.3",
-      "P149.4"
+      "P150.6",
+      "P150.7"
      ]
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
-     "text": "Add or confirm risks for the wearable devices, additional medicines, and invasive procedures whose risks are not described.",
-     "detail": "",
+     "text": "The form does not give the risks of these. Add them, or confirm that they are not needed.",
+     "detail": "Describing treatments or access to device data does not explain the physical risks of the listed drugs, devices, and procedures.",
+     "where": [
+      "S2",
+      "S10",
+      "S11",
+      "S7",
+      "P39.2",
+      "P39.4",
+      "P45.3",
+      "P51.1",
+      "P53.2",
+      "P53.3",
+      "P53.4",
+      "P53.5",
+      "P57.1",
+      "P60.4",
+      "P64.1",
+      "P65.1",
+      "P67.6",
+      "P67.7",
+      "P67.8",
+      "P71.2",
+      "P71.8",
+      "P75.3",
+      "P80.6",
+      "P81.3",
+      "P81.4",
+      "P149.4",
+      "P150.1"
+     ],
      "points": [
-      "Wearable patch, blood-pressure cuff, and pulse oximeter: Appendix G describes their use; no risk document is named.",
-      "Mesna: current package insert. Febrile-neutropenia antibiotics: VUMC Empiric Anti-Infective Algorithm is referenced, but no separate risk document is named.",
-      "Acetaminophen, diphenhydramine, dexamethasone/other steroids, methylprednisolone, rituximab, tocilizumab, Keppra, intravenous fluids, and oxygen: no risk document named.",
-      "Leukapheresis, central venous access, and blood draws: no risk document named.",
-      "Lumbar punctures, bone marrow aspiration/biopsy, and tumor/tissue biopsies, including optional sampling: no risk document named."
+      "For the study: research blood draws; optional spinal fluid collection and tumor biopsies; wearable chest patch, blood pressure cuff, and pulse oximeter.",
+      "Usual care, confirm if needed: leukapheresis; central venous catheter placement/use; blood draws; indicated lumbar punctures, bone marrow aspiration/biopsy, and relapse biopsy.",
+      "Usual care, confirm if needed: PET/CT, CT, and brain MRI.",
+      "Usual care, confirm if needed: mesna; acetaminophen, diphenhydramine, and dexamethasone; optional bridging corticosteroids and rituximab.",
+      "Usual care, confirm if needed: tocilizumab, steroids, and Keppra; cefepime, piperacillin-tazobactam, amoxicillin/clavulanate, clindamycin, and levofloxacin when used."
      ],
      "rule": "each_treatment",
      "among": [
@@ -15707,29 +15811,25 @@
       "S10",
       "S11",
       "S7"
-     ],
+     ]
+    },
+    {
+     "statement": "S7",
+     "kind": "rule",
+     "by": "judge",
+     "text": "Add an explicit warning that private study information could be seen by people who are not authorized to access it.",
+     "detail": "The section describes authorized access and recorded answers, but does not explain the risk of a loss of confidentiality.",
      "where": [
       "S7",
-      "S2",
-      "S10",
-      "S11",
-      "P39.2",
-      "P39.4",
-      "P45.3",
-      "P45.4",
-      "P51.1",
-      "P53.2",
-      "P53.5",
-      "P60.4",
-      "P64.1",
-      "P67.6",
-      "P67.8",
-      "P71.8",
-      "P81.4",
-      "P149.4",
-      "P150.1",
-      "P160.1",
-      "P160.3"
+      "P57.4",
+      "P57.5",
+      "P57.9",
+      "P161.4",
+      "P161.5"
+     ],
+     "rule": "privacy",
+     "among": [
+      "S7"
      ]
     }
    ],
