@@ -101,6 +101,13 @@ effort = "medium"
 price = [2.00, 10.00]
 max_input_tokens = 100000
 
+[llm.sol-6-2]
+provider = "openai"
+model = "gpt-6.2-sol"
+effort = "medium"
+price = [2.00, 10.00]
+max_input_tokens = 100000
+
 [llm.luna]
 provider = "openai"
 model = "gpt-6-luna"

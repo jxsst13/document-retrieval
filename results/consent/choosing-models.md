@@ -20,6 +20,7 @@ Luna rounds to two decimals, so a part of a document without anything relevant i
 |---|---|---|---|---|
 | Claude Sonnet 5.6 (first version of the text) | 31 | 0 | 0 | 15 |
 | GPT-6.1 Sol | 30 | 1 | 0 | 9 |
+| GPT-6.2 Sol | 30 | 1 | 0 | 24 |
 | GPT-6 Luna | 28 | 2 | 1 | 15 |
 | Gemini Flash-Lite | 22 | 0 | 9 | 2 |
 
@@ -37,3 +38,7 @@ GPT-6 stores the beginning of every prompt by default, for 1.25 times the price 
 later request begins exactly alike. Tried with small requests: another JSON schema or another system prompt already prevents that. Our writing
 and checking requests differ in both from round to round, so nothing would be read back. `llms.py` therefore turns storing off for GPT-6.
 The decision requests keep it: every question about a part of a document begins with the same text, and the second question read 94% of it back.
+
+## Chosen
+
+GPT-6 Luna finds the passages and writes, GPT-6.1 Sol checks: `uv run experiments/consent_set.py luna --checker sol --decision luna`.

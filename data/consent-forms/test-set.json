@@ -87,25 +87,24 @@
   "half": "untouched"
  },
  {
-  "nct": "NCT05733221",
+  "nct": "NCT04089761",
   "kind": "device",
-  "title": "3D Printed Models for Mandibular Fracture Repair",
-  "sponsor": "University of Cincinnati",
+  "title": "Safety and Efficacy of Nerivio\u2122 for the Acute Treatment of Migraine in Adolescents",
+  "sponsor": "Theranica",
   "phase": [
    "NA"
   ],
-  "allocation": "RANDOMIZED",
-  "people": 100,
+  "allocation": "NA",
+  "people": 60,
   "ages": [
-   "ADULT",
-   "OLDER_ADULT"
+   "CHILD"
   ],
   "healthy_volunteers": false,
-  "protocol": "Prot_000.pdf",
-  "protocol_pages": 35,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 49,
   "consent": "ICF_001.pdf",
-  "consent_pages": 6,
-  "consent_date": "2022-11-01",
+  "consent_pages": 9,
+  "consent_date": "2019-07-01",
   "half": "development"
  },
  {
