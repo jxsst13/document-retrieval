@@ -54,6 +54,11 @@ def test_two_visits_are_not_a_repeat():
     visit = "At week {}, you will come to the clinic for a physical exam, blood tests and a brain scan."
     assert text.repeats(visit.format(12), visit.format(12) + " This takes 4 hours.")
     assert not text.repeats(visit.format(12), visit.format(16))
+    # from a real draft
+    assert not text.repeats("At week 12, you will also have the disability, movement and thinking tests and a lumbar puncture. You will stop taking anakinra at this visit.",
+                            "At week 24, which is 12 weeks after stopping the drug, you will have an interview, blood tests, the rating tests, a lumbar puncture and a "
+                            "7-tesla MRI without gadolinium, unless there is a medical need for it. We may collect up to 175 mL of blood. This visit can also be up to 7 days "
+                            "earlier or later than planned.")
 
 
 def test_code_checks():
