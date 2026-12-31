@@ -1,0 +1,166 @@
+"""Checks one section of a draft against its source and the rules. It never writes and does not know who wrote the text.
+
+    problems = Checker(ask, kind, reading_grade=8).check(section, statements, missing, passages, group)
+
+ask         an LLM: ask(system, prompt, schema) -> dict
+kind        a rules.Kind: what the LLM is told to look for
+section     a template.Section
+statements  [{"id": "S1", "block": "risks", "group": "Questionnaires", "text": "...", "cites": ["P42.1"]}]
+missing     ids of the rules that the text says the source does not answer
+passages    {"P42": {"heading", "page", "text", ...}}: the evidence for this section
+group       who the document is for
+-> [{"statement": "S1" or None, "kind", "by": "code" or "judge", "text"}]
+
+First come the checks that code can decide, listed in CODE_CHECKS. An LLM judges the rest.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from ..http import ModelError
+from .text import grade, numbers, repeats, sentence_keys, times
+
+LEFTOVER = re.compile(r"[\[\]{}<>]|_{3,}|\bX{2,}\b|\bTBD\b|\bif applicable\b|\blorem\b", re.I)
+
+
+def shown(passages):
+    """Passages with a key on every sentence, under their headings."""
+    keys, out, last = sentence_keys(passages), [], None
+    for k, p in passages.items():
+        if p["heading"] != last:
+            out.append(f"## {p['heading']}")
+            last = p["heading"]
+        out.append("\n".join(f"[{s}] {text}" for s, text in keys.items() if s.split(".")[0] == k))
+    return "\n\n".join(out)
+
+
+def problem(statement, kind, text, by="code"):
+    return {"statement": statement, "kind": kind, "by": by, "text": text}
+
+
+# --- what code can decide ---
+
+@dataclass(frozen=True)
+class Draft:
+    """What a check may look at."""
+    section: object
+    statements: list
+    keys: dict                  # {"P42.1": sentence}
+    kind: object
+    reading_grade: float
+
+    def cites(self, statement):
+        return [c for c in statement["cites"] if c in self.keys]
+
+
+def citation(d):
+    """Every statement points to at least one sentence of the source."""
+    return [problem(s["id"], "citation", f"This statement does not point to a sentence in the {d.kind.source}.") for s in d.statements if not d.cites(s)]
+
+
+def leftover(d):
+    """No brackets, TBD or other unfilled template text is left."""
+    return [problem(s["id"], "leftover", f"Template text or an unfilled field is left over: {left.group()!r}.") for s in d.statements
+            if (left := LEFTOVER.search(s["text"]))]
+
+
+def number(d):
+    """Every number, and every number with a unit of time, stands in the cited sentences."""
+    out = []
+    for s in d.statements:
+        if cites := d.cites(s):
+            source = " ".join(d.keys[c] for c in cites)
+            odd = sorted(numbers(s["text"]) - numbers(source))
+            wrong = [f"{n:g} {unit}s" for n, unit in sorted(times(s["text"]) - times(source)) if n not in odd]
+            if odd or wrong:
+                out.append(problem(s["id"], "number", f"Not in the cited sentences: {', '.join([f'{n:g}' for n in odd] + wrong)}."))
+    return out
+
+
+def repeat(d):
+    """No two statements of a section say much the same. Statements about different visits or amounts are no repeat."""
+    share, least = d.kind.limits["repeat_share"], d.kind.limits["repeat_min_words"]
+    return [problem(s["id"], "repeat", f"This statement says much the same as {t['id']}.") for n, s in enumerate(d.statements) for t in d.statements[:n]
+            if repeats(s["text"], t["text"], share, least)]
+
+
+def empty(d):
+    """Every part that is not optional has text."""
+    filled = {s["block"] for s in d.statements}
+    return [problem(None, "empty", f"The part {b.id!r} has no text.") for b in d.section.blocks if b.id not in filled and not b.optional]
+
+
+def wording(d):
+    """The template's fixed wording is unchanged."""
+    first = {s["block"]: s for s in reversed(d.statements)}
+    return [problem(first[b.id]["id"], "fixed wording", f"The template's wording was changed. It must start with: {b.stem}") for b in d.section.blocks
+            if b.stem and b.id in first and not first[b.id]["text"].startswith(b.stem)]
+
+
+def reading(d):
+    """The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named."""
+    level = grade(" ".join(s["text"] for s in d.statements))
+    if level <= d.reading_grade:
+        return []
+    hard = sorted(((grade(s["text"]), s["id"]) for s in d.statements), reverse=True)[:5]
+    return [problem(i, "reading", f"Reading level: grade {g:g}. The section is at {level:g} and the aim is {d.reading_grade:g}. "
+                                  "Use shorter sentences and everyday words, without losing facts.") for g, i in hard if g > d.reading_grade]
+
+
+CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, reading)
+
+
+class Checker:
+    def __init__(self, ask, kind, reading_grade=8.0):
+        self.ask, self.kind, self.reading_grade = ask, kind, reading_grade
+
+    def check(self, section, statements, missing, passages, group):
+        return self.by_code(section, statements, passages) + self.by_judge(section, statements, missing, passages, group)
+
+    def by_code(self, section, statements, passages):
+        draft = Draft(section, statements, sentence_keys(passages), self.kind, self.reading_grade)
+        return [found for check in CODE_CHECKS for found in check(draft)]
+
+    # --- what needs judgement ---
+
+    def by_judge(self, section, statements, missing, passages, group):
+        ids, rules = [s["id"] for s in statements], {r.id: r for r in section.rules}
+        text = {"type": "string"}
+
+        def record(names, properties):
+            one = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
+            return {"type": "object", "properties": {n: one for n in names}, "required": list(names), "additionalProperties": False}
+        schema = {"type": "object", "properties": {
+            "statements": record(ids, {"problem": text, "supported": {"type": "boolean"}}),
+            "rules": record(rules, {"problem": text, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
+                                    "statements": {"type": "array", "items": text}}),
+            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text},
+                                                     "required": ["sentence", "problem"], "additionalProperties": False}}},
+            "required": ["statements", "rules", "omissions"], "additionalProperties": False}
+        lines = [f"[{s['id']}] ({s['group'] or s['block']}) {s['text']}  Cites: {', '.join(s['cites']) or 'nothing'}" for s in statements]
+        prompt = "\n\n".join([
+            f"{self.kind.intro}: {group}", section.shown,
+            "# Rules\n" + "\n".join(f"[{r.id}] {r.check}" for r in section.rules),
+            f"# Listed as not in the {self.kind.source}\n" + ("\n".join(f"[{m}] {rules[m].blank}" for m in missing if m in rules) or "nothing"),
+            "# Draft\n" + "\n".join(lines), f"# {self.kind.source.capitalize()} passages\n\n" + shown(passages)])
+        reply = self.ask(self.kind.checker(), prompt, schema)
+        try:
+            out, keys, cited = [], sentence_keys(passages), {s["id"]: s["cites"] for s in statements}
+            if set(reply["statements"]) != set(ids) or set(reply["rules"]) != set(rules):
+                raise ModelError("the checker did not judge exactly the statements and rules it was given")
+            for i in ids:
+                if reply["statements"][i]["supported"] is not True and cited[i]:        # without a citation, code has said so already
+                    out.append(problem(i, "accuracy", str(reply["statements"][i]["problem"]) or "The cited sentences do not support this.", "judge"))
+            for r, one in reply["rules"].items():
+                if one["verdict"] == "not_met":
+                    named = [i for i in one["statements"] if i in ids]
+                    out.append(problem(named[0] if len(named) == 1 else None, "rule", str(one["problem"]) or rules[r].check, "judge") | {"rule": r, "among": named})
+                elif one["verdict"] == "not_applicable" and r in missing:
+                    out.append(problem(None, "blank", f"This blank does not seem to apply to the study: {rules[r].blank}.", "judge") | {"rule": r})
+            for one in reply["omissions"]:
+                if one["sentence"] in keys:
+                    out.append(problem(None, "omission", str(one["problem"]), "judge") | {"sentence": one["sentence"]})
+            return out
+        except (KeyError, TypeError, AttributeError):
+            raise ModelError("the checker's reply does not have the expected form") from None

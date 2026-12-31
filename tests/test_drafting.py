@@ -1,8 +1,9 @@
-"""The consent form writer with stand-ins for the models: the loop's limit, the checks, fixed wording, edits and the Word file."""
+"""The writer and the checker, tried on consent forms, with stand-ins for the models: the loop's limit, the checks, fixed wording, edits and the Word file."""
 import io
 import json
 import sys
 import time
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -12,15 +13,17 @@ from starlette.testclient import TestClient
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from docretrieval import app as app_module  # noqa: E402
-from docretrieval.consent import template as templates  # noqa: E402
-from docretrieval.consent import text  # noqa: E402
-from docretrieval.consent.checker import Checker  # noqa: E402
-from docretrieval.consent.word import document, named  # noqa: E402
-from docretrieval.consent.writer import ConsentForm, with_stem  # noqa: E402
+from docretrieval.drafting import overview  # noqa: E402
+from docretrieval.drafting import template as templates  # noqa: E402
+from docretrieval.drafting import text  # noqa: E402
+from docretrieval.drafting.checker import Checker  # noqa: E402
+from docretrieval.drafting.word import document, named  # noqa: E402
+from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
 from docretrieval.http import ModelError  # noqa: E402
 
 TEMPLATE = templates.load(ROOT / "templates/nih-lead-site.toml")
 RISKS, PURPOSE = TEMPLATE.section("risks"), TEMPLATE.section("purpose")
+KIND = TEMPLATE.kind
 PASSAGES = {"P7": {"heading": "Visits", "page": 4, "places": [], "text": "Subjects will attend three visits at the study clinic. Each visit takes 45 minutes of time."},
             "P9": {"heading": "Risks", "page": 6, "places": [], "text": "Mild pain is rare during the grip test. The grip test is optional for all of the subjects."}}
 
@@ -62,7 +65,7 @@ def test_two_visits_are_not_a_repeat():
 
 
 def test_code_checks():
-    checker = Checker(judge)
+    checker = Checker(judge, KIND)
     code = lambda *s: kinds(checker.by_code(RISKS, list(s), PASSAGES))
     assert code(statement()) == []
     assert code(statement(text="You will have 5 visits.")) == ["number"]
@@ -77,18 +80,18 @@ def test_code_checks():
 
 def test_judge_replies_are_checked():
     found = Checker(lambda *a: judge(*a, S1="The protocol says rare.", death="No word on death.", omissions=[
-        {"sentence": "P9.2", "problem": "optional"}, {"sentence": "P55.1", "problem": "made up"}])).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+        {"sentence": "P9.2", "problem": "optional"}, {"sentence": "P55.1", "problem": "made up"}]), KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
     assert kinds(found) == ["accuracy", "omission", "rule"]
     with pytest.raises(ModelError):
-        Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+        Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}, KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
 
 
 def test_both_models_read_what_belongs_in_a_section():
     asked = []
-    Checker(lambda system, prompt, schema: asked.append(prompt) or judge(system, prompt, schema)).by_judge(PURPOSE, [], [], PASSAGES, "patients")
+    Checker(lambda system, prompt, schema: asked.append(prompt) or judge(system, prompt, schema), KIND).by_judge(PURPOSE, [], [], PASSAGES, "patients")
     writer = lambda system, prompt, schema: asked.append(prompt) or {"statements": [], "missing": []}
     writer.model = None
-    ConsentForm(None, TEMPLATE, writer, Checker(judge), 0).section(PURPOSE, PASSAGES, "patients")
+    Drafter(None, TEMPLATE, writer, Checker(judge, KIND), 0).section(PURPOSE, PASSAGES, "patients")
     assert len(asked) == 2 and all(PURPOSE.scope in prompt for prompt in asked)
     assert RISKS.shown == f"Section: {RISKS.heading}"
 
@@ -112,7 +115,7 @@ class Writer:
 def test_the_loop_is_capped_and_changes_only_what_is_wrong():
     for fixes, revisions, calls in ((True, 2, 2), (False, 2, 3), (False, 0, 1)):
         writer = Writer(fixes)
-        out = ConsentForm(None, TEMPLATE, writer, Checker(judge), revisions).section(RISKS, PASSAGES, "patients")
+        out = Drafter(None, TEMPLATE, writer, Checker(judge, KIND), revisions).section(RISKS, PASSAGES, "patients")
         assert len(writer.asked) == len(out["rounds"]) == calls
         assert [s["text"] for s in out["statements"]][1] == "It may hurt."
         assert kinds(out["problems"]) == ([] if fixes else ["number"])
@@ -125,7 +128,7 @@ def test_the_patients_are_read_from_the_protocol():
         passages = staticmethod(lambda doc: [])
 
     def form(cites):
-        out = ConsentForm(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge))
+        out = Drafter(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge, KIND))
         out.evidence = lambda *a: (PASSAGES, [])
         out.section = lambda section, passages, group, say: {"id": section.id, "group": group}
         return out
@@ -138,7 +141,7 @@ def test_the_patients_are_read_from_the_protocol():
 
 def saved():
     return {"id": "1", "template": TEMPLATE.id, "title": "A study", "group": "Patients: adults", "reading_grade": 8, "sections": [
-        ConsentForm(None, TEMPLATE, Writer(False), Checker(judge), 0).section(RISKS, PASSAGES, "patients") | {"warnings": []}]}
+        Drafter(None, TEMPLATE, Writer(False), Checker(judge, KIND), 0).section(RISKS, PASSAGES, "patients") | {"warnings": []}]}
 
 
 def test_notes_name_statements_and_pages_not_keys():
@@ -169,7 +172,7 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     (tmp_path / doc / "about.json").write_text("{}")
     (tmp_path / doc / "parsed.json").write_text("{}")
     (tmp_path / doc / "consent/1.json").write_text(json.dumps(saved()))
-    monkeypatch.setattr(app_module.ConsentForm, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge))))
+    monkeypatch.setattr(app_module.Drafter, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge, KIND))))
     web = TestClient(app_module.build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers={"X-Section-Finder": "1"})
     at = f"/api/documents/{doc}/consent"
     assert web.get(at).json()["group"] == "Patients: adults"
@@ -192,3 +195,66 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     clean = web.get(at + "/word?copy=clean")
     assert clean.status_code == 200 and "Ask us." in [p.text for p in Document(io.BytesIO(clean.content)).paragraphs]
     assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403
+
+
+def test_rules_come_from_the_files_in_the_right_step():
+    common, own = (tomllib.loads((ROOT / f"rules/{n}.toml").read_text()) for n in ("common", "consent-form"))
+    writer, reviser, checker = KIND.writer(8), KIND.reviser(8), KIND.checker()
+    assert all(r in writer for r in own["draft"]["rules"]) and "school grade 8:" in writer
+    assert reviser.startswith(writer) and all(r in reviser and r not in writer for r in common["revise"]["rules"])
+    assert all(r.replace("{source}", "protocol").replace("{document}", "consent form") in checker
+               for part in ("statements", "rules", "omissions") for given in (common, own) for r in given["check"][part])
+    assert not any("{" in p for p in (writer, reviser, checker, KIND.reader()))
+    words = " ".join(str(v) for v in common.values()).lower()
+    assert not any(w in words for w in ("consent", "protocol", "patient", "participant", "study", "nih"))         # the common rules stay common
+
+
+def test_a_second_kind_of_document_needs_only_files(tmp_path):
+    (tmp_path / "rules").mkdir()
+    (tmp_path / "templates").mkdir()
+    (tmp_path / "rules/common.toml").write_text((ROOT / "rules/common.toml").read_text())
+    (tmp_path / "rules/summary.toml").write_text('''
+name = "Paper summary"
+document = "summary"
+source = "paper"
+unapproved = "not yet reviewed"
+to_complete = "To complete"
+limits = {repeat_share = 0.8}
+[reader]
+intro = "The summary is for"
+question = "Who is the paper for?"
+rules = ["Say who reads it."]
+[draft]
+role = "You write one section of a summary."
+''')
+    (tmp_path / "templates/short.toml").write_text('''
+kind = "summary"
+name = "Short summary"
+notice = "A test."
+reading_grade = 12
+[[section]]
+id = "finding"
+heading = "Main finding"
+[[section.question]]
+label = "Finding"
+ask = "What did the paper find?"
+[[section.block]]
+id = "finding"
+write = "The main finding."
+[[section.rule]]
+id = "finding"
+check = "Does the section give the main finding?"
+''')
+    short = templates.load(tmp_path / "templates/short.toml")
+    asked = []
+    writer = lambda system, prompt, schema: asked.append(system + prompt) or {"statements": [{"block": "finding", "group": "", "text": "There are 3 visits.", "cites": ["P7.1"]}], "missing": []}
+    writer.model = None
+    seen = lambda system, prompt, schema: asked.append(system + prompt) or judge(system, prompt, schema)
+    out = Drafter(None, short, writer, Checker(seen, short.kind, 12), 0).section(short.section("finding"), PASSAGES, "doctors")
+    assert out["statements"][0]["text"] == "There are 3 visits." and out["problems"] == []
+    assert len(asked) == 2 and not any(w in a.lower() for a in asked for w in ("consent", "protocol", "participant"))
+    assert short.kind.limits["repeat_share"] == 0.8 and document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
+
+
+def test_the_page_with_all_rules_is_up_to_date():
+    assert (ROOT / "rules/README.md").read_text(encoding="utf-8") == overview.current(), "run: uv run python -m docretrieval.drafting.overview"

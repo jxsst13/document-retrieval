@@ -1,9 +1,15 @@
-"""Reads a consent form template: headings, fixed wording, questions for the section finder, and rules for the checker."""
+"""Reads a template: headings, fixed wording, questions for the section finder, and the rules of each section.
+
+    template = load("templates/nih-lead-site.toml")
+    template.kind       # the rules of its kind of document, from rules/
+"""
 from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+
+from .rules import Kind, load_kind
 
 
 @dataclass(frozen=True)
@@ -54,6 +60,8 @@ class Template:
     notice: str
     reading_grade: float
     sections: tuple[Section, ...]
+    kind: Kind
+    cover: tuple[tuple[str, str], ...] = ()         # (label, "title", "group" or "" for a blank)
 
     def section(self, section_id):
         for s in self.sections:
@@ -68,7 +76,8 @@ def _unique(items, what):
     return tuple(items)
 
 
-def load(path) -> Template:
+def load(path, rules=None) -> Template:
+    """rules: the folder with the rules of each kind of document. Without it, the folder `rules` beside the template's folder."""
     path = Path(path)
     data = tomllib.loads(path.read_text(encoding="utf-8"))
     try:
@@ -79,6 +88,8 @@ def load(path) -> Template:
                 raise ValueError(f"{s['id']}: a block's style must be paragraph or bullets")
             sections.append(Section(s["id"], s["heading"], {q["label"]: q["ask"] for q in s["question"]}, blocks,
                                     _unique([Rule(**r) for r in s["rule"]], f"{s['id']}: rules"), s.get("include_unsure", False), s.get("scope", "")))
-        return Template(path.stem, data["name"], data["notice"], data["reading_grade"], _unique(sections, "sections"))
+        return Template(path.stem, data["name"], data["notice"], data["reading_grade"], _unique(sections, "sections"),
+                        load_kind(Path(rules) if rules else path.resolve().parent.parent / "rules", data["kind"]),
+                        tuple((c["label"], c.get("value", "")) for c in data.get("cover", [])))
     except (KeyError, TypeError, ValueError) as error:
-        raise ValueError(f"{path.name} is not a valid consent form template: {error!r}") from None
+        raise ValueError(f"{path.name} is not a valid template: {error!r}") from None

@@ -11,9 +11,9 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from docretrieval.consent import template
-from docretrieval.consent.checker import MINOR, Checker
-from docretrieval.consent.writer import Asker
+from docretrieval.drafting import template
+from docretrieval.drafting.checker import Checker
+from docretrieval.drafting.writer import Asker
 from docretrieval.finder import Cache, Finder, key
 from docretrieval.settings import load
 
@@ -87,7 +87,7 @@ def main():
     P = {p.id: p for p in Finder(settings.decision[settings.use_decision], None, settings.finder).passages(doc)}
     evidence = {s: {f"P{i}": {"heading": P[i].heading, "page": P[i].page, "text": P[i].text} for i in ids} for s, ids in EVIDENCE.items()}
 
-    from docretrieval.consent.text import sentence_keys
+    from docretrieval.drafting.text import sentence_keys
 
     def statements(section, change=None):
         keys, out = sentence_keys(evidence[section]), []
@@ -106,10 +106,10 @@ def main():
         return out
 
     for run in range(given.runs):
-        checker = Checker(Asker(settings.llm[given.llm], Cache(ROOT / f"results/compare/cache/consent-{given.llm}-{run}")), form.reading_grade)
+        checker = Checker(Asker(settings.llm[given.llm], Cache(ROOT / f"results/compare/cache/consent-{given.llm}-{run}")), form.kind, form.reading_grade)
 
         def check(section, change=None):
-            return [p for p in checker.check(form.section(section), statements(section, change), MISSING[section], evidence[section], GROUP) if p["kind"] not in MINOR]
+            return [p for p in checker.check(form.section(section), statements(section, change), MISSING[section], evidence[section], GROUP) if p["kind"] not in form.kind.limits["minor"]]
         with ThreadPoolExecutor(2) as pool:
             correct = dict(zip(CORRECT, pool.map(check, CORRECT)))
             replies = list(pool.map(lambda m: check(m[0], m), MISTAKES))

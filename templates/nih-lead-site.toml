@@ -16,9 +16,23 @@
 #   [[section.rule]]      a yes/no question for the checker
 #     blank               if the protocol does not say it, this marked blank goes in for the site to fill
 
+kind = "consent-form"          # rules/consent-form.toml, whose rules hold for every consent form
 name = "NIH lead site model consent (January 2026)"
 notice = "Based on the NIH model consent template, version 9 (01-26-2026). Not an NIH form."
 reading_grade = 8
+
+[[cover]]                       # the lines on top of the Word file. `value`: title or group, filled in by the app. Without it, a blank for the site
+label = "SITE PRINCIPAL INVESTIGATOR"
+[[cover]]
+label = "STUDY TITLE"
+value = "title"
+[[cover]]
+label = "STUDY SITE"
+[[cover]]
+label = "COHORT"
+value = "group"
+[[cover]]
+label = "CONSENT VERSION"
 
 [[section]]
 id = "purpose"
@@ -166,7 +180,7 @@ style = "paragraph"
 optional = true
 heading = "What are the risks related to pregnancy?"
 write = "Only if the passages say that something done in the study may harm, or has unknown effects on, a pregnancy or an unborn baby. Leaving pregnant people out of the study is not a reason by itself."
-review = "NIH asks for its Consent Library wording here. Please compare."
+review = "This text was written from the protocol. NIH has approved wording for pregnancy risks in its Consent Library, which this app does not have. Compare the two, or use your own IRB's wording."
 
 [[section.block]]
 id = "radiation"
@@ -174,7 +188,7 @@ style = "paragraph"
 optional = true
 heading = "What are the risks of radiation from being in the study?"
 write = "Only if the study itself uses radiation, such as X-rays or CT scans done for research."
-review = "NIH requires its Consent Library wording here. Please replace this text."
+review = "This text was written from the protocol. NIH requires its own approved radiation wording, from its Consent Library, which this app does not have. Replace the text with it, or with your own IRB's wording if the study does not follow NIH's rules."
 
 [[section.rule]]
 id = "by_procedure"

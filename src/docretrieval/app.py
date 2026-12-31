@@ -28,9 +28,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
-from .consent import template as consent_template
-from .consent.word import document as word_file
-from .consent.writer import ConsentForm
+from .drafting import template as drafting_template
+from .drafting.word import document as word_file
+from .drafting.writer import Drafter
 from .finder import Finder
 from .http import ModelError
 from .llms import METER
@@ -142,14 +142,14 @@ class App:
     # --- consent forms ---
 
     def templates(self):
-        """One file per consent form template. None at all is fine: then the app only finds evidence."""
-        return {t.id: t for t in map(consent_template.load, sorted(self.templates_folder.glob("*.toml")))}
+        """One file per template. None at all is fine: then the app only finds evidence."""
+        return {t.id: t for t in map(drafting_template.load, sorted(self.templates_folder.glob("*.toml")))}
 
     def form(self, doc_id, wish, template_id):
         templates = self.templates()
         if template_id not in templates:
             raise Bad("There is no such template.")
-        return ConsentForm.from_settings(self.settings(), templates[template_id], self.path(doc_id) / "cache", self.finder(doc_id, wish))
+        return Drafter.from_settings(self.settings(), templates[template_id], self.path(doc_id) / "cache", self.finder(doc_id, wish))
 
     def drafts(self, doc_id):
         return sorted((self.path(doc_id) / "consent").glob("*.json"))
@@ -405,7 +405,7 @@ def main():
     given = argparse.ArgumentParser(description="Section finder: ask one document, see the evidence")
     given.add_argument("--settings", default="settings.toml")
     given.add_argument("--use-cases", default="use_cases", help="folder with one .toml file per use case")
-    given.add_argument("--templates", default="templates", help="folder with one .toml file per consent form template")
+    given.add_argument("--templates", default="templates", help="folder with one .toml file per consent form template. The folder rules must be beside it")
     given.add_argument("--folder", default="workspace", help="where uploaded documents and saved results are kept")
     given.add_argument("--port", type=int, default=8080)
     given.add_argument("--check", action="store_true", help="test the connection to every model in the settings, then stop")

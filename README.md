@@ -46,7 +46,7 @@ and risks. Every draft needs review by a person and then the IRB.
 
 1. **Find.** The section finder answers the template's questions. For risks, the writer also reads the passages left as unsure.
 2. **Write.** An LLM drafts statements, each with the keys of the protocol sentences behind it. Code puts in the template's own wording.
-3. **Check.** The checker is separate (`consent/checker.py`): it gets text, evidence and rules, and returns problems. Code checks citations,
+3. **Check.** The checker is separate (`drafting/checker.py`): it gets text, evidence and rules, and returns problems. Code checks citations,
    numbers and times, leftover brackets, the template's wording, repeats and reading level. An LLM judges accuracy, the template's rules and
    what was left out. "Check again" runs the same checks on your own edits and never rewrites them.
 4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The latest
@@ -54,17 +54,31 @@ and risks. Every draft needs review by a person and then the IRB.
 5. **Export.** The review copy has the protocol's words, section and page as Word comments. Code copies the quotes, no model does. The clean
    copy opens when every section is approved, which needs every note from the checker to be dealt with.
 
-Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[consent]`
+### Where the rules are
+
+**[`rules/README.md`](rules/README.md) lists every rule by step: draft, check, revise, review.** It is made from these files:
+
+| File | Holds |
+|---|---|
+| `rules/common.toml` | rules for every kind of document: style, accuracy, revising, checking, limits |
+| `rules/consent-form.toml` | rules for every consent form: who the reader is, how to speak to them, never play down a risk |
+| `templates/nih-lead-site.toml` | one form: headings, fixed wording, questions, and the rules of each section |
+| `src/docretrieval/drafting/` | the steps themselves, and the checks that need no model. No rule for consent forms is in the code |
+
+After a change, run `uv run python -m docretrieval.drafting.overview`; a test fails if the page is out of date. Another kind of document
+needs its own file in `rules/` and a template. The app's screen is made for consent forms only so far.
+
+Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[drafting]`
 in `settings.toml` you choose the writer, the checker, the reading grade and the number of revisions.
 
 Every finished step is saved, so if a run stops, draft again with the same settings and it goes on from there. The app shows what Claude cost
 for each run, from the prices in `settings.toml`.
 
-`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 20 mistakes and counts
+`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes and counts
 how many the checker catches. Results: `results/consent`.
 
-Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 18 of 22
-planted mistakes and made 3 complaints about text that we consider correct. In the saved sample draft it also wrote, and did not catch, that the grip test is
+Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 21 of 22
+planted mistakes in one run and made 2 complaints about text that we consider correct. In the saved sample draft it also wrote, and did not catch, that the grip test is
 for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking. Claude has not
 been run on this part yet.
 

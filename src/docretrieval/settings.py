@@ -70,7 +70,7 @@ class FinderSettings:
 
 
 @dataclass(frozen=True)
-class ConsentSettings:
+class DraftingSettings:
     writer: str | None = None               # names of LLM blocks; None = the one under [use]
     checker: str | None = None
     reading_grade: float | None = None      # None = what the template says
@@ -78,7 +78,7 @@ class ConsentSettings:
 
     def __post_init__(self):
         if not isinstance(self.revisions, int) or not 0 <= self.revisions <= 5:
-            raise ValueError("[consent] revisions must be a whole number from 0 to 5")
+            raise ValueError("[drafting] revisions must be a whole number from 0 to 5")
 
 
 @dataclass(frozen=True)
@@ -88,7 +88,7 @@ class Settings:
     finder: FinderSettings
     use_decision: str
     use_llm: str
-    consent: ConsentSettings = ConsentSettings()
+    drafting: DraftingSettings = DraftingSettings()
 
 
 def cost(models, before, after):
@@ -104,8 +104,8 @@ def load(path) -> Settings:
     for kind in models:
         if use.get(kind) not in models[kind]:
             raise ValueError(f"[use] {kind} = {use.get(kind)!r} has no block [{kind}.{use.get(kind)}]")
-    consent = ConsentSettings(**data.get("consent", {}))
-    for name in (consent.writer, consent.checker):
+    drafting = DraftingSettings(**data.get("drafting", data.get("consent", {})))        # [consent] is the block's old name
+    for name in (drafting.writer, drafting.checker):
         if name is not None and name not in models["llm"]:
-            raise ValueError(f"[consent] names {name!r}, but there is no block [llm.{name}]")
-    return Settings(models["decision"], models["llm"], FinderSettings(**data.get("finder", {})), use["decision"], use["llm"], consent)
+            raise ValueError(f"[drafting] names {name!r}, but there is no block [llm.{name}]")
+    return Settings(models["decision"], models["llm"], FinderSettings(**data.get("finder", {})), use["decision"], use["llm"], drafting)

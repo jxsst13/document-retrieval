@@ -1,48 +1,24 @@
-"""Study protocol -> draft consent form, section by section, in a fixed number of steps.
+"""Source document -> draft, section by section, in a fixed number of steps. The rules for each step are in rules/ and templates/, not here.
 
-    form = ConsentForm.from_settings(settings, template, cache="cache")
-    draft = form.draft(doc)         # a dict that can be saved as JSON
+    drafter = Drafter.from_settings(settings, template, cache="cache")
+    draft = drafter.draft(doc)         # a dict that can be saved as JSON
 
-The form is for the study's patients. Other groups, such as staff who are interviewed, are left out.
-
-1. The section finder gets the evidence for the section's questions.
-2. The writer LLM drafts statements, each with the keys of the protocol sentences behind it.
-3. The checker lists problems. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
-4. The latest round with the fewest serious problems is kept, and what is still wrong stays listed for the person.
+0. Reader. Who the document is for, read from the source. For a consent form: the study's patients.
+   Evidence. For each section, the section finder answers the template's questions.
+1. Draft. The writer LLM gives statements, each with the keys of the source sentences behind it.
+2. Check. The checker lists problems (checker.py).
+3. Revise. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
+   The latest round with the fewest serious problems is kept, and what is still wrong stays listed for the person.
+4. Review. A person edits, accepts or deletes. `check` runs step 2 again on the text as it reads then.
 """
 from __future__ import annotations
 
 import re
 
-from ..finder import DOCUMENT_IS_DATA, Cache, Finder, _built, _identity, key
+from ..finder import Cache, Finder, _built, _identity, key
 from ..http import ModelError
-from .checker import MINOR, Checker, shown
+from .checker import Checker, shown
 from .text import sentence_keys
-
-GROUPS = "Which groups of people take part in this study?"
-ABOUT = ("You read passages of a study protocol. Give the full study title exactly as written, without a label such as 'Title:', or an empty "
-         "text if it is not there. Then describe the patients, or the healthy volunteers if there are no patients: the people who get the "
-         "treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or "
-         "surveyed. `name`: one to three words, such as Patients. `who`: one plain sentence that says who they are, without the protocol's own "
-         "labels such as Aim 2. `cites`: the keys of the sentences that show it. " + DOCUMENT_IS_DATA)
-WRITE = ("You write one section of a consent form for a research study. The reader is a possible participant without medical training who will "
-         "decide about joining from this text.\n"
-         "- Use only what the protocol passages say about the reader's own group of participants. Leave out everything about other groups.\n"
-         "- Speak to the reader as 'you' and call the researchers 'we' or 'the study team'.\n"
-         "- Aim for school grade {grade}: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. "
-         "Write out abbreviations or leave them out.\n"
-         "- Keep numbers, times, doses, conditions and how likely something is exact. Never make a risk sound smaller or a benefit surer than "
-         "the protocol does. Accuracy comes before simplicity.\n"
-         "- One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3.\n"
-         "- If a part has a fixed beginning, write only what comes after it, so that both read as one sentence.\n"
-         "- `group` is a short sub-heading for statements that belong together. Leave it empty in parts that do not ask for one.\n"
-         "- `missing`: ids from the list of possible blanks whose answer the passages do not give. Do not write statements about those, and do "
-         "not guess. Leave out ids that do not apply to this study, such as samples when none are taken.\n" + DOCUMENT_IS_DATA)
-REVISE = ("\n\nA checker has found problems in an earlier version of the section. Under `replace`, give the new statements for every statement "
-          "listed as having a problem: usually one, more if it should be split, none if it should go. If you disagree with a problem, return the "
-          "statement as it was. Under `add`, give new statements for facts that are missing. The other statements stay as they are, so do not "
-          "say the same thing again. Give the complete `missing` list again.")
-
 
 class Asker:
     """One LLM with the replies saved, so that the same draft comes out again."""
@@ -79,23 +55,23 @@ def with_stem(stem, text):
     return f"{stem} {text}"
 
 
-class ConsentForm:
+class Drafter:
     def __init__(self, finder, template, write, checker, revisions=2):
         self.finder, self.template, self.write, self.checker, self.revisions = finder, template, write, checker, revisions
 
     @classmethod
     def from_settings(cls, settings, template, cache=None, finder=None, writer=None, checker=None):
         """writer, checker: names of LLM blocks, to use others than settings.toml says. Without any, the finder's LLM does both."""
-        own, finder = settings.consent, finder or Finder.from_settings(settings, cache=cache)
+        own, finder = settings.drafting, finder or Finder.from_settings(settings, cache=cache)
 
         def ask(name):
             if name and name not in settings.llm:
                 raise ValueError(f"no model block named {name!r}")
             return Asker(settings.llm[name] if name else finder.llm or settings.llm[settings.use_llm], Cache(cache))
         return cls(finder, template, ask(writer or own.writer),
-                   Checker(ask(checker or own.checker), own.reading_grade or template.reading_grade), own.revisions)
+                   Checker(ask(checker or own.checker), template.kind, own.reading_grade or template.reading_grade), own.revisions)
 
-    # --- the protocol ---
+    # --- the source ---
 
     def evidence(self, doc, questions, unsure, progress=lambda text: None):
         """-> ({"P12": passage}, warnings): what the finder brings for any of these questions, in document order."""
@@ -113,29 +89,29 @@ class ConsentForm:
         return {key(p): found["passages"][key(p)] for p in P}, warnings
 
     def about(self, doc, progress=lambda text: None):
-        """The title, only if it stands in the protocol word for word, and who the patients are."""
-        passages, _ = self.evidence(doc, {"groups": GROUPS}, True, progress)
+        """The title, only if it stands in the source word for word, and who the document is for."""
+        passages, _ = self.evidence(doc, {"groups": self.template.kind.question}, True, progress)
         first = {key(p): {"heading": p.heading, "page": p.page, "text": p.text, "places": p.places} for p in self.finder.passages(doc)[:3]}
         passages = first | passages
-        progress("LLM: reading who the patients are")
-        reply = self.write(ABOUT, "# Passages\n\n" + shown(passages), _object({"title": TEXT, "name": TEXT, "who": TEXT, "cites": TEXTS}))
+        progress(f"LLM: reading who the {self.template.kind.document} is for")
+        reply = self.write(self.template.kind.reader(), "# Passages\n\n" + shown(passages), _object({"title": TEXT, "name": TEXT, "who": TEXT, "cites": TEXTS}))
         flat, keys = (lambda t: " ".join(t.split())), sentence_keys(passages)
         try:
             title, group = flat(reply["title"]), f"{flat(reply['name'])}: {flat(reply['who'])}"
             known = any(c in keys for c in reply["cites"])
         except (KeyError, TypeError, AttributeError):
-            raise ModelError("the description of the patients does not have the expected form") from None
+            raise ModelError("the description of the reader does not have the expected form") from None
         return {"title": title if title in flat(" ".join(p["text"] for p in passages.values())) else "", "group": group if known else ""}
 
     # --- writing ---
 
     def draft(self, doc, group="", sections=None, title="", progress=lambda text: None):
-        """group, title: a person's own words. What is empty is read from the protocol."""
+        """group, title: a person's own words. What is empty is read from the source."""
         if not group.strip() or not title.strip():
             about = self.about(doc, progress)
             group, title = group.strip() or about["group"], title.strip() or about["title"]
         if not group:
-            raise ValueError("The protocol does not clearly say who the patients are. Please describe them, then draft again.")
+            raise ValueError(f"The {self.template.kind.source} does not clearly say who the {self.template.kind.document} is for.")
         chosen = [self.template.section(i) for i in sections] if sections else self.template.sections
         out = []
         for n, section in enumerate(chosen, 1):
@@ -156,18 +132,18 @@ class ConsentForm:
             if not rounds[-1]["problems"]:
                 break
         # The latest of the rounds with the fewest serious problems: it has also answered what the checker overlooked in earlier rounds.
-        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in MINOR for p in r["problems"]))
+        minor = self.template.kind.limits["minor"]
+        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in r["problems"]))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
                 "problems": best["problems"], "passages": passages, "rounds": rounds, "kept": rounds.index(best), "approved": False}
 
     def _write(self, section, passages, group, last):
         blocks = {b.id: b for b in section.blocks}
         parts = [f"[{b.id}] {'Optional. ' if b.optional else ''}{b.write}" + (f"\nFixed beginning: {b.stem} ..." if b.stem else "") for b in section.blocks]
-        prompt = [f"The form is for this group of participants: {group}", section.shown, "# Parts to write\n" + "\n".join(parts),
+        prompt = [f"{self.template.kind.intro}: {group}", section.shown, "# Parts to write\n" + "\n".join(parts),
                   "# The section must pass these checks\n" + "\n".join(f"- {r.check}" for r in section.rules),
                   "# Possible blanks\n" + ("\n".join(f"[{k}] {v}" for k, v in section.blanks.items()) or "none")]
         full = _object({"block": {"type": "string", "enum": list(blocks)}, **STATEMENT})
-        system = WRITE.replace("{grade}", f"{self.checker.reading_grade:g}")
         if last:
             ids = [s["id"] for s in last["statements"]]
             named = {i for p in last["problems"] for i in [p["statement"], *p.get("among", [])]}
@@ -178,10 +154,11 @@ class ConsentForm:
                                                   for p in last["problems"])]
             schema = {"replace": _object({i: {"type": "array", "items": _object(STATEMENT)} for i in wrong})} if wrong else {}
             schema = _object({**schema, "add": {"type": "array", "items": full}, "missing": TEXTS})
-            system += REVISE
         else:
             schema = _object({"statements": {"type": "array", "items": full}, "missing": TEXTS})
-        reply = self.write(system, "\n\n".join([*prompt, "# Protocol passages\n\n" + shown(passages)]), schema)
+        rules = self.template.kind
+        system = (rules.reviser if last else rules.writer)(self.checker.reading_grade)
+        reply = self.write(system, "\n\n".join([*prompt, f"# {rules.source.capitalize()} passages\n\n" + shown(passages)]), schema)
         try:
             if last:
                 count = max([int(i[1:]) for r in [last] for i in (s["id"] for s in r["statements"])], default=0)

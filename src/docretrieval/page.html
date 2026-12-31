@@ -287,7 +287,7 @@ function review() {
   let group = '', block = '';
   for (const t of s.statements) {
     const b = plan.blocks.find(b => b.id == t.block);
-    if (t.block != block) { block = t.block; group = ''; if (b.heading) rows.push(make('h3', {textContent: b.heading})); if (b.review) rows.push(make('div', {className: 'problem', textContent: b.review})) }
+    if (t.block != block) { block = t.block; group = ''; if (b.heading) rows.push(make('h3', {textContent: b.heading})); if (b.review) rows.push(make('div', {className: 'problem', textContent: `Reminder: ${b.review}`})) }
     if (t.group != group) { group = t.group; if (group) rows.push(make('h3', {textContent: group})) }
     const pages = [...new Set(t.cites.map(c => c.split('.')[0]))].filter(k => s.passages[k]);
     rows.push(make('div', {className: 'st'}, make('textarea', {value: t.text, id: 'text-' + t.id, rows: Math.ceil(t.text.length / 75), ariaLabel: 'Statement'}),

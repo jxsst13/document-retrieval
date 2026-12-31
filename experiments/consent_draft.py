@@ -9,9 +9,9 @@ import argparse
 import json
 from pathlib import Path
 
-from docretrieval.consent import template
-from docretrieval.consent.word import document
-from docretrieval.consent.writer import ConsentForm
+from docretrieval.drafting import template
+from docretrieval.drafting.word import document
+from docretrieval.drafting.writer import Drafter
 from docretrieval.finder import Finder
 from docretrieval.settings import ModelSettings, load
 
@@ -35,7 +35,7 @@ def main():
         provider, _, model = name.partition(":")
         settings.llm[name] = ModelSettings(name, provider, model, 100_000)
     finder = Finder.from_settings(settings, given.decision, given.finder_llm, given.cache)
-    maker = ConsentForm.from_settings(settings, form, given.cache, finder, given.writer, given.checker)
+    maker = Drafter.from_settings(settings, form, given.cache, finder, given.writer, given.checker)
     doc, say = json.loads(Path(given.document).read_text(encoding="utf-8")), lambda text: print(text, flush=True)
     draft = maker.draft(doc, given.group, progress=say) | {
         "models": {"finder": finder.decision.model, "unsure passages": finder.llm.model, "writer": maker.write.model.model, "checker": maker.checker.ask.model.model}}
