@@ -280,7 +280,7 @@ class Drafter:
     # --- after a person's edits ---
 
     def check(self, saved, group):
-        """The problems of a saved section as it reads now. Nothing is rewritten."""
+        """The problems of a saved section as it reads now. No text is rewritten, but `saved` may get better citations."""
         section = to_write(self.template.section(saved["id"]), saved.get("choices"))
         if not section.blocks or not saved["passages"]:
             return []

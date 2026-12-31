@@ -68,14 +68,14 @@ Another model request, separate from the writer, judges:
 - `problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem. _(common)_
 - `detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough. _(common)_
 - `where` lists the keys of the statements and protocol sentences that the note rests on, and nothing else. _(common)_
-- `must_fix` is true for a wrong fact, and for a gap that could change what the reader decides, expects or does, or that could put them at risk. It is false for small details, for style, for a fact that would fit better elsewhere, and for a true statement that cites the wrong sentence. If unsure, true. _(common)_
+- `must_fix` is true for a wrong fact, and for a gap that could change what the reader decides, expects or does, or that could put them at risk. It is false for small details, for style, and for a fact that would fit better elsewhere. If unsure, true. _(common)_
 
 Each statement:
 
 - Is everything in the statement supported by the sentences it cites? Not supported if a number, time, frequency, condition or degree of likelihood differs, if it is more certain than the protocol, or if it adds a fact. _(common)_
 - Plain rewording, simpler terms and ordinary explanations of a technical word are fine. _(common)_
 - A statement need not say everything: a fact left out is no error in the statement, unless leaving it out makes the statement misleading. _(common)_
-- If another sentence supports it but the cited ones do not, it is not supported: name the right sentence. _(common)_
+- If the cited sentences do not support it, or only in part, but other sentences in the passages do, it is supported and no problem. List the keys of those sentences in `also`. Otherwise leave `also` empty. _(common)_
 - It must be true for this group of participants. A statement about another group is not supported. _(consent form)_
 - It is not supported if it is more reassuring than the protocol. _(consent form)_
 
