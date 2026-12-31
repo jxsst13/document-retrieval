@@ -24,6 +24,18 @@ git history, and what was wrong with them is below. The other half of the test s
   chemotherapy (both have a note).
 - These are the studies that the rules were changed on, so the numbers do not show how the rules do on new protocols. The other half will.
 
+## Third draft of NCT05108805
+
+After Jiyeon's review of the second draft: FDA status in plain words, repeats judged by the checker instead of counting shared words, and short
+notes that say what to do. Only this study was drafted again ($1.03). The file in this folder is the third draft.
+
+- Serious notes 22 → 9. The checker's notes: 9 to 109 words → 13 to 20, with the evidence and lists below them. Statements 86 → 80.
+- The section on purpose now says that YESCARTA is approved, and that the patch is investigational and may be tested.
+- Worse: the note on missing risks no longer lists the two chemotherapy drugs, because the draft now gives some of their risks. The rule was
+  changed after this draft (risks given only in part do not count) and has not been run since.
+- Tests with GPT-6.1 Sol: 9 of 9 planted repeats, right on 8 of 10 pairs that word counting had flagged (`../checker-repeats-sol.txt`); planted
+  mistakes 29 of 31 with 2 unclear, and 22 of 22, with 8 and 9 complaints about correct text (`../checker-*-sol-short-notes.txt`).
+
 # The first drafts
 
 GPT-6 Luna finds the passages and writes, GPT-6.1 Sol checks. Read by Claude against the consent form that each study really used; no
