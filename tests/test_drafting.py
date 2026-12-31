@@ -38,9 +38,9 @@ def statement(i="S1", text="You will have 3 visits.", cites=("P7.1",), block="ri
 def judge(system, prompt, schema, **wrong):
     """Approves everything, except what `wrong` says."""
     parts = schema["properties"]
-    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "supported": i not in wrong} for i in parts["statements"]["required"]},
-            "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
-            "omissions": [{"detail": ""} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
+    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "where": [], "supported": i not in wrong} for i in parts["statements"]["required"]},
+            "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "where": [], "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
+            "omissions": [{"detail": "", "where": []} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
 
 
 def kinds(problems):
@@ -347,7 +347,7 @@ def test_a_note_stands_where_it_belongs():
     saved = {"statements": [statement("S1", cites=["P7.1"]), statement("S2", cites=["P9.1"]), statement("S3", cites=["P9.4"])], "passages": PASSAGES}
     whole = lambda **more: {"statement": None, "kind": "rule", "text": "Add this."} | more
     assert near(whole(kind="omission", sentence="P9.3"), saved) == "S3" and near(whole(kind="omission", sentence="P8.1"), saved) is None
-    assert near(whole(among=["S2", "S3"]), saved) == "S2" and near(whole(detail="S3 leaves it out."), saved) == "S3" and near(whole(), saved) is None
+    assert near(whole(among=["S2", "S3"]), saved) == "S2" and near(whole(where=["P9.1", "S3"]), saved) == "S3" and near(whole(), saved) is None
     assert near(whole(among=["S2", "S3"], points=["a", "b"]), saved) is None
     assert near({"statement": "S1", "text": ""}, saved) == "S1"
 
@@ -366,8 +366,8 @@ def test_the_judge_names_repeats_once_and_only_real_statements():
 
 def test_a_note_is_what_to_do_then_the_list_then_why():
     saved = {"statements": [statement()], "passages": PASSAGES}
-    p = {"statement": None, "kind": "rule", "text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "The draft leaves them out (P9.1)."}
-    assert note(p, saved) == ["Please check: Add the risks of these.", "• Drug A: see its package insert", "Why: The draft leaves them out (page 6)."]
+    p = {"statement": None, "kind": "rule", "text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "People get this drug.", "where": ["P9.1", "P7.1", "S1"]}
+    assert note(p, saved) == ["Please check: Add the risks of these.", "• Drug A: see its package insert", "Why: People get this drug.", "See pages 4 and 6."]
 
 
 def test_rules_come_from_the_files_in_the_right_step():

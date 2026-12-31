@@ -79,10 +79,10 @@ def near(problem, saved):
         return problem["statement"]
     if problem.get("points"):
         return None
-    ids, detail = [s["id"] for s in saved["statements"]], problem["text"] + " " + problem.get("detail", "")
-    if named := [i for i in problem.get("among") or re.findall(r"\bS\d+\b", detail) if i in ids]:
+    ids, where = [s["id"] for s in saved["statements"]], problem.get("where", [])
+    if named := [i for i in problem.get("among") or where if i in ids]:
         return named[0]
-    for key in [problem["sentence"]] if "sentence" in problem else re.findall(r"\bP\d+\.\d+\b", detail):
+    for key in [problem["sentence"]] if "sentence" in problem else [k for k in where if re.fullmatch(r"P\d+\.\d+", k)]:
         passage, n = key.split(".")
         same = [(abs(int(c.split(".")[1]) - int(n)), ids.index(s["id"])) for s in saved["statements"] for c in s["cites"] if c.split(".")[0] == passage]
         if same:

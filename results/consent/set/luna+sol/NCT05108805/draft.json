@@ -6312,14 +6312,18 @@
      "kind": "accuracy",
      "by": "judge",
      "text": "Change the heading to Day 1 so it agrees with the morning-after-infusion instructions.",
-     "detail": "S33 labels the instructions 'Day 0' but describes the morning after infusion. P55.7 describes obtaining and reporting vital signs the following morning before the 8 a.m. clinic visit."
+     "detail": "This text labels the instructions 'Day 0' but describes the morning after infusion. P55.7 describes obtaining and reporting vital signs the following morning before the 8 a.m. clinic visit.",
+     "where": [
+      "S33",
+      "P55.7"
+     ]
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
      "text": "Add the missing lumbar punctures, relapse biopsy collection, home monitoring duties, and later research blood collections.",
-     "detail": "S35's general extra-sample description does not identify the lumbar punctures or relapse biopsy, and S10, S20, and S33 leave monitoring duties and later research collections incomplete. These requirements appear in P64.1, P67.6, P67.8–P67.11, P68.1, P80.6, P56.2, P56.9, and P140.10.",
+     "detail": "",
      "points": [
       "Screening, optional paired, and neurological-symptom lumbar punctures",
       "Efforts to obtain a biopsy at relapse",
@@ -6332,6 +6336,21 @@
       "S20",
       "S33",
       "S35"
+     ],
+     "where": [
+      "S35",
+      "S10",
+      "S20",
+      "S33",
+      "P64.1",
+      "P67.6",
+      "P67.8",
+      "P67.11",
+      "P68.1",
+      "P80.6",
+      "P56.2",
+      "P56.9",
+      "P140.10"
      ]
     },
     {
@@ -6341,7 +6360,12 @@
      "text": "Add that paired spinal fluid collections on Days -5 and +1 are optional.",
      "detail": "S6 identifies optional bridging treatment and S40 identifies optional tumor biopsies, but the section omits the optional paired spinal fluid samples specified in P67.6.",
      "rule": "optional_parts",
-     "among": []
+     "among": [],
+     "where": [
+      "S6",
+      "S40",
+      "P67.6"
+     ]
     },
     {
      "statement": null,
@@ -6349,7 +6373,13 @@
      "by": "judge",
      "text": "Add that research blood samples will also be collected at 3, 6, and 12 months.",
      "detail": "S20's research blood schedule ends at Day 30, and S22 does not identify its 12-month blood collection as research sampling. P67.9 and P67.11 specify additional research blood collections at months 3, 6, and 12.",
-     "sentence": "P67.9"
+     "sentence": "P67.9",
+     "where": [
+      "S20",
+      "S22",
+      "P67.9",
+      "P67.11"
+     ]
     }
    ],
    "passages": {
@@ -11386,14 +11416,22 @@
      "kind": "accuracy",
      "by": "judge",
      "text": "Confirm the morning-call date range before stating that there are exactly 15 calls.",
-     "detail": "S3 specifies morning calls on Days 0–14, totaling 15, but P55.7, P138.16, and P140.10 do not clearly establish that date range. The twice-daily video schedule is supported by P55.6 and P56.11."
+     "detail": "This text specifies morning calls on Days 0–14, totaling 15, but P55.7, P138.16, and P140.10 do not clearly establish that date range. The twice-daily video schedule is supported by P55.6 and P56.11.",
+     "where": [
+      "S3",
+      "P55.7",
+      "P138.16",
+      "P140.10",
+      "P55.6",
+      "P56.11"
+     ]
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
      "text": "Complete the visit and contact schedule with approximate durations and confirmed contact counts.",
-     "detail": "S2–S5 provide much of the schedule, but S3's exact morning-call count is unconfirmed and S4–S5 explicitly leave several durations unspecified. Additional training contacts and follow-up sampling contacts are described in P40.1, P40.4, P67.9, and P67.11.",
+     "detail": "",
      "points": [
       "Confirm the morning-call date range and total.",
       "Obtain approximate screening, cell-collection, chemotherapy, and total Day 0 visit lengths.",
@@ -11407,6 +11445,16 @@
       "S3",
       "S4",
       "S5"
+     ],
+     "where": [
+      "S2",
+      "S5",
+      "S3",
+      "S4",
+      "P40.1",
+      "P40.4",
+      "P67.9",
+      "P67.11"
      ]
     }
    ],
@@ -15631,14 +15679,21 @@
      "kind": "accuracy",
      "by": "judge",
      "text": "Change the admission-evaluation triggers to unresolved fever after antibiotics or new or worsening infection signs not attributable to other causes.",
-     "detail": "S11 says evaluation follows fever not improving or symptoms worsening; P150.5–P150.7 specify failure of fever to resolve and new or progressive infection signs not attributable to other causes. Standard febrile neutropenia treatment and an intravenous antibiotic are supported by P144.3 and P149.4."
+     "detail": "This text says evaluation follows fever not improving or symptoms worsening; P150.5–P150.7 specify failure of fever to resolve and new or progressive infection signs not attributable to other causes. Standard febrile neutropenia treatment and an intravenous antibiotic are supported by P144.3 and P149.4.",
+     "where": [
+      "S11",
+      "P150.5",
+      "P150.7",
+      "P144.3",
+      "P149.4"
+     ]
     },
     {
      "statement": null,
      "kind": "rule",
      "by": "judge",
      "text": "Add or confirm risks for the wearable devices, additional medicines, and invasive procedures whose risks are not described.",
-     "detail": "S7 describes device-data access rather than physical device risks, and S2, S10, and S11 name supportive treatments without their risks. Additional medicines and invasive procedures appear in P39.2–P39.4, P45.3–P45.4, P51.1, P53.2–P53.5, P60.4, P64.1, P67.6–P67.8, P71.8, P81.4, P149.4, P150.1, and P160.1–P160.3.",
+     "detail": "",
      "points": [
       "Wearable patch, blood-pressure cuff, and pulse oximeter: Appendix G describes their use; no risk document is named.",
       "Mesna: current package insert. Febrile-neutropenia antibiotics: VUMC Empiric Anti-Infective Algorithm is referenced, but no separate risk document is named.",
@@ -15652,6 +15707,29 @@
       "S10",
       "S11",
       "S7"
+     ],
+     "where": [
+      "S7",
+      "S2",
+      "S10",
+      "S11",
+      "P39.2",
+      "P39.4",
+      "P45.3",
+      "P45.4",
+      "P51.1",
+      "P53.2",
+      "P53.5",
+      "P60.4",
+      "P64.1",
+      "P67.6",
+      "P67.8",
+      "P71.8",
+      "P81.4",
+      "P149.4",
+      "P150.1",
+      "P160.1",
+      "P160.3"
      ]
     }
    ],
