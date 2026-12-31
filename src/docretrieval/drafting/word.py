@@ -154,7 +154,7 @@ def _written(form, block, saved, problems):
         form.comment(runs, "Evidence", evidence)
         form.comment(runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in problems if p["statement"] == s["id"] and p["kind"] != "reading"])
         if block.review and s is own[-1]:
-            form.comment(runs, "Checker", [f"{CHECK}: {block.review}"])
+            form.comment(runs, "Checker", [f"Reminder: {block.review}"])
 
 
 def document(draft, template, review=True):
