@@ -10,11 +10,14 @@
 2. Check. The checker lists problems (checker.py).
 3. Revise. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
    The latest round with the fewest serious problems is kept, and what is still wrong stays listed for the person.
+Sections that do not build on each other are written at the same time.
 4. Review. A person edits, accepts or deletes. `check` runs step 2 again on the text as it reads then.
 """
 from __future__ import annotations
 
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from ..finder import Cache, Finder, _built, _identity, key
 from ..http import ModelError
@@ -58,8 +61,8 @@ def with_stem(stem, text):
 
 
 class Drafter:
-    def __init__(self, finder, template, write, checker, revisions=2):
-        self.finder, self.template, self.write, self.checker, self.revisions = finder, template, write, checker, revisions
+    def __init__(self, finder, template, write, checker, revisions=2, at_once=6):
+        self.finder, self.template, self.write, self.checker, self.revisions, self.at_once = finder, template, write, checker, revisions, at_once
 
     @classmethod
     def from_settings(cls, settings, template, cache=None, finder=None, writer=None, checker=None):
@@ -71,7 +74,7 @@ class Drafter:
                 raise ValueError(f"no model block named {name!r}")
             return Asker(settings.llm[name] if name else finder.llm or settings.llm[settings.use_llm], Cache(cache))
         return cls(finder, template, ask(writer or own.writer),
-                   Checker(ask(checker or own.checker), template.kind, own.reading_grade or template.reading_grade), own.revisions)
+                   Checker(ask(checker or own.checker), template.kind, own.reading_grade or template.reading_grade), own.revisions, own.at_once)
 
     # --- the source ---
 
@@ -115,18 +118,38 @@ class Drafter:
         if not group:
             raise ValueError(f"The {self.template.kind.source} does not clearly say who the {self.template.kind.document} is for.")
         chosen = [s for s in self.template.sections if not sections or s.id in sections]
-        done = {}
-        for n, section in enumerate(sorted(chosen, key=lambda s: bool(s.from_sections)), 1):           # a summary comes last
-            say = lambda text: progress(f"Section {n} of {len(chosen)}, {section.label or section.id}. {text}")
-            passages, warnings = {}, []
+        found = {}
+        for n, section in enumerate(chosen, 1):             # one after the other, so that a question two sections share is asked once
+            say = lambda text: progress(f"Finding passages for section {n} of {len(chosen)}, {section.label or section.id}. {text}")
+            found[section.id] = self.evidence(doc, section.questions, section.include_unsure, say) if section.questions and not section.from_sections else ({}, [])
+        done, counted = {}, threading.Lock()
+
+        def write(section):
+            passages, warnings = found[section.id]
             if section.from_sections:
                 passages = self._cited([done[i] for i in section.from_sections if i in done])
-            elif section.questions:
-                passages, warnings = self.evidence(doc, section.questions, section.include_unsure, say)
-            settled = self._settled(section, done.values())
+            settled = self._settled(section, list(done.values()))
             for given, source in settled.values():
                 passages = source | passages
-            done[section.id] = self.section(section, passages, group, say, {b: given for b, (given, _) in settled.items()}) | {"warnings": warnings}
+            out = self.section(section, passages, group, settled={b: given for b, (given, _) in settled.items()}) | {"warnings": warnings}
+            with counted:
+                done[section.id] = out
+                progress(f"Writing and checking, {len(done)} of {len(chosen)} sections done")
+
+        progress(f"Writing and checking, 0 of {len(chosen)} sections done")
+        needs = {s.id: {t.id for t in chosen if t is not s and (t.id in s.from_sections or any(x.id in b.follows for b in s.blocks for x in t.blocks))} for s in chosen}
+        waiting = list(chosen)
+        while waiting:                                      # a section that builds on others waits for them
+            wave = [s for s in waiting if needs[s.id] <= set(done)] or waiting
+            waiting = [s for s in waiting if s not in wave]
+            with ThreadPoolExecutor(self.at_once) as pool:
+                running = [pool.submit(write, s) for s in wave]
+                try:
+                    for one in running:
+                        one.result()
+                except Exception:
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    raise
         return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "fields": {},
                 "sections": [done[s.id] for s in chosen]}
 
