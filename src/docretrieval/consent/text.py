@@ -51,6 +51,11 @@ def alike(a, b):
     return len(a & b) / min(len(a), len(b)) if min(len(a), len(b)) >= 5 else 0.0
 
 
+def repeats(a, b):
+    """Much the same words. Not if each has a number that the other lacks: "At week 12 ..." and "At week 16 ..." are two visits."""
+    return alike(a, b) >= 0.6 and not (numbers(a) - numbers(b) and numbers(b) - numbers(a))
+
+
 def syllables(word):
     word = re.sub(r"[^a-z]", "", word.lower())
     if not word:

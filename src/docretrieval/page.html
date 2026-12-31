@@ -281,7 +281,7 @@ function review() {
   const s = form.sections[place], plan = layout(s.id), left = count(s);
   let seen = 0;
   $('tabs').replaceChildren(...form.sections.map((x, n) => make('button', {className: n == place ? 'on' : '', textContent: x.id[0].toUpperCase() + x.id.slice(1) + (count(x) ? ` (${count(x)})` : ready(x) ? ' ✓' : ''), title: count(x) ? `Open notes: ${count(x)}` : ready(x) ? 'Approved' : 'Not approved yet', onclick: async () => { if (await save_edits()) { place = n; review() } }})));
-  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : '', ...named(p.text, s)),
+  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : '', ...named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s)),
     p.accepted ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
   const rows = [];
   let group = '', block = '';

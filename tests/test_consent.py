@@ -50,6 +50,12 @@ def test_words_and_numbers():
     assert with_stem("We ask you to", "We ask you to come.") == with_stem("We ask you to", "we ask you to we ask you to come.") == with_stem("We ask you to", "Come.") == "We ask you to come."
 
 
+def test_two_visits_are_not_a_repeat():
+    visit = "At week {}, you will come to the clinic for a physical exam, blood tests and a brain scan."
+    assert text.repeats(visit.format(12), visit.format(12) + " This takes 4 hours.")
+    assert not text.repeats(visit.format(12), visit.format(16))
+
+
 def test_code_checks():
     checker = Checker(judge)
     code = lambda *s: kinds(checker.by_code(RISKS, list(s), PASSAGES))
