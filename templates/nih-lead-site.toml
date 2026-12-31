@@ -417,7 +417,7 @@ blank = "how likely and how serious the physical risks are, where the text does 
 [[section.rule]]
 id = "each_treatment"
 for_person = true
-check = "Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? One whose risks the section gives only in part, while it refers to another document for the rest, does not count as covered. If not, list the ones that are not covered in `points`, grouped by where the person can look up their risks: first the drugs and devices under study, each with the document that the protocol refers to, then other medicines, then procedures. Say so where the protocol names no document."
+check = "Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? One whose risks the section gives only in part, while it refers to another document for the rest, does not count as covered. If not, list the ones that are not covered in `points`, grouped by where the person can look up their risks: first the drugs and devices under study, each with the document that the protocol refers to, then other medicines, then procedures. Name a document only where the protocol names one. Start the note with: The form does not give the risks of these. Add them, or confirm that they are not needed."
 
 [[section.rule]]
 id = "birth_control"
