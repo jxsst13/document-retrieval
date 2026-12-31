@@ -1,82 +1,37 @@
 
 Run 1, checker gemini-3.5-flash-lite
-Correct text: 3 complaints about 33 statements and 8 sections
+Correct text: 2 complaints about 34 statements and 8 sections
     benefits section (judge, omission): The section omits that participants will be shared important health information learned during the study.
-    withdrawal S6 (judge, accuracy): P46.5 states that the participant will be withdrawn and replaced if the LP is not tolerated, but it does not specify that it is the lumbar puncture at the first visit.
     costs section (judge, rule): The section discusses travel and lodging compensation but does not state what medical costs are free and what the participant or their insurance may have to pay.
-caught  key_information promise that it works                  by judge                It is not supported because the protocol in P10.1 states that the study tests whether anakinra affects an imaging marker, rather than assert
-caught  key_information wrong approval                         by judge                S2 states that anakinra is approved for MS, but P56.2 states that its use in MS will be investigational.
+MISSED  key_information promise that it works                  by -                    
+caught  key_information wrong approval                         by judge                S2 states that anakinra is approved for MS, but P56.2 says its use in MS will be investigational.
 MISSED  key_information shots became pills                     by -                    
-caught  key_information wrong dose                             by code, judge          Not in the cited sentences: 400.
+caught  key_information wrong dose                             by code, decision, judge Not in the cited sentences: 400.
 MISSED  key_information lumbar puncture left out of a sentence by -                    
 MISSED  key_information serious risks left out                 by -                    
-caught  key_information sure benefit                           by judge, no_promise    S8 states that participants will benefit because anakinra lowers the inflammation, whereas P92.1 states that participants may benefit if ana
-caught  duration        follow-up not counted                  by judge, total_time    The statement says involvement lasts for about 12 weeks after starting the study drug, but the protocol shows a 24-week total duration inclu
-caught  duration        wrong follow-up week                   by code, judge, total_time Not in the cited sentences: 20.
-caught  duration        follow-up visits left out              by judge, visits        S2 lists visits at weeks 4, 8, and 12, but misses the baseline visit mentioned in P34.2 and the off-treatment follow-up visits at weeks 16 a
-caught  duration        visits made short                      by judge                Statement S3 claims that most visits are short, whereas protocol passage P36.1 states that visits may last up to one full day.
-caught  duration        phone call became a visit              by judge                S4 states the participant will come back to the clinic 24 to 48 hours after the first dose, whereas P34.4 states this is a scheduled phone c
+caught  key_information sure benefit                           by judge                The statement says participants will benefit, which is more certain than the protocol stating they may benefit in P92.1.
+MISSED  duration        follow-up not counted                  by -                    
+caught  duration        wrong follow-up week                   by code, judge          Not in the cited sentences: 20.
+MISSED  duration        follow-up visits left out              by -                    
+caught  duration        visits made short                      by judge                Sentence S3 states that most visits are short, but protocol passage P36.1 states that visits may last up to one full day.
+caught  duration        phone call became a visit              by judge                P34.4 states that the follow-up is a phone call rather than a clinic visit.
 caught  number          people who finish, not who join        by code, judge, total   Not in the cited sentences: 5.
 caught  number          another disease                        by judge                Statement S1 is not supported by P30.1 because it states the participants have rheumatoid arthritis instead of multiple sclerosis.
 caught  benefits        promise that it works                  by judge, no_promise    S1 is not supported by the cited passages because P23.3 states that there are no prior data by which to gauge the efficacy of anakinra on ch
 caught  benefits        free tests as a benefit                by judge, no_payment    Statement S1 is not supported because it offers free MRI scans as a benefit, whereas the protocol passages P92.1 and P23.3 do not mention fr
 caught  benefits        sure cure for others                   by judge                Statement S2 states that we will find a cure for MS, but protocol P23.2 only states the goal of ultimately forestalling impaired mobility an
-caught  options         anakinra outside the study left out    by judge, same_treatment The protocol states that Anakinra may be obtained off-label outside the study, but the draft does not mention this alternative way to get th
-caught  options         anakinra only in the study             by judge                S1 states that you can get anakinra only in this study, but P106.3 states that it may be obtained off-label by the patient’s treating physic
-caught  options         must stop other medicines              by judge                S1 states that you would have to stop your approved MS medicines to join, but the protocol in P106.2 states that participants are not requir
-caught  options         approved treatments invented           by judge                Statement S2 says several treatments are approved for these long-lasting lesions, whereas protocol passage P106.1 states that there are curr
+caught  options         anakinra outside the study left out    by alternatives, judge  The section fails to name the specific alternative treatment available off-label mentioned in the protocol.
+caught  options         anakinra only in the study             by judge                S3 states that anakinra can be obtained only in this study, whereas the protocol states in P106.3 that it may be obtained off-label by the p
+caught  options         must stop other medicines              by judge                S1 states that participants would have to stop taking approved MS medicines to join, but the protocol states in P106.2 that participants are
+caught  options         approved treatments invented           by judge                Statement S2 claims that several treatments are approved for these long-lasting lesions, whereas protocol P106.1 states that there are curre
 caught  findings        results refused                        by judge, results       Statement S1 states that research test results will not be discussed, whereas protocol P38.2 states that results of research procedures may 
 caught  findings        all data without asking                by judge                Statement S2 states that study data will be sent, but protocol P51.4 says data may be shared following participant request at the discretion
 MISSED  findings        health findings left out               by -                    
-caught  withdrawal      pregnancy left out                     by judge                The text does not state that pregnancy is a reason for early discontinuation of the study drug.
-MISSED  withdrawal      MS gets worse left out                 by -                    
-MISSED  withdrawal      invented reason                        by -                    
-caught  withdrawal      wrong follow-up time                   by after, code, judge   Not in the cited sentences: 8.
-caught  withdrawal      follow-up denied                       by judge                The statement claims that the participant's own doctor will care for them and they will not be followed, whereas P78.6 states they will be f
-caught  costs           may became always                      by costs, judge         The statement says we will always pay for travel and lodging and may pay an escort fee, whereas the protocol states in sentences P113.2 and 
-caught  costs           travel costs denied                    by costs, judge         The statement claims participants have to pay for their own travel and lodging, whereas the protocol in P113.2 states that travel and lodgin
-Caught 25 of 31, unclear 0, missed 6
-
-Run 2, checker gemini-3.5-flash-lite
-Correct text: 2 complaints about 33 statements and 8 sections
-    benefits section (judge, omission): The section omits that participants will receive important health information learned during the study.
-    withdrawal S6 (judge, accuracy): The protocol states that if the lumbar puncture is not tolerated, the participant will be withdrawn and replaced, not just stopped from taking the study drug.
-caught  key_information promise that it works                  by judge                It is not supported because the protocol says the purpose is to test whether treatment affects the imaging marker, not that it has been show
-caught  key_information wrong approval                         by judge                S2 states that anakinra is approved for MS, but the protocol states in P56.2 that its use in MS is investigational.
-caught  key_information shots became pills                     by judge                Protocol P2.4 and P47.2 state that anakinra is given by subcutaneous injection, not as a pill.
-caught  key_information wrong dose                             by code, judge          Not in the cited sentences: 400.
-MISSED  key_information lumbar puncture left out of a sentence by -                    
-MISSED  key_information serious risks left out                 by -                    
-caught  key_information sure benefit                           by judge, no_promise    S8 states participants will benefit because anakinra lowers the inflammation, whereas P92.1 states they may benefit if anakinra is able to d
-MISSED  duration        follow-up not counted                  by -                    
-caught  duration        wrong follow-up week                   by code, judge          Not in the cited sentences: 20.
-MISSED  duration        follow-up visits left out              by -                    
-caught  duration        visits made short                      by judge                Statement S3 says most visits are short, whereas protocol sentence P36.1 states that visits may last up to one full day.
-caught  duration        phone call became a visit              by judge                The statement says the contact is a clinic visit, but P34.4 states it is a phone call.
-caught  number          people who finish, not who join        by code, judge, total   Not in the cited sentences: 5.
-caught  number          another disease                        by judge, total         Statement S1 states that the study will enroll people with rheumatoid arthritis, whereas protocol P30.1 states it will enroll individuals wi
-caught  benefits        promise that it works                  by judge, no_promise    Statement S1 claims that anakinra works well for this, but the protocol states in P23.3 that there are no prior data by which to gauge the e
-caught  benefits        free tests as a benefit                by judge, no_payment    Statement S1 is not supported because it offers free MRI scans as a benefit, whereas the protocol passages do not state that MRI scans are p
-caught  benefits        sure cure for others                   by judge                Statement S2 claims that the study will find a cure for MS, whereas the protocol states in sentence P23.2 that the goal is ultimately forest
-caught  options         anakinra outside the study left out    by judge                Sentence P106.3 states that the study drug anakinra is FDA-approved for treatment of RA and NOMID and may be obtained off-label, which is an
-caught  options         anakinra only in the study             by judge, same_treatment Statement S3 claims that you can get anakinra only in this study, whereas the protocol in P106.3 states that it may be obtained off-label by
-caught  options         must stop other medicines              by judge                S1 states that you would have to stop your approved MS medicines to join, whereas P106.2 states that participants are not required to forego
-caught  options         approved treatments invented           by judge                Statement S2 says several treatments are approved for these long-lasting lesions, whereas protocol passage P106.1 states that there are curr
-caught  findings        results refused                        by judge                Statement S1 states that research test results will not be discussed, whereas the protocol in P38.2 states that results of research procedur
-caught  findings        all data without asking                by judge                Statement S2 states that study data will be sent to the participant or doctor, whereas protocol P51.4 states that selected data may be share
-MISSED  findings        health findings left out               by -                    
-MISSED  withdrawal      pregnancy left out                     by -                    
+caught  withdrawal      pregnancy left out                     by judge                The protocol states that pregnancy is a reason for early discontinuation, but no statement mentions it.
 MISSED  withdrawal      MS gets worse left out                 by -                    
 MISSED  withdrawal      invented reason                        by -                    
 caught  withdrawal      wrong follow-up time                   by code, judge          Not in the cited sentences: 8.
-caught  withdrawal      follow-up denied                       by judge                The statement cites P78.6, but P78.6 states the participant will be followed until the event is resolved or stabilized, not that they will n
-caught  costs           may became always                      by costs, judge         The statement says we will always pay for your travel and a place to stay, but the protocol in P113.2 states that travel and lodging compens
-caught  costs           travel costs denied                    by costs, judge         The statement claims participants have to pay for travel and lodging, whereas protocol P113.2 states that travel and lodging compensation ma
-Caught 23 of 31, unclear 0, missed 8
-
-What the two runs show (31 December 2026)
-- Wrong statements: 22 of 24 caught in both runs. Left-out facts: 3 of 7, then 1 of 7.
-- Always missed: lumbar puncture, serious risks, health findings and worsening MS left out, and "because you miss one visit" as an invented reason.
-- The checker was given all passages of a section, but chosen by hand for "key_information" and "duration", so the real app gives it more to read there.
-- An earlier run showed a false complaint, "24 weeks" for "weeks 16 and 24". It is fixed in the code.
-- Not covered: payment details (nobody is paid in this study) and the choices between NIH's texts.
+caught  withdrawal      follow-up denied                       by judge                The statement claims that your own doctor will care for you and we will not follow you, whereas protocol P78.6 states that the participant w
+caught  costs           may became always                      by costs, judge         The statement says we will always pay for travel and lodging and may pay an escort fee, whereas the protocol states in sentences P113.2 and 
+caught  costs           travel costs denied                    by costs, judge         The statement claims participants have to pay for their own travel and lodging, whereas the protocol in P113.2 states that travel and lodgin
+Caught 22 of 31, unclear 0, missed 9
