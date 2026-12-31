@@ -75,8 +75,11 @@ class DraftingSettings:
     checker: str | None = None
     reading_grade: float | None = None      # None = what the template says
     revisions: int = 2
+    at_once: int = 6                        # sections written at the same time
 
     def __post_init__(self):
+        if not isinstance(self.at_once, int) or not 1 <= self.at_once <= 20:
+            raise ValueError("[drafting] at_once must be a whole number from 1 to 20")
         if not isinstance(self.revisions, int) or not 0 <= self.revisions <= 5:
             raise ValueError("[drafting] revisions must be a whole number from 0 to 5")
 

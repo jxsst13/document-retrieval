@@ -24,6 +24,7 @@ chars_per_token = 4.0         # to estimate sizes before sending. Protocols meas
 # checker = "sonnet"          # which LLM block checks. Another model than the writer's is a more independent check
 # reading_grade = 8           # highest school grade to aim for. Leave out to use the template's
 revisions = 2                 # rewrites per section after the first draft, at most
+at_once = 6                   # sections written at the same time. 1 = one after the other, for a model with a low limit of requests
 
 # --- decision models: a probability for each yes/no question ---
 # max_input_tokens     most tokens to send in one request, text and questions together

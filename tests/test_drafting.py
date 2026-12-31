@@ -2,6 +2,7 @@
 import io
 import json
 import sys
+import threading
 import time
 import tomllib
 from pathlib import Path
@@ -132,6 +133,29 @@ def test_the_loop_is_capped_and_changes_only_what_is_wrong():
     assert list(writer.asked[0]["properties"]) == ["statements", "missing"]
 
 
+def test_sections_are_written_together_but_wait_for_what_they_build_on():
+    lock, running, most, order = threading.Lock(), set(), [], []
+
+    def section(section, passages, group, settled):
+        with lock:
+            running.add(section.id)
+            most.append(len(running))
+        time.sleep(.01)
+        with lock:
+            running.discard(section.id)
+            order.append(section.id)
+        if group == "bad" and section.id == "risks":
+            raise ModelError("no reply")
+        return {"id": section.id, "statements": [], "passages": {}}
+    made = Drafter(None, TEMPLATE, None, Checker(judge, KIND), at_once=4)
+    made.evidence, made.section = lambda *a: (PASSAGES, []), section
+    draft = made.draft({}, "patients", title="A study")
+    assert [s["id"] for s in draft["sections"]] == [s.id for s in TEMPLATE.sections] and 2 <= max(most) <= 4
+    assert order.index("data") > order.index("benefits") and all(order.index("key_information") > order.index(i) for i in TEMPLATE.section("key_information").from_sections)
+    with pytest.raises(ModelError):
+        made.draft({}, "bad", title="A study")
+
+
 def test_the_patients_are_read_from_the_protocol():
     class Finder:
         passages = staticmethod(lambda doc: [])
@@ -139,7 +163,7 @@ def test_the_patients_are_read_from_the_protocol():
     def form(cites):
         out = Drafter(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge, KIND))
         out.evidence = lambda *a: (PASSAGES, [])
-        out.section = lambda section, passages, group, say, settled: {"id": section.id, "group": group, "statements": [], "passages": {}}
+        out.section = lambda section, passages, group, settled: {"id": section.id, "group": group, "statements": [], "passages": {}}
         return out
     draft = form(["P9.1"]).draft({})
     assert (draft["title"], draft["group"], draft["sections"][-1]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
