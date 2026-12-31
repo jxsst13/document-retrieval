@@ -98,6 +98,13 @@ def wording(d):
             if b.stem and b.id in first and not first[b.id]["text"].startswith(b.stem)]
 
 
+def fragment(d):
+    """Only the first statement of a part continues the template's fixed beginning. The others are sentences of their own."""
+    stems, first = {b.id for b in d.section.blocks if b.stem}, {s["block"]: s["id"] for s in reversed(d.statements)}
+    return [problem(s["id"], "fragment", "This is not a full sentence. Only the first statement of a part continues the template's fixed beginning.") for s in d.statements
+            if s["block"] in stems and first[s["block"]] != s["id"] and re.match(r"[a-z]+\b", s["text"])]
+
+
 def reading(d):
     """The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named."""
     level = grade(" ".join(s["text"] for s in d.statements))
@@ -108,7 +115,7 @@ def reading(d):
                                   "Use shorter sentences and everyday words, without losing facts.") for g, i in hard if g > d.reading_grade]
 
 
-CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, reading)
+CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, fragment, reading)
 
 
 class Checker:

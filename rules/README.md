@@ -49,6 +49,7 @@ Code checks:
 - **repeat**: No two statements of a section say much the same. Statements about different visits or amounts are no repeat.
 - **empty**: Every part that is not optional has text.
 - **wording**: The template's fixed wording is unchanged.
+- **fragment**: Only the first statement of a part continues the template's fixed beginning. The others are sentences of their own.
 - **reading**: The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named.
 
 Two statements count as a repeat when they share 60% of the shorter one's words.

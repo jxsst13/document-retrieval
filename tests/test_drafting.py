@@ -76,6 +76,10 @@ def test_code_checks():
     assert "repeat" in code(statement(text="You might feel mild pain during the grip test."), statement("S2", "During the grip test you might feel some mild pain."))
     own = [statement(block="purpose", text="This study tests a drug."), statement("S2", PURPOSE.block("why_you").stem + " are here.", block="why_you")]
     assert kinds(checker.by_code(PURPOSE, own, PASSAGES)) == ["fixed wording"]
+    stem = PURPOSE.block("purpose").stem
+    own = [statement(block="purpose", text=stem + " to test a drug."), statement("S2", "find out if it is safe.", block="purpose"),
+           statement("S3", "It may help.", block="purpose"), own[1] | {"id": "S4"}]
+    assert [(p["statement"], p["kind"]) for p in checker.by_code(PURPOSE, own, PASSAGES)] == [("S2", "fragment")]          # from a real draft
 
 
 def test_judge_replies_are_checked():
@@ -160,6 +164,11 @@ def test_word_copies():
     assert not list(clean.comments)
     assert [p.text for p in review.paragraphs] == [p.text for p in clean.paragraphs]
     assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
+    draft = saved()                                                         # a blank does not end up under the radiation heading
+    draft["sections"][0]["statements"].append(statement("S9", "One scan uses X-rays.", block="radiation"))
+    lines = [p.text for p in Document(io.BytesIO(document(draft, TEMPLATE))).paragraphs]
+    blank = next(n for n, line in enumerate(lines) if "loss of privacy" in line)
+    assert lines[blank - 1] == "Other information" and blank < lines.index("What are the risks of radiation from being in the study?")
 
 
 def test_a_repeat_note_goes_when_the_other_statement_is_deleted():
