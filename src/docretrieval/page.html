@@ -265,7 +265,7 @@ function draft() {
 function named(text, s) {                        // the keys that code and models use (S25, P12.3) as words a person can follow
   return text.split(/\b([SP]\d+(?:\.\d+)?)\b/).map((part, n) => {
     const other = n % 2 && s.statements.find(t => t.id == part), passage = n % 2 && s.passages[part.split('.')[0]];
-    if (other) return make('button', {className: 'jump', title: 'Go to this statement', textContent: `“${other.text.split(/\s+/).slice(0, 8).join(' ')} …”`, onclick: () => go($('text-' + other.id).closest('.st'))});
+    if (other) return make('button', {className: 'jump', title: 'Go to this statement', textContent: `“${other.text.split(/\s+/).slice(0, 8).join(' ')} …”` + (other.group ? ` under “${other.group}”` : ''), onclick: () => go($('text-' + other.id).closest('.st'))});
     return passage?.page ? `page ${passage.page}` : part;
   });
 }

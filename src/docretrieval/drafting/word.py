@@ -78,12 +78,12 @@ class _Form:
 
 def named(text, saved):
     """The keys that code and models use (S25, P12.3) as words a reader can follow."""
-    texts, passages = {s["id"]: s["text"] for s in saved["statements"]}, saved["passages"]
+    statements, passages = {s["id"]: s for s in saved["statements"]}, saved["passages"]
 
     def words(match):
         key = match.group()
-        if key in texts:
-            return f"“{' '.join(texts[key].split()[:8])} …”"
+        if other := statements.get(key):
+            return f"“{' '.join(other['text'].split()[:8])} …”" + (f" under “{other['group']}”" if other.get("group") else "")
         page = passages.get(key.split(".")[0], {}).get("page")
         return f"page {page}" if page else key
     return re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text)
