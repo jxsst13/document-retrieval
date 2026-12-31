@@ -54,6 +54,7 @@ def test_words_and_numbers():
     assert text.sentence_keys(PASSAGES)["P7.2"] == "Each visit takes 45 minutes of time."
     assert with_stem("If you decide to join, you will be asked to", "If you decide to join, you will answer questions.") == "If you decide to join, you will be asked to answer questions."
     assert with_stem("We ask you to", "We ask you to come.") == with_stem("We ask you to", "we ask you to we ask you to come.") == with_stem("We ask you to", "Come.") == "We ask you to come."
+    assert with_stem("We ask you because you", "because you are 18.") == with_stem("We ask you because you", "are 18.") == "We ask you because you are 18."
 
 
 def test_two_visits_are_not_a_repeat():

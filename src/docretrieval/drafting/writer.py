@@ -55,6 +55,11 @@ def with_stem(stem, text):
         same = next((n for n, (a, b) in enumerate(zip(words, own)) if a != b.lower()), min(len(words), len(own)))
         if same >= 4 and same < len(own):
             text = " ".join(own[same:])
+    own = text.split()                  # or only its last words: "... because you" + "because you are"
+    for n in range(min(len(words), len(own) - 1), 0, -1):
+        if [w.lower() for w in own[:n]] == words[-n:]:
+            text = " ".join(own[n:])
+            break
     if re.match(r"[A-Z][a-z]+\b", text):
         text = text[0].lower() + text[1:]
     return f"{stem} {text}"
