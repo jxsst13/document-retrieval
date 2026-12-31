@@ -100,7 +100,7 @@ def _blanks(form, section, saved):
             form.comment([paragraph.add_run(m["answer"].strip())], "Evidence", [f"Written by a person. Not from the {kind.source}."])
         else:
             run = form.blank(paragraph, f"{kind.to_complete}: {section.blanks[m['rule']]}")
-            form.comment([run], "Checker", [f"The {kind.source} passages do not say this, or say it only in part."])
+            form.comment([run], "Checker", [f"To fill in: the app did not find this in the {kind.source}, or not all of it."])
 
 
 def _ready_made(form, item):
