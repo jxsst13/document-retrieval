@@ -123,6 +123,10 @@ class OpenAICompatible:
                 "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}}}
         if self.effort:
             body["reasoning_effort"] = self.effort
+        if self.model.startswith("gpt-6") and "//api.openai.com/" in self.url:
+            # Without a marked breakpoint nothing is stored. Storing costs 25% extra, and our requests never begin alike: the schema and
+            # the draft differ in every round, and both stand before the passages. (OpenAI reuses only an identical beginning.)
+            body["prompt_cache_options"] = {"mode": "explicit"}
         reply = post(self.url, body, {"Authorization": f"Bearer {self.key}"} if self.key else {}, tries=4, timeout=300)
         used = reply.get("usage") or {}
         METER.add(self.model, used.get("prompt_tokens"), used.get("completion_tokens"))
