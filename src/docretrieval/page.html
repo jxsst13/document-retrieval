@@ -120,7 +120,7 @@ async function work(start, then) {
 
 function buttons() {
   $('find').disabled = $('draft').disabled = busy || !doc;
-  for (const b of document.querySelectorAll('.busy')) b.disabled = busy;
+  for (const b of document.querySelectorAll('.busy')) b.disabled = busy || b.classList.contains('wait');
 }
 
 function setup(use = {}) {
@@ -277,9 +277,10 @@ function go(to) {
 
 function review() {
   place = Math.min(place, form.sections.length - 1);
-  const s = form.sections[place], plan = layout(s.id), left = s.problems.filter(p => !p.accepted).length;
+  const count = x => x.problems.filter(p => !p.accepted).length, ready = x => x.approved && !count(x);
+  const s = form.sections[place], plan = layout(s.id), left = count(s);
   let seen = 0;
-  $('tabs').replaceChildren(...form.sections.map((x, n) => make('button', {className: n == place ? 'on' : '', textContent: x.id[0].toUpperCase() + x.id.slice(1) + (x.approved ? ' ✓' : ''), onclick: async () => { if (await save_edits()) { place = n; review() } }})));
+  $('tabs').replaceChildren(...form.sections.map((x, n) => make('button', {className: n == place ? 'on' : '', textContent: x.id[0].toUpperCase() + x.id.slice(1) + (count(x) ? ` (${count(x)})` : ready(x) ? ' ✓' : ''), title: count(x) ? `Open notes: ${count(x)}` : ready(x) ? 'Approved' : 'Not approved yet', onclick: async () => { if (await save_edits()) { place = n; review() } }})));
   const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : '', ...named(p.text, s)),
     p.accepted ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
   const rows = [];
@@ -306,10 +307,11 @@ function review() {
     ...s.missing.map(m => make('label', {className: 'field'}, plan.blanks[m.rule], make('textarea', {id: 'blank-' + m.rule, value: m.answer, placeholder: 'Stays a marked blank if empty'}))),
     make('div', {className: 'bar'},
       make('button', {className: 'busy', textContent: 'Check again', onclick: check_again}),
-      make('button', {className: 'busy', textContent: s.approved ? 'Approved ✓ (undo)' : 'Approve this section', onclick: () => save_edits({approved: !s.approved})})),
+      make('button', {className: left ? 'busy wait' : 'busy', textContent: ready(s) ? 'Approved ✓ (undo)' : 'Approve this section', title: left ? 'First edit, delete or accept every statement with a yellow note' : '', onclick: () => save_edits({approved: !ready(s)})}),
+      left ? make('span', {className: 'soft', textContent: `${left} open ${left == 1 ? 'note' : 'notes'} to deal with first`}) : null),
     make('h3', {textContent: 'Word file'}),
     make('div', {className: 'bar'}, make('button', {textContent: 'Review copy, with evidence', onclick: () => word('review')}),
-      make('button', {textContent: 'Clean copy', disabled: form.sections.some(x => !x.approved), title: 'Ready when every section is approved', onclick: () => word('clean')})));
+      make('button', {textContent: 'Clean copy', disabled: form.sections.some(x => !ready(x)), title: 'Ready when every section is approved', onclick: () => word('clean')})));
   buttons();
 }
 

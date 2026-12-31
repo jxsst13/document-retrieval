@@ -52,7 +52,7 @@ and risks. Every draft needs review by a person and then the IRB.
 4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The latest
    round with the fewest serious problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
 5. **Export.** The review copy has the protocol's words, section and page as Word comments. Code copies the quotes, no model does. The clean
-   copy opens when every section is approved.
+   copy opens when every section is approved, which needs every note from the checker to be dealt with.
 
 Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[consent]`
 in `settings.toml` you choose the writer, the checker, the reading grade and the number of revisions.

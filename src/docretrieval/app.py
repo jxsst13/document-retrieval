@@ -9,6 +9,7 @@ import hashlib
 import io
 import itertools
 import json
+import re
 import shutil
 import threading
 import time
@@ -223,6 +224,11 @@ def questions_of(body):
     return given
 
 
+def ready(section):
+    """Approved, and no note from the checker is still open."""
+    return section["approved"] and all(p.get("accepted") for p in section["problems"])
+
+
 def edited(section, body):
     """Takes over a person's edits: texts, blanks, accepted problems and the approval. Citations and evidence are not theirs to send."""
     texts, answers, accepted = body.get("texts", {}), body.get("answers", {}), body.get("accepted", [])
@@ -233,7 +239,8 @@ def edited(section, body):
         text = " ".join(texts.get(s["id"], s["text"]).split())
         if text != s["text"]:
             s.update(text=text, edited=True)
-            section["problems"] = [p for p in section["problems"] if p["statement"] != s["id"]]
+            section["problems"] = [p for p in section["problems"] if p["statement"] != s["id"]      # also "says much the same as S25"
+                                   and not (p["kind"] == "repeat" and s["id"] in re.findall(r"\w+", p["text"]))]
             section["unchecked"] = True
         if text:                                        # an emptied statement is a removed one
             kept.append(s)
@@ -244,6 +251,7 @@ def edited(section, body):
         if [p["statement"], p["text"]] in accepted:
             p["accepted"] = True
     section["approved"] = body.get("approved") is True
+    section["approved"] = ready(section)
 
 
 def build(settings="settings.toml", use_cases="use_cases", folder="workspace", templates="templates"):
@@ -345,14 +353,15 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
                     raise Bad("The text was changed during the check. Please check again.")
                 accepted = [(p["statement"], p["text"]) for p in section["problems"] if p.get("accepted")]
                 section.update(problems=[p | {"accepted": True} if (p["statement"], p["text"]) in accepted else p for p in problems], unchecked=False)
+                section["approved"] = ready(section)
             return app.edit(doc_id, body.get("draft"), section_id, change)
         return {"job": app.start(work)}
 
     async def consent_word(request):
         draft, review = app.draft(request.path_params["doc"]), request.query_params.get("copy") != "clean"
-        waiting = [s for s in draft["sections"] if not s["approved"]]
+        waiting = [s for s in draft["sections"] if not ready(s)]
         if not review and waiting:
-            raise Bad(f"Approve every section first. {len(waiting)} still waiting.")
+            raise Bad(f"Every section must be approved, with no open notes. {len(waiting)} still waiting.")
         data = await run_in_threadpool(word_file, draft, app.templates()[draft["template"]], review)
         return Response(data, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         headers={"Content-Disposition": f'attachment; filename="consent form, {"review" if review else "clean"} copy.docx"'})

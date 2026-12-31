@@ -145,6 +145,13 @@ def test_word_copies():
     assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
 
 
+def test_a_repeat_note_goes_when_the_other_statement_is_deleted():
+    section = {"statements": [statement(), statement("S2")], "missing": [], "approved": False, "problems": [
+        {"statement": "S2", "kind": "repeat", "text": "This says much the same as S1."}, {"statement": "S2", "kind": "number", "text": "Not in the cited sentences: 3."}]}
+    app_module.edited(section, {"texts": {"S1": ""}})
+    assert kinds(section["problems"]) == ["number"]
+
+
 def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     doc = "0" * 32
     (tmp_path / doc / "consent").mkdir(parents=True)
@@ -167,6 +174,7 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
         return now["result"]
     s = check()
     assert kinds(s["problems"]) == ["number"] and not s["unchecked"]
+    assert not web.put(at + "/risks", json={"draft": "1", "approved": True}).json()["approved"]          # a note is open
     web.put(at + "/risks", json={"draft": "1", "accepted": [["S1", s["problems"][0]["text"]]]})
     assert check()["problems"][0]["accepted"]
     assert web.put(at + "/risks", json={"draft": "1", "approved": True}).json()["approved"]
