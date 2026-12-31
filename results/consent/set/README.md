@@ -37,8 +37,9 @@ notes that say what to do. Only this study was drafted again ($1.03). The file i
 - Checked once more with plainer notes ($0.30, `experiments/consent_recheck.py`), the text unchanged: 16 notes instead of 9. The same text
   gets different notes from one check to the next, and the version kept while drafting is the one with the fewest. A new note is a real conflict
   in the protocol: a nurse visit at 4:30 p.m. (page 62) or a video visit (page 24).
-- Worse: the note on missing risks no longer lists the two chemotherapy drugs, because the draft now gives some of their risks. The rule was
-  changed after this draft (risks given only in part do not count) and has not been run since.
+- Checked a third time with notes sorted into "must fix" and "nice to have" ($0.32, saved here): 9 must be fixed, 1 is nice to have, plus one on
+  the reading level. The note on missing risks now lists the two chemotherapy drugs and their package inserts, which the drafting round had missed.
+- Planted mistakes with the sorting: 28 of 31 caught and 3 unclear, and all 28 were "must fix" (`../checker-anakinra-sol-must-fix.txt`).
 - Tests with GPT-6.1 Sol: 9 of 9 planted repeats, right on 8 of 10 pairs that word counting had flagged (`../checker-repeats-sol.txt`); planted
   mistakes 29 of 31 with 2 unclear, and 22 of 22, with 8 and 9 complaints about correct text (`../checker-*-sol-short-notes.txt`).
 
