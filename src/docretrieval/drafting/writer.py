@@ -237,7 +237,7 @@ class Drafter:
             wrong = [i for i in ids if i in named]
             prompt += ["# Earlier version\n" + "\n".join(f"[{s['id']}] {s['block']}{' / ' + s['group'] if s['group'] else ''}: {s['text']}  Cites: {', '.join(s['cites'])}"
                                                          for s in last["statements"]),
-                       "# Problems\n" + "\n".join(f"- {p['statement'] or 'Whole section'}: {' '.join([p['text'], *p.get('points', []), p.get('detail', '')]).strip()}" + (f" See {p['sentence']}." if "sentence" in p else "")
+                       "# Problems\n" + "\n".join(f"- {p['statement'] or 'Whole section'}: {' '.join([p['text'], *p.get('points', []), p.get('detail', '')]).strip()}" + (f" ({', '.join(p['where'])})" if p.get('where') else "") + (f" See {p['sentence']}." if "sentence" in p else "")
                                                   for p in last["problems"])]
             schema = {"replace": _object({i: {"type": "array", "items": _object(STATEMENT)} for i in wrong})} if wrong else {}
             schema = _object({**schema, "add": {"type": "array", "items": full}, "missing": TEXTS})

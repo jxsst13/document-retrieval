@@ -100,11 +100,16 @@ def named(text, saved):
 
 def note(p, saved):
     """The paragraphs of one comment: what to do, the list if there is one, and the evidence."""
-    words, own = sentence_keys(saved["passages"]), near(p, saved)
-    why = re.sub(rf"\b{own}\b", "this text", p.get("detail", "").strip()) if own else p.get("detail", "").strip()
-    return ([f"{CHECK}{', something may be missing here' if p.get('kind') == 'omission' else ''}: {named(p['text'], saved)}"] + [f"• {named(line, saved)}" for line in p.get("points", [])]
-            + ([f"Why: {named(why[:1].upper() + why[1:], saved)}"] if why else [])
-            + ([f"The missing words: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
+    words, why = sentence_keys(saved["passages"]), named(p.get("detail", "").strip(), saved)
+    return ([f"{CHECK}{', something may be missing here' if p.get('kind') == 'omission' else ''}: {named(p['text'], saved)}"]
+            + [f"• {named(line, saved)}" for line in p.get("points", [])] + ([f"Why: {why}"] if why else [])
+            + ([f"The missing words: “{words[p['sentence']]}”"] if p.get("sentence") in words else []) + ([f"See {pages}."] if (pages := seen_on(p, saved)) else []))
+
+
+def seen_on(p, saved):
+    """The pages that a note rests on: "pages 19, 21 and 22"."""
+    found = sorted({saved["passages"][i]["page"] for i in (k.split(".")[0] for k in [*p.get("where", []), p.get("sentence", "")]) if saved["passages"].get(i, {}).get("page")})
+    return _pages(", ".join(f"page {n}" for n in found))
 
 
 def reading_note(draft):

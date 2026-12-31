@@ -42,7 +42,7 @@ def problem(statement, kind, text, by="code"):
 def judged(statement, kind, reply, otherwise):
     """A problem that the judge found: a short note on what to do, the evidence, and a list if it concerns several things."""
     points = [str(p) for p in reply.get("points", []) if str(p).strip()]
-    return problem(statement, kind, str(reply["problem"]) or otherwise, "judge") | {"detail": str(reply["detail"])} | ({"points": points} if points else {})
+    return problem(statement, kind, str(reply["problem"]) or otherwise, "judge") | {"detail": str(reply["detail"]), "where": [str(k) for k in reply["where"]]} | ({"points": points} if points else {})
 
 
 # --- what code can decide ---
@@ -152,16 +152,17 @@ class Checker:
     def by_judge(self, section, statements, missing, passages, group):
         ids, rules = [s["id"] for s in statements], {r.id: r for r in section.rules}
         text = {"type": "string"}
+        texts = {"type": "array", "items": text}
 
         def record(names, properties):
             one = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
             return {"type": "object", "properties": {n: one for n in names}, "required": list(names), "additionalProperties": False}
         schema = {"type": "object", "properties": {
-            "statements": record(ids, {"problem": text, "detail": text, "supported": {"type": "boolean"}}),
-            "rules": record(rules, {"problem": text, "detail": text, "points": {"type": "array", "items": text}, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
+            "statements": record(ids, {"problem": text, "detail": text, "where": texts, "supported": {"type": "boolean"}}),
+            "rules": record(rules, {"problem": text, "detail": text, "where": texts, "points": texts, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
                                     "statements": {"type": "array", "items": text}}),
-            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text},
-                                                     "required": ["sentence", "problem", "detail"], "additionalProperties": False}},
+            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text, "where": texts},
+                                                     "required": ["sentence", "problem", "detail", "where"], "additionalProperties": False}},
             "repeats": {"type": "array", "items": {"type": "object", "properties": {"statement": text, "same_as": text},
                                                    "required": ["statement", "same_as"], "additionalProperties": False}}},
             "required": ["statements", "rules", "omissions", "repeats"], "additionalProperties": False}
@@ -185,7 +186,7 @@ class Checker:
                     out.append(judged(named[0] if len(named) == 1 else None, "rule", one, rules[r].check) | {"rule": r, "among": named})
                 elif one["verdict"] == "not_applicable" and r in missing:
                     out.append(problem(None, "blank", f"This blank does not seem to apply to the study: {rules[r].blank}.", "judge") | {"rule": r})
-            told = " ".join(p["text"] + p["detail"] for p in out if p["kind"] == "rule")
+            told = " ".join(" ".join([p["text"], p["detail"], *p["where"]]) for p in out if p["kind"] == "rule")
             for one in reply["omissions"]:              # a fact that a broken rule already names is not listed a second time
                 if one["sentence"] in keys and not re.search(rf"\b{re.escape(one['sentence'])}\b", told):
                     out.append(judged(None, "omission", one, "Add this fact.") | {"sentence": one["sentence"]})

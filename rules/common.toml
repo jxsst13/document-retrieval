@@ -41,7 +41,8 @@ answer_format = [
 role = [
   "You did not write it. Be exact and look for mistakes.",
   "`problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem.",
-  "`detail` is the evidence for the note, in at most two sentences: what the draft says, what the {source} says, and the keys of the sentences.",
+  "`detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough.",
+  "`where` lists the keys of the statements and {source} sentences that the note rests on, and nothing else.",
 ]
 
 # The checker answers four questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.

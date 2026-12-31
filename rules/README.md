@@ -66,7 +66,8 @@ Another model request, separate from the writer, judges:
 - You check one section of a draft consent form for a research study against the study protocol. A person will decide about joining from this text. _(consent form)_
 - You did not write it. Be exact and look for mistakes. _(common)_
 - `problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem. _(common)_
-- `detail` is the evidence for the note, in at most two sentences: what the draft says, what the protocol says, and the keys of the sentences. _(common)_
+- `detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough. _(common)_
+- `where` lists the keys of the statements and protocol sentences that the note rests on, and nothing else. _(common)_
 
 Each statement:
 
@@ -260,7 +261,7 @@ The writer and the checker both get:
 
 - **by_procedure**: Is each risk listed under the test or treatment that it comes from?
 - **how_likely**: For every physical risk, does the section say how likely and how serious it is, as far as the protocol says? If the protocol does not say, a blank: how likely and how serious the physical risks are, where the text does not say.
-- **each_treatment**: Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? One whose risks the section gives only in part, while it refers to another document for the rest, does not count as covered. If not, list the ones that are not covered in `points`, grouped by where the person can look up their risks: first the drugs and devices under study, each with the document that the protocol refers to, then other medicines, then procedures. Name a document only where the protocol names one. Start the note with: The form does not give the risks of these. Add them, or confirm that they are not needed. _(only the checker: a note for the person)_
+- **each_treatment**: Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? One whose risks the section gives only in part, while it refers to another document for the rest, does not count as covered. If not, list the ones that are not covered in `points`, in this order: first what is done only for the study, starting with the line with 'For the study:', then what the protocol shows to be part of the usual care, starting with 'Usual care, confirm if needed:', then the rest. Put similar things on one line. Name a document only where the protocol names one. Start the note with: The form does not give the risks of these. Add them, or confirm that they are not needed. _(only the checker: a note for the person)_
 - **birth_control**: If the protocol warns about pregnancy or breastfeeding, or requires birth control, does the section say so, for women and for men as far as it applies to each, and for how long? Not applicable otherwise.
 - **other_harms**: Does the section cover harms that are not physical, such as emotional upset, when the protocol describes them?
 - **privacy**: Does the section mention the risk that private information could be seen by others? If the protocol does not say, a blank: the risk of a loss of privacy, in the site's own wording.
