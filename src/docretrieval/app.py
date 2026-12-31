@@ -29,7 +29,7 @@ from starlette.responses import HTMLResponse, JSONResponse, Response
 from starlette.routing import Route
 
 from .drafting import template as drafting_template
-from .drafting.layout import blanks, heading, items, undecided
+from .drafting.layout import blanks, heading, items, near, undecided
 from .drafting.word import document as word_file
 from .drafting.writer import Drafter
 from .finder import Finder
@@ -237,7 +237,8 @@ def shown_draft(draft, template):
     def one(s):
         plan = template.section(s["id"])
         return {k: v for k, v in s.items() if k != "rounds"} | {"heading": heading(plan, s.get("choices")), "label": plan.label or plan.id,
-                                                                 "items": items(plan, s, template.fields, draft.get("fields", {})), "undecided": undecided(plan, s), "missing": blanks(plan, s)}
+                                                                 "items": items(plan, s, template.fields, draft.get("fields", {})), "undecided": undecided(plan, s), "missing": blanks(plan, s),
+                                                                 "problems": [p | {"near": near(p, s)} for p in s["problems"]]}
     return draft | {"fields": draft.get("fields", {}), "sections": [one(s) for s in draft["sections"]]}
 
 

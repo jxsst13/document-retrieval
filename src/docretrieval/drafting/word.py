@@ -13,8 +13,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
-from .layout import blanks, heading, items
-from .text import sentence_keys
+from .layout import blanks, heading, items, near
+from .text import grade, sentence_keys
 
 CHECK = "Please check"
 WRITTEN = "D6E6FA"          # light blue behind what the app wrote or picked. Yellow is for what a person must fill in.
@@ -100,8 +100,22 @@ def named(text, saved):
 
 def note(p, saved):
     """The paragraphs of one comment: what to do, the list if there is one, and the evidence."""
-    return ([f"{CHECK}: {named(p['text'], saved)}"] + [f"• {named(line, saved)}" for line in p.get("points", [])]
-            + ([f"Why: {named(p['detail'], saved)}"] if p.get("detail", "").strip() else []))
+    words, own = sentence_keys(saved["passages"]), near(p, saved)
+    why = re.sub(rf"\b{own}\b", "this text", p.get("detail", "").strip()) if own else p.get("detail", "").strip()
+    return ([f"{CHECK}{', something may be missing here' if p.get('kind') == 'omission' else ''}: {named(p['text'], saved)}"] + [f"• {named(line, saved)}" for line in p.get("points", [])]
+            + ([f"Why: {named(why[:1].upper() + why[1:], saved)}"] if why else [])
+            + ([f"The missing words: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
+
+
+def reading_note(draft):
+    """One comment on the reading level of the whole form, instead of one on every section."""
+    own = [(grade(s["text"]), s, saved) for saved in draft["sections"] for s in saved["statements"]]
+    level = grade(" ".join(s["text"] for _, s, _ in own))
+    if level <= draft["reading_grade"]:
+        return []
+    hardest = sorted(own, key=lambda o: -o[0])[:5]
+    return [f"Reading level: the text that the app wrote is at school grade {level:g}, and the aim is {draft['reading_grade']:g}. The sentences hardest to read, if you want to simplify:"] + [
+        f"• {named(s['id'], saved)}" for _, s, saved in hardest]
 
 
 def _blanks(form, section, saved):
@@ -168,7 +182,7 @@ def _written(form, block, saved, problems):
             evidence.append("The wording was changed by a person after drafting.")
         form.comment(runs, "Evidence", evidence)
         for p in problems:                          # one comment for one problem, so that each can be answered and resolved
-            if p["statement"] == s["id"] and p["kind"] != "reading":
+            if near(p, saved) == s["id"] and p["kind"] != "reading":
                 form.comment(runs, "Checker", note(p, saved))
         if block.review and s is own[-1]:
             form.comment(runs, "Checker", [f"Reminder: {block.review}"])
@@ -194,6 +208,8 @@ def document(draft, template, review=True):
     for label, name in template.cover:
         p = doc.add_paragraph()
         p.add_run(f"{label}: ").bold = True
+        if label == template.cover[0][0]:
+            form.comment(p.runs, "Checker", reading_note(draft))
         if not known.get(name):
             form.blank(p, kind.to_complete)
         elif name in fields:
@@ -204,12 +220,9 @@ def document(draft, template, review=True):
         section = template.section(saved["id"])
         title = doc.add_heading(heading(section, saved.get("choices")), 1)
         open_problems = [p for p in saved["problems"] if not p.get("accepted")]
-        whole = [p for p in open_problems if not p["statement"]]
-        if hard := sum(p["kind"] == "reading" for p in open_problems):         # one comment, not one on every statement
-            whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
-        words = sentence_keys(saved["passages"])
-        for p in whole:
-            form.comment(title.runs, "Checker", note(p, saved) + ([f"{source}: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
+        for p in open_problems:
+            if near(p, saved) is None:              # what belongs to no statement stands at the heading
+                form.comment(title.runs, "Checker", note(p, saved))
         saved = saved | {"missing": blanks(section, saved)}
         left = bool(saved["missing"])
         for item in items(section, saved, template.fields, fields):
