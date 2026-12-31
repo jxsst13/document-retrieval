@@ -252,6 +252,7 @@ def test_what_the_protocol_leaves_out_is_a_note_for_the_person_and_not_for_the_w
 
 def test_the_same_time_written_in_another_way_is_no_problem():
     assert text.numbers("at 4:30 p.m. and 10 p.m.") <= text.numbers("at 16:30 and 22:00 ± 1 hour") and text.numbers("a ratio of 2:1") == {2}
+    assert text.times("Visit (60 min.), 2 hr. of use, 30 s at a time, 5 meters") == {(60, "minute"), (2, "hour"), (30, "second")}
     assert {(30, "day")} <= text.times("from day + 30") and {(14, "day"), (21, "day")} <= text.times("Day 14 – 21: returned")
     assert {(5, "day"), (30, "day")} <= text.times("Days – 5, 0, 1, 2, 30 (±3 days)") and (500, "day") not in text.times("on Day 4, 500 mg")
     passages = {"P1": {"heading": "6. Treatment > 6.3. Day 1 – Day 14", "text": "The subject reports to the clinic daily for a check of the vital signs."}}

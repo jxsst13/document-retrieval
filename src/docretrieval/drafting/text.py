@@ -28,6 +28,10 @@ def sentence_keys(passages):
     return {f"{k}.{n}": s for k, p in passages.items() for n, s in enumerate(sentences(p["text"]), 1)}
 
 
+UNITS = {"s": "second", "sec": "second", "secs": "second", "min": "minute", "mins": "minute", "h": "hour", "hr": "hour", "hrs": "hour", "wk": "week", "wks": "week",
+         "yr": "year", "yrs": "year"}
+
+
 def clock(text):
     """Times of day in one form: "16:30" -> "4:30", "22:00" -> "10"."""
     def one(m):
@@ -49,6 +53,7 @@ def numbers(text):
 def times(text):
     """Numbers with their unit of time: "45-minute", "1 to 2 months", "weeks 4 and 8", "day +30", "days 14 – 21" -> {(45, "minute"), (1, "month"), ...}."""
     text = CITATION.sub(" ", text.lower())
+    text = re.sub(rf"(?<=\d)([\s-]*)({'|'.join(UNITS)})\b", lambda m: m[1] + UNITS[m[2]], text)       # "30 s", "2 hr."
     text = re.sub(rf"\b({'|'.join(WORDS)})\b", lambda m: str(WORDS[m.group()]), text)
     found = re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|–|to|or|and)\s*(\d+(?:\.\d+)?))?[\s-]*(second|minute|hour|day|week|month|year)", text)
     after = re.findall(rf"\b(second|minute|hour|day|week|month|year)s? ({SIGN}\d+(?:(?:, ?{SIGN}\d+)*,?(?: and | or | to | through | ?[-–] ?){SIGN}\d+|(?:, ?{SIGN}\d+){{2,}})?)\b", text)
