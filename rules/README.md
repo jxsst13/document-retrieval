@@ -23,6 +23,7 @@ The section finder is asked: Which groups of people take part in this study?
 ### Before a section is written: which ready-made text fits
 
 - A consent form has ready-made texts for some points. For each choice, pick the option that the passages of the protocol show to be right, and give the keys of the sentences that show it. _(common)_
+- First ask whether the passages mention what the choice is about at all. If they do not, the answer is `unclear`, neither yes nor no. _(common)_
 - Pick `unclear` if the passages do not say it. Do not go by what is usual: a person will then decide. _(common)_
 
 ### 1. Draft

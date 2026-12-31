@@ -263,7 +263,8 @@ def edited(section, body, plan=None):
     for block, option in body.get("choices", {}).items():
         if not plan or option not in {o.id for b in plan.blocks if b.id == block for o in b.options}:
             raise Bad("There is no such choice.")
-        section.setdefault("choices", {})[block] = {"option": option, "by": "person", "cites": []}
+        before = section.setdefault("choices", {}).get(block) or {}
+        section["choices"][block] = {"option": option, "by": "person", "cites": before.get("cites", []) if option == before.get("option") else []}
     section["approved"] = body.get("approved") is True
     section["approved"] = ready(section, plan)
 
