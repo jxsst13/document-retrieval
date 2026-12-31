@@ -9,6 +9,15 @@
 rules = [
   "Aim for school grade {grade}: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out.",
   "Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity.",
+]
+
+# How to fill in the answer. The writer does not return plain text but a list of statements with fixed fields:
+#   text      the words of the statement
+#   cites     the sentences of the source behind it
+#   group     the sub-heading it goes under, such as "Follow-up"
+# and, once for the whole section:
+#   missing   the facts that the form needs but the source does not give. Each becomes a blank for the site to fill in, instead of a guess
+answer_format = [
   "One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3.",
   "If a part has a fixed beginning, write only what comes after it, so that both read as one sentence.",
   "`group` is a short sub-heading for statements that belong together. Leave it empty in parts that do not ask for one.",

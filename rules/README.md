@@ -31,6 +31,9 @@ The writer gets these rules, the rules of the section (below), and the evidence.
 - A blank does not apply if, for example, it is about samples and none are taken. _(consent form)_
 - Aim for school grade 8: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out. _(common)_
 - Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity. _(common)_
+
+How to fill in the answer, which has fixed fields:
+
 - One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3. _(common)_
 - If a part has a fixed beginning, write only what comes after it, so that both read as one sentence. _(common)_
 - `group` is a short sub-heading for statements that belong together. Leave it empty in parts that do not ask for one. _(common)_
