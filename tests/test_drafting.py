@@ -82,6 +82,9 @@ def test_judge_replies_are_checked():
     found = Checker(lambda *a: judge(*a, S1="The protocol says rare.", death="No word on death.", omissions=[
         {"sentence": "P9.2", "problem": "optional"}, {"sentence": "P55.1", "problem": "made up"}]), KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
     assert kinds(found) == ["accuracy", "omission", "rule"]
+    twice = [{"sentence": "P9.2", "problem": "optional"}, {"sentence": "P7.1", "problem": "visits"}]
+    found = Checker(lambda *a: judge(*a, how_likely="Leaves out that the test is optional (P9.2).", omissions=twice), KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+    assert [p.get("sentence") for p in found] == [None, "P7.1"]            # one note per missing fact
     with pytest.raises(ModelError):
         Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}, KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
 
