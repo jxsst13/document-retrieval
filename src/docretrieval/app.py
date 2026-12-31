@@ -229,7 +229,7 @@ def questions_of(body):
 
 def ready(section, plan=None):
     """Approved, and no note from the checker and no choice between texts is still open. plan: the template's section."""
-    return section["approved"] and all(p.get("accepted") for p in section["problems"]) and not (plan and undecided(plan, section))
+    return section["approved"] and all(p.get("accepted") or not p.get("must_fix", True) for p in section["problems"]) and not (plan and undecided(plan, section))
 
 
 def shown_draft(draft, template):

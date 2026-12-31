@@ -9,7 +9,7 @@
 1. Draft. The writer LLM gives statements, each with the keys of the source sentences behind it.
 2. Check. The checker lists problems (checker.py).
 3. Revise. The writer changes only the statements with problems, and everything is checked again: `revisions` times at most.
-   The latest round with the fewest serious problems is kept, and what is still wrong stays listed for the person.
+   The latest round with the fewest problems that must be fixed is kept, and what is still wrong stays listed for the person.
 Sections that do not build on each other are written at the same time.
 4. Review. A person edits, accepts or deletes. `check` runs step 2 again on the text as it reads then.
 """
@@ -218,9 +218,8 @@ class Drafter:
                            "problems": self.checker.check(section, statements, missing, passages, group)})
             if not to_fix(rounds[-1]["problems"]):
                 break
-        # The latest of the rounds with the fewest serious problems: it has also answered what the checker overlooked in earlier rounds.
-        minor = self.template.kind.minor_problems
-        best = min(reversed(rounds), key=lambda r: sum(p["kind"] not in minor for p in to_fix(r["problems"])))
+        # The latest of the rounds with the fewest problems that must be fixed: it has also answered what the checker overlooked in earlier rounds.
+        best = min(reversed(rounds), key=lambda r: sum(p["must_fix"] for p in to_fix(r["problems"])))
         return {"id": section.id, "statements": best["statements"], "missing": [{"rule": m, "answer": ""} for m in best["missing"]],
                 "problems": best["problems"], "passages": passages, "choices": choices, "rounds": rounds, "kept": rounds.index(best), "approved": False}
 

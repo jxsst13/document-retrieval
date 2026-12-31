@@ -72,14 +72,16 @@ def main():
             for p in found:
                 print(f"    {s} {p['statement'] or 'section'} ({p['by']}, {p['kind']}): {p['text']}")
         key_of = lambda p: (p["statement"], p["kind"], p.get("rule"), p.get("sentence"))
-        verdicts, wide = [], max(map(len, study.CORRECT))
+        must, verdicts, wide = 0, [], max(map(len, study.CORRECT))
         for m, found in zip(study.MISTAKES, replies):
             cited = next(x["cites"] for x in statements(m[0]) if x["id"] == m[1])
             about = [p for p in found if p["statement"] == m[1] or m[1] in p.get("among", []) or p.get("rule") in m[5] or p.get("sentence") in cited]
             before = {key_of(p) for p in correct[m[0]]}
             new = [p for p in about if key_of(p) not in before]
+            must += any(p["must_fix"] for p in new)
             verdicts.append("caught" if new else "unclear" if about else "MISSED")
             print(f"{verdicts[-1]:<7} {m[0]:<{wide}} {m[4]:<38} by {', '.join(sorted({p.get('rule') or p['by'] for p in new})) or '-':<20} {(new or about or [{'text': ''}])[0]['text'][:140]}")
+        print(f"Must be fixed: {sum(p['must_fix'] for found in correct.values() for p in found)} of the complaints about correct text, and {must} of the caught mistakes")
         print(f"Caught {verdicts.count('caught')} of {len(study.MISTAKES)}, unclear {verdicts.count('unclear')}, missed {verdicts.count('MISSED')}. Cost ${cost(settings.llm, start, METER.now()):.2f} (saved replies cost nothing)")
 
 

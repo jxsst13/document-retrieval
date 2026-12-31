@@ -38,9 +38,9 @@ def statement(i="S1", text="You will have 3 visits.", cites=("P7.1",), block="ri
 def judge(system, prompt, schema, **wrong):
     """Approves everything, except what `wrong` says."""
     parts = schema["properties"]
-    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "where": [], "supported": i not in wrong} for i in parts["statements"]["required"]},
-            "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "where": [], "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
-            "omissions": [{"detail": "", "where": []} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
+    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "where": [], "must_fix": i not in wrong.get("small", ()), "supported": i not in wrong} for i in parts["statements"]["required"]},
+            "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "where": [], "must_fix": r not in wrong.get("small", ()), "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
+            "omissions": [{"detail": "", "where": [], "must_fix": True} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
 
 
 def kinds(problems):
@@ -177,7 +177,7 @@ def test_notes_name_statements_and_pages_not_keys():
 def test_word_copies():
     review, clean = (Document(io.BytesIO(document(saved(), TEMPLATE, r))) for r in (True, False))
     notes = [c.text for c in review.comments]
-    assert any(n.startswith("Protocol p. 4, Visits: “Subjects will attend three visits") for n in notes) and any("Please check: Confirm 9 in" in n for n in notes)
+    assert any(n.startswith("Protocol p. 4, Visits: “Subjects will attend three visits") for n in notes) and any("Must fix: Confirm 9 in" in n for n in notes)
     assert not list(clean.comments)
     assert [p.text for p in review.paragraphs] == [p.text for p in clean.paragraphs]
     assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
@@ -352,6 +352,14 @@ def test_a_note_stands_where_it_belongs():
     assert near({"statement": "S1", "text": ""}, saved) == "S1"
 
 
+def test_only_what_must_be_fixed_needs_an_answer():
+    found = Checker(lambda *a: judge(*a, S1="A detail.", death="No word on death.", small=["S1"]), KIND, 0).check(RISKS, [statement()], [], PASSAGES, "patients")
+    assert {p["kind"]: p["must_fix"] for p in found} == {"reading": False, "accuracy": False, "rule": True}
+    section = {"approved": True, "problems": [p for p in found if not p["must_fix"]]}
+    assert app_module.ready(section, None) and not app_module.ready(section | {"problems": found}, None)
+    assert note(found[1], {"statements": [statement()], "passages": PASSAGES})[0].startswith("Nice to have: ")
+
+
 def test_a_number_note_shows_where_the_number_is():
     found = Checker(None, KIND, 99).by_code(RISKS, [statement(text="Each morning you will make one call, 15 in all, to the nurse at the clinic.", cites=["P7.1"])], PASSAGES)
     assert found[0]["text"].startswith("Confirm 15 in “… will make one call, 15 in all, to the …”.")
@@ -367,7 +375,7 @@ def test_the_judge_names_repeats_once_and_only_real_statements():
 def test_a_note_is_what_to_do_then_the_list_then_why():
     saved = {"statements": [statement()], "passages": PASSAGES}
     p = {"statement": None, "kind": "rule", "text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "People get this drug.", "where": ["P9.1", "P7.1", "S1"]}
-    assert note(p, saved) == ["Please check: Add the risks of these.", "• Drug A: see its package insert", "Why: People get this drug.", "See pages 4 and 6."]
+    assert note(p, saved) == ["Must fix: Add the risks of these.", "• Drug A: see its package insert", "Why: People get this drug.", "See pages 4 and 6."]
 
 
 def test_rules_come_from_the_files_in_the_right_step():

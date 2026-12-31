@@ -275,7 +275,7 @@ function go(to) {
   to.classList.add('found'); setTimeout(() => to.classList.remove('found'), 2500);
 }
 
-const notes = x => x.problems.filter(p => !p.accepted).length + x.undecided.length, is_ready = x => x.approved && !notes(x);
+const notes = x => x.problems.filter(p => !p.accepted && p.must_fix !== false).length + x.undecided.length, is_ready = x => x.approved && !notes(x);
 const empty_fields = () => Object.keys(site_fields()).filter(f => !form.fields[f]).length;
 const site_fields = () => options.templates.find(t => t.id == form.template).fields;
 
@@ -303,9 +303,9 @@ function review() {
   if (place < 0) return details();
   const s = form.sections[place], left = notes(s), blanks = options.templates.find(t => t.id == form.template).sections.find(x => x.id == s.id).blanks;
   let seen = 0;
-  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : '', ...named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s),
+  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted || p.must_fix === false ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : p.must_fix === false ? 'Nice to have: ' : 'Must fix: ', ...named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s),
       ...(p.points || []).map(t => make('div', {}, '• ', ...named(t, s))), p.detail ? make('div', {className: 'soft'}, ...named(p.detail, s)) : '', p.pages ? make('div', {className: 'soft'}, `See ${p.pages}.`) : ''),
-    p.accepted ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
+    p.accepted || p.must_fix === false ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
   const cites = keys => [...new Set(keys.map(c => c.split('.')[0]))].filter(k => s.passages[k]).map(k => make('button', {className: 'cite', style: 'background:var(--mint)', title: s.passages[k].heading, textContent: s.passages[k].page ? `p. ${s.passages[k].page}` : k,
     onclick: e => { const q = e.target.closest('.st').querySelector('.quote'); q.hidden = false; q.textContent = `${s.passages[k].heading}: ${s.passages[k].text}`; if (doc.kind == 'pdf') show(k) }}));
   const written = i => {
