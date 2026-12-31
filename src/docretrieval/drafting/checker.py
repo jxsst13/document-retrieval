@@ -158,8 +158,9 @@ class Checker:
                     out.append(problem(named[0] if len(named) == 1 else None, "rule", str(one["problem"]) or rules[r].check, "judge") | {"rule": r, "among": named})
                 elif one["verdict"] == "not_applicable" and r in missing:
                     out.append(problem(None, "blank", f"This blank does not seem to apply to the study: {rules[r].blank}.", "judge") | {"rule": r})
-            for one in reply["omissions"]:
-                if one["sentence"] in keys:
+            told = " ".join(p["text"] for p in out if p["kind"] == "rule")
+            for one in reply["omissions"]:              # a fact that a broken rule already names is not listed a second time
+                if one["sentence"] in keys and not re.search(rf"\b{re.escape(one['sentence'])}\b", told):
                     out.append(problem(None, "omission", str(one["problem"]), "judge") | {"sentence": one["sentence"]})
             return out
         except (KeyError, TypeError, AttributeError):

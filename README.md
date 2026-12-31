@@ -77,10 +77,10 @@ for each run, from the prices in `settings.toml`.
 `uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes and counts
 how many the checker catches. Results: `results/consent`.
 
-Tested so far with one protocol and Google's small Flash-Lite model only, because the larger models' free limits ran out. It caught 21 of 22
-planted mistakes in one run and made 2 complaints about text that we consider correct. In the saved sample draft it also wrote, and did not catch, that the grip test is
-for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking. Claude has not
-been run on this part yet.
+Google's small Flash-Lite model caught 19 of 22 planted mistakes and made 6 complaints about text meant to be correct. An earlier version of
+the test with Claude Sonnet 5.6 is in `results/consent/checker-sonnet-first-text.md`: it noticed much more than Flash-Lite, and most of its
+complaints were right, so the test text was completed. In the saved sample draft, Flash-Lite wrote, and did not catch, that the grip test is
+for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking.
 
 ## Change models, sizes and questions
 
