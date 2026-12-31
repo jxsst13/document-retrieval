@@ -30,6 +30,9 @@ def check(answer: dict, passages: list[Passage], topics: list[str]) -> tuple[dic
     return kept, problems
 
 
+ALL_ZERO = "every value is zero"
+
+
 def check_scores(asked, scores: dict[str, float]) -> list[str]:
     """Problems with a scoring reply: every question once, every value from 0 to 1, and not zero throughout."""
     asked, problems = set(asked), []
@@ -40,5 +43,5 @@ def check_scores(asked, scores: dict[str, float]) -> list[str]:
     if any(not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in scores.values()):
         problems.append("a value outside 0 to 1")
     elif scores and not any(scores.values()):
-        problems.append("every value is zero")        # happened once with Haiku: valid JSON, no judgement
+        problems.append(ALL_ZERO)        # happened once with Haiku: valid JSON, no judgement
     return problems

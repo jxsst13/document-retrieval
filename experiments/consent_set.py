@@ -24,6 +24,7 @@ def main():
     given = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     given.add_argument("llm", help="writes, checks and decides the unsure passages")
     given.add_argument("--checker", help="another LLM to check with")
+    given.add_argument("--finder-llm", help="another LLM to decide the unsure passages")
     given.add_argument("--only", nargs="+", metavar="NCT")
     given.add_argument("--decision", help="the decision model, if not the one under [use]")
     given.add_argument("--stop-at", type=float, default=8, metavar="DOLLARS", help="start no further form once this run has cost so much (default 8)")
@@ -42,7 +43,7 @@ def main():
         if before >= given.stop_at:
             sys.exit(f"Stopped before {name}: this run has cost ${before:.2f}. Start it again to go on.")
         cache = ROOT / "results/compare/cache/consent-set"
-        maker = Drafter.from_settings(settings, form, cache, Finder.from_settings(settings, given.decision, given.llm, cache), given.llm, checker)
+        maker = Drafter.from_settings(settings, form, cache, Finder.from_settings(settings, given.decision, given.finder_llm or given.llm, cache), given.llm, checker)
         doc = json.loads((ROOT / f"data/consent-forms/{name}-protocol.json").read_text(encoding="utf-8"))
         try:
             draft = maker.draft(doc, "", progress=lambda text: print(f"\r{name}: {text[:110]:<110}", end="", flush=True))

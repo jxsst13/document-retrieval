@@ -1,0 +1,207 @@
+[
+ {
+  "option": "luna@8000:0.1+none",
+  "found": 0.7933531746031746,
+  "related": 2.5833333333333335,
+  "irrelevant": 0.4166666666666667,
+  "same": null,
+  "requests": 18.6,
+  "decision_tokens": 115443.8,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.6666666666666666,
+    "related": 1,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 0.5,
+    "related": 6,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.7777777777777778,
+    "related": 3,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 1.0,
+    "related": 11,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.6666666666666666,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.75,
+    "related": 5,
+    "irrelevant": 3,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.5,
+    "related": 2,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.7142857142857143,
+    "related": 5,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 1.0,
+    "related": 5,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 5,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.6666666666666666,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 1.0,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ }
+]

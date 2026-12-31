@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from . import llms, scorers
@@ -24,6 +24,9 @@ class ModelSettings:
     max_questions: int | None = None        # decision models only
     topics_per_request: int = 1             # decision models only; 0 = all together
     effort: str | None = None               # LLMs only
+    ask: str | None = None                  # decision models only: the question and thresholds that suit this model, if not those of [finder]
+    evidence_from: float | None = None
+    unsure_from: float | None = None
     price: tuple[float, float] | None = None        # LLMs only: dollars per million tokens read and written, to show the cost
 
     def __post_init__(self):
@@ -93,6 +96,11 @@ class Settings:
     use_llm: str
     drafting: DraftingSettings = DraftingSettings()
 
+    def finder_for(self, decision):
+        """The finder's settings, with what the block of this decision model says instead."""
+        block = self.decision[decision]
+        return replace(self.finder, **{k: v for k in ("ask", "evidence_from", "unsure_from") if (v := getattr(block, k)) is not None})
+
 
 def cost(models, before, after):
     """Dollars for the tokens between two readings of llms.METER, for the models that have a price."""
@@ -111,4 +119,7 @@ def load(path) -> Settings:
     for name in (drafting.writer, drafting.checker):
         if name is not None and name not in models["llm"]:
             raise ValueError(f"[drafting] names {name!r}, but there is no block [llm.{name}]")
-    return Settings(models["decision"], models["llm"], FinderSettings(**data.get("finder", {})), use["decision"], use["llm"], drafting)
+    settings = Settings(models["decision"], models["llm"], FinderSettings(**data.get("finder", {})), use["decision"], use["llm"], drafting)
+    for name in settings.decision:              # a wrong threshold or question is found now, not in the middle of a search
+        settings.finder_for(name)
+    return settings

@@ -58,7 +58,7 @@ def main():
     for run in range(given.runs):
         checker = Checker(Asker(settings.llm[given.llm], Cache(ROOT / f"results/compare/cache/consent-{given.llm}-{run}")), form.kind, form.reading_grade)
 
-        before = METER.now()
+        start = METER.now()
 
         def check(section, change=None):
             return [p for p in checker.check(to_write(form.section(section), study.CHOICES.get(section)), statements(section, change), study.MISSING.get(section, []), evidence[section], study.GROUP) if p["kind"] not in form.kind.minor_problems]
@@ -80,7 +80,7 @@ def main():
             new = [p for p in about if key_of(p) not in before]
             verdicts.append("caught" if new else "unclear" if about else "MISSED")
             print(f"{verdicts[-1]:<7} {m[0]:<{wide}} {m[4]:<38} by {', '.join(sorted({p.get('rule') or p['by'] for p in new})) or '-':<20} {(new or about or [{'text': ''}])[0]['text'][:140]}")
-        print(f"Caught {verdicts.count('caught')} of {len(study.MISTAKES)}, unclear {verdicts.count('unclear')}, missed {verdicts.count('MISSED')}. Cost ${cost(settings.llm, before, METER.now()):.2f} (saved replies cost nothing)")
+        print(f"Caught {verdicts.count('caught')} of {len(study.MISTAKES)}, unclear {verdicts.count('unclear')}, missed {verdicts.count('MISSED')}. Cost ${cost(settings.llm, start, METER.now()):.2f} (saved replies cost nothing)")
 
 
 if __name__ == "__main__":

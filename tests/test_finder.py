@@ -143,6 +143,9 @@ def test_openai_request_and_refusal(monkeypatch):
     assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": .7, "0/2": .2} and model.tokens == 42
     assert sent[0] == ("https://api.openai.com/v1/decisions", {"model": "gpt-6-luna", "input": "text", "questions": [
         {"type": "predicate", "name": "q0", "instructions": "a?"}, {"type": "predicate", "name": "q1", "instructions": "b?"}]}, {"Authorization": "Bearer secret"})
+    for a in answers:                                   # rounded, so all zero is believed when it comes twice
+        a["probability"] = 0.0
+    assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": 0, "0/2": 0} and len(sent) == 3
     answers[1] = {"type": "refusal", "name": "q1"}
     raises(ModelError, lambda: model("text", {"0/1": "a?", "0/2": "b?"}))
 
@@ -233,3 +236,9 @@ def test_pace_uses_the_real_size_once_known(monkeypatch):
     assert now[0] == 1000                       # 40 + 60 fit
     pace.wait(60)
     assert 1061 <= now[0] < 1063                # the third has to wait for the first two to leave the minute
+
+
+def test_a_decision_model_can_have_its_own_question_and_thresholds():
+    settings = load(ROOT / "settings.toml")
+    luna, gemini = (Finder.from_settings(settings, name).settings for name in ("luna", "gemini"))
+    assert gemini == settings.finder and (luna.evidence_from, luna.ask) == (0.9, settings.decision["luna"].ask) and luna.passage_chars == gemini.passage_chars
