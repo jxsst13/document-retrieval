@@ -166,6 +166,16 @@ def test_word_copies():
     assert not list(clean.comments)
     assert [p.text for p in review.paragraphs] == [p.text for p in clean.paragraphs]
     assert any(r.font.highlight_color and "loss of privacy" in r.text for p in clean.paragraphs for r in p.runs)
+    blue = lambda doc: "".join(r.text for p in doc.paragraphs for r in p.runs if r._r.xpath("./w:rPr/w:shd"))
+    assert all(s["text"] in blue(review) for s in saved()["sections"][0]["statements"]) and "loss of privacy" not in blue(review) and not blue(clean)
+
+
+def test_the_template_words_in_a_statement_have_no_color():
+    stem = next(b.stem for b in TEMPLATE.section("duration").blocks if b.stem)
+    section = {"id": "duration", "statements": [statement("S1", stem + " 12 weeks.", block="duration")], "missing": [], "problems": [], "passages": PASSAGES, "choices": {}}
+    doc = Document(io.BytesIO(document({"title": "", "group": "", "reading_grade": 8, "sections": [section]}, TEMPLATE)))
+    runs = next(p for p in doc.paragraphs if p.text == stem + " 12 weeks.").runs
+    assert [(r.text, bool(r._r.xpath("./w:rPr/w:shd"))) for r in runs if r.text] == [(stem, False), (" 12 weeks.", True)]
     draft = saved()                                                         # a blank does not end up under the radiation heading
     draft["sections"][0]["statements"].append(statement("S9", "One scan uses X-rays.", block="radiation"))
     lines = [p.text for p in Document(io.BytesIO(document(draft, TEMPLATE))).paragraphs]

@@ -60,7 +60,7 @@ Only purpose, procedures and risks were tested with planted mistakes. The rules 
    what was left out. "Check again" runs the same checks on your own edits and never rewrites them.
 4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The latest
    round with the fewest serious problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
-5. **Export.** The review copy has the protocol's words, section and page as Word comments. Code copies the quotes, no model does. The clean
+5. **Export.** The review copy has the protocol's words, section and page as Word comments. Text the app wrote or picked is on blue, blanks are on yellow, and the template's own words have no color. Code copies the quotes, no model does. The clean
    copy opens when every section is approved, which needs every note from the checker to be dealt with.
 
 ### Where the rules are

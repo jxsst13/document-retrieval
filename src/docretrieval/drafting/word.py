@@ -1,4 +1,4 @@
-"""Draft -> Word file. The review copy has the evidence as comments in the margin, the clean copy has none.
+"""Draft -> Word file. The review copy has the evidence as comments in the margin and the app's own text on blue. The clean copy has neither.
 
     data = document(draft, template, review=True)       # the bytes of a .docx
 """
@@ -9,6 +9,7 @@ import re
 
 from docx import Document
 from docx.enum.text import WD_COLOR_INDEX
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
@@ -16,6 +17,7 @@ from .layout import blanks, heading, items
 from .text import sentence_keys
 
 CHECK = "Please check"
+WRITTEN = "D6E6FA"          # light blue behind what the app wrote or picked. Yellow is for what a person must fill in.
 
 
 def _plain(style, size, bold=None):
@@ -58,6 +60,15 @@ class _Form:
             note = self.doc.add_comment(runs, text=lines[0], author=author, initials=author[0])
             for line in lines[1:]:
                 note.add_paragraph(line)
+
+    def written(self, run):
+        """Marks text that the app wrote or picked, only in the review copy."""
+        if self.review:
+            shade = OxmlElement("w:shd")
+            for name, value in (("val", "clear"), ("color", "auto"), ("fill", WRITTEN)):
+                shade.set(qn(f"w:{name}"), value)
+            run._r.get_or_add_rPr().append(shade)
+        return run
 
     def blank(self, paragraph, text):
         run = paragraph.add_run(f"[{text}]")
@@ -113,6 +124,8 @@ def _choice(form, item, saved):
         return
     run = form.doc.add_paragraph().add_run(f"[{item['ask']} {labels[item['option']]}]")
     run.italic = True
+    if item["by"] != "person":
+        form.written(run)
     form.comment([run], "Evidence", ["Chosen by a person." if item["by"] == "person" else f"{CHECK}: the app chose this text from the {source}."] + quotes(item, saved["passages"], source.capitalize()))
 
 
@@ -124,21 +137,24 @@ def _written(form, block, saved, problems):
         if s["group"] != group:
             group = s["group"]
             if group:
-                form.doc.add_heading(group, 3)
+                form.written(form.doc.add_heading(group, 3).runs[0])
         if block.style == "bullets":
             paragraph = form.doc.add_paragraph(style="List Bullet")
         elif paragraph is None:
             paragraph = form.doc.add_paragraph()
         else:
             paragraph.add_run(" ")
-        run = paragraph.add_run(s["text"])
+        fixed = block.stem if block.stem and s["text"].startswith(block.stem) else ""         # the template's beginning of the sentence
+        runs = [paragraph.add_run(fixed)] if fixed else []
+        if s["text"] != fixed:
+            runs.append(form.written(paragraph.add_run(s["text"][len(fixed):])))
         evidence = quotes(s, saved["passages"], source)
         if s.get("edited"):
             evidence.append("The wording was changed by a person after drafting.")
-        form.comment([run], "Evidence", evidence)
-        form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in problems if p["statement"] == s["id"] and p["kind"] != "reading"])
+        form.comment(runs, "Evidence", evidence)
+        form.comment(runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in problems if p["statement"] == s["id"] and p["kind"] != "reading"])
         if block.review and s is own[-1]:
-            form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
+            form.comment(runs, "Checker", [f"{CHECK}: {block.review}"])
 
 
 def document(draft, template, review=True):
@@ -148,12 +164,25 @@ def document(draft, template, review=True):
     head = doc.sections[0].header.paragraphs[0]
     head.text = f"DRAFT, {'review copy with evidence' if review else kind.unapproved}. " + template.notice
     head.runs[0].font.size = Pt(9)
+    if review:                                      # on every page: what the colors mean
+        legend = doc.sections[0].header.add_paragraph()
+        form.written(legend.add_run("Blue"))
+        legend.add_run(": the app wrote or picked this, please review. ")
+        legend.add_run("Yellow").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        legend.add_run(": for you to fill in or choose. No color: the template's own words, or what a person typed.")
+        for run in legend.runs:
+            run.font.size = Pt(9)
     fields = draft.get("fields", {})
     known = fields | {"title": draft["title"], "group": draft["group"].split(":")[0]}
-    for label, value in ((label, known.get(value)) for label, value in template.cover):
+    for label, name in template.cover:
         p = doc.add_paragraph()
         p.add_run(f"{label}: ").bold = True
-        p.add_run(value) if value else form.blank(p, kind.to_complete)
+        if not known.get(name):
+            form.blank(p, kind.to_complete)
+        elif name in fields:
+            p.add_run(known[name])
+        else:
+            form.written(p.add_run(known[name]))
     for saved in draft["sections"]:
         section = template.section(saved["id"])
         title = doc.add_heading(heading(section, saved.get("choices")), 1)
