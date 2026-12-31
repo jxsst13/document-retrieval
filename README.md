@@ -325,7 +325,7 @@ Agent limits are in `src/docretrieval/tools.py`: 40 calls, 120,000 characters re
 | Folder | Content |
 |---|---|
 | `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
-| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with |
+| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with. `test-set.json` lists ten more, picked by chance with `experiments/pick_protocols.py`: five to develop with, five to leave untouched until the end |
 | `results/runs` | every Haiku output and the agent's call logs |
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |
