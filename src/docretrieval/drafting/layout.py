@@ -72,6 +72,12 @@ def items(section, saved, labels, fields):
     return out
 
 
+def blanks(section, saved):
+    """What the source does not say and the site must fill in, under the choices as they are now."""
+    chosen, rules = picked(saved.get("choices")), {r.id: r for r in section.rules}
+    return [m for m in saved["missing"] if m["rule"] in rules and all(chosen.get(k) == v for k, v in rules[m["rule"]].only_if.items())]
+
+
 def undecided(section, saved):
     """The choices that a person still has to make."""
     chosen = picked(saved.get("choices"))

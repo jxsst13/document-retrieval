@@ -18,6 +18,7 @@
 #     stem                the fixed beginning of a written part
 #     text                the template's own text, one paragraph per line
 #     ask, options        one of several texts. The model picks from the protocol, or leaves it to the person. decided_by = "person": it never picks
+#     follows             decided by a choice of an earlier section, so that the form does not contradict itself: { its block = { its option = this option } }
 #       label             how the person sees the option
 #       when              when it applies, for the model. Without it, the label
 #       swap              other words in the whole section when this option is chosen
@@ -28,6 +29,7 @@
 #     review              a note for the person, added when the part has text
 #   [[section.rule]]      a yes/no question for the checker
 #     blank               if the protocol does not say it, this marked blank goes in for the site to fill
+#     only_if             the blank is shown only when that option is chosen
 
 kind = "consent-form"          # rules/consent-form.toml, whose rules hold for every consent form
 name = "NIH lead site model consent (January 2026)"
@@ -564,10 +566,11 @@ swap = [["SPECIMENS AND DATA", "DATA"], ["specimens and data", "data"], ["specim
 [[section.block]]
 id = "boxes"
 ask = "Could the study benefit the participant directly, as when it tests a treatment? Then the form must ask for permission with yes/no boxes."
+follows = { benefit = { will_not = "no", might_not = "yes" } }
 [[section.block.options]]
 id = "yes"
 label = "Yes: ask for permission with yes/no boxes"
-when = "The study tests a treatment or program that may help the participants."
+when = "The study tests a treatment or program that may help the participants, even if a benefit is not sure."
 [[section.block.options]]
 id = "no"
 label = "No: leave the boxes out"
@@ -752,6 +755,7 @@ text = "Study compensation may be considered taxable income that is reportable t
 id = "amount"
 check = "If participants are paid, does the section give the kind, the amount and the time of the payment? Not applicable without payment."
 blank = "kind, amount and time of the payment"
+only_if = { payment = "paid" }
 
 [[section]]
 id = "costs"

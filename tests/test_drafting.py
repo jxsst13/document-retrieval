@@ -138,7 +138,7 @@ def test_the_patients_are_read_from_the_protocol():
     def form(cites):
         out = Drafter(Finder(), TEMPLATE, lambda *a: {"title": "Mild pain is rare", "name": "Patients", "who": "Adults with pain.", "cites": cites}, Checker(judge, KIND))
         out.evidence = lambda *a: (PASSAGES, [])
-        out.section = lambda section, passages, group, say: {"id": section.id, "group": group, "statements": [], "passages": {}}
+        out.section = lambda section, passages, group, say, settled: {"id": section.id, "group": group, "statements": [], "passages": {}}
         return out
     draft = form(["P9.1"]).draft({})
     assert (draft["title"], draft["group"], draft["sections"][-1]["group"]) == ("Mild pain is rare", *["Patients: Adults with pain."] * 2)
@@ -186,6 +186,8 @@ def test_choices_decide_which_ready_made_text_stands():
     assert layout.undecided(payment, {"choices": pick(payment=None)}) == ["payment"] and layout.undecided(payment, {"choices": pick(payment="none")}) == []
     assert layout.undecided(payment, {"choices": pick(payment="paid")}) == ["tax"]
     assert [b.id for b in layout.to_write(payment, pick(payment="none")).blocks] == [] and [b.id for b in layout.to_write(payment, pick(payment=None)).blocks] == ["amount"]
+    unknown = {"missing": [{"rule": "amount", "answer": ""}]}
+    assert [len(layout.blanks(payment, unknown | {"choices": pick(payment=o)})) for o in ("paid", "none", None)] == [1, 0, 0]
 
 
 def test_a_choice_needs_a_sentence_that_shows_it():
@@ -194,6 +196,14 @@ def test_a_choice_needs_a_sentence_that_shows_it():
         return Drafter(None, TEMPLATE, ask, None).choices(TEMPLATE.section("payment"), PASSAGES, "patients")["payment"]
     assert choose(["P7.1", "P99.1"]) == {"option": "none", "by": "model", "cites": ["P7.1"]}
     assert choose(["P99.1"])["option"] is choose(["P7.1"], "unclear")["option"] is None
+
+
+def test_a_choice_can_follow_an_earlier_section():
+    earlier = {"id": "benefits", "choices": {"benefit": {"option": "might_not", "by": "model", "cites": ["P9.1"]}}, "passages": PASSAGES}
+    given, passages = Drafter._settled(TEMPLATE.section("data"), [earlier])["boxes"]
+    assert given == {"option": "yes", "by": "model", "cites": ["P9.1"]} and list(passages) == ["P9"]
+    earlier["choices"]["benefit"] = {"option": None, "by": "", "cites": []}
+    assert Drafter._settled(TEMPLATE.section("data"), [earlier])["boxes"][0]["option"] is None
 
 
 def test_ready_made_sections_need_no_model():

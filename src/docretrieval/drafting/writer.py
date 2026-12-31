@@ -123,7 +123,10 @@ class Drafter:
                 passages = self._cited([done[i] for i in section.from_sections if i in done])
             elif section.questions:
                 passages, warnings = self.evidence(doc, section.questions, section.include_unsure, say)
-            done[section.id] = self.section(section, passages, group, say) | {"warnings": warnings}
+            settled = self._settled(section, done.values())
+            for given, source in settled.values():
+                passages = source | passages
+            done[section.id] = self.section(section, passages, group, say, {b: given for b, (given, _) in settled.items()}) | {"warnings": warnings}
         return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "fields": {},
                 "sections": [done[s.id] for s in chosen]}
 
@@ -133,9 +136,20 @@ class Drafter:
         found = {c.split(".")[0]: s["passages"][c.split(".")[0]] for s in sections for x in s["statements"] for c in x["cites"]}
         return dict(sorted(found.items(), key=lambda i: int(i[0][1:])))
 
+    @staticmethod
+    def _settled(section, earlier):
+        """{block: (choice, the passages behind it)} for the choices that follow one of an earlier section."""
+        out = {}
+        for b in section.blocks:
+            for other, pairs in b.follows.items():
+                for s in earlier:
+                    if given := s.get("choices", {}).get(other):
+                        out[b.id] = (given | {"option": pairs.get(given["option"])}, {k: s["passages"][k] for c in given["cites"] for k in [c.split(".")[0]]})
+        return out
+
     def choices(self, section, passages, group):
         """{block: {"option", "by", "cites"}}. Without a sentence that shows it, a choice stays open for the person."""
-        asked = [b for b in section.blocks if b.options and b.decided_by == "model"] if passages else []
+        asked = [b for b in section.blocks if b.options and b.decided_by == "model" and not b.follows] if passages else []
         out = {b.id: {"option": None, "by": "", "cites": []} for b in section.blocks if b.options}
         if asked:
             text = "\n\n".join(f"[{b.id}] {b.ask}\n" + "\n".join(f"- {o.id}: {o.when or o.label}" for o in b.options) for b in asked)
@@ -152,11 +166,11 @@ class Drafter:
                 raise ModelError("the reply on the choices does not have the expected form") from None
         return out
 
-    def section(self, section, passages, group, progress=lambda text: None):
-        """One draft and at most `revisions` rewrites. -> the best round, with its problems and the history."""
+    def section(self, section, passages, group, progress=lambda text: None, settled=None):
+        """settled: choices that an earlier section has decided. One draft and at most `revisions` rewrites. -> the best round, with its problems and the history."""
         if any(b.options for b in section.blocks):
             progress("Choosing between the template's texts")
-        choices, whole = self.choices(section, passages, group), section
+        choices, whole = self.choices(section, passages, group) | (settled or {}), section
         section, rounds = to_write(section, choices), []
         if not section.blocks or not passages:          # nothing to write, or nothing to write it from: then every fact is a blank for the site
             problems = self.checker.by_code(section, [], passages) if section.blocks and not section.blanks else []

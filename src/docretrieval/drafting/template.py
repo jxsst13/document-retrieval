@@ -37,6 +37,7 @@ class Block:
     ask: str = ""               # the question that the options answer
     options: tuple[Option, ...] = ()
     decided_by: str = "model"   # or "person": the source cannot say it
+    follows: dict[str, dict[str, str]] = field(default_factory=dict)         # {"benefit": {"might_not": "yes"}}: decided by that choice of an earlier section
     only_if: dict[str, str] = field(default_factory=dict)       # {"payment": "paid"}: only when that option of an earlier block is chosen
 
 
@@ -45,6 +46,7 @@ class Rule:
     id: str
     check: str
     blank: str = ""             # what the site must fill in when the protocol does not say it
+    only_if: dict[str, str] = field(default_factory=dict)       # the blank is shown only when that option is chosen
 
 
 @dataclass(frozen=True)
@@ -120,6 +122,8 @@ def _section(s, fields):
         if wrong := {k: v for k, v in b.only_if.items() if v not in earlier.get(k, ())}:
             raise ValueError(f"{s['id']}, {b.id}: only_if names no option of an earlier block: {wrong}")
         earlier[b.id] = {o.id for o in b.options}
+    if wrong := [r["id"] for r in s.get("rule", []) if any(v not in earlier.get(k, ()) for k, v in r.get("only_if", {}).items())]:
+        raise ValueError(f"{s['id']}: only_if of {', '.join(wrong)} names no option of this section")
     rules, written = [Rule(**r) for r in s.get("rule", [])], any(b.write for b in blocks)
     asks = any(b.options and b.decided_by == "model" for b in blocks)
     if (written or asks) and not s.get("question") and not s.get("from_sections"):
@@ -136,6 +140,13 @@ def load(path, rules=None) -> Template:
     try:
         fields = {f["id"]: f["label"] for f in data.get("field", [])}
         sections = _unique([_section(s, fields) for s in data["section"]], "sections")
+        before = {}                                             # {block with options: its options}, of earlier sections
+        for s in sections:
+            for b in s.blocks:
+                for other, pairs in b.follows.items():
+                    if set(pairs) != before.get(other) or not set(pairs.values()) <= {o.id for o in b.options}:
+                        raise ValueError(f"{s.id}, {b.id}: follows must give an option for each option of a choice in an earlier section")
+            before |= {b.id: {o.id for o in b.options} for b in s.blocks if b.options}
         if unknown := {i for s in sections for i in s.from_sections} - {s.id for s in sections if not s.from_sections}:
             raise ValueError(f"from_sections names no section of its own evidence: {unknown}")
         return Template(path.stem, data["name"], data["notice"], data["reading_grade"], sections,
