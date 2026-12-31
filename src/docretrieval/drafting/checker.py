@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass
 
 from ..http import ModelError
-from .text import grade, numbers, repeats, sentence_keys, times
+from .text import grade, numbers, sentence_keys, times
 
 LEFTOVER = re.compile(r"[\[\]{}<>]|_{3,}|\bX{2,}\b|\bTBD\b|\bif applicable\b|\blorem\b", re.I)
 
@@ -37,6 +37,12 @@ def shown(passages):
 
 def problem(statement, kind, text, by="code"):
     return {"statement": statement, "kind": kind, "by": by, "text": text}
+
+
+def judged(statement, kind, reply, otherwise):
+    """A problem that the judge found: a short note on what to do, the evidence, and a list if it concerns several things."""
+    points = [str(p) for p in reply.get("points", []) if str(p).strip()]
+    return problem(statement, kind, str(reply["problem"]) or otherwise, "judge") | {"detail": str(reply["detail"])} | ({"points": points} if points else {})
 
 
 # --- what code can decide ---
@@ -80,13 +86,6 @@ def number(d):
     return out
 
 
-def repeat(d):
-    """No two statements of a section say much the same. Statements about different visits or amounts are no repeat."""
-    share, least = d.kind.repeat_share, d.kind.repeat_min_words
-    return [problem(s["id"], "repeat", f"This statement says much the same as {t['id']}.") for n, s in enumerate(d.statements) for t in d.statements[:n]
-            if repeats(s["text"], t["text"], share, least)]
-
-
 def empty(d):
     """Every part that is not optional has text."""
     filled = {s["block"] for s in d.statements}
@@ -123,7 +122,7 @@ def reading(d):
                                   "Use shorter sentences and everyday words, without losing facts.") for g, i in hard if g > d.reading_grade]
 
 
-CODE_CHECKS = (citation, leftover, number, repeat, empty, wording, source, fragment, reading)
+CODE_CHECKS = (citation, leftover, number, empty, wording, source, fragment, reading)
 
 
 class Checker:
@@ -147,12 +146,14 @@ class Checker:
             one = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
             return {"type": "object", "properties": {n: one for n in names}, "required": list(names), "additionalProperties": False}
         schema = {"type": "object", "properties": {
-            "statements": record(ids, {"problem": text, "supported": {"type": "boolean"}}),
-            "rules": record(rules, {"problem": text, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
+            "statements": record(ids, {"problem": text, "detail": text, "supported": {"type": "boolean"}}),
+            "rules": record(rules, {"problem": text, "detail": text, "points": {"type": "array", "items": text}, "verdict": {"type": "string", "enum": ["met", "not_met", "not_applicable"]},
                                     "statements": {"type": "array", "items": text}}),
-            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text},
-                                                     "required": ["sentence", "problem"], "additionalProperties": False}}},
-            "required": ["statements", "rules", "omissions"], "additionalProperties": False}
+            "omissions": {"type": "array", "items": {"type": "object", "properties": {"sentence": text, "problem": text, "detail": text},
+                                                     "required": ["sentence", "problem", "detail"], "additionalProperties": False}},
+            "repeats": {"type": "array", "items": {"type": "object", "properties": {"statement": text, "same_as": text},
+                                                   "required": ["statement", "same_as"], "additionalProperties": False}}},
+            "required": ["statements", "rules", "omissions", "repeats"], "additionalProperties": False}
         lines = [f"[{s['id']}] ({s['group'] or s['block']}) {s['text']}  Cites: {', '.join(s['cites']) or 'nothing'}" for s in statements]
         prompt = "\n\n".join([
             f"{self.kind.intro}: {group}", section.shown,
@@ -166,17 +167,23 @@ class Checker:
                 raise ModelError("the checker did not judge exactly the statements and rules it was given")
             for i in ids:
                 if reply["statements"][i]["supported"] is not True and cited[i]:        # without a citation, code has said so already
-                    out.append(problem(i, "accuracy", str(reply["statements"][i]["problem"]) or "The cited sentences do not support this.", "judge"))
+                    out.append(judged(i, "accuracy", reply["statements"][i], "The cited sentences do not support this."))
             for r, one in reply["rules"].items():
                 if one["verdict"] == "not_met":
                     named = [i for i in one["statements"] if i in ids]
-                    out.append(problem(named[0] if len(named) == 1 else None, "rule", str(one["problem"]) or rules[r].check, "judge") | {"rule": r, "among": named})
+                    out.append(judged(named[0] if len(named) == 1 else None, "rule", one, rules[r].check) | {"rule": r, "among": named})
                 elif one["verdict"] == "not_applicable" and r in missing:
                     out.append(problem(None, "blank", f"This blank does not seem to apply to the study: {rules[r].blank}.", "judge") | {"rule": r})
-            told = " ".join(p["text"] for p in out if p["kind"] == "rule")
+            told = " ".join(p["text"] + p["detail"] for p in out if p["kind"] == "rule")
             for one in reply["omissions"]:              # a fact that a broken rule already names is not listed a second time
                 if one["sentence"] in keys and not re.search(rf"\b{re.escape(one['sentence'])}\b", told):
-                    out.append(problem(None, "omission", str(one["problem"]), "judge") | {"sentence": one["sentence"]})
+                    out.append(judged(None, "omission", one, "Add this fact.") | {"sentence": one["sentence"]})
+            seen = set()
+            for one in reply["repeats"]:                # on the later one of the two, and each pair once
+                pair = sorted({i for i in (one["statement"], one["same_as"]) if i in ids}, key=ids.index)
+                if len(pair) == 2 and tuple(pair) not in seen:
+                    seen.add(tuple(pair))
+                    out.append(problem(pair[1], "repeat", f"This statement says much the same as {pair[0]}.", "judge"))
             return out
         except (KeyError, TypeError, AttributeError):
             raise ModelError("the checker's reply does not have the expected form") from None

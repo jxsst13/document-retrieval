@@ -98,6 +98,12 @@ def named(text, saved):
     return _pages(re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text))
 
 
+def note(p, saved):
+    """The paragraphs of one comment: what to do, the list if there is one, and the evidence."""
+    return ([f"{CHECK}: {named(p['text'], saved)}"] + [f"• {named(line, saved)}" for line in p.get("points", [])]
+            + ([f"Why: {named(p['detail'], saved)}"] if p.get("detail", "").strip() else []))
+
+
 def _blanks(form, section, saved):
     """What the source does not say: marked blanks, or what a person wrote there."""
     kind = form.kind
@@ -163,7 +169,7 @@ def _written(form, block, saved, problems):
         form.comment(runs, "Evidence", evidence)
         for p in problems:                          # one comment for one problem, so that each can be answered and resolved
             if p["statement"] == s["id"] and p["kind"] != "reading":
-                form.comment(runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}"])
+                form.comment(runs, "Checker", note(p, saved))
         if block.review and s is own[-1]:
             form.comment(runs, "Checker", [f"Reminder: {block.review}"])
 
@@ -203,7 +209,7 @@ def document(draft, template, review=True):
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
         for p in whole:
-            form.comment(title.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}"] + ([f"{source}: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
+            form.comment(title.runs, "Checker", note(p, saved) + ([f"{source}: “{words[p['sentence']]}”"] if p.get("sentence") in words else []))
         saved = saved | {"missing": blanks(section, saved)}
         left = bool(saved["missing"])
         for item in items(section, saved, template.fields, fields):

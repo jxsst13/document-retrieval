@@ -55,19 +55,18 @@ Code checks:
 - **citation**: Every statement points to at least one sentence of the source.
 - **leftover**: No brackets, TBD or other unfilled template text is left.
 - **number**: Every number, and every number with a unit of time, stands in the cited sentences or in the headings above them ("Day 1 – Day 14").
-- **repeat**: No two statements of a section say much the same. Statements about different visits or amounts are no repeat.
 - **empty**: Every part that is not optional has text.
 - **wording**: The template's fixed wording is unchanged.
 - **source**: No statement speaks about the source instead of to the reader ("The protocol does not say ...").
 - **fragment**: Only the first statement of a part continues the template's fixed beginning. The others are sentences of their own.
 - **reading**: The section is no harder to read than the aim (Flesch-Kincaid grade). If it is, the five hardest statements are named.
 
-Two statements count as a repeat when they share 60% of the shorter one's words.
-
 Another model request, separate from the writer, judges:
 
 - You check one section of a draft consent form for a research study against the study protocol. A person will decide about joining from this text. _(consent form)_
-- You did not write it. Be exact and look for mistakes. Describe each problem in one specific sentence that says what is wrong and what the protocol says. Leave `problem` empty if there is none. _(common)_
+- You did not write it. Be exact and look for mistakes. _(common)_
+- `problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem. _(common)_
+- `detail` is the evidence for the note, in at most two sentences: what the draft says, what the protocol says, and the keys of the sentences. _(common)_
 
 Each statement:
 
@@ -82,6 +81,7 @@ The rules of the section:
 
 - Answer each question about the whole section: met, not_met, or not_applicable. Name the statements that cause a not_met. _(common)_
 - A point listed as not in the protocol counts as met if it matters here and the passages really do not say it, as not_met if they do say it, and as not_applicable if it does not matter here. _(common)_
+- If a question that is not met concerns several things, list them in `points`: at most five short lines, similar things together, the most important first. Otherwise leave `points` empty. _(common)_
 - A point does not matter for the study if, for example, it is about samples and none are taken. _(consent form)_
 
 What was left out:
@@ -89,6 +89,11 @@ What was left out:
 - Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one. _(common)_
 - Leave out what belongs in other sections of a consent form, and further detail on a point that the section already makes clearly. Most good sections have none. _(common)_
 - Only facts that a person of this group would want to know before deciding. Leave out details for the staff and facts about other groups. _(consent form)_
+
+What is said twice:
+
+- Name a statement only if it tells the reader nothing that one other statement of the section does not say already. Name that other statement too. _(common)_
+- Statements that share words or numbers but are about different things, visits or times are no repeat. Neither is a short overview followed by the details. _(common)_
 
 ### 3. Revise
 
@@ -163,7 +168,7 @@ The writer is told:
 
 - **purpose**: Continue the sentence with what the researchers want to learn. Then say why it matters: the health problem, what is not known yet, and what the answer will be used for. Name what is being studied, but do not describe what participants will do. Two to four statements. Fixed beginning: "The purpose of this research study is ..."
 - **why_you**: Complete the sentence with why the reader could be a participant. Give the main reason only, not the full list of entry criteria. One or two statements. Fixed beginning: "We are asking you to join this research study because you ..."
-- **investigational** (optional): Only if an investigational drug or device is used. Say: [name] is considered investigational, which means that it has not been approved by the U.S. Food and Drug Administration (FDA) to treat [condition]. If it is approved for another use, say for which, and why it is tested here. Leave empty if the study has no drug or device.
+- **investigational** (optional): Only if the study tests a drug or device. Say in plain words for each one whether the U.S. Food and Drug Administration (FDA) has approved it, and for what. If it is not approved for the use in this study, say: [name] is considered investigational, which means that it has not been approved by the FDA to treat [condition], and why it is tested here. An investigational new drug application (IND) or investigational device exemption (IDE) is permission to test, not approval: say that the FDA allows it to be tested in research, without these terms. Leave empty if the study tests no drug or device.
 
 The writer and the checker both get:
 
@@ -171,7 +176,7 @@ The writer and the checker both get:
 - **why_not_how**: Does the section stay with why the study is done, and is every statement free of details on how it is done or what participants will do (visits, number or length of sessions, tests, questionnaires, schedules, how people are put into groups)? Naming what is studied and what it is compared with is fine.
 - **why_reader**: Does the section say why the reader is being asked to join, correctly for this group of participants?
 - **no_promise**: Does the section avoid saying or hinting that the treatment under study is already known to work?
-- **fda_status**: If the study uses an investigational drug or device, does the section say that it is investigational? Not applicable without a drug or device. If the protocol does not say, a blank: FDA approval status of the study drug or device.
+- **fda_status**: If the study tests a drug or device, does the section say in plain words, for each one, whether the FDA has approved it and for what, or that it is investigational? Permission to test (IND, IDE) must not be called approval. Not applicable if the study tests no drug or device. If the protocol does not say, a blank: FDA approval status of the study drug or device.
 
 Always noted for the person when the part has text:
 
@@ -255,7 +260,7 @@ The writer and the checker both get:
 
 - **by_procedure**: Is each risk listed under the test or treatment that it comes from?
 - **how_likely**: For every physical risk, does the section say how likely and how serious it is, as far as the protocol says? If the protocol does not say, a blank: how likely and how serious the physical risks are, where the text does not say.
-- **each_treatment**: Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, name each one without risks, and the document that the protocol refers to for them, if any. _(only the checker: a note for the person)_
+- **each_treatment**: Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, list the ones without risks in `points`, grouped by where the person can look up their risks: first the drugs and devices under study, each with the document that the protocol refers to, then other medicines, then procedures. Say so where the protocol names no document. _(only the checker: a note for the person)_
 - **birth_control**: If the protocol warns about pregnancy or breastfeeding, or requires birth control, does the section say so, for women and for men as far as it applies to each, and for how long? Not applicable otherwise.
 - **other_harms**: Does the section cover harms that are not physical, such as emotional upset, when the protocol describes them?
 - **privacy**: Does the section mention the risk that private information could be seen by others? If the protocol does not say, a blank: the risk of a loss of privacy, in the site's own wording.
