@@ -1,0 +1,40 @@
+# Rules for every consent form, whichever template it follows. They are added to common.toml.
+# The wording, questions and rules of one sponsor's or IRB's form are in templates/.
+
+name = "Consent form"
+document = "consent form"
+source = "protocol"
+unapproved = "not yet approved by an IRB"       # on top of the clean copy
+to_complete = "Site to complete"                # in front of every blank
+
+# Before drafting: who the form is for. The answer goes into every request as the group of participants.
+[reader]
+intro = "The form is for this group of participants"
+question = "Which groups of people take part in this study?"        # for the section finder
+rules = [
+  "You read passages of a study protocol. Give the full study title exactly as written, without a label such as 'Title:', or an empty text if it is not there.",
+  "Then describe the patients, or the healthy volunteers if there are no patients: the people who get the treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or surveyed.",
+  "`name`: one to three words, such as Patients. `who`: one plain sentence that says who they are, without the protocol's own labels such as Aim 2. `cites`: the keys of the sentences that show it.",
+]
+
+[draft]
+role = "You write one section of a consent form for a research study. The reader is a possible participant without medical training who will decide about joining from this text."
+rules = [
+  "Use only what the protocol passages say about the reader's own group of participants. Leave out everything about other groups.",
+  "Speak to the reader as 'you' and call the researchers 'we' or 'the study team'.",
+  "Never make a risk sound smaller or a benefit surer than the protocol does.",
+  "A blank does not apply if, for example, it is about samples and none are taken.",
+]
+
+[check]
+role = "You check one section of a draft consent form for a research study against the study protocol. A person will decide about joining from this text."
+statements = [
+  "It must be true for this group of participants. A statement about another group is not supported.",
+  "It is not supported if it is more reassuring than the protocol.",
+]
+rules = [
+  "A point does not matter for the study if, for example, it is about samples and none are taken.",
+]
+omissions = [
+  "Only facts that a person of this group would want to know before deciding. Leave out details for the staff and facts about other groups.",
+]

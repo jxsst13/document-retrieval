@@ -14,7 +14,7 @@ from docx.shared import Pt, RGBColor
 
 from .text import sentence_keys
 
-EVIDENCE, CHECK = "Protocol", "Please check"
+CHECK = "Please check"
 
 
 def _plain(style, size, bold=None):
@@ -27,8 +27,8 @@ def _plain(style, size, bold=None):
         style.font.bold = bold
 
 
-def quotes(statement, passages):
-    """The protocol's own words behind a statement, looked up by key: one line per passage, neighbouring sentences together."""
+def quotes(statement, passages, source="Protocol"):
+    """The source's own words behind a statement, looked up by key: one line per passage, neighbouring sentences together."""
     keys, out = sentence_keys(passages), {}
     for c in statement["cites"]:
         if c in keys:
@@ -40,7 +40,7 @@ def quotes(statement, passages):
             text += ("" if last is None else " " if n == last + 1 else " [...] ") + keys[f"{k}.{n}"]
             last = n
         p = passages[k]
-        lines.append(f"{EVIDENCE}{f' p. {p['page']}' if p['page'] else ''}, {p['heading']}: “{text}”")
+        lines.append(f"{source}{f' p. {p['page']}' if p['page'] else ''}, {p['heading']}: “{text}”")
     return lines
 
 
@@ -78,16 +78,16 @@ def named(text, saved):
 
 
 def document(draft, template, review=True):
-    form = _Form(review)
-    doc = form.doc
+    form, kind = _Form(review), template.kind
+    doc, source = form.doc, kind.source.capitalize()
     head = doc.sections[0].header.paragraphs[0]
-    head.text = f"DRAFT, {'review copy with evidence' if review else 'not yet approved by an IRB'}. " + template.notice
+    head.text = f"DRAFT, {'review copy with evidence' if review else kind.unapproved}. " + template.notice
     head.runs[0].font.size = Pt(9)
-    for label, value in (("SITE PRINCIPAL INVESTIGATOR", ""), ("STUDY TITLE", draft["title"]), ("STUDY SITE", ""),
-                         ("COHORT", draft["group"].split(":")[0]), ("CONSENT VERSION", "")):
+    known = {"title": draft["title"], "group": draft["group"].split(":")[0]}
+    for label, value in ((label, known.get(value)) for label, value in template.cover):
         p = doc.add_paragraph()
         p.add_run(f"{label}: ").bold = True
-        p.add_run(value) if value else form.blank(p, "Site to complete")
+        p.add_run(value) if value else form.blank(p, kind.to_complete)
     for saved in draft["sections"]:
         section = template.section(saved["id"])
         heading = doc.add_heading(section.heading, 1)
@@ -96,7 +96,7 @@ def document(draft, template, review=True):
         if hard := sum(p["kind"] == "reading" for p in open_problems):         # one comment, not one on every statement
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
-        form.comment(heading.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" Protocol: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
+        form.comment(heading.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
         for block in section.blocks:
             own = [s for s in saved["statements"] if s["block"] == block.id]
             if own and block.heading:
@@ -114,20 +114,20 @@ def document(draft, template, review=True):
                 else:
                     paragraph.add_run(" ")
                 run = paragraph.add_run(s["text"])
-                source = quotes(s, saved["passages"])
+                evidence = quotes(s, saved["passages"], source)
                 if s.get("edited"):
-                    source.append("The wording was changed by a person after drafting.")
-                form.comment([run], "Evidence", source)
+                    evidence.append("The wording was changed by a person after drafting.")
+                form.comment([run], "Evidence", evidence)
                 form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in open_problems if p["statement"] == s["id"] and p["kind"] != "reading"])
                 if block.review and s is own[-1]:
                     form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
         for m in saved["missing"]:
             paragraph = doc.add_paragraph()
             if m["answer"].strip():
-                form.comment([paragraph.add_run(m["answer"].strip())], "Evidence", ["Written by a person. Not from the protocol."])
+                form.comment([paragraph.add_run(m["answer"].strip())], "Evidence", [f"Written by a person. Not from the {kind.source}."])
             else:
-                run = form.blank(paragraph, f"Site to complete: {section.blanks[m['rule']]}")
-                form.comment([run], "Checker", ["Nothing about this was found in the protocol."])
+                run = form.blank(paragraph, f"{kind.to_complete}: {section.blanks[m['rule']]}")
+                form.comment([run], "Checker", [f"Nothing about this was found in the {kind.source}."])
     for p in doc.paragraphs:
         if p.style.name.startswith("Heading"):
             p.paragraph_format.keep_with_next = True

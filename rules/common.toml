@@ -1,0 +1,49 @@
+# Rules for every kind of document the app drafts. What holds for one kind only is in that kind's own file, such as consent-form.toml.
+# What holds for one template only is in templates/. README.md in this folder lists all rules by step.
+#
+# {document}, {source} and {grade} are filled in by code: such as "consent form", "protocol" and 8.
+
+[limits]
+repeat_share = 0.6            # two statements of a section that share this much of the shorter one's words count as a repeat
+repeat_min_words = 5          # shorter statements are not compared
+minor = ["reading", "repeat", "blank"]      # problems that make a text worse but not wrong. They do not decide which round is kept
+
+# --- step 1: the writer drafts, and step 3: it revises ---
+
+[draft]
+rules = [
+  "Aim for school grade {grade}: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out.",
+  "Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity.",
+  "One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3.",
+  "If a part has a fixed beginning, write only what comes after it, so that both read as one sentence.",
+  "`group` is a short sub-heading for statements that belong together. Leave it empty in parts that do not ask for one.",
+  "`missing`: ids from the list of possible blanks whose answer the passages do not give. Do not write statements about those, and do not guess. Leave out ids that do not apply.",
+]
+
+[revise]
+rules = [
+  "A checker has found problems in an earlier version of the section. Under `replace`, give the new statements for every statement listed as having a problem: usually one, more if it should be split, none if it should go.",
+  "If you disagree with a problem, return the statement as it was.",
+  "Under `add`, give new statements for facts that are missing.",
+  "The other statements stay as they are, so do not say the same thing again.",
+  "Give the complete `missing` list again.",
+]
+
+# --- step 2: the checker. It also runs on a person's edits, and never writes ---
+
+[check]
+role = "You did not write it. Be exact and look for mistakes. Describe each problem in one specific sentence that says what is wrong and what the {source} says. Leave `problem` empty if there is none."
+statements = [
+  "Is everything in the statement supported by the sentences it cites? Not supported if a number, time, frequency, condition or degree of likelihood differs, if it is more certain than the {source}, or if it adds a fact.",
+  "Plain rewording, simpler terms and ordinary explanations of a technical word are fine.",
+  "A statement need not say everything: a fact left out is no error in the statement, unless leaving it out makes the statement misleading.",
+  "If another sentence supports it but the cited ones do not, it is not supported: name the right sentence.",
+]
+rules = [
+  "Answer each question about the whole section: met, not_met, or not_applicable. Name the statements that cause a not_met.",
+  "A point listed as not in the {source} counts as met if it matters here and the passages really do not say it, as not_met if they do say it, and as not_applicable if it does not matter here.",
+]
+omissions = [
+  "Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one.",
+  "Leave out what belongs in other sections of a {document}. Most good sections have none.",
+]

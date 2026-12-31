@@ -1,0 +1,58 @@
+"""Writes rules/README.md: every rule on one page, by step, from the same files and code that the app uses. After a change of a rule:
+
+    uv run python -m docretrieval.drafting.overview
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from .checker import CODE_CHECKS
+from .rules import COMMON
+from .template import load
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def page(templates, revisions=2):
+    out = ["# All rules, by step", "",
+           "This page is made from the rule files and the code. Change the files, then run `uv run python -m docretrieval.drafting.overview`.", "",
+           "| Where | What it holds |", "|---|---|",
+           "| [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, how to revise, what to check, limits |",
+           *[f"| [`{k.id}.toml`]({k.id}.toml) | rules for every {k.document}, whichever template it follows |" for k in {t.kind.id: t.kind for t in templates}.values()],
+           *[f"| [`{t.id}.toml`](../templates/{t.id}.toml) | {t.name}: headings, fixed wording, questions, and the rules of each section |" for t in templates],
+           "| [`checker.py`](../src/docretrieval/drafting/checker.py) | the checks that code does without a model |",
+           "| [`settings.toml`](../settings.toml) | which models write and check, and how often a section is revised |", ""]
+    for t in templates:
+        kind = t.kind
+
+        def rules(step):
+            return [f"- {r.text.replace('{document}', kind.document).replace('{source}', kind.source).replace('{grade}', f'{t.reading_grade:g}')} "
+                    f"_({'common' if r.origin == COMMON else kind.document})_" for r in kind.steps[step]]
+        out += [f"## {t.name}", "", f"### Before drafting: who the {kind.document} is for", "", f"The section finder is asked: {kind.question}", "", *rules("reader"), "",
+                "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
+                "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
+                f"Two statements count as a repeat from {kind.limits['repeat_share']:.0%} shared words. Minor problems, which do not decide which round is kept: "
+                f"{', '.join(kind.limits['minor'])}.", "",
+                "Another model request, separate from the writer, judges:", "", *rules("check.role"), "",
+                "Each statement:", "", *rules("check.statements"), "", "The rules of the section:", "", *rules("check.rules"), "", "What was left out:", "", *rules("check.omissions"), "",
+                "### 3. Revise", "", f"At most {revisions} times by default (`settings.toml`), and only statements with problems. The writer gets the rules of step 1 again, and:", "",
+                *rules("revise"), "", "After each revision, step 2 runs again. The latest round with the fewest serious problems is kept.", "",
+                "### 4. Review by a person", "", "Every open note must be edited, deleted or accepted before a section can be approved. The clean copy needs all sections approved. "
+                "\"Check again\" runs step 2 on the person's text and never rewrites it.", "", "### Rules of each section", ""]
+        for s in t.sections:
+            out += [f"#### {s.heading}", ""] + ([f"What belongs in it: {s.scope}", ""] if s.scope else [])
+            out += ["The section finder is asked:", "", *[f"- {q}" for q in s.questions.values()], "", "The writer is told:", ""]
+            out += [f"- **{b.id}**{' (optional)' if b.optional else ''}: {b.write}" + (f" Fixed beginning: \"{b.stem} ...\"" if b.stem else "") for b in s.blocks]
+            out += ["", "The writer and the checker both get:", "", *[f"- **{r.id}**: {r.check}" + (f" If the {kind.source} does not say, a blank: {r.blank}." if r.blank else "") for r in s.rules], ""]
+            if notes := [f"- **{b.id}**: {b.review}" for b in s.blocks if b.review]:
+                out += ["Always noted for the person when the part has text:", "", *notes, ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def current():
+    return page([load(p) for p in sorted((ROOT / "templates").glob("*.toml"))])
+
+
+if __name__ == "__main__":
+    (ROOT / "rules/README.md").write_text(current(), encoding="utf-8")
+    print("rules/README.md is up to date")
