@@ -6,7 +6,7 @@
 <title>Section finder</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--side:light-dark(#f3f5f4,#1a1d1b);--ink:light-dark(#111,#eef1ef);--soft:light-dark(#5a625e,#a3aca7);
---line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94)}
+--line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94);--blue:light-dark(#d6e6fa,#1c3857)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:310px minmax(0,1fr) minmax(0,.85fr)}
@@ -36,7 +36,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
 .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hit.open .text{display:block}
 .hit button{padding:1px 8px;font-size:13px}
 #modes button{flex:1}#modes .on{background:var(--ink);color:var(--bg)}
-.st{border-top:1px solid var(--line);padding:10px 0}.st textarea{min-height:0;field-sizing:content}.st .bar{margin:6px 0 0}
+.st{border-top:1px solid var(--line);padding:10px 0}.st textarea{min-height:0;field-sizing:content;background:var(--blue)}.gap:placeholder-shown{background:var(--amber)}.st .bar{margin:6px 0 0}
 .problem span{overflow-wrap:anywhere}.problem{background:var(--amber);border-radius:7px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:10px;justify-content:space-between;align-items:start}.problem.ok{background:var(--side);color:var(--soft)}
 .fixed{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}.fixed p{margin:0 0 8px}.jump.blank{background:var(--amber);border-radius:4px;padding:0 4px}.choice select{width:100%}
 .jump{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}.found{outline:3px solid var(--ink);outline-offset:3px;border-radius:7px}
@@ -336,11 +336,11 @@ function review() {
     make('p', {className: 'soft', textContent: `${form.title || 'No study title found'}. For ${form.group}`}),
     make('p', {className: 'soft'}, s.unchecked ? 'Changed since the last check. ' : '', left ? `${left} ${left == 1 ? 'point needs' : 'points need'} your decision, in yellow. ` : 'Nothing is open here. ',
       left ? make('button', {className: 'jump', textContent: 'Show the next one', onclick: () => { const all = [...document.querySelectorAll('.problem.open')]; go(all[seen++ % all.length]) }}) : null),
-    make('p', {className: 'soft', textContent: (s.items.some(i => i.type == 'text') ? 'Text with a grey bar is the template\'s own and cannot be changed here. ' : '') + (s.statements.length ? 'You can change any text in a box. To delete a statement, clear its box.' : '')}),
+    make('p', {className: 'soft', textContent: (s.items.some(i => i.type == 'text') ? 'Text with a grey bar is the template\'s own and cannot be changed here. ' : '') + (s.statements.length ? 'Text on blue was written by the app. You can change it. To delete a statement, clear its box.' : '')}),
     ...s.warnings.map(w => make('p', {className: 'error', textContent: w})),
     ...problems(s.problems.filter(p => !p.statement)), ...rows,
     ...(s.missing.length ? [make('h3', {textContent: 'Not in the protocol, for the site to fill in'})] : []),
-    ...s.missing.map(m => make('label', {className: 'field'}, blanks[m.rule], make('textarea', {id: 'blank-' + m.rule, value: m.answer, placeholder: 'Stays a marked blank if empty'}))),
+    ...s.missing.map(m => make('label', {className: 'field'}, blanks[m.rule], make('textarea', {className: 'gap', id: 'blank-' + m.rule, value: m.answer, placeholder: 'Stays a marked blank if empty'}))),
     make('div', {className: 'bar'},
       s.statements.length ? make('button', {className: 'busy', textContent: 'Check again', onclick: check_again}) : null,
       make('button', {className: left ? 'busy wait' : 'busy', textContent: is_ready(s) ? 'Approved ✓ (undo)' : 'Approve this section', title: left ? 'First settle every point in yellow' : '', onclick: () => save_edits({approved: !is_ready(s)})}),
