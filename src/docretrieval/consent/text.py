@@ -45,14 +45,23 @@ def times(text):
     return {(float(n), unit) for *pair, unit in found for n in pair if n}
 
 
+# Words that most statements of a consent form have in common, so sharing them says nothing.
+COMMON = set("about after also been before both could does each from have into just like more most must need other over same should some such than that their "
+             "them then there these they this those time times unless until very what when where which while will with would your study visit visits week weeks "
+             "month months".split())
+
+
 def alike(a, b):
     """0 to 1: the share of the shorter text's longer words that the other one has too."""
-    a, b = ({w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 3 or w.isdigit()} for t in (a, b))
+    a, b = ({w for w in re.findall(r"[a-z0-9]+", t.lower()) if len(w) > 3 and w not in COMMON or w.isdigit()} for t in (a, b))
     return len(a & b) / min(len(a), len(b)) if min(len(a), len(b)) >= 5 else 0.0
 
 
 def repeats(a, b):
-    """Much the same words. Not if each has a number that the other lacks: "At week 12 ..." and "At week 16 ..." are two visits."""
+    """Much the same words, and not about two visits ("At week 12 ...", "At week 24, which is 12 weeks ...") or two different amounts."""
+    first, other = (re.search(r"\b(?:week|day|month|visit|session)\s+(\d+)", t.lower()) for t in (a, b))
+    if first and other and first.group() != other.group():
+        return False
     return alike(a, b) >= 0.6 and not (numbers(a) - numbers(b) and numbers(b) - numbers(a))
 
 
