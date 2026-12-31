@@ -45,8 +45,8 @@ def quotes(statement, passages, source="Protocol"):
 
 
 class _Form:
-    def __init__(self, review):
-        self.doc, self.review = Document(), review
+    def __init__(self, review, kind):
+        self.doc, self.review, self.kind = Document(), review, kind
         for name, size, bold in (("Normal", 12, None), ("Heading 1", 13, True), ("Heading 2", 12, True), ("Heading 3", 12, True), ("List Bullet", 12, None)):
             _plain(self.doc.styles[name], size, bold)
         self.doc.styles["Normal"].paragraph_format.space_after = Pt(6)
@@ -77,8 +77,22 @@ def named(text, saved):
     return re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text)
 
 
+def _blanks(form, section, saved):
+    """What the source does not say: marked blanks, or what a person wrote there."""
+    kind = form.kind
+    form.doc.add_heading("Other information", 3)
+    for m in saved["missing"]:
+        paragraph = form.doc.add_paragraph()
+        if m["answer"].strip():
+            form.comment([paragraph.add_run(m["answer"].strip())], "Evidence", [f"Written by a person. Not from the {kind.source}."])
+        else:
+            run = form.blank(paragraph, f"{kind.to_complete}: {section.blanks[m['rule']]}")
+            form.comment([run], "Checker", [f"The {kind.source} passages do not say this, or say it only in part."])
+
+
 def document(draft, template, review=True):
-    form, kind = _Form(review), template.kind
+    kind = template.kind
+    form = _Form(review, kind)
     doc, source = form.doc, kind.source.capitalize()
     head = doc.sections[0].header.paragraphs[0]
     head.text = f"DRAFT, {'review copy with evidence' if review else kind.unapproved}. " + template.notice
@@ -97,7 +111,12 @@ def document(draft, template, review=True):
             whole.append({"text": f"The text is harder to read than school grade {draft['reading_grade']:g}. Hardest: {hard} statement{'s' * (hard > 1)}, marked in the app."})
         words = sentence_keys(saved["passages"])
         form.comment(heading.runs, "Checker", [f"{CHECK}: {named(p['text'], saved)}" + (f" {source}: “{words[p['sentence']]}”" if p.get("sentence") in words else "") for p in whole])
-        for block in section.blocks:
+        for block in [*section.blocks, None]:
+            if saved["missing"] and (block is None or block.heading):           # under a heading of their own, not under the last risk
+                _blanks(form, section, saved)
+                saved = saved | {"missing": []}
+            if block is None:
+                break
             own = [s for s in saved["statements"] if s["block"] == block.id]
             if own and block.heading:
                 doc.add_heading(block.heading, 2)
@@ -121,13 +140,6 @@ def document(draft, template, review=True):
                 form.comment([run], "Checker", [f"{CHECK}: {named(p['text'], saved)}" for p in open_problems if p["statement"] == s["id"] and p["kind"] != "reading"])
                 if block.review and s is own[-1]:
                     form.comment([run], "Checker", [f"{CHECK}: {block.review}"])
-        for m in saved["missing"]:
-            paragraph = doc.add_paragraph()
-            if m["answer"].strip():
-                form.comment([paragraph.add_run(m["answer"].strip())], "Evidence", [f"Written by a person. Not from the {kind.source}."])
-            else:
-                run = form.blank(paragraph, f"{kind.to_complete}: {section.blanks[m['rule']]}")
-                form.comment([run], "Checker", [f"Nothing about this was found in the {kind.source}."])
     for p in doc.paragraphs:
         if p.style.name.startswith("Heading"):
             p.paragraph_format.keep_with_next = True
