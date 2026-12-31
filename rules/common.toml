@@ -28,16 +28,21 @@ answer_format = [
 
 [check]
 role = "You did not write it. Be exact and look for mistakes. Describe each problem in one specific sentence that says what is wrong and what the {source} says. Leave `problem` empty if there is none."
+
+# The checker answers three questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.
+# 1. Is each statement true to the source?
 statements = [
   "Is everything in the statement supported by the sentences it cites? Not supported if a number, time, frequency, condition or degree of likelihood differs, if it is more certain than the {source}, or if it adds a fact.",
   "Plain rewording, simpler terms and ordinary explanations of a technical word are fine.",
   "A statement need not say everything: a fact left out is no error in the statement, unless leaving it out makes the statement misleading.",
   "If another sentence supports it but the cited ones do not, it is not supported: name the right sentence.",
 ]
+# 2. Does the section follow the template's rules?
 rules = [
   "Answer each question about the whole section: met, not_met, or not_applicable. Name the statements that cause a not_met.",
   "A point listed as not in the {source} counts as met if it matters here and the passages really do not say it, as not_met if they do say it, and as not_applicable if it does not matter here.",
 ]
+# 3. Which important facts did the writer leave out? The checker reports them, and the writer adds them.
 omissions = [
   "Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one.",
   "Leave out what belongs in other sections of a {document}. Most good sections have none.",
