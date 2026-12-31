@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 
 from ..http import ModelError
-from .text import alike, grade, numbers, sentence_keys, times
+from .text import grade, numbers, repeats, sentence_keys, times
 
 MINOR = {"reading", "repeat", "blank"}              # everything else can make the form wrong
 JUDGE = ("You check one section of a draft consent form for a research study against the study protocol. You did not write it. A person will "
@@ -74,8 +74,8 @@ class Checker:
                 wrong = [f"{n:g} {unit}s" for n, unit in sorted(times(s["text"]) - times(source)) if n not in odd]
                 if odd or wrong:
                     out.append(problem(s["id"], "number", f"Not in the cited sentences: {', '.join([f'{n:g}' for n in odd] + wrong)}."))
-        out += [problem(s["id"], "repeat", f"This says much the same as {t['id']}.") for n, s in enumerate(statements) for t in statements[:n]
-                if alike(s["text"], t["text"]) >= 0.6]
+        out += [problem(s["id"], "repeat", f"This statement says much the same as {t['id']}.") for n, s in enumerate(statements) for t in statements[:n]
+                if repeats(s["text"], t["text"])]
         for b in section.blocks:
             own = [s for s in statements if s["block"] == b.id]
             if not own and not b.optional:
