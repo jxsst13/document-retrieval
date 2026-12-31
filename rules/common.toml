@@ -38,9 +38,13 @@ answer_format = [
 # --- step 2: the checker. It also runs on a person's edits, and never writes ---
 
 [check]
-role = "You did not write it. Be exact and look for mistakes. Describe each problem in one specific sentence that says what is wrong and what the {source} says. Leave `problem` empty if there is none."
+role = [
+  "You did not write it. Be exact and look for mistakes.",
+  "`problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem.",
+  "`detail` is the evidence for the note, in at most two sentences: what the draft says, what the {source} says, and the keys of the sentences.",
+]
 
-# The checker answers three questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.
+# The checker answers four questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.
 # 1. Is each statement true to the source?
 statements = [
   "Is everything in the statement supported by the sentences it cites? Not supported if a number, time, frequency, condition or degree of likelihood differs, if it is more certain than the {source}, or if it adds a fact.",
@@ -52,6 +56,7 @@ statements = [
 rules = [
   "Answer each question about the whole section: met, not_met, or not_applicable. Name the statements that cause a not_met.",
   "A point listed as not in the {source} counts as met if it matters here and the passages really do not say it, as not_met if they do say it, and as not_applicable if it does not matter here.",
+  "If a question that is not met concerns several things, list them in `points`: at most five short lines, similar things together, the most important first. Otherwise leave `points` empty.",
 ]
 # 3. Which important facts did the writer leave out? The checker reports them, and the writer adds them.
 omissions = [
@@ -59,10 +64,11 @@ omissions = [
   "Leave out what belongs in other sections of a {document}, and further detail on a point that the section already makes clearly. Most good sections have none.",
 ]
 
-# When code calls two statements of a section a repeat.
-[check.repeat]
-share = 0.6                   # this much of the shorter one's words is in the other one too (0.6 = 60%)
-min_words = 5                 # statements with fewer words are not compared
+# 4. Does a statement only repeat another one?
+repeats = [
+  "Name a statement only if it tells the reader nothing that one other statement of the section does not say already. Name that other statement too.",
+  "Statements that share words or numbers but are about different things, visits or times are no repeat. Neither is a short overview followed by the details.",
+]
 
 # --- step 3: the writer revises. It gets the rules of step 1 again, and these ---
 

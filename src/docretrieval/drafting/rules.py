@@ -14,7 +14,7 @@ from pathlib import Path
 from ..finder import DOCUMENT_IS_DATA
 
 COMMON = "common"
-CHECK_PARTS = ("statements", "rules", "omissions")          # what the checker is asked, and the keys of its reply
+CHECK_PARTS = ("statements", "rules", "omissions", "repeats")          # what the checker is asked, and the keys of its reply
 
 
 @dataclass(frozen=True)
@@ -34,10 +34,8 @@ class Kind:
     to_complete: str
     intro: str                      # stands before the description of the reader in every request
     question: str                   # finds the passages about the reader
-    repeat_share: float             # when two statements count as a repeat
-    repeat_min_words: int
     minor_problems: tuple[str, ...]         # kinds of problems that do not decide which version is kept
-    steps: dict[str, tuple[Rule, ...]]          # "reader", "choose", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions"
+    steps: dict[str, tuple[Rule, ...]]          # "reader", "choose", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions", "check.repeats"
 
     def _lines(self, step, grade=None, bullet="- "):
         text = "\n".join(bullet + r.text for r in self.steps[step])
@@ -81,11 +79,10 @@ def load_kind(folder, kind) -> Kind:
     try:
         if empty := [s for s, r in steps.items() if not r]:
             raise ValueError(f"no rules for {', '.join(empty)}")
-        repeat = files[COMMON]["check"]["repeat"] | own.get("check", {}).get("repeat", {})
         minor = own.get("revise", {}).get("minor_problems", files[COMMON]["revise"]["minor_problems"])
-        if not 0 < repeat["share"] <= 1 or repeat["min_words"] < 1 or not isinstance(minor, list):
-            raise ValueError("check.repeat: share must be above 0 and up to 1, min_words 1 or more. revise: minor_problems must be a list")
+        if not isinstance(minor, list):
+            raise ValueError("revise: minor_problems must be a list")
         return Kind(kind, own["name"], own["document"], own["source"], own["unapproved"], own["to_complete"], own["reader"]["intro"], own["reader"]["question"],
-                    repeat["share"], repeat["min_words"], tuple(minor), steps)
+                    tuple(minor), steps)
     except KeyError as error:
         raise ValueError(f"the rules for {kind!r} lack {error}") from None

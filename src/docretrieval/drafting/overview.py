@@ -33,9 +33,9 @@ def page(templates, revisions=2):
                 "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
                 "How to fill in the answer, which has fixed fields:", "", *rules("draft.answer_format"), "",
                 "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
-                f"Two statements count as a repeat when they share {kind.repeat_share:.0%} of the shorter one's words.", "",
                 "Another model request, separate from the writer, judges:", "", *rules("check.role"), "",
                 "Each statement:", "", *rules("check.statements"), "", "The rules of the section:", "", *rules("check.rules"), "", "What was left out:", "", *rules("check.omissions"), "",
+                "What is said twice:", "", *rules("check.repeats"), "",
                 "### 3. Revise", "", f"At most {revisions} times by default (`settings.toml`), and only statements with problems. The writer gets the rules of step 1 again, and:", "",
                 *rules("revise"), "", "After each revision, step 2 runs again. The version with the fewest serious problems is kept, and of equals the latest. "
                 f"Not counted as serious: {', '.join(kind.minor_problems)}.", "",

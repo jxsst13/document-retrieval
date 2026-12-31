@@ -19,7 +19,7 @@ from docretrieval.drafting import template as templates  # noqa: E402
 from docretrieval.drafting import text  # noqa: E402
 from docretrieval.drafting import layout  # noqa: E402
 from docretrieval.drafting.checker import Checker  # noqa: E402
-from docretrieval.drafting.word import document, named  # noqa: E402
+from docretrieval.drafting.word import document, named, note  # noqa: E402
 from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
 from docretrieval.http import ModelError  # noqa: E402
 
@@ -37,9 +37,9 @@ def statement(i="S1", text="You will have 3 visits.", cites=("P7.1",), block="ri
 def judge(system, prompt, schema, **wrong):
     """Approves everything, except what `wrong` says."""
     parts = schema["properties"]
-    return {"statements": {i: {"problem": wrong.get(i, ""), "supported": i not in wrong} for i in parts["statements"]["required"]},
-            "rules": {r: {"problem": wrong.get(r, ""), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
-            "omissions": wrong.get("omissions", [])}
+    return {"statements": {i: {"problem": wrong.get(i, ""), "detail": "", "supported": i not in wrong} for i in parts["statements"]["required"]},
+            "rules": {r: {"problem": wrong.get(r, ""), "detail": "", "points": wrong.get("points", []), "verdict": "not_met" if r in wrong else "met", "statements": []} for r in parts["rules"]["required"]},
+            "omissions": [{"detail": ""} | o for o in wrong.get("omissions", [])], "repeats": wrong.get("repeats", [])}
 
 
 def kinds(problems):
@@ -57,17 +57,6 @@ def test_words_and_numbers():
     assert with_stem("We ask you because you", "because you are 18.") == with_stem("We ask you because you", "are 18.") == "We ask you because you are 18."
 
 
-def test_two_visits_are_not_a_repeat():
-    visit = "At week {}, you will come to the clinic for a physical exam, blood tests and a brain scan."
-    assert text.repeats(visit.format(12), visit.format(12) + " This takes 4 hours.")
-    assert not text.repeats(visit.format(12), visit.format(16))
-    # from a real draft
-    assert not text.repeats("At week 12, you will also have the disability, movement and thinking tests and a lumbar puncture. You will stop taking anakinra at this visit.",
-                            "At week 24, which is 12 weeks after stopping the drug, you will have an interview, blood tests, the rating tests, a lumbar puncture and a "
-                            "7-tesla MRI without gadolinium, unless there is a medical need for it. We may collect up to 175 mL of blood. This visit can also be up to 7 days "
-                            "earlier or later than planned.")
-
-
 def test_code_checks():
     checker = Checker(judge, KIND)
     code = lambda *s: kinds(checker.by_code(RISKS, list(s), PASSAGES))
@@ -77,7 +66,6 @@ def test_code_checks():
     assert code(statement(cites=["P99.1"])) == ["citation"]
     assert code(statement(text="Call [NAME] about your visits.")) == ["leftover"]
     assert code() == ["empty"]
-    assert "repeat" in code(statement(text="You might feel mild pain during the grip test."), statement("S2", "During the grip test you might feel some mild pain."))
     own = [statement(block="purpose", text="This study tests a drug."), statement("S2", PURPOSE.block("why_you").stem + " are here.", block="why_you")]
     assert kinds(checker.by_code(PURPOSE, own, PASSAGES)) == ["fixed wording"]
     stem = PURPOSE.block("purpose").stem
@@ -94,7 +82,7 @@ def test_judge_replies_are_checked():
     found = Checker(lambda *a: judge(*a, how_likely="Leaves out that the test is optional (P9.2).", omissions=twice), KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
     assert [p.get("sentence") for p in found] == [None, "P7.1"]            # one note per missing fact
     with pytest.raises(ModelError):
-        Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": []}, KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
+        Checker(lambda *a: {"statements": {}, "rules": {}, "omissions": [], "repeats": []}, KIND).by_judge(RISKS, [statement()], [], PASSAGES, "patients")
 
 
 def test_both_models_read_what_belongs_in_a_section():
@@ -354,13 +342,26 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403
 
 
+def test_the_judge_names_repeats_once_and_only_real_statements():
+    two = [statement(), statement("S2", "You will come for 3 visits.")]
+    said = [{"statement": "S1", "same_as": "S2"}, {"statement": "S2", "same_as": "S1"}, {"statement": "S2", "same_as": "S2"}, {"statement": "S2", "same_as": "S9"}]
+    found = Checker(lambda *a: judge(*a, repeats=said), KIND).by_judge(RISKS, two, [], PASSAGES, "patients")
+    assert [(p["statement"], p["kind"], p["text"]) for p in found] == [("S2", "repeat", "This statement says much the same as S1.")]
+
+
+def test_a_note_is_what_to_do_then_the_list_then_why():
+    saved = {"statements": [statement()], "passages": PASSAGES}
+    p = {"text": "Add the risks of these.", "points": ["Drug A: see its package insert"], "detail": "The draft leaves them out (P9.1)."}
+    assert note(p, saved) == ["Please check: Add the risks of these.", "• Drug A: see its package insert", "Why: The draft leaves them out (page 6)."]
+
+
 def test_rules_come_from_the_files_in_the_right_step():
     common, own = (tomllib.loads((ROOT / f"rules/{n}.toml").read_text()) for n in ("common", "consent-form"))
     writer, reviser, checker = KIND.writer(8), KIND.reviser(8), KIND.checker()
     assert all(r in writer for r in own["draft"]["rules"]) and "school grade 8:" in writer
     assert reviser.startswith(writer) and all(r in reviser and r not in writer for r in common["revise"]["rules"])
     assert all(r.replace("{source}", "protocol").replace("{document}", "consent form") in checker
-               for part in ("statements", "rules", "omissions") for given in (common, own) for r in given["check"][part])
+               for part in ("statements", "rules", "omissions", "repeats") for given in (common, own) for r in given["check"].get(part, []))
     assert not any("{" in p for p in (writer, reviser, checker, KIND.reader()))
     words = " ".join(str(v) for v in common.values()).lower()
     assert not any(w in words for w in ("consent", "protocol", "patient", "participant", "study", "nih"))         # the common rules stay common
@@ -382,8 +383,6 @@ question = "Who is the paper for?"
 rules = ["Say who reads it."]
 [draft]
 role = "You write one section of a summary."
-[check.repeat]
-share = 0.8
 ''')
     (tmp_path / "templates/short.toml").write_text('''
 kind = "summary"
@@ -411,7 +410,7 @@ check = "Does the section give the main finding?"
     out = Drafter(None, short, writer, Checker(seen, short.kind, 12), 0).section(short.section("finding"), PASSAGES, "doctors")
     assert out["statements"][0]["text"] == "There are 3 visits." and out["problems"] == []
     assert len(asked) == 2 and not any(w in a.lower() for a in asked for w in ("consent", "protocol", "participant"))
-    assert (short.kind.repeat_share, short.kind.repeat_min_words) == (0.8, 5) and document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
+    assert document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
 
 
 def test_the_page_with_all_rules_is_up_to_date():

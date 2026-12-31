@@ -228,7 +228,7 @@ write = "Complete the sentence with why the reader could be a participant. Give 
 id = "investigational"
 style = "paragraph"
 optional = true
-write = "Only if an investigational drug or device is used. Say: [name] is considered investigational, which means that it has not been approved by the U.S. Food and Drug Administration (FDA) to treat [condition]. If it is approved for another use, say for which, and why it is tested here. Leave empty if the study has no drug or device."
+write = "Only if the study tests a drug or device. Say in plain words for each one whether the U.S. Food and Drug Administration (FDA) has approved it, and for what. If it is not approved for the use in this study, say: [name] is considered investigational, which means that it has not been approved by the FDA to treat [condition], and why it is tested here. An investigational new drug application (IND) or investigational device exemption (IDE) is permission to test, not approval: say that the FDA allows it to be tested in research, without these terms. Leave empty if the study tests no drug or device."
 review = "Please confirm the FDA status. It may have changed since the protocol was written."
 
 [[section.rule]]
@@ -249,7 +249,7 @@ check = "Does the section avoid saying or hinting that the treatment under study
 
 [[section.rule]]
 id = "fda_status"
-check = "If the study uses an investigational drug or device, does the section say that it is investigational? Not applicable without a drug or device."
+check = "If the study tests a drug or device, does the section say in plain words, for each one, whether the FDA has approved it and for what, or that it is investigational? Permission to test (IND, IDE) must not be called approval. Not applicable if the study tests no drug or device."
 blank = "FDA approval status of the study drug or device"
 
 [[section]]
@@ -417,7 +417,7 @@ blank = "how likely and how serious the physical risks are, where the text does 
 [[section.rule]]
 id = "each_treatment"
 for_person = true
-check = "Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, name each one without risks, and the document that the protocol refers to for them, if any."
+check = "Does the section give the risks of every drug, device and invasive procedure that the passages show participants get in the study? If not, list the ones without risks in `points`, grouped by where the person can look up their risks: first the drugs and devices under study, each with the document that the protocol refers to, then other medicines, then procedures. Say so where the protocol names no document."
 
 [[section.rule]]
 id = "birth_control"
