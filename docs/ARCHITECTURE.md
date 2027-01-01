@@ -84,7 +84,7 @@ rules/             rules for every document and for every consent form
 experiments/       scripts that measure; the app does not need them
 data/              public test documents and answer keys, for the experiments only. Not in git: see EXPERIMENTS.md
 results/           saved output of the experiments
-tests/             need no key and ask no model
+tests/             one test file for each source file, in the same folders; need no key and ask no model
 ```
 
 ## Where data is kept
