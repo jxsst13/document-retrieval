@@ -70,7 +70,7 @@ max_questions = 400
 topics_per_request = 1
 tokens_per_minute = 900000            # the lowest paid tier allows 2,000,000
 
-[decision.strands]                    # runs on your own computer: uv run --with strands-decider section-finder
+[decision.strands]                    # runs on your own computer: uv run --with strands-decider groundeddraft
 provider = "strands"
 model = "StrandsAgents/strands-decider-2B-hobson-v21"
 max_input_tokens = 3500               # the model reads 4,096

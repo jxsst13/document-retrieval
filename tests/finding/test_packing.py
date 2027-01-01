@@ -1,6 +1,6 @@
 """Passages to requests that fit."""
-from docretrieval.finding.finder import Finder
-from docretrieval.finding.packing import pack
+from groundeddraft.finding.finder import Finder
+from groundeddraft.finding.packing import pack
 from helpers import DECISION, DOC
 
 

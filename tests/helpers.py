@@ -2,11 +2,11 @@
 import time
 from pathlib import Path
 
-from docretrieval.drafting import template as templates
-from docretrieval.drafting.checker import Checker
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.models.http import TooLong
-from docretrieval.settings import ModelSettings
+from groundeddraft.drafting import template as templates
+from groundeddraft.drafting.checker import Checker
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.models.http import TooLong
+from groundeddraft.settings import ModelSettings
 from sample import protocol
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,7 +99,7 @@ def pick(**options):
 
 # --- the app ---
 
-OURS = {"X-Section-Finder": "1"}
+OURS = {"X-GroundedDraft": "1"}
 
 
 def pdf(lines):

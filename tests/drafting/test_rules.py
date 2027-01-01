@@ -2,11 +2,11 @@
 import pytest
 import tomllib
 
-from docretrieval.drafting import template as templates
-from docretrieval.drafting.checker import Checker
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.drafting.rules import load_kind
-from docretrieval.drafting.word import document
+from groundeddraft.drafting import template as templates
+from groundeddraft.drafting.checker import Checker
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.drafting.rules import load_kind
+from groundeddraft.drafting.word import document
 from helpers import KIND, PASSAGES, ROOT, judge
 
 

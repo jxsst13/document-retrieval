@@ -4,10 +4,10 @@ from types import SimpleNamespace
 import anthropic
 import httpx2
 
-from docretrieval.models import llms
-from docretrieval.models.http import ModelError, TooLong
-from docretrieval.models.llms import METER, Claude
-from docretrieval.settings import cost, load
+from groundeddraft.models import llms
+from groundeddraft.models.http import ModelError, TooLong
+from groundeddraft.models.llms import METER, Claude
+from groundeddraft.settings import cost, load
 from helpers import ROOT, raises
 
 

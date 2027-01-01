@@ -9,7 +9,7 @@ import sys
 import time
 
 from round2 import HELPS, NEEDED, NEW, ROOT, groups, passages_of, questions, sections, shown
-from docretrieval.models.decision import Strands
+from groundeddraft.models.decision import Strands
 
 
 def main(context, docs):

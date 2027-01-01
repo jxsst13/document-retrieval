@@ -8,8 +8,8 @@ import sys
 
 from evaluate2 import gemini, measure, picks, ranking, show
 from round2 import DOCS, HELPS, ROOT, passages_of, questions, shown
-from docretrieval.finding.packing import pack
-from docretrieval.models.decision import Gemini
+from groundeddraft.finding.packing import pack
+from groundeddraft.models.decision import Gemini
 
 CHARS = 4       # characters per token, a little under what we measured
 OUT = ROOT / "results/window"
