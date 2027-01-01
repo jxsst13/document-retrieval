@@ -9,9 +9,9 @@
 # [[section]]           one heading of the form
 #   label               a short name for the page
 #   scope               optional: what belongs here and what belongs in another section, for the writer and the checker
-#   include_unsure      true: the writer and the checker also read the passages the section finder left as unsure
+#   include_unsure      true: the writer and the checker also read the passages the finder left as unsure
 #   from_sections       written last, from the passages that these sections cite. For a summary. Its questions, if any, only serve its choices
-#   [[section.question]]  what the section finder is asked, word for word. (tested) = tested against an answer key, the others are drafts.
+#   [[section.question]]  what the finder is asked, word for word. (tested) = tested against an answer key, the others are drafts.
 #                         The same words in two sections cost only once, because the reply is saved
 #   [[section.block]]     the parts of the section, in order. Each has one of `write`, `text` and `options`
 #     write               what a model writes here, from the protocol

@@ -1,4 +1,4 @@
-"""Keeps the documents, drafts and running jobs of the app. Each document has its own folder, see docs/ARCHITECTURE.md."""
+"""Keeps the documents and the running jobs, for every kind of document that is drafted. Each document has its own folder, see docs/ARCHITECTURE.md."""
 from __future__ import annotations
 
 import hashlib
@@ -16,12 +16,10 @@ from pathlib import Path
 import pypdfium2 as pdfium
 from document_parser import parse_many
 
-from ..drafting import template as drafting_template
-from ..drafting.drafter import Drafter
-from ..finding.finder import Finder
-from ..models.http import ModelError
-from ..models.llms import METER
-from ..settings import load
+from .finding.finder import Finder
+from .models.http import ModelError
+from .models.llms import METER
+from .settings import load
 
 KEPT_JOBS = 50
 
@@ -31,14 +29,13 @@ class Bad(Exception):
 
 
 class Workspace:
-    """The saved documents and drafts, the files they are made with, and the running jobs. Knows nothing of web requests."""
+    """The saved documents, the files the searches are made with, and the running jobs. Knows nothing of web requests or of drafts."""
 
-    def __init__(self, settings, use_cases, folder, templates="templates"):
-        self.settings_file, self.use_cases_folder, self.templates_folder = Path(settings), Path(use_cases), Path(templates)
+    def __init__(self, settings, use_cases, folder):
+        self.settings_file, self.use_cases_folder = Path(settings), Path(use_cases)
         self.folder = Path(folder)
         self.jobs, self.numbers, self.pdf_lock = {}, itertools.count(1), threading.Lock()     # pdfium is not thread-safe
-        self.draft_lock = threading.Lock()
-        self.settings(), self.use_cases(), self.templates()                                                    # stop at the start if a file is wrong
+        self.settings(), self.use_cases()           # stop at the start if a file is wrong
 
     def settings(self):
         return load(self.settings_file)          # read again for every search, so that edits work without a restart
@@ -129,49 +126,7 @@ class Workspace:
         finder = replace(own, **{k: v for k, v in limits.items() if v is not None})
         return Finder.from_settings(settings, wish.get("decision"), wish.get("llm"), self.path(doc_id) / "cache", finder=finder, effort=wish.get("effort") or None, **tokens)
 
-    # --- consent forms ---
-
-    def templates(self):
-        """One file per template. None at all is fine: then the app only finds evidence."""
-        return {t.id: t for t in map(drafting_template.load, sorted(self.templates_folder.glob("*.toml")))}
-
-    def form(self, doc_id, wish, template_id):
-        templates = self.templates()
-        if template_id not in templates:
-            raise Bad("There is no such template.")
-        return Drafter.from_settings(self.settings(), templates[template_id], self.path(doc_id) / "cache", self.finder(doc_id, wish))
-
-    def drafts(self, doc_id):
-        return sorted((self.path(doc_id) / "consent").glob("*.json"))
-
-    def draft(self, doc_id):
-        """The newest draft. Older ones stay in the folder, so that drafting again loses no edits."""
-        found = self.drafts(doc_id)
-        if not found:
-            raise Bad("There is no draft yet.")
-        return json.loads(found[-1].read_text(encoding="utf-8"))
-
-    def save_draft(self, doc_id, draft, new=False):
-        folder = self.path(doc_id) / "consent"
-        folder.mkdir(exist_ok=True)
-        path = folder / f"{time.time_ns()}.json" if new else self.drafts(doc_id)[-1]
-        partial = path.with_suffix(".tmp")
-        partial.write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
-        partial.replace(path)
-        return draft
-
-    def edit(self, doc_id, draft_id, section_id, change):
-        """change(section) alters the saved section in place. -> the section"""
-        with self.draft_lock:
-            draft = self.draft(doc_id)
-            if draft["id"] != draft_id:
-                raise Bad("There is a newer draft. Reload the page to see it.")
-            section = next((s for s in draft["sections"] if s["id"] == section_id), None)
-            if section is None:
-                raise Bad("There is no such section in this draft.")
-            change(section)
-            self.save_draft(doc_id, draft)
-            return section
+    # --- jobs ---
 
     def start(self, work):
         """Runs work(progress) in the background. -> the job's number."""

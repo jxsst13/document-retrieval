@@ -1,6 +1,6 @@
 """Saved replies."""
-from docretrieval.models.cache import Cache, built
-from docretrieval.settings import ModelSettings
+from groundeddraft.models.cache import Cache, built
+from groundeddraft.settings import ModelSettings
 
 
 def test_a_reply_is_asked_for_once_and_survives_a_restart(tmp_path):

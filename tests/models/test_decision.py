@@ -1,6 +1,6 @@
 """Decision models: what is sent, and which replies are believed."""
-from docretrieval.models import decision
-from docretrieval.models.http import ModelError
+from groundeddraft.models import decision
+from groundeddraft.models.http import ModelError
 from helpers import raises
 
 

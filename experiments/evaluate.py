@@ -17,7 +17,7 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.finding.passages import passages  # noqa: E402
+from groundeddraft.finding.passages import passages  # noqa: E402
 
 DOCS = ("NCT05035082", "NCT04973696")
 TOPICS = ("purpose", "procedures", "alternatives", "risks")

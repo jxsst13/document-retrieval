@@ -1,20 +1,20 @@
 # All rules, by step
 
-This page is made from the rule files and the code. Change the files, then run `uv run python -m docretrieval.drafting.overview`.
+This page is made from the rule files and the code. Change the files, then run `uv run python -m groundeddraft.drafting.overview`.
 
 | Where | What it holds |
 |---|---|
 | [`common.toml`](common.toml) | rules for every kind of document: style, accuracy, what to check, how to revise |
 | [`consent-form.toml`](consent-form.toml) | rules for every consent form, whichever template it follows |
 | [`nih-lead-site.toml`](../templates/nih-lead-site.toml) | NIH lead site model consent (January 2026): headings, fixed wording, questions, and the rules of each section |
-| [`checker.py`](../src/docretrieval/drafting/checker.py) | the checks that code does without a model |
+| [`checker.py`](../src/groundeddraft/drafting/checker.py) | the checks that code does without a model |
 | [`settings.toml`](../settings.toml) | which models write and check, and how often a section is revised |
 
 ## NIH lead site model consent (January 2026)
 
 ### Before drafting: who the consent form is for
 
-The section finder is asked: Which groups of people take part in this study?
+The finder is asked: Which groups of people take part in this study?
 
 - You read passages of a study protocol. Give the full study title exactly as written, without a label such as 'Title:', or an empty text if it is not there. _(consent form)_
 - Then describe the patients, or the healthy volunteers if there are no patients: the people who get the treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or surveyed. _(consent form)_
@@ -125,7 +125,7 @@ The template's own text, put in by code:
 
 What belongs in it: Only the few facts that matter most for the decision. The other sections of the form give the details.
 
-The section finder is asked:
+The finder is asked:
 
 - Can children, or adults who cannot decide for themselves, take part, and who gives permission for them?
 
@@ -160,7 +160,7 @@ The template's own text, put in by code:
 
 What belongs in it: Only why the study is done. How it is done belongs in the section 'What will happen during the study': visits, sessions, tests, questionnaires, schedules, how people are put into groups. Even one such detail is too much, such as the number or length of sessions. Naming the treatment or program under study, what kind of thing it is, and what it is compared with is part of the why.
 
-The section finder is asked:
+The finder is asked:
 
 - What is the purpose of this study?
 - Who can take part in this study?
@@ -186,7 +186,7 @@ Always noted for the person when the part has text:
 
 #### WHAT WILL HAPPEN DURING THE STUDY?
 
-The section finder is asked:
+The finder is asked:
 
 - What will participants go through in this study (visits, tests, questionnaires, randomization)?
 - Which samples are collected, and is genetic testing done on them?
@@ -212,7 +212,7 @@ The writer and the checker both get:
 
 What belongs in it: Only how long taking part lasts, the number and length of visits, and the time between them. What happens at the visits belongs in the section 'What will happen during the study'.
 
-The section finder is asked:
+The finder is asked:
 
 - What will participants go through in this study (visits, tests, questionnaires, randomization)?
 
@@ -227,7 +227,7 @@ The writer and the checker both get:
 
 #### HOW MANY PEOPLE WILL PARTICIPATE IN THIS STUDY?
 
-The section finder is asked:
+The finder is asked:
 
 - How many people will take part in this study, in total and at each site?
 
@@ -245,7 +245,7 @@ The writer and the checker both get:
 
 #### WHAT ARE THE RISKS AND DISCOMFORTS OF BEING IN THE STUDY?
 
-The section finder is asked:
+The finder is asked:
 
 - What risks, side effects or discomforts could participants face?
 - What are the risks in pregnancy, and is birth control required?
@@ -277,7 +277,7 @@ Always noted for the person when the part has text:
 
 #### WHAT ARE THE BENEFITS OF BEING IN THE STUDY?
 
-The section finder is asked:
+The finder is asked:
 
 - What benefits could participants or others get from this study?
 
@@ -297,7 +297,7 @@ The writer and the checker both get:
 
 #### WHAT OTHER OPTIONS ARE THERE FOR YOU?
 
-The section finder is asked:
+The finder is asked:
 
 - What other treatments or care could people choose instead of taking part in this study?
 
@@ -316,7 +316,7 @@ The writer and the checker both get:
 
 #### DISCUSSION OF FINDINGS
 
-The section finder is asked:
+The finder is asked:
 
 - Will participants get their own test results, findings that matter for their health, or the outcome of the study?
 
@@ -336,7 +336,7 @@ The writer and the checker both get:
 
 What belongs in it: Only stopping early by decision of the study team, and what follows. That the reader may leave at any time stands in another section.
 
-The section finder is asked:
+The finder is asked:
 
 - When can participants be taken off the treatment or out of the study, and how are they followed afterwards?
 
@@ -351,7 +351,7 @@ The writer and the checker both get:
 
 #### STORAGE, SHARING AND FUTURE RESEARCH USING YOUR SPECIMENS AND DATA
 
-The section finder is asked:
+The finder is asked:
 
 - How are samples and data stored, shared with others, or kept for future research?
 - Which samples are collected, and is genetic testing done on them?
@@ -379,7 +379,7 @@ Choices:
 
 #### PAYMENT
 
-The section finder is asked:
+The finder is asked:
 
 - Are participants paid or reimbursed, and what does taking part cost them?
 
@@ -404,7 +404,7 @@ The writer and the checker both get:
 
 What belongs in it: Only costs for the reader and costs that are paid back. Payment for taking part belongs in the section 'Payment'.
 
-The section finder is asked:
+The finder is asked:
 
 - Are participants paid or reimbursed, and what does taking part cost them?
 
@@ -434,7 +434,7 @@ Choices:
 
 #### CONFIDENTIALITY PROTECTIONS PROVIDED IN THIS STUDY
 
-The section finder is asked:
+The finder is asked:
 
 - Is the study drug or device approved by the FDA, and for what use?
 
@@ -454,7 +454,7 @@ Choices:
 
 #### RESEARCH-RELATED INJURIES
 
-The section finder is asked:
+The finder is asked:
 
 - Who pays for medical care if a participant is injured by the study?
 

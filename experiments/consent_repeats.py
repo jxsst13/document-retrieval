@@ -11,13 +11,13 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from docretrieval.drafting import template
-from docretrieval.drafting.checker import Checker
-from docretrieval.drafting.layout import to_write
-from docretrieval.drafting.drafter import Asker
-from docretrieval.models.cache import Cache
-from docretrieval.models.llms import METER
-from docretrieval.settings import cost, load
+from groundeddraft.drafting import template
+from groundeddraft.drafting.checker import Checker
+from groundeddraft.drafting.layout import to_write
+from groundeddraft.drafting.drafter import Asker
+from groundeddraft.models.cache import Cache
+from groundeddraft.models.llms import METER
+from groundeddraft.settings import cost, load
 
 ROOT = Path(__file__).resolve().parent.parent
 

@@ -1,5 +1,5 @@
 """Numbers, times, sentences and the reading level."""
-from docretrieval.drafting import text
+from groundeddraft.drafting import text
 from helpers import PASSAGES
 
 

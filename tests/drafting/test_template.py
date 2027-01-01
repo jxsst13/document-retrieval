@@ -1,7 +1,7 @@
 """Templates, and the mistakes in them that are named."""
 import pytest
 
-from docretrieval.drafting import template as templates
+from groundeddraft.drafting import template as templates
 from helpers import ROOT, TEMPLATE
 
 

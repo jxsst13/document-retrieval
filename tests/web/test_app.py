@@ -1,9 +1,9 @@
 """Starting the app, and --check."""
 from starlette.testclient import TestClient
 
-from docretrieval.settings import FinderSettings, ModelSettings, Settings, load
-from docretrieval.web import app
-from docretrieval.web.app import check
+from groundeddraft.settings import FinderSettings, ModelSettings, Settings, load
+from groundeddraft.web import app
+from groundeddraft.web.app import check
 from helpers import ROOT
 
 
@@ -27,12 +27,12 @@ def test_the_app_starts_on_this_computer_only(monkeypatch, tmp_path):
     started = []
     monkeypatch.setattr(app.uvicorn, "run", lambda web, **how: started.append((web, how)))
     files = ["--settings", str(ROOT / "settings.toml"), "--use-cases", str(ROOT / "use_cases"), "--templates", str(ROOT / "templates"), "--folder", str(tmp_path)]
-    monkeypatch.setattr("sys.argv", ["section-finder", "--port", "9000", *files])
+    monkeypatch.setattr("sys.argv", ["groundeddraft", "--port", "9000", *files])
     app.main()
     (web, how), = started
     assert (how["host"], how["port"]) == ("127.0.0.1", 9000) and TestClient(web).get("/").status_code == 200
     checked = []
     monkeypatch.setattr(app, "check", checked.append)
-    monkeypatch.setattr("sys.argv", ["section-finder", "--check", *files])
+    monkeypatch.setattr("sys.argv", ["groundeddraft", "--check", *files])
     app.main()
     assert len(checked) == len(started) == 1

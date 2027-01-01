@@ -4,7 +4,7 @@
     draft = drafter.draft(doc)         # a dict that can be saved as JSON
 
 0. Reader. Who the document is for, read from the source. For a consent form: the study's patients.
-   Evidence. For each section, the section finder answers the template's questions.
+   Evidence. For each section, the finder answers the template's questions.
    Choices. Where the template has several ready-made texts, the writer LLM picks one, or leaves the choice to the person (layout.py).
 1. Draft. The writer LLM gives statements, each with the keys of the source sentences behind it.
 2. Check. The checker lists problems (checker.py).

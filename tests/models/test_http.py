@@ -2,8 +2,8 @@
 import io
 import urllib.error
 
-from docretrieval.models import http
-from docretrieval.models.http import ModelError, TooLong
+from groundeddraft.models import http
+from groundeddraft.models.http import ModelError, TooLong
 from helpers import raises
 
 

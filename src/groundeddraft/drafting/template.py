@@ -1,4 +1,4 @@
-"""Reads a template: headings, fixed wording, questions for the section finder, and the rules of each section.
+"""Reads a template: headings, fixed wording, questions for the finder, and the rules of each section.
 
     template = load("templates/nih-lead-site.toml")
     template.kind       # the rules of its kind of document, from rules/

@@ -1,8 +1,8 @@
 """The checks by code, and what the checker makes of a model's reply."""
 import pytest
 
-from docretrieval.drafting.checker import Checker
-from docretrieval.models.http import ModelError
+from groundeddraft.drafting.checker import Checker
+from groundeddraft.models.http import ModelError
 from helpers import KIND, PASSAGES, PURPOSE, RISKS, judge, kinds, statement
 
 

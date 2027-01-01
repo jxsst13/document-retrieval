@@ -2,9 +2,9 @@
 import json
 from dataclasses import replace
 
-from docretrieval.finding.finder import Finder
-from docretrieval.models.http import ModelError, TooLong
-from docretrieval.settings import FinderSettings, load
+from groundeddraft.finding.finder import Finder
+from groundeddraft.models.http import ModelError, TooLong
+from groundeddraft.settings import FinderSettings, load
 from helpers import DECISION, DOC, LLM, ROOT, Q, Scorer, raises, writer
 
 

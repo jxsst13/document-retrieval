@@ -1,7 +1,7 @@
-# Document retrieval
+# GroundedDraft
 
-Finds the passages of **one** document that answer a question, and writes an answer in which every statement points to its passage.
-From a clinical study protocol it can also draft an informed consent form, ready for a person to review.
+Finds what **one** document says about your questions, and drafts new documents from it. Every statement points to the passage behind it.
+Its first use is informed consent forms, drafted from a clinical study protocol and ready for a person to review.
 
 It reads PDF and Word files through [Document Parser](https://github.com/jxsst13/document-parser) and runs as a small web app on your own computer.
 
@@ -69,8 +69,8 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which al
 ```
 export GEMINI_API_KEY="..."      # Gemini rates the passages
 ant auth login                   # Claude decides and writes. Or set ANTHROPIC_API_KEY
-uv run section-finder --check    # asks every model one tiny question and says which ones work
-uv run section-finder            # then open http://127.0.0.1:8080
+uv run groundeddraft --check    # asks every model one tiny question and says which ones work
+uv run groundeddraft            # then open http://127.0.0.1:8080
 ```
 
 `--check` also tries the models you have not set up, so some lines will say FAILED. Only the two you use must work.
