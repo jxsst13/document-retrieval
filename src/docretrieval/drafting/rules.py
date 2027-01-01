@@ -11,7 +11,7 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..finder import DOCUMENT_IS_DATA
+from ..finding.finder import DOCUMENT_IS_DATA
 
 COMMON = "common"
 CHECK_PARTS = ("statements", "rules", "omissions", "repeats")          # what the checker is asked, and the keys of its reply

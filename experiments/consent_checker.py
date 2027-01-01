@@ -17,9 +17,10 @@ from pathlib import Path
 from docretrieval.drafting import template
 from docretrieval.drafting.checker import Checker
 from docretrieval.drafting.layout import to_write
-from docretrieval.drafting.writer import Asker
-from docretrieval.finder import Cache, Finder, key
-from docretrieval.llms import METER
+from docretrieval.drafting.drafter import Asker
+from docretrieval.finding.finder import Finder, key
+from docretrieval.models.cache import Cache
+from docretrieval.models.llms import METER
 from docretrieval.settings import cost, load
 
 ROOT = Path(__file__).resolve().parent.parent

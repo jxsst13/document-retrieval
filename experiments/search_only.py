@@ -8,7 +8,7 @@ from statistics import mean
 
 from evaluate2 import agent, gemini, measure, picks, ranking, show
 from round2 import DOCS, ROOT, passages_of, questions
-from docretrieval.search import best, follow, score, step_by_step
+from search import best, follow, score, step_by_step
 
 P = {d: passages_of(d) for d in DOCS}
 

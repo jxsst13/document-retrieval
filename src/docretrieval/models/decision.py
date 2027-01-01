@@ -7,7 +7,22 @@ from __future__ import annotations
 import os
 
 from .http import ModelError, Pace, post
-from .keys import ALL_ZERO, check_scores
+
+ALL_ZERO = "every value is zero"
+
+
+def check_scores(asked, scores: dict[str, float]) -> list[str]:
+    """Problems with a scoring reply: every question once, every value from 0 to 1, and not zero throughout."""
+    asked, problems = set(asked), []
+    if asked - set(scores):
+        problems.append(f"{len(asked - set(scores))} questions without an answer")
+    if set(scores) - asked:
+        problems.append(f"{len(set(scores) - asked)} answers to questions nobody asked")
+    if any(not isinstance(v, (int, float)) or not 0 <= v <= 1 for v in scores.values()):
+        problems.append("a value outside 0 to 1")
+    elif scores and not any(scores.values()):
+        problems.append(ALL_ZERO)        # happened once with Haiku: valid JSON, no judgement
+    return problems
 
 
 class Hosted:
