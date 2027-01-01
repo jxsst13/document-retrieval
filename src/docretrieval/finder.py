@@ -115,7 +115,7 @@ class Finder:
         if writer and effort and writer.effort:                 # a model without an effort setting keeps none
             writer = replace(writer, effort=effort)
         return cls(chosen(settings.decision, decision or settings.use_decision, decision_tokens),
-                   writer, finder or settings.finder, cache)
+                   writer, finder or settings.finder_for(decision or settings.use_decision), cache)
 
     def passages(self, doc):
         """All passages except the list of references."""
@@ -242,6 +242,16 @@ class Finder:
                 "questions": results, "warnings": warnings, "requests": requests,
                 "settings": {"decision": asdict(self.decision), "llm": asdict(self.llm) if self.llm else None, "finder": asdict(s)}}
 
+    def fitting(self, P, rank, room):
+        """The passages that fit in so many tokens, most probable first and at least one. -> (passages in document order, number left out)"""
+        kept = set()
+        for p in sorted(P, key=lambda p: -rank[key(p)]):
+            room -= self.tokens(len(p.heading) + len(p.text) + 20)
+            if room < 0 and kept:
+                break
+            kept.add(p.id)
+        return [p for p in P if p.id in kept], len(P) - len(kept)
+
     def answer(self, doc, question, result):
         """result: one entry of find()["questions"]. -> statements, each with the keys of the passages that support it."""
         if not self.llm:
@@ -251,15 +261,9 @@ class Finder:
         warnings = []
         if not P:
             return {"statements": [], "missing": "No evidence was found in this document.", "warnings": []}
-        room, kept = self.llm.max_input_tokens - self.tokens(len(WRITE) + len(question) + 50), set()
-        for p in sorted(P, key=lambda p: -rank[key(p)]):
-            room -= self.tokens(len(p.heading) + len(p.text) + 20)
-            if room < 0 and kept:
-                break
-            kept.add(p.id)
-        if len(kept) < len(P):
-            warnings.append(f"{len(P) - len(kept)} evidence passages with the lowest probabilities did not fit the LLM's size limit and were not read")
-        P = [p for p in P if p.id in kept]
+        P, dropped = self.fitting(P, rank, self.llm.max_input_tokens - self.tokens(len(WRITE) + len(question) + 50))
+        if dropped:
+            warnings.append(f"{dropped} evidence passages with the lowest probabilities did not fit the LLM's size limit and were not read")
         keys = [key(p) for p in P]
         schema = {"type": "object", "properties": {
             "statements": {"type": "array", "items": {"type": "object", "properties": {

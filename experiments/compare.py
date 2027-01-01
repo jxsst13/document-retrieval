@@ -43,7 +43,9 @@ def finder(settings, spec, cache):
     if not m:
         raise SystemExit(f"{spec!r} is not DECISION[@TOKENS][:EVIDENCE_FROM]+LLM[@TOKENS], for example microsoft@30000:0.5+sonnet")
     number = lambda name: int(m[name]) if m[name] else None
-    limits = settings.finder
+    if m["decision"] not in settings.decision:
+        raise SystemExit(f"no model block named {m['decision']!r}")
+    limits = settings.finder_for(m["decision"])
     if m["evidence"]:
         limits = replace(limits, evidence_from=float(m["evidence"]), unsure_from=min(limits.unsure_from, float(m["evidence"])))
     return Finder.from_settings(settings, m["decision"], m["llm"], cache, number("decision_tokens"), number("llm_tokens"), limits)

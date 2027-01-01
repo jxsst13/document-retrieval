@@ -54,10 +54,13 @@ def post(url, body, headers, *, tries=5, timeout=180):
             text = error.read().decode(errors="replace")[:600]
             if error.code == 413 or error.code in (400, 422) and re.search(r"too (long|large|many tokens)|context (length|window)|max\w* .{0,40}tokens|token limit", text, re.I):
                 raise TooLong(f"HTTP {error.code}: {text}") from None
+            if error.code == 429 and re.search(r"per day", text, re.I):         # waiting a minute does not help
+                raise ModelError(f"the daily limit of this model is used up: {text}") from None
             if error.code not in (408, 429, 500, 502, 503, 504, 529) or attempt == tries:
                 raise ModelError(f"HTTP {error.code}: {text}") from None
-            after = error.headers.get("Retry-After", "")
-            time.sleep(min(60, float(after)) if after.isdigit() else min(60, 2 ** attempt * 2))
+            named = re.search(r"retry in ([\d.]+)s", text)          # Google says it in the text, others in a header
+            after = error.headers.get("Retry-After", "") or (named.group(1).rstrip(".") if named else "")
+            time.sleep(min(60, float(after) + 1) if re.fullmatch(r"\d+(\.\d+)?", after) else min(60, 2 ** attempt * 2))
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             if attempt == tries:
                 raise ModelError(f"no connection to {url.split('/')[2]}: {error}") from None

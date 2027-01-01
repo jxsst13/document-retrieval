@@ -6,7 +6,7 @@
 <title>Section finder</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--side:light-dark(#f3f5f4,#1a1d1b);--ink:light-dark(#111,#eef1ef);--soft:light-dark(#5a625e,#a3aca7);
---line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94)}
+--line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94);--blue:light-dark(#d6e6fa,#1c3857)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:310px minmax(0,1fr) minmax(0,.85fr)}
@@ -35,6 +35,12 @@ textarea{width:100%;resize:vertical;min-height:64px}
 .p{font-weight:700;color:var(--ink);background:var(--mint);border-radius:5px;padding:0 6px}.unsure .p{background:var(--amber)}.rejected .p{background:var(--side)}
 .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hit.open .text{display:block}
 .hit button{padding:1px 8px;font-size:13px}
+#modes button{flex:1}#modes .on{background:var(--ink);color:var(--bg)}
+.st{border-top:1px solid var(--line);padding:10px 0}.st textarea{min-height:0;field-sizing:content;background:var(--blue)}.gap:placeholder-shown{background:var(--amber)}.st .bar{margin:6px 0 0}
+.problem span{overflow-wrap:anywhere}.problem{background:var(--amber);border-radius:7px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:10px;justify-content:space-between;align-items:start}.problem.ok{background:var(--side);color:var(--soft)}
+.fixed{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}.fixed p{margin:0 0 8px}.jump.blank{background:var(--amber);border-radius:4px;padding:0 4px}.choice select{width:100%}
+.jump{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}.found{outline:3px solid var(--ink);outline-offset:3px;border-radius:7px}
+.problem>button{flex:none;padding:1px 8px;font-size:13px;white-space:nowrap}.quote{font-size:13px;color:var(--soft);margin:6px 0 0}
 #sheet{position:relative;background:#fff;box-shadow:0 1px 6px #0003}#sheet img{display:block;width:100%}#sheet i{position:absolute;background:#ffd84d66;outline:1.5px solid #d9a400}
 #view .bar{margin:0 0 10px}
 @media(max-width:1100px){html,body{height:auto}body{grid-template-columns:270px minmax(0,1fr)}#view{grid-column:1/-1;order:3}body>*{overflow:visible}#status{top:0}}
@@ -46,6 +52,14 @@ textarea{width:100%;resize:vertical;min-height:64px}
   <h1>Section finder</h1>
   <label id="drop">Drop a PDF or Word file here, or <u>choose one</u><input id="file" type="file" accept=".pdf,.docx"></label>
   <div id="docs"></div>
+  <div class="bar" id="modes"><button id="mode_find" class="on">Find evidence</button><button id="mode_consent">Consent form</button></div>
+  <div id="consent_side" hidden>
+    <h2><label for="template">Template</label></h2>
+    <select id="template" style="width:100%"></select>
+    <p class="soft">Drafts the form for the study's patients. The app reads the study title and who the patients are from the protocol.</p>
+    <p><button id="draft" class="main">Draft the consent form</button></p>
+  </div>
+  <div id="find_side">
   <h2><label for="case">Use case</label></h2>
   <select id="case" style="width:100%;margin-bottom:8px"></select>
   <label class="row"><input id="all" type="checkbox"><b>All questions</b></label>
@@ -53,6 +67,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
   <h2><label for="own">Or your own question</label></h2>
   <textarea id="own" maxlength="2000" placeholder="For example: Who may not take part?"></textarea>
   <p><button id="find" class="main">Find evidence</button></p>
+  </div>
   <details id="settings"><summary>Models and sizes</summary>
     <label class="field">Decision model (first pass)<select id="decision"></select></label>
     <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
@@ -72,7 +87,7 @@ textarea{width:100%;resize:vertical;min-height:64px}
 <section id="view" aria-label="Page of the document"><p class="soft">Press "Show page" on a passage to see it in the document.</p></section>
 <script>{
 const $ = id => document.getElementById(id), FIELDS = ['decision', 'decision_tokens', 'llm', 'llm_tokens', 'effort', 'evidence_from', 'unsure_from'];
-let options, doc = null, found = null, asked = null, name = null, answers = {}, showRejected = false, busy = false;
+let options, doc = null, found = null, asked = null, name = null, answers = {}, showRejected = false, busy = false, mode = 'find', form = null, place = 0;
 
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e };
 const say = (text, bad) => { $('status').textContent = text; $('status').className = bad ? 'error' : 'soft' };
@@ -94,9 +109,10 @@ async function work(start, then) {
     const {job} = await start();
     for (;;) {
       const now = await call('/api/jobs/' + job);
-      if (now.state == 'failed') throw Error(now.error);
-      if (now.state == 'done') { say(''); await then(now.result, now.seconds); break }
-      say(`${now.progress} (${now.seconds} s)`);
+      const cost = now.cost ? ` About $${now.cost < .01 ? 'less than 0.01' : now.cost.toFixed(2)} for Claude.`.replace('About $less than ', 'Less than $') : '';
+      if (now.state == 'failed') throw Error(now.error + cost);
+      if (now.state == 'done') { say(''); await then(now.result, now.seconds); if (cost) $('status').append(cost); break }
+      say(`${now.progress} (${now.seconds} s).${cost}`);
       await new Promise(r => setTimeout(r, 700));
     }
   } catch (e) { say(e.message, true) }
@@ -104,8 +120,8 @@ async function work(start, then) {
 }
 
 function buttons() {
-  $('find').disabled = busy || !doc;
-  for (const b of document.querySelectorAll('.busy')) b.disabled = busy;
+  $('find').disabled = $('draft').disabled = busy || !doc;
+  for (const b of document.querySelectorAll('.busy')) b.disabled = busy || b.classList.contains('wait');
 }
 
 function setup(use = {}) {
@@ -118,8 +134,9 @@ function setup(use = {}) {
   }
   $('effort').replaceChildren(...options.efforts.map(e => make('option', {value: e, textContent: e})));
   effort(use.effort);
-  for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || options[f];
+  for (const f of ['evidence_from', 'unsure_from']) $(f).value = use[f] || limit(f);
 }
+const limit = f => options.decision.find(m => m.name == $('decision').value)?.[f];
 const size = kind => options[kind].find(m => m.name == $(kind).value)?.tokens || '';
 function effort(value) {
   const own = options.llm.find(m => m.name == $('llm').value)?.effort;
@@ -140,11 +157,12 @@ function documents() {
       documents(); buttons();
     }}))));
 }
-function clear() { found = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
+function clear() { found = null; form = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
 function pick(d) {
   if (busy) return;
   if (doc?.id != d.id) clear();
   doc = d; documents(); buttons();
+  if (mode == 'consent') return consent();
   if (!found) $('results').replaceChildren(make('p', {className: 'soft', textContent: `${d.name}: ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages. Pick questions or write your own.`}),
     ...d.warnings.map(w => make('p', {className: 'soft', textContent: w})));
 }
@@ -221,17 +239,165 @@ function write(names) {
   work(() => call(`/api/documents/${doc.id}/answer`, {...asked, questions}), result => { Object.assign(answers, result); draw(); $('results').scrollIntoView() });
 }
 
+// --- consent form ---
+
+function change(to) {
+  if (busy) return;
+  mode = to;
+  $('mode_find').className = to == 'find' ? 'on' : ''; $('mode_consent').className = to == 'consent' ? 'on' : '';
+  $('find_side').hidden = to != 'find'; $('consent_side').hidden = to != 'consent';
+  say(''); $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren();
+  if (to == 'find') found ? draw() : doc ? pick(doc) : null; else consent();
+}
+
+async function consent() {
+  if (!doc) return $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Choose a study protocol first.'}));
+  const at = doc;
+  try { const saved = await call(`/api/documents/${doc.id}/consent`); if (at != doc || mode != 'consent') return; form = saved.id ? saved : null } catch (e) { return say(e.message, true) }
+  if (form) return review();
+  $('results').replaceChildren(make('p', {className: 'soft', textContent: 'Press Draft the consent form. It takes several minutes.'}));
+}
+
+function draft() {
+  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, ...wish()}), result => { form = result; place = 0; review() });
+}
+
+function named(text, s) {                        // the keys that code and models use (S25, P12.3) as words a person can follow
+  return text.split(/\b([SP]\d+(?:\.\d+)?)\b/).map((part, n) => {
+    const other = n % 2 && s.statements.find(t => t.id == part), passage = n % 2 && s.passages[part.split('.')[0]];
+    if (other) return make('button', {className: 'jump', title: 'Go to this statement', textContent: `“${other.text.split(/\s+/).slice(0, 8).join(' ')} …”` + (other.group ? ` under “${other.group}”` : ''), onclick: () => go($('text-' + other.id).closest('.st'))});
+    return passage?.page ? `page ${passage.page}` : part;
+  });
+}
+
+function go(to) {
+  to.scrollIntoView({block: 'center'});
+  to.classList.add('found'); setTimeout(() => to.classList.remove('found'), 2500);
+}
+
+const notes = x => x.problems.filter(p => !p.accepted && p.must_fix !== false).length + x.undecided.length, is_ready = x => x.approved && !notes(x);
+const empty_fields = () => Object.keys(site_fields()).filter(f => !form.fields[f]).length;
+const site_fields = () => options.templates.find(t => t.id == form.template).fields;
+
+function tabs() {                                // place -1: the site details, which stand in many sections
+  const tab = (n, text, title) => make('button', {className: n == place ? 'on' : '', textContent: text, title, onclick: async () => { if (await save_edits()) { place = n; review(); $('tabs').scrollIntoView({block: 'nearest'}) } }});
+  $('tabs').replaceChildren(...(Object.keys(site_fields()).length ? [tab(-1, 'Site details' + (empty_fields() ? ` (${empty_fields()} empty)` : ' ✓'), 'Names, telephone numbers and other facts of your site')] : []),
+    ...form.sections.map((x, n) => tab(n, x.label + (notes(x) ? ` (${notes(x)})` : is_ready(x) ? ' ✓' : ''), notes(x) ? `Open notes and choices: ${notes(x)}` : is_ready(x) ? 'Approved' : 'Not approved yet')));
+}
+
+const word_buttons = () => [make('h3', {textContent: 'Word file'}),
+  make('div', {className: 'bar'}, make('button', {textContent: 'Review copy, with evidence', onclick: () => word('review')}),
+    make('button', {textContent: 'Clean copy', disabled: form.sections.some(x => !is_ready(x)), title: 'Ready when every section is approved', onclick: () => word('clean')}))];
+
+function details() {
+  $('results').replaceChildren(make('h2', {id: 'question', textContent: 'Site details'}),
+    make('p', {className: 'soft', textContent: 'Type each fact once. The app puts it in every section that needs it. What you leave empty stays a marked blank in the Word file.'}),
+    ...Object.entries(site_fields()).map(([f, label]) => make('label', {className: 'field'}, label[0].toUpperCase() + label.slice(1), make('textarea', {id: 'field-' + f, value: form.fields[f] || '', rows: 1, style: 'min-height:0;field-sizing:content'}))),
+    make('div', {className: 'bar'}, make('button', {className: 'busy', textContent: 'Save', onclick: () => save_edits()})), ...word_buttons());
+  buttons();
+}
+
+function review() {
+  place = Math.min(place, form.sections.length - 1);
+  tabs();
+  if (place < 0) return details();
+  const s = form.sections[place], left = notes(s), blanks = options.templates.find(t => t.id == form.template).sections.find(x => x.id == s.id).blanks;
+  let seen = 0;
+  const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted || p.must_fix === false ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : p.must_fix === false ? 'Nice to have: ' : 'Must fix: ', ...named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s),
+      ...(p.points || []).map(t => make('div', {}, '• ', ...named(t, s))), p.detail ? make('div', {className: 'soft'}, ...named(p.detail, s)) : '', p.pages ? make('div', {className: 'soft'}, `See ${p.pages}.`) : ''),
+    p.accepted || p.must_fix === false ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
+  const cites = keys => [...new Set(keys.map(c => c.split('.')[0]))].filter(k => s.passages[k]).map(k => make('button', {className: 'cite', style: 'background:var(--mint)', title: s.passages[k].heading, textContent: s.passages[k].page ? `p. ${s.passages[k].page}` : k,
+    onclick: e => { const q = e.target.closest('.st').querySelector('.quote'); q.hidden = false; q.textContent = `${s.passages[k].heading}: ${s.passages[k].text}`; if (doc.kind == 'pdf') show(k) }}));
+  const written = i => {
+    const rows = [], own = s.statements.filter(t => t.block == i.block);
+    let group = '';
+    if (i.review && own.length) rows.push(make('div', {className: 'problem', textContent: `Reminder: ${i.review}`}));
+    for (const t of own) {
+      if (t.group != group) { group = t.group; if (group) rows.push(make('h3', {textContent: group})) }
+      rows.push(make('div', {className: 'st'}, make('textarea', {value: t.text, id: 'text-' + t.id, rows: Math.ceil(t.text.length / 75), ariaLabel: 'Statement'}),
+        make('div', {className: 'bar'}, ...cites(t.cites), t.edited ? make('span', {className: 'soft', textContent: 'changed by you'}) : null),
+        make('p', {className: 'quote', hidden: true}), ...problems(s.problems.filter(p => p.near == t.id))));
+    }
+    return rows;
+  };
+  const choice = i => [make('div', {className: 'st choice'}, make('label', {className: 'field'}, i.ask,
+      make('select', {id: 'choice-' + i.block, onchange: e => e.target.value && save_edits({choices: {[i.block]: e.target.value}})},
+        ...(i.option ? [] : [make('option', {value: '', textContent: 'Please choose'})]), ...i.options.map(o => make('option', {value: o.id, textContent: o.label, selected: o.id == i.option})))),
+    i.option ? make('div', {className: i.by == 'person' ? 'bar' : 'problem open'}, make('span', {}, i.by == 'person' ? (i.cites.length ? 'Confirmed by you' : 'Chosen by you') : 'The app chose this. Is it right? See', ...cites(i.cites)),
+        i.by == 'person' ? null : make('button', {textContent: 'Yes, keep it', onclick: () => save_edits({choices: {[i.block]: i.option}})}))
+      : make('div', {className: 'problem open'}, make('span', {textContent: 'The app could not settle this from the protocol. Please choose.'})),
+    make('p', {className: 'quote', hidden: true}))];
+  const ready_made = i => [make('div', {className: 'fixed'}, ...i.paragraphs.map(parts => make('p', {}, i.style == 'bullets' ? '• ' : '', ...parts.map(p => p.field
+    ? make('button', {className: p.value ? 'jump' : 'jump blank', textContent: p.value || `[${p.label}]`, title: 'Change it under Site details', onclick: async () => { if (await save_edits()) { place = -1; review(); $('field-' + p.field).focus() } }}) : p.text))))];
+  const rows = s.items.flatMap(i => {
+    const inside = {written, choice, text: ready_made}[i.type](i);
+    return i.heading && inside.length ? [make('h3', {textContent: i.heading}), ...inside] : inside;
+  });
+  $('results').replaceChildren(
+    make('h2', {id: 'question', textContent: s.heading}),
+    make('p', {className: 'soft', textContent: `${form.title || 'No study title found'}. For ${form.group}`}),
+    make('p', {className: 'soft'}, s.unchecked ? 'Changed since the last check. ' : '', left ? `${left} ${left == 1 ? 'point needs' : 'points need'} your decision, in yellow. ` : 'Nothing is open here. ',
+      left ? make('button', {className: 'jump', textContent: 'Show the next one', onclick: () => { const all = [...document.querySelectorAll('.problem.open')]; go(all[seen++ % all.length]) }}) : null),
+    make('p', {className: 'soft', textContent: (s.items.some(i => i.type == 'text') ? 'Text with a grey bar is the template\'s own and cannot be changed here. ' : '') + (s.statements.length ? 'Text on blue was written by the app. You can change it. To delete a statement, clear its box.' : '')}),
+    ...s.warnings.map(w => make('p', {className: 'error', textContent: w})),
+    ...problems(s.problems.filter(p => !p.near)), ...rows,
+    ...(s.missing.length ? [make('h3', {textContent: 'Not in the protocol, for the site to fill in'})] : []),
+    ...s.missing.map(m => make('label', {className: 'field'}, blanks[m.rule], make('textarea', {className: 'gap', id: 'blank-' + m.rule, value: m.answer, placeholder: 'Stays a marked blank if empty'}))),
+    make('div', {className: 'bar'},
+      s.statements.length ? make('button', {className: 'busy', textContent: 'Check again', onclick: check_again}) : null,
+      make('button', {className: left ? 'busy wait' : 'busy', textContent: is_ready(s) ? 'Approved ✓ (undo)' : 'Approve this section', title: left ? 'First settle every point in yellow' : '', onclick: () => save_edits({approved: !is_ready(s)})}),
+      left ? make('span', {className: 'soft', textContent: `${left} open ${left == 1 ? 'point' : 'points'} to deal with first`}) : null),
+    ...word_buttons());
+  buttons();
+}
+
+function changes() {
+  const s = form.sections[place], texts = {}, blanks = {};
+  for (const t of s.statements) { const v = $('text-' + t.id)?.value; if (v != null && v.trim() != t.text) texts[t.id] = v }
+  for (const m of s.missing) { const v = $('blank-' + m.rule)?.value; if (v != null && v.trim() != m.answer) blanks[m.rule] = v }
+  return {texts, answers: blanks, any: Object.keys(texts).length + Object.keys(blanks).length > 0};
+}
+
+async function save_fields() {
+  const fields = Object.fromEntries(Object.keys(site_fields()).map(f => [f, $('field-' + f)?.value.trim()]).filter(([f, v]) => v != null && v != (form.fields[f] || '')));
+  if (!Object.keys(fields).length) return true;
+  try { form = await call(`/api/documents/${doc.id}/consent/fields`, {draft: form.id, fields}, 'PUT'); review(); return true } catch (e) { say(e.message, true); return false }
+}
+
+async function save_edits(more = {}) {           // sends only what changed; an edit takes the approval back
+  if (place < 0) return save_fields();
+  const {any, ...edits} = changes(), s = form.sections[place];
+  if (!any && !Object.keys(more).length) return true;
+  try {
+    form.sections[place] = await call(`/api/documents/${doc.id}/consent/${s.id}`, {draft: form.id, approved: any || more.choices ? false : s.approved, ...edits, ...more}, 'PUT');
+    review(); return true;
+  } catch (e) { say(e.message, true); return false }
+}
+
+async function check_again() {
+  if (!await save_edits()) return;
+  const n = place;
+  work(() => call(`/api/documents/${doc.id}/consent/${form.sections[n].id}/check`, {draft: form.id, ...wish()}), s => { form.sections[n] = s; review() });
+}
+
+async function word(copy) {
+  if (!await save_edits()) return;
+  if (copy == 'clean' && form.sections.some(x => !is_ready(x))) return say('Approve every section first.', true);
+  make('a', {href: `/api/documents/${doc.id}/consent/word?copy=${copy}`, download: ''}).click();
+}
+
+const passages = () => mode == 'consent' ? form.sections[place].passages : found.passages;
 async function show(key) {
   for (const e of document.querySelectorAll('.hit.at')) e.classList.remove('at');
   const card = $('hit-' + key);
   if (card) { card.classList.add('at'); card.scrollIntoView({block: 'nearest'}) }
-  if (doc.kind == 'pdf' && found.passages[key].page) await page(found.passages[key].page, key);
+  if (doc.kind == 'pdf' && passages()[key].page) await page(passages()[key].page, key);
 }
 async function page(number, key) {
   const reply = await fetch(`/api/documents/${doc.id}/pages/${number}`).catch(() => null);
   if (!reply?.ok) return say('The page could not be shown.', true);
   const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
-  const boxes = (key ? found.passages[key].places : []).filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
+  const boxes = (key ? passages()[key].places : []).filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
     const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
   const image = make('img', {src: url, alt: `Page ${number}`, onload: () => { URL.revokeObjectURL(url); (boxes[0] || image).scrollIntoView({block: boxes[0] ? 'center' : 'start'}) }});
   $('view').replaceChildren(make('div', {className: 'bar'},
@@ -250,11 +416,14 @@ $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'
 $('drop').ondragleave = () => $('drop').classList.remove('over');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
 $('find').onclick = find;
+$('mode_find').onclick = () => change('find'); $('mode_consent').onclick = () => change('consent');
+$('draft').onclick = draft;
 $('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
 $('case').onchange = () => { localStorage.setItem('case', $('case').value); topics() };
 $('llm').addEventListener('change', () => effort());
 $('reset').onclick = () => { localStorage.removeItem('models'); setup() };
 for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
+$('decision').addEventListener('change', () => { for (const f of ['evidence_from', 'unsure_from']) $(f).value = limit(f) });
 $('settings').addEventListener('change', remember);
 call('/api/options').then(o => {
   options = o;
@@ -264,6 +433,8 @@ call('/api/options').then(o => {
   const last = localStorage.getItem('case');
   if (o.use_cases.some(c => c.id == last)) $('case').value = last;
   topics();
+  $('modes').hidden = !o.templates.length;
+  $('template').replaceChildren(...o.templates.map(t => make('option', {value: t.id, textContent: t.name})));
   documents(); buttons();
 }).catch(e => say(e.message, true));
 }</script>

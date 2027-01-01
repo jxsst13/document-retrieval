@@ -1,7 +1,7 @@
 # Document retrieval
 
 Finds the passages of **one** document that answer a question, and writes an answer in which every statement points to its passage.
-No vector search and no agent. Works on the JSON of [Document Parser](https://github.com/jxsst13/document-parser). The first use is
+From a study protocol it can also [draft a consent form](#draft-a-consent-form). No vector search and no agent. Works on the JSON of [Document Parser](https://github.com/jxsst13/document-parser). The first use is
 writing informed consent forms from clinical study protocols.
 
 ## Run the app
@@ -38,11 +38,65 @@ Models return passage numbers only. Code checks each reply: every number asked f
 Headings and pages come from the document. The number of steps is fixed, and retries are limited, so nothing can loop. Replies are saved, so
 the same question with the same models and settings gives the same result.
 
+## Draft a consent form
+
+In the app, choose a protocol, press **Consent form**, and draft it. The form is for the study's patients:
+the app reads from the protocol who they are, and leaves out other groups, such as staff who are interviewed. It fills in all 21 sections of
+NIH's model consent for lead sites. Every draft needs review by a person and then the IRB. The text comes from three places:
+
+| From | What | Who decides |
+|---|---|---|
+| The template | NIH's own wording. Code puts it in, and nobody can change it in the app | where NIH offers several texts, an LLM picks one from the protocol, with the page that shows it, and you confirm it. If the protocol does not say, you choose |
+| The protocol | 12 sections with parts written by the LLM: key information, purpose, procedures, duration, number of people, risks, benefits, other options, results given back, early withdrawal, payment, costs | you review every statement |
+| The site | names, telephone numbers, the IRB, local wording. Typed once under **Site details**, used everywhere | you. What is empty stays a marked blank |
+
+Key information comes first in the form but is written last, from the passages that the other sections cite.
+Only purpose, procedures and risks were tested with planted mistakes. The rules of the other sections are first versions.
+
+1. **Find.** The section finder answers the template's questions. For risks, the writer also reads the passages left as unsure.
+2. **Write.** An LLM drafts statements, each with the keys of the protocol sentences behind it. Code puts in the template's own wording.
+3. **Check.** The checker is separate (`drafting/checker.py`): it gets text, evidence and rules, and returns problems. Code checks citations,
+   numbers and times, leftover brackets, the template's wording, repeats and reading level. An LLM judges accuracy, the template's rules and
+   what was left out. "Check again" runs the same checks on your own edits and never rewrites them.
+4. **Revise.** Only statements with problems are rewritten, two times at most, and everything is checked again. The latest
+   round with the fewest serious problems is kept, and the rest is shown to you. What the protocol does not say becomes a marked blank.
+5. **Export.** The review copy has the protocol's words, section and page as Word comments. Text the app wrote or picked is on blue, blanks are on yellow, and the template's own words have no color. Code copies the quotes, no model does. The clean
+   copy opens when every section is approved, which needs every note from the checker to be dealt with.
+
+### Where the rules are
+
+**[`rules/README.md`](rules/README.md) lists every rule by step: draft, check, revise, review.** It is made from these files:
+
+| File | Holds |
+|---|---|
+| `rules/common.toml` | rules for every kind of document: style, accuracy, checking, revising |
+| `rules/consent-form.toml` | rules for every consent form: who the reader is, how to speak to them, never play down a risk |
+| `templates/nih-lead-site.toml` | one form: headings, fixed wording, questions, and the rules of each section |
+| `src/docretrieval/drafting/layout.py` | puts ready-made text, choices, site details and written parts in order, for the page and the Word file |
+| `src/docretrieval/drafting/` | the steps themselves, and the checks that need no model. No rule for consent forms is in the code |
+
+After a change, run `uv run python -m docretrieval.drafting.overview`; a test fails if the page is out of date. Another kind of document
+needs its own file in `rules/` and a template. The app's screen is made for consent forms only so far.
+
+Each template is one file in `templates/`, with its wording, questions and rules. Copy one to add a sponsor's or IRB's own. Under `[drafting]`
+in `settings.toml` you choose the writer, the checker, the reading grade and the number of revisions.
+
+Every finished step is saved, so if a run stops, draft again with the same settings and it goes on from there. The app shows what Claude cost
+for each run, from the prices in `settings.toml`.
+
+`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes (31 in other sections with `--study anakinra`) and counts
+how many the checker catches. Results: `results/consent`. Drafts of five public studies: `results/consent/set`.
+
+Google's small Flash-Lite model caught 19 of 22 planted mistakes and made 6 complaints about text meant to be correct. An earlier version of
+the test with Claude Sonnet 5.6 is in `results/consent/checker-sonnet-first-text.md`: it noticed much more than Flash-Lite, and most of its
+complaints were right, so the test text was completed. In the saved sample draft, Flash-Lite wrote, and did not catch, that the grip test is
+for an injured "upper arm or leg"; the protocol says upper extremity, so arm. Use a stronger model for writing and checking.
+
 ## Change models, sizes and questions
 
 - **`settings.toml`**: one block per model with its provider, name and `max_input_tokens`, the most to send at once. Also the thresholds and
   the wrapper sentence. The app's "Models and sizes" panel can change model, size and thresholds for one search.
-  Decision models: `gemini`, `microsoft`, `strands`. LLMs: `anthropic`, `gemini`, and `openai` for any service with OpenAI's format.
+  Decision models: `gemini`, `microsoft`, `openai`, `strands`. LLMs: `anthropic`, `gemini`, and `openai` for any service with OpenAI's format.
 - **`use_cases/`**: one file per use case with its questions. Copy one to make another.
 - **Another provider**: a class with one method in `scorers.py` or `llms.py`, and its name in `PROVIDERS`.
 
@@ -147,7 +201,7 @@ How it was done, and its limits:
 - The longest protocol is over the free tier's 50,000 tokens a minute, so Gemini read it whole once per topic and for half of the passages
   at a time. On another document, asking per topic instead of all at once moved answers by 0.01 on average, 0.24 at most.
 - The agent and the Haiku runs were Haiku helpers inside Claude Code, not the API. No medRxiv paper: the site refused the download.
-- OpenAI's and Microsoft's decision models are untested. A public benchmark puts Strands at 42% and hosted Jev at 64%
+- Microsoft's decision model is untested. OpenAI's needs another question than Gemini's (`results/consent/choosing-models.md`). A public benchmark puts Strands at 42% and hosted Jev at 64%
   ([2610.28522](https://arxiv.org/pdf/2610.28522)), which fits what we saw, but it does not cover them or Gemini.
 - Google marks free-tier content as used to improve its products, paid content as not ([pricing](https://aistudio.google.com/docs/pricing)).
   Send only public documents through the free tier.
@@ -271,6 +325,7 @@ Agent limits are in `src/docretrieval/tools.py`: 40 calls, 120,000 characters re
 | Folder | Content |
 |---|---|
 | `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
+| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with. `test-set.json` lists ten more, picked by chance with `experiments/pick_protocols.py`: five to develop with, five to leave untouched until the end |
 | `results/runs` | every Haiku output and the agent's call logs |
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |

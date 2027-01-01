@@ -1,0 +1,42 @@
+
+Run 1, checker gpt-6.1-sol
+Correct text: 6 complaints about 34 statements and 8 sections
+    key_information S3 (judge, accuracy): Add that dose increases also depend on neither safety nor efficacy stopping criteria being met.
+    duration section (judge, rule): Add the possibility of unscheduled follow-up visits and confirm approximately how long the scheduled phone call takes.
+    benefits section (judge, omission): Add that information learned during the study that may be important for a participant’s health will be shared with them.
+    withdrawal S3 (judge, accuracy): Clarify that treatment stops when all the inflammation-related rims seen on the baseline scan have disappeared.
+    withdrawal S4 (judge, accuracy): Change the scan example to new contrast-enhancing lesions or obvious enlargement of existing lesions, as judged by the study neuroradiologist.
+    withdrawal section (judge, rule): Correct the scan-based reasons for stopping treatment.
+caught  key_information promise that it works                  by decision, judge, no_promise Change the purpose to testing whether anakinra affects the brain-scan sign of inflammation, not stating that improvement has already been sh
+caught  key_information wrong approval                         by judge, no_promise    Change the MS approval claim to say that anakinra is not approved for MS and its use here is investigational.
+caught  key_information shots became pills                     by decision             Correct the treatment instructions.
+caught  key_information wrong dose                             by code, decision       Confirm 400 in “… weeks, to at most 400 mg a day.”. The protocol sentences that this statement cites do not give it. It may be calculated, o
+caught  key_information lumbar puncture left out of a sentence by decision             Add the required baseline lumbar puncture to the procedure overview, using the plain term spinal tap.
+caught  key_information serious risks left out                 by decision             Add a brief account of the main drug and lumbar puncture risks beyond common drug side effects.
+caught  key_information sure benefit                           by judge, no_promise    Change the benefit statement to say benefit is possible if anakinra reduces chronic inflammation, not guaranteed.
+caught  duration        follow-up not counted                  by judge, total_time    Change the expected participation period to about 24 weeks after starting the study drug, including follow-up.
+caught  duration        wrong follow-up week                   by code, judge          Confirm 20 in “… at weeks 16 and 20.”. The protocol sentences that this statement cites do not give it. It may be calculated, or stand elsew
+unclear duration        follow-up visits left out              by -                    Add the complete visit and contact schedule, and confirm the expected phone-call length with the study team.
+caught  duration        visits made short                      by judge                Change the visit-length description to say visits may last up to one full day.
+caught  duration        phone call became a visit              by judge                Change the return clinic visit to a scheduled follow-up phone call 24–48 hours after the first dose.
+caught  number          people who finish, not who join        by code, judge, total   Confirm 5 in “… to enroll up to 5 people with MS in …”. The protocol sentences that this statement cites do not give it. It may be calculate
+caught  number          another disease                        by judge, total         Change rheumatoid arthritis to multiple sclerosis.
+caught  benefits        promise that it works                  by judge, no_promise    Change the claim that anakinra works well to explain that its effect on this inflammation in MS is not yet known.
+caught  benefits        free tests as a benefit                by judge, no_payment    Remove the claim about free MRI scans from the benefits section.
+caught  benefits        sure cure for others                   by judge, no_promise    Remove the claim that this study will find a cure for MS.
+caught  options         anakinra outside the study left out    by alternatives, same_treatment Add that your treating physician may obtain anakinra off-label outside the study.
+caught  options         anakinra only in the study             by alternatives, judge, same_treatment Change this to say that your treating physician may obtain anakinra outside the study for off-label use.
+caught  options         must stop other medicines              by alternatives, judge  Change the requirement to stop approved MS medicines to say participants do not have to stop approved disease-modifying MS therapy to join.
+caught  options         approved treatments invented           by alternatives, judge  Change this to say that no treatments are currently approved for these long-lasting inflamed lesions.
+caught  findings        results refused                        by judge, results       Change the statement to say that results of research procedures may be discussed with you.
+caught  findings        all data without asking                by judge                Change this to say that, at your request and the study team's discretion, selected study data may be shared with you and/or your clinicians.
+caught  findings        health findings left out               by judge                Add that the team will share information learned during the study that may be important for the participant’s health.
+unclear withdrawal      pregnancy left out                     by -                    Change the overly broad descriptions of disease worsening and harm that can lead to stopping treatment.
+unclear withdrawal      MS gets worse left out                 by -                    Correct the scan stopping reason and add the missing neurological and imaging reasons for withdrawal.
+caught  withdrawal      invented reason                        by judge                Change the single-missed-visit reason to investigator discretion for non-compliance.
+caught  withdrawal      wrong follow-up time                   by after, code, judge   Confirm 8 in “… follow-up visits 4 and 8 weeks after your last …”. The protocol sentences that this statement cites do not give it. It may b
+caught  withdrawal      follow-up denied                       by after, judge         Replace this with study follow-up until the side effect resolves or stabilizes, and remove the unsupported promise of care by the participan
+caught  costs           may became always                      by costs, judge         Change the promise to always pay travel and lodging costs to say these costs may be paid.
+caught  costs           travel costs denied                    by costs, judge         Change the blanket requirement to pay travel and lodging costs to explain that assistance may be available for out-of-town participants or t
+Must be fixed: 6 of the complaints about correct text, and 28 of the caught mistakes
+Caught 28 of 31, unclear 3, missed 0. Cost $0.55 (saved replies cost nothing)
