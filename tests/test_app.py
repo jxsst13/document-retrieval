@@ -12,8 +12,8 @@ pytest.importorskip("document_parser")
 pytest.importorskip("starlette")
 from starlette.testclient import TestClient  # noqa: E402
 
-from docretrieval import finder  # noqa: E402
-from docretrieval.app import build  # noqa: E402
+from docretrieval.finding import finder  # noqa: E402
+from docretrieval.web.app import build  # noqa: E402
 
 OURS = {"X-Section-Finder": "1"}
 
@@ -40,7 +40,7 @@ def fake(model, kind):
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setattr(finder, "_built", fake)
+    monkeypatch.setattr(finder, "built", fake)
     return TestClient(build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path))
 
 
@@ -93,7 +93,7 @@ def test_a_broken_use_case_is_named(tmp_path):
 
 
 def test_check_names_what_fails(monkeypatch, capsys):
-    from docretrieval.app import check
+    from docretrieval.web.app import check
     from docretrieval.settings import Settings, load
     s = load(ROOT / "settings.toml")
     monkeypatch.delenv("AZURE_DECISION_ENDPOINT", raising=False)

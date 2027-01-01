@@ -11,8 +11,8 @@ from pathlib import Path
 
 from docretrieval.drafting import template
 from docretrieval.drafting.word import document
-from docretrieval.drafting.writer import Drafter
-from docretrieval.finder import Finder
+from docretrieval.drafting.drafter import Drafter
+from docretrieval.finding.finder import Finder
 from docretrieval.settings import ModelSettings, load
 
 ROOT = Path(__file__).resolve().parent.parent

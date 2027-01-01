@@ -13,7 +13,7 @@ from starlette.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval import app as app_module  # noqa: E402
+from docretrieval.web import app as app_module  # noqa: E402
 from docretrieval.drafting import overview  # noqa: E402
 from docretrieval.drafting import template as templates  # noqa: E402
 from docretrieval.drafting import text  # noqa: E402
@@ -21,8 +21,8 @@ from docretrieval.drafting import layout  # noqa: E402
 from docretrieval.drafting.layout import near  # noqa: E402
 from docretrieval.drafting.checker import Checker  # noqa: E402
 from docretrieval.drafting.word import document, named, note  # noqa: E402
-from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
-from docretrieval.http import ModelError  # noqa: E402
+from docretrieval.drafting.drafter import Drafter, with_stem  # noqa: E402
+from docretrieval.models.http import ModelError  # noqa: E402
 
 TEMPLATE = templates.load(ROOT / "templates/nih-lead-site.toml")
 RISKS, PURPOSE = TEMPLATE.section("risks"), TEMPLATE.section("purpose")

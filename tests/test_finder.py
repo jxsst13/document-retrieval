@@ -6,11 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval import http, llms, scorers  # noqa: E402
-from docretrieval.finder import Finder, shown  # noqa: E402
-from docretrieval.http import ModelError, TooLong  # noqa: E402
-from docretrieval.llms import Claude  # noqa: E402
-from docretrieval.packing import pack  # noqa: E402
+from docretrieval.models import decision, http, llms  # noqa: E402
+from docretrieval.finding.finder import Finder, shown  # noqa: E402
+from docretrieval.models.http import ModelError, TooLong  # noqa: E402
+from docretrieval.models.llms import Claude  # noqa: E402
+from docretrieval.finding.packing import pack  # noqa: E402
 from docretrieval.settings import FinderSettings, ModelSettings, load  # noqa: E402
 
 DOC = json.loads((ROOT / "data/NCT05035082.json").read_text())
@@ -122,8 +122,8 @@ def test_microsoft_request_and_check(monkeypatch):
     def post(url, body, headers, tries):
         sent.append((url, body, headers))
         return {"answers": {k: {"noul": v} for k, v in replies[min(len(sent), 2) - 1].items()}}
-    monkeypatch.setattr(scorers, "post", post)
-    model = scorers.Microsoft("mine", "https://x.services.ai.azure.com/", "secret")
+    monkeypatch.setattr(decision, "post", post)
+    model = decision.Microsoft("mine", "https://x.services.ai.azure.com/", "secret")
     assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": .7, "0/2": .2}      # all zero is asked again once
     url, body, headers = sent[0]
     assert len(sent) == 2 and url == "https://x.services.ai.azure.com/providers/microsoft/v1/systemone" and headers == {"api-key": "secret"}
@@ -138,8 +138,8 @@ def test_openai_request_and_refusal(monkeypatch):
     def post(url, body, headers, tries):
         sent.append((url, body, headers))
         return {"answers": answers, "usage": {"input_tokens": 42}}
-    monkeypatch.setattr(scorers, "post", post)
-    model = scorers.OpenAI(key="secret")
+    monkeypatch.setattr(decision, "post", post)
+    model = decision.OpenAI(key="secret")
     assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": .7, "0/2": .2} and model.tokens == 42
     assert sent[0] == ("https://api.openai.com/v1/decisions", {"model": "gpt-6-luna", "input": "text", "questions": [
         {"type": "predicate", "name": "q0", "instructions": "a?"}, {"type": "predicate", "name": "q1", "instructions": "b?"}]}, {"Authorization": "Bearer secret"})
@@ -192,7 +192,7 @@ def test_claude_is_asked_once_more_when_the_connection_goes_silent():
     import anthropic
     import httpx2
     from types import SimpleNamespace
-    from docretrieval.llms import METER
+    from docretrieval.models.llms import METER
     from docretrieval.settings import cost
 
     class Client:
@@ -250,3 +250,9 @@ def test_openai_llm_does_not_pay_for_storing_prompts(monkeypatch):
     llms.OpenAICompatible("gpt-6-luna", url="https://api.openai.com/v1")("s", "p", {})
     llms.OpenAICompatible("gpt-6-luna", url="http://localhost:8000/v1")("s", "p", {})
     assert sent[0]["prompt_cache_options"] == {"mode": "explicit"} and "prompt_cache_options" not in sent[1]
+
+
+def test_scoring_replies():
+    assert decision.check_scores(["a", "b"], {"a": 0.2, "b": 0}) == []
+    assert decision.check_scores(["a", "b"], {"a": 0, "b": 0.0}) == ["every value is zero"]
+    assert len(decision.check_scores(["a", "b"], {"a": 1.2, "c": 0})) == 3

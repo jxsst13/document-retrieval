@@ -14,7 +14,7 @@ from strands_decider.schema import NoulQuestion
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.passages import passages  # noqa: E402
+from docretrieval.finding.passages import passages  # noqa: E402
 
 MODEL = "StrandsAgents/strands-decider-2B-hobson-v21"
 TOPICS = ("purpose", "procedures", "alternatives", "risks")

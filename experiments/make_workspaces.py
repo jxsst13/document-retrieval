@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.passages import passages  # noqa: E402
-from docretrieval.tools import toc  # noqa: E402
+from docretrieval.finding.passages import passages  # noqa: E402
+from tools import toc  # noqa: E402
 
 for doc_id in ("NCT05035082", "NCT04973696"):
     folder = Path(sys.argv[1], doc_id)

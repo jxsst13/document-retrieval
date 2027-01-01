@@ -6,8 +6,7 @@ import tomllib
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from . import llms, scorers
-
+from .models import decision, llms
 
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 
@@ -43,7 +42,7 @@ class ModelSettings:
 
     def build(self, kind):
         """kind: "decision" or "llm"."""
-        providers = scorers.PROVIDERS if kind == "decision" else llms.PROVIDERS
+        providers = decision.PROVIDERS if kind == "decision" else llms.PROVIDERS
         if self.provider not in providers:
             raise ValueError(f"{self.name}: unknown provider {self.provider!r}, use one of {', '.join(providers)}")
         given = {"model": self.model, "url": self.endpoint, "key": os.environ.get(self.key_env) if self.key_env else None,

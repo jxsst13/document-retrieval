@@ -24,8 +24,8 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.finder import Finder  # noqa: E402
-from docretrieval.http import ModelError  # noqa: E402
+from docretrieval.finding.finder import Finder  # noqa: E402
+from docretrieval.models.http import ModelError  # noqa: E402
 from docretrieval.settings import load  # noqa: E402
 
 SPEC = re.compile(r"(?P<decision>[\w.-]+)(@(?P<decision_tokens>\d+))?(:(?P<evidence>[\d.]+))?\+(?P<llm>[\w.-]+)(@(?P<llm_tokens>\d+))?")

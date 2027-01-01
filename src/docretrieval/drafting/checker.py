@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..http import ModelError
+from ..models.http import ModelError
 from .text import grade, numbers, sentence_keys, times
 
 LEFTOVER = re.compile(r"[\[\]{}<>]|_{3,}|\bX{2,}\b|\bTBD\b|\bif applicable\b|\blorem\b", re.I)
