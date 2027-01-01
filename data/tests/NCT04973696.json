@@ -1,9 +1,0 @@
-{"document": "../NCT04973696.json",
- "passage_chars": 1200,
- "questions": {
-  "purpose": {"ask": "What is the purpose of this study?", "needed": [9, 10, 40], "related": [0, 2, 3, 5, 6, 7, 11, 12, 15, 18, 30, 34, 39, 41, 44]},
-  "procedures": {"ask": "What will participants go through in this study (visits, tests, questionnaires, randomization)?", "needed": [25, 29, 30, 31, 32, 34, 35, 37], "related": [7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 33, 36, 38, 39, 42, 43, 46, 48]},
-  "other treatments": {"ask": "What other treatments are available to participants besides the one being studied?", "needed": [3, 35, 36], "related": [2, 4, 5, 6, 10, 15, 24, 25, 34, 42]},
-  "risks": {"ask": "What risks, side effects or discomforts could participants face?", "needed": [8, 32, 42, 43], "related": [7, 20, 24, 27, 33, 35, 51, 52, 53, 54]},
-  "alternatives": {"ask": "What alternatives to taking part in this study does the document describe?", "needed": [], "related": [3, 35]},
-  "costs": {"ask": "What costs, payments or compensation for injury could participants have?", "needed": [], "related": []}}}
