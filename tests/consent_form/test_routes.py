@@ -17,7 +17,7 @@ from helpers import KIND, OURS, PASSAGES, RISKS, ROOT, TEMPLATE, Writer, done, j
 def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     doc = "0" * 32
     (tmp_path / doc / "consent").mkdir(parents=True)
-    (tmp_path / doc / "about.json").write_text("{}")
+    (tmp_path / doc / "about.json").write_text(json.dumps({"id": doc, "added": 1}))
     (tmp_path / doc / "parsed.json").write_text("{}")
     (tmp_path / doc / "consent/1.json").write_text(json.dumps(saved()))
     monkeypatch.setattr(drafts.Drafter, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge, KIND))))
@@ -25,6 +25,9 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     at = f"/api/documents/{doc}/consent"
     assert web.get(at).json()["group"] == "Patients: adults"
     assert web.get(at + "/word?copy=clean").status_code == 400
+    options = web.get("/api/options").json()
+    assert options["documents"][0]["consent"]["sections"] == len(saved()["sections"]) and options["documents"][0]["consent"]["approved"] == 0
+    assert {f["id"]: f["always"] for f in options["templates"][0]["fields"]}["product"] is False and all(f["group"] for f in options["templates"][0]["fields"])
     s = web.put(at + "/risks", json={"draft": "1", "texts": {"S1": "You will have 7 visits.", "S2": " "}, "answers": {"privacy": "Ask us."}, "cites": {"S1": []}}).json()
     assert [(x["text"], x["edited"], x["cites"]) for x in s["statements"]] == [("You will have 7 visits.", True, ["P7.1"])] and s["unchecked"]
     assert web.put(at + "/risks", json={"draft": "0"}).status_code == 400

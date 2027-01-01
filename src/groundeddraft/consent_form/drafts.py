@@ -9,6 +9,7 @@ from pathlib import Path
 from ..drafting import template as drafting_template
 from ..drafting.drafter import Drafter
 from ..workspace import Bad
+from .edits import standing
 
 
 class Drafts:
@@ -37,6 +38,16 @@ class Drafts:
         if not found:
             raise Bad("There is no draft yet.")
         return json.loads(found[-1].read_text(encoding="utf-8"))
+
+    def standing(self, doc_id):
+        """How far the review of the newest draft is. None without a draft, or when its template is gone or has lost a section of it."""
+        if not self.files(doc_id):
+            return None
+        draft = self.newest(doc_id)
+        try:
+            return standing(draft, self.templates()[draft["template"]])
+        except (KeyError, ValueError):
+            return None
 
     def save(self, doc_id, draft, new=False):
         folder = self.workspace.path(doc_id) / "consent"
