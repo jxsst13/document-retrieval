@@ -3,9 +3,9 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "document-retrieval"
+name = "groundeddraft"
 version = "0.1.0"
-description = "Finds the passages of one document that answer a question, with a decision model and an LLM for the unsure ones."
+description = "Finds what one document says about your questions and drafts new documents from it, with the source of every statement."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -27,14 +27,16 @@ dev = ["pytest", "httpx"]
 document-parser = { git = "https://github.com/jxsst13/document-parser" }
 
 [project.scripts]
-section-finder = "docretrieval.web.app:main"
+groundeddraft = "groundeddraft.web.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"docretrieval.web" = ["page.html"]
+"groundeddraft.web" = ["page.html"]
+"groundeddraft.consent_form" = ["page.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--import-mode=importlib"         # two folders may hold a test file of the same name
 pythonpath = ["src", "tests"]

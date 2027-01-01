@@ -78,7 +78,7 @@ The app fills in all 21 sections of NIH's model consent for lead sites. The text
 ### Before drafting
 
 - **Who is it for?** The LLM reads from the protocol who the patients are, and the study's title. The title counts only if it stands in the protocol word for word.
-- **Find evidence.** The section finder answers the template's questions for each section. For risks, the writer also reads the passages left as unsure.
+- **Find evidence.** The finder answers the template's questions for each section. For risks, the writer also reads the passages left as unsure.
 - **Choose ready-made texts.** The LLM picks an option only if it can name a sentence that shows it. Otherwise the choice stays open for the person. A choice
   that depends on an earlier one follows it, so that the form does not contradict itself.
 

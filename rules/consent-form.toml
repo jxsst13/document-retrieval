@@ -10,7 +10,7 @@ to_complete = "Site to complete"                # in front of every blank
 # Before drafting: who the form is for. The answer goes into every request as the group of participants.
 [reader]
 intro = "The form is for this group of participants"
-question = "Which groups of people take part in this study?"        # for the section finder
+question = "Which groups of people take part in this study?"        # for the finder
 rules = [
   "You read passages of a study protocol. Give the full study title exactly as written, without a label such as 'Title:', or an empty text if it is not there.",
   "Then describe the patients, or the healthy volunteers if there are no patients: the people who get the treatment, program or tests under study. All arms of a trial belong together. Leave out staff and others who are only interviewed or surveyed.",

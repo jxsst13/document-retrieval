@@ -5,7 +5,7 @@ import re
 
 from ..drafting.layout import blanks, heading, items, near, undecided
 from ..drafting.word import seen_on
-from .workspace import Bad
+from ..workspace import Bad
 
 
 def ready(section, plan=None):

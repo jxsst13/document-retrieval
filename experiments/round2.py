@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.finding.passages import passages  # noqa: E402
+from groundeddraft.finding.passages import passages  # noqa: E402
 
 DOCS = ("NCT04973696", "arxiv-2602.23368", "arxiv-2508.10060", "NCT05006703", "NCT05035082")
 NEW = DOCS[1:4]
