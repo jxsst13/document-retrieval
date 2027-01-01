@@ -1,5 +1,4 @@
 """What several tests share: a small protocol, and stand-ins for the models. No test needs a key or asks a real model."""
-import json
 import time
 from pathlib import Path
 
@@ -8,12 +7,13 @@ from docretrieval.drafting.checker import Checker
 from docretrieval.drafting.drafter import Drafter
 from docretrieval.models.http import TooLong
 from docretrieval.settings import ModelSettings
+from sample import protocol
 
 ROOT = Path(__file__).resolve().parent.parent
 
 # --- finding ---
 
-DOC = json.loads((ROOT / "data/NCT05035082.json").read_text())
+DOC = protocol()
 DECISION = ModelSettings("d", "microsoft", "m", 30_000)
 LLM = ModelSettings("l", "anthropic", "claude-sonnet-5-6", 100_000)
 Q = {"risks": "What are the risks?", "purpose": "Why is it done?"}
