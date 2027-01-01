@@ -27,13 +27,13 @@ dev = ["pytest", "httpx"]
 document-parser = { git = "https://github.com/jxsst13/document-parser" }
 
 [project.scripts]
-section-finder = "docretrieval.app:main"
+section-finder = "docretrieval.web.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-docretrieval = ["page.html"]
+"docretrieval.web" = ["page.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

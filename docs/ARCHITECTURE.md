@@ -28,11 +28,14 @@ flowchart TB
     models --> services([Gemini, Claude, OpenAI, Microsoft])
 ```
 
-There are three layers, and each one uses only those below it:
+There are four layers, each in its own folder, and each one uses only those below it:
 
-1. **The app** handles uploads, background jobs, the person's edits and the download. It holds no knowledge of how evidence is found.
-2. **Drafting** turns a source document and a template into a checked draft. It asks the finder for evidence. The finder does not know that drafting exists.
-3. **The finder** turns a question into evidence from one document. It works without the app and without drafting, from Python or a script.
+1. **The app** (`web/`) handles uploads, background jobs, the person's edits and the download. It holds no knowledge of how evidence is found.
+2. **Drafting** (`drafting/`) turns a source document and a template into a checked draft. It asks the finder for evidence. The finder does not know that drafting exists.
+3. **The finder** (`finding/`) turns a question into evidence from one document. It works without the app and without drafting, from Python or a script.
+4. **Models** (`models/`) sends requests to the AI models, keeps to their rate limits and saves the replies. It knows nothing about documents or forms.
+
+All of them may use the settings, which build the models that `settings.toml` names.
 
 ## Principles
 
@@ -48,18 +51,12 @@ This is the only place in the documentation that lists the source files. When a 
 
 ```
 src/docretrieval/
-  app.py           the web app: uploads, jobs, edits, download, --check
-  page.html        the page, in one file, without outside scripts
-  finder.py        question to evidence and answer, start to end; read this first
-    passages.py      Document Parser's JSON to numbered passages
-    packing.py       passages to requests that fit the model's size limit
-    keys.py          checks that a model's reply has the right keys and values
-  scorers.py       decision models: Gemini, Microsoft, OpenAI, Strands
-  llms.py          LLMs: Claude, Gemini, OpenAI and its format; counts tokens for the cost
-  http.py          one way to call a model: rate limit, limited retries, clear errors
   settings.py      reads settings.toml and builds the models it names
+  web/             the app in the browser
+    app.py           uploads, jobs, edits, download, --check
+    page.html        the page, in one file, without outside scripts
   drafting/        source document and template to a checked draft
-    writer.py        the steps in order; read this first
+    drafter.py       the steps in order; read this first
     checker.py       checks one section. Never writes, and does not know who wrote the text
     rules.py         rule files to prompts
     template.py      reads a template
@@ -67,8 +64,15 @@ src/docretrieval/
     text.py          sentences, numbers, times, reading level
     word.py          the review copy and the clean copy
     overview.py      writes rules/README.md
-  search.py        word search, used in the experiments only
-  tools.py         search and read tools for an agent, used in the experiments only
+  finding/         document and question to evidence
+    finder.py        the steps in order, and the answer; read this first
+    passages.py      Document Parser's JSON to numbered passages
+    packing.py       passages to requests that fit the model's size limit
+  models/          calls to the AI models
+    decision.py      decision models: Gemini, Microsoft, OpenAI, Strands; checks their replies
+    llms.py          LLMs: Claude, Gemini, OpenAI and its format; counts tokens for the cost
+    cache.py         saved replies, and one shared object per model
+    http.py          one way to call a model: rate limit, limited retries, clear errors
 
 settings.toml      models, sizes, thresholds, prices
 use_cases/         ready-made questions for the app

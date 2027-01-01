@@ -1,8 +1,8 @@
 """Search and read tools for an agent, with hard limits so that no loop can run forever.
 
-    python -m docretrieval.tools WORKSPACE RUN toc
-    python -m docretrieval.tools WORKSPACE RUN search "nausea"
-    python -m docretrieval.tools WORKSPACE RUN read 12 13 14
+    python experiments/tools.py WORKSPACE RUN toc
+    python experiments/tools.py WORKSPACE RUN search "nausea"
+    python experiments/tools.py WORKSPACE RUN read 12 13 14
 
 WORKSPACE holds passages.json. Every call is logged under WORKSPACE/runs/RUN.jsonl; repeated calls and calls
 past a limit are refused.
