@@ -19,8 +19,9 @@ import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from ..finder import Cache, Finder, _built, _identity, key
-from ..http import ModelError
+from ..finding.finder import Finder, key
+from ..models.cache import Cache, built, identity
+from ..models.http import ModelError
 from .checker import Checker, shown
 from .layout import active, to_write
 from .text import sentence_keys
@@ -33,8 +34,8 @@ class Asker:
 
     def __call__(self, system, prompt, schema):
         self.requests += 1
-        return self.cache.get(["llm", _identity(self.model), system, prompt, schema],
-                              lambda: (self.llm or _built(self.model, "llm"))(system, prompt, schema))
+        return self.cache.get(["llm", identity(self.model), system, prompt, schema],
+                              lambda: (self.llm or built(self.model, "llm"))(system, prompt, schema))
 
 
 def _object(properties):

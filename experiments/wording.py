@@ -8,7 +8,7 @@ import tomllib
 
 from evaluate2 import measure, picks, show
 from round2 import DOCS, ROOT, passages_of
-from docretrieval.finder import Finder
+from docretrieval.finding.finder import Finder
 from docretrieval.settings import load as settings
 from small_window import load
 

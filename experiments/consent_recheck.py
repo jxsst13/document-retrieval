@@ -11,9 +11,9 @@ from docretrieval.drafting import template
 from docretrieval.drafting.checker import Checker
 from docretrieval.drafting.layout import to_write
 from docretrieval.drafting.word import document
-from docretrieval.drafting.writer import Asker
-from docretrieval.finder import Cache
-from docretrieval.llms import METER
+from docretrieval.drafting.drafter import Asker
+from docretrieval.models.cache import Cache
+from docretrieval.models.llms import METER
 from docretrieval.settings import cost, load
 
 ROOT = Path(__file__).resolve().parent.parent

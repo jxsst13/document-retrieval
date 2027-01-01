@@ -14,9 +14,9 @@ import time
 from consent_draft import ROOT, save
 
 from docretrieval.drafting import template
-from docretrieval.drafting.writer import Drafter
-from docretrieval.finder import Finder
-from docretrieval.llms import METER
+from docretrieval.drafting.drafter import Drafter
+from docretrieval.finding.finder import Finder
+from docretrieval.models.llms import METER
 from docretrieval.settings import cost, load
 
 

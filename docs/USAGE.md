@@ -95,7 +95,7 @@ passages, same picks when run again (`--runs 3`), requests, tokens and time. Siz
 
 ```python
 from document_parser import parse
-from docretrieval.finder import Finder
+from docretrieval.finding.finder import Finder
 from docretrieval.settings import load
 
 doc = parse("protocol.pdf").to_dict()
