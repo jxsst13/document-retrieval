@@ -6,3 +6,7 @@ build/
 results/compare/cache/
 .venv/
 /data/
+# these quote whole parts of the protocols
+results/**/draft.json
+results/second/prompts/
+experiments/checker_cases/repeats.json

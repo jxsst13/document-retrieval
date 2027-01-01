@@ -1,6 +1,8 @@
 """Runs only the checker on a saved draft and writes its new notes and Word copies. The text of the form stays as it is.
 
-    uv run experiments/consent_recheck.py results/consent/set/luna+sol/NCT05108805 sol
+    uv run experiments/consent_recheck.py my-draft sol
+
+The folder needs the draft.json that consent_draft.py saves. It quotes the protocol at length, so do not commit it.
 """
 import json
 import sys

@@ -140,7 +140,7 @@ section. Haiku and Sonnet each ran five times per document.
 
 Only 3 of the unsure passages are needed ones, all for one question of one document, so this test shows how well a second opinion
 filters, not how reliably it rescues. A majority of three runs gives 98% same picks for both models, but those trios share runs.
-Numbers: `results/second_opinion.txt`; run `python3 experiments/second_opinion.py`. Prompts and answers: `results/second`.
+Numbers: `results/second_opinion.txt`; run `python3 experiments/second_opinion.py`. Answers: `results/second`. The prompts quoted the documents at length and are not in the repository.
 
 ## 4. Search only: an LLM writes the terms, code does the rest
 
@@ -279,5 +279,5 @@ The agent's limits were 40 calls, 120,000 characters read, and no repeated calls
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |
 | `results/compare` | output of `experiments/compare.py` |
-| `results/consent` | drafts, checker tests and comparisons with real forms |
+| `results/consent` | drafts as Word files, checker tests and comparisons with real forms |
 | `results/*.txt` | printed output of the scripts |
