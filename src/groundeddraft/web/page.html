@@ -25,10 +25,10 @@ button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opaci
 textarea{resize:vertical;field-sizing:content;line-height:1.55}
 .bar{height:6px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
 .narrow{width:min(860px,100%);margin:0 auto;padding:48px 24px}.narrow.small{max-width:660px}
-#top{flex:none;min-height:60px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid var(--line)}
-#top .row{flex-wrap:nowrap}#brand{font-size:17px;font-weight:700;color:var(--ink)}#name{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#actions{justify-content:flex-end}
+#top{flex:none;min-height:60px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid var(--line)}
+#top .row{flex-wrap:nowrap}#brand{flex:none}#brand{font-size:17px;font-weight:700;color:var(--ink)}#name{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#actions{justify-content:flex-end}
 nav{display:flex;gap:24px;align-self:stretch}nav a{display:flex;align-items:center;color:var(--soft);text-decoration:none;border:solid transparent;border-width:3px 0}nav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
-#status{flex:none;padding:8px 24px;background:var(--side);border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between}#status:empty{display:none}
+#status{flex:none;padding:8px 24px;background:var(--side);border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between;max-height:30vh;overflow-y:auto;overflow-wrap:anywhere}#status button{flex:none;align-self:start}#status:empty{display:none}
 #view{flex:1;min-height:0;overflow-y:auto}
 .cols{height:100%;display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,.72fr)}.cols.two{grid-template-columns:240px minmax(0,1fr)}.cols.ask{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
 .cols>*{overflow-y:auto}.pad{padding:26px 44px}
@@ -79,7 +79,7 @@ dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);border
 <main id="view"></main>
 <dialog id="settings" aria-labelledby="settings_title">
   <h2 id="settings_title">AI models</h2>
-  <p class="soft">For this browser. The starting values come from settings.toml.</p>
+  <p class="soft">For this browser. The starting values come from settings.toml, which also names the writer and the checker of consent forms.</p>
   <label class="field">Decision model (first pass)<select id="decision"></select></label>
   <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
   <label class="field">LLM (unsure passages and answers)<select id="llm"></select></label>
@@ -165,7 +165,7 @@ function head(part, ...actions) {
     const a = make('a', {href: `#/${doc.id}/${p}`, textContent: text}); if (p == part) a.setAttribute('aria-current', 'page'); return a }));
   $('actions').replaceChildren(...actions, button('Settings', () => $('settings').showModal(), 'link'));
 }
-const show = (...kids) => { wanted++; $('view').replaceChildren(...kids); $('view').scrollTop = 0 };
+const show = (...kids) => { wanted++; drawing = true; $('view').replaceChildren(...kids); drawing = false; $('view').scrollTop = 0 };
 
 // --- the documents ---
 
@@ -234,6 +234,7 @@ async function put(questions) {
   if (todo.length && job) return say('Please wait until the running step is done.', true);
   asked = last[id] = questions[0]; chosen = null; more = {}; $('question').value = asked;
   if (!todo.length) { say(''); return ask() }
+  wanted++; $('source').replaceChildren(soft('The page behind an answer is shown here.'));
   for (const q of todo) delete kept[q];          // also an answer made with other settings
   const named = Object.fromEntries(todo.map(q => [useCase().questions.find(x => x.ask == q)?.label || 'Your question', q])), body = {questions: named, ...wish()}, url = `/api/documents/${id}`;
   const on = text => j => { j.text = `${text} ${j.progress} (${j.seconds} s). ${money(j.cost)}`; if ($('wait')) $('wait').textContent = waits() };
@@ -287,9 +288,11 @@ function save() {
 function refs(passages, keys, open) {
   const groups = new Map();
   for (const k of new Set(keys.filter(k => passages[k]))) { const on = passages[k].page || k; groups.set(on, [...groups.get(on) || [], k]) }
-  return [...groups].map(([on, ks]) => button(passages[ks[0]].page ? 'p. ' + on : 'source', e => { e.stopPropagation(); for (const o of document.querySelectorAll('.ref.on')) o.classList.remove('on'); e.target.classList.add('on'); open(ks) }, 'ref', {title: passages[ks[0]].heading}));
+  return [...groups].map(([on, ks]) => button(passages[ks[0]].page ? 'p. ' + on : 'source', e => { e.stopPropagation(); for (const o of document.querySelectorAll('.ref.on')) o.classList.remove('on'); e.target.classList.add('on'); open(ks); bring() }, 'ref', {title: passages[ks[0]].heading}));
 }
 
+let brought = false;                             // on a phone the page stands below the text, so a click on a source goes there
+const bring = () => { brought = matchMedia('(max-width:700px)').matches; if (brought) $('source')?.scrollIntoView() };
 function source(passages, keys) {
   const p = passages[keys[0]];
   if (!p || !$('source')) return;
@@ -306,7 +309,7 @@ async function page(number, home, places) {
   const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
   const marks = places.filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
     const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
-  const image = make('img', {src: url, alt: `Page ${number} of the document`, onload: () => { URL.revokeObjectURL(url); if (image.isConnected) box.scrollTop = marks.length ? Math.max(0, marks[0].offsetTop + marks[0].offsetParent.offsetTop - box.offsetTop - 90) : 0 }});
+  const image = make('img', {src: url, alt: `Page ${number} of the document`, onload: () => { URL.revokeObjectURL(url); if (image.isConnected && brought) { brought = false; (marks[0] || image).scrollIntoView({block: 'center'}) } else if (image.isConnected) box.scrollTop = marks.length ? Math.max(0, marks[0].offsetTop + marks[0].offsetParent.offsetTop - box.offsetTop - 90) : 0 }});
   box.replaceChildren(ends(make('h2', {textContent: 'In the document'}), row(
     button('‹', () => page(number - 1, home, places), '', {disabled: number <= 1, ariaLabel: 'Previous page'}), make('span', {className: 'soft', textContent: `Page ${number} of ${doc.pages}`}),
     button('›', () => page(number + 1, home, places), '', {disabled: number >= doc.pages, ariaLabel: 'Next page'}))),

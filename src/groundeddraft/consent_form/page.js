@@ -38,7 +38,7 @@ function fresh() {
   show(make('div', {className: 'narrow small'}, make('h1', {textContent: 'Draft a consent form'}), make('p', {className: 'soft', style: 'margin:8px 0 24px', textContent: 'The app reads the whole protocol, writes every section and checks it against the protocol.'}),
     form ? make('div', {className: 'note', style: 'margin-bottom:22px', textContent: 'There is a draft already. A new one starts from the beginning, and your edits are not in it. The old draft stays in the workspace folder, but the app shows only the newest.'}) : null,
     make('label', {className: 'field'}, 'Template', kind), make('label', {className: 'field', style: 'margin:18px 0 24px'}, 'Who is the form for? (optional)', group),
-    make('p', {className: 'soft', style: 'margin-bottom:24px', textContent: 'It takes several minutes, and the AI models cost money. Five test forms cost $0.26 to $1.03 each. Yours depends on the models in settings.toml and the length of the protocol.'}),
+    make('p', {className: 'soft', style: 'margin-bottom:24px', textContent: 'It takes from several minutes to 40 or more, depending on the models and their limits, and the AI models cost money. Five test forms cost $0.26 to $1.03 each. Yours depends on the models in settings.toml and the length of the protocol.'}),
     row(button(form ? 'Draft again' : 'Start drafting', () => draft(kind.value, group.value.trim()), 'main busy'), button('Cancel', () => form ? go(doc.id, 'form') : go()))));
   busy();
 }
@@ -53,7 +53,7 @@ function drafting() {
 function progress() {
   const box = $('progress'); if (!box || !job) return;
   const [step, share] = steps(job.progress), of = job.progress.match(/\d+ of \d+/)?.[0] || '';
-  box.replaceChildren(make('h1', {textContent: 'Drafting the consent form'}), make('p', {className: 'soft', style: 'margin:8px 0 24px', textContent: 'This takes several minutes. Finished steps are saved, so if it stops, draft again and it goes on from there.'}),
+  box.replaceChildren(make('h1', {textContent: 'Drafting the consent form'}), make('p', {className: 'soft', style: 'margin:8px 0 24px', textContent: 'This takes from several minutes to 40 or more, depending on the models and their limits. Finished steps are saved, so if it stops, draft again and it goes on from there.'}),
     bar([.03, .05 + .35 * share, .4 + .6 * share][step]),
     make('div', {style: 'margin:22px 0'}, ['Read who the form is for', 'Find the passages for every section', 'Write and check the sections'].map((t, n) => make('div', {className: 'row ends', style: `padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;${n == step ? 'font-weight:600' : n > step ? 'color:var(--soft)' : ''}`},
       make('span', {}, make('span', {className: 'ok', style: 'display:inline-block;width:28px', textContent: n < step ? '✓' : n == step ? '●' : ''}), t), make('span', {className: 'soft', textContent: n == step && n ? of : ''})))),
@@ -95,7 +95,7 @@ const saving = text => { if ($('saved')) $('saved').textContent = text };
 
 function menu() {
   const all = approved() == form.sections.length, item = (title, text, onclick, disabled) => { const b = button('', () => { $('menu').open = false; onclick() }, '', {disabled}); b.append(make('b', {textContent: title}), soft(text)); return b };
-  return make('details', {id: 'menu'}, make('summary', {className: 'button', textContent: 'Download Word ▾'}), make('div', {},
+  return make('details', {id: 'menu', onkeydown: e => { if (e.key == 'Escape') { $('menu').open = false; $('menu').firstChild.focus() } }}, make('summary', {className: 'button', textContent: 'Download Word ▾'}), make('div', {},
     item('Review copy', 'With the protocol\'s words and the open notes as Word comments', () => word('review')),
     item('Clean copy', all ? 'The form without comments' : 'Ready when every section is approved', () => word('clean'), !all), item('Draft again…', 'Starts a new draft', () => go(doc.id, 'form', 'new'))));
 }
@@ -112,14 +112,15 @@ function unsaved() {                             // what is on the page and not 
     for (const b of document.querySelectorAll('#site textarea')) if (b.value.trim() != (form.fields[b.dataset.field] || '')) fields[b.dataset.field] = b.value.trim();
     return Object.keys(fields).length ? {path: '/fields', body: {fields}} : null;
   }
-  const s = form.sections[place], texts = {}, answers = {};
+  const s = form.sections.find(s => s.id == $('section')?.dataset.of), texts = {}, answers = {}, added = {};        // the section on the page, also while another is about to be shown
   if (!s) return null;
   for (const b of document.querySelectorAll('#section [data-blank]')) if (b.value.trim() != s.missing.find(m => m.rule == b.dataset.blank)?.answer) answers[b.dataset.blank] = b.value.trim();
+  for (const b of document.querySelectorAll('#section [data-part]')) if (!s.statements.some(t => t.block == b.dataset.part) && b.value.trim() && b.value.trim() != written(s, b.dataset.part).stem) added[b.dataset.part] = b.value.trim();
   if (editing && $('edit')) {
     const text = $('edit').value.trim().replace(/\s+/g, ' '), was = s.statements.find(t => t.id == editing);
     if (text && was && text != was.text) texts[editing] = text;          // an empty box changes nothing: there is a button to delete
   }
-  return Object.keys(texts).length + Object.keys(answers).length ? {path: '/' + s.id, body: {texts, answers}} : null;
+  return Object.keys(texts).length + Object.keys(answers).length + Object.keys(added).length ? {path: '/' + s.id, body: {texts, answers, added}} : null;
 }
 
 /* Saves what is open. The editor closes only when its text has arrived, and not if the person typed on meanwhile. -> whether all is saved */
@@ -135,10 +136,10 @@ function send({path, body}) {                    // one after the other. -> whet
   const saved = chain.then(async () => {
     saving('Saving…');
     try {
-      const n = mine.sections.findIndex(s => '/' + s.id == path), changed = body.texts || body.answers || body.choices;
+      const n = mine.sections.findIndex(s => '/' + s.id == path), changed = body.texts || body.answers || body.added || body.choices;
       const reply = await call(`/api/documents/${id}/consent${path}`, n < 0 ? {draft: mine.id, ...body} : {draft: mine.id, approved: changed ? false : mine.sections[n].approved, ...body}, 'PUT');
       if (n < 0) { mine.fields = reply.fields; mine.sections = reply.sections } else mine.sections[n] = reply;
-      saving('✓ All changes saved'); return true;
+      saving('✓ All changes saved'); if ($('status').textContent.startsWith('Not saved')) say(''); return true;
     } catch (e) {
       saving('Not saved'); say(`Not saved. ${e.message}`, true); return false;
     }
@@ -147,7 +148,7 @@ function send({path, body}) {                    // one after the other. -> whet
 }
 const change = async body => await commit() && await send({path: '/' + form.sections[place].id, body});
 // The timeout lets the focus arrive at its next place, which section() then keeps
-async function leave() { if (await commit()) { await new Promise(r => setTimeout(r)); await released(); refresh(); if (!editing && !document.activeElement?.dataset.blank) section() } }
+async function leave() { if (await commit()) { await new Promise(r => setTimeout(r)); await released(); refresh(); if (!editing) section() } }
 
 // --- the points to settle: notes of the checker and choices between texts, in the order of the form ---
 
@@ -172,6 +173,7 @@ async function step(by) {                        // to the point before or after
 async function settle(key, save) {               // save() settles the point. Then the next one opens, first a new one that this brought up
   const before = points(), i = before.findIndex(p => same(p, {n: place, key}));
   if (!await save()) return;
+  say('');
   const now = points(), next = now.find(p => p.n == place && !before.some(b => same(b, p))) || [...before.slice(i + 1), ...before.slice(0, Math.max(i, 0))].find(b => now.some(p => same(p, b)));
   if (next && i >= 0) return open_point(next);
   focus = null; refresh(); section();
@@ -200,7 +202,7 @@ function whole() {
       : i.type == 'text' ? i.paragraphs.map(parts => make('div', {className: 'line'}, make('div', {}, i.style == 'bullets' ? '• ' : '', parts.map(fill))))
       : s.statements.filter(t => t.block == i.block).flatMap(t => { const p = notes.find(p => p.near == t.id), title = t.group != group && t.group; group = t.group; return [title ? make('h3', {textContent: upper(title)}) : null, line(t.text, p ? 'Check' : '', to(s, p ? key_of(p) : t.id))] });
     return make('section', {}, make('div', {className: 'row ends', style: 'flex-wrap:nowrap;align-items:baseline;margin-bottom:8px'}, make('h2', {textContent: heading(s.heading)}), button(is_ready(s) ? 'Approved ✓' : 'Open section ›', to(s, null), 'link', {style: 'flex:none;font-size:14px'})),
-      notes.filter(p => !there.has(p.near)).map(p => line([make('b', {textContent: 'Note: '}), make('i', {}, named(p.text, s))], p.kind == 'empty' ? 'Write' : 'Check', to(s, key_of(p)))),
+      notes.filter(p => !there.has(p.near)).map(p => line([make('b', {textContent: 'Note: '}), make('i', {}, p.block && written(s, p.block) ? 'A part has no text yet.' : named(p.text, s))], p.kind == 'empty' ? 'Write' : 'Check', to(s, key_of(p)))),
       s.items.flatMap(i => { const kids = inside(i); return i.heading && kids.length ? [make('h3', {textContent: i.heading}), ...kids] : kids }),
       s.missing.map(m => m.answer ? line(m.answer, '', to(s, null)) : make('div', {className: 'line'}, make('div', {}, button(`[${blank(s, m)}]`, to(s, 'blank ' + m.rule), 'blank')))));
   };
@@ -223,14 +225,22 @@ function named(text, s) {                        // the keys that code and model
 
 // --- one section ---
 
+const written = (s, block) => s.items.find(i => i.type == 'written' && i.block == block);
+let drawing = false;                             // while a section is drawn again, the boxes it takes away are not left by the person
 function section() {
   const box = $('section'), s = form?.sections[place];
   if (!box || !s) return;
-  const y = box.scrollTop, held = box.contains(document.activeElement) && document.activeElement, was = held && [held.closest('[data-key]')?.dataset.key, held.textContent], there = shown(s), open = count(s), small = s.problems.filter(p => p.must_fix === false && !p.accepted);
+  const y = box.scrollTop, held = box.contains(document.activeElement) && document.activeElement, own = e => e.dataset.blank ? 'blank ' + e.dataset.blank : e.dataset.part && 'part ' + e.dataset.part, typed = held && own(held) && [held.value, held.selectionStart, held.selectionEnd], was = held && [held.closest('[data-key]')?.dataset.key, held.textContent], there = shown(s), open = count(s), small = s.problems.filter(p => p.must_fix === false && !p.accepted);
   const cites = keys => make('div', {className: 'refs'}, refs(s.passages, keys.map(k => k.split('.')[0]), ks => source(s.passages, ks)));
   const keyed = (e, key) => { e.dataset.key = key; if (key == focus) e.classList.add('at'); return e };
   const about = p => [make('b', {}, named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s)), p.points?.length ? make('ul', {}, p.points.map(t => make('li', {}, named(t, s)))) : null, p.detail ? soft(named(p.detail, s)) : null, p.pages ? soft(`See ${p.pages}.`) : null];
-  const note = (p, t) => p.must_fix === false ? hints ? make('div', {className: 'note done'}, named(p.text, s)) : null
+  const missing = p => {                         // a part without text: the person can write it here
+    const i = written(s, p.block), t = make('textarea', {value: i.stem ? i.stem + ' ' : '', rows: 3, maxLength: 5000, ariaLabel: 'Text of this part', style: 'width:100%;margin-top:10px', onblur: () => { if (!drawing && document.hasFocus()) leave() }});
+    t.dataset.part = p.block;
+    return keyed(make('div', {className: 'note'}, make('b', {textContent: 'This part has no text yet' + (i.heading ? `: ${i.heading}` : '.')}), soft('What belongs here: ' + i.write.replace(/[^.]*`[^.]*\./g, '')), t,
+      row(button('Save the text', () => settle(key_of(p), async () => unsaved() ? commit() : (say('Write the text first, or leave this part out.', true), false)), 'main', {onpointerdown: e => e.preventDefault(), onmousedown: e => e.preventDefault()}), button('Leave it out', () => settle(key_of(p), () => change({accepted: [[p.statement, p.text]]}))))), key_of(p));
+  };
+  const note = (p, t) => is_open(p) && p.block && written(s, p.block) ? missing(p) : p.must_fix === false ? hints ? make('div', {className: 'note done'}, named(p.text, s)) : null
     : p.accepted ? make('div', {className: 'note done'}, 'Kept as it is: ', named(p.text, s))
     : keyed(make('div', {className: 'note'}, about(p), row(t && editing != t.id ? button('Edit the sentence', () => edit(t.id), 'main') : null,
         button(t && p.statement ? 'Keep it as it is' : 'Mark as settled', () => settle(key_of(p), () => change({accepted: [[p.statement, p.text]]}))))), key_of(p));
@@ -250,6 +260,7 @@ function section() {
   const fixed = i => [make('div', {className: 'fixed', title: 'The template’s own words. They cannot be changed here'}, i.paragraphs.map(parts => make('p', {}, i.style == 'bullets' ? '• ' : '', parts.map(fill))))];
   const inside = i => i.type == 'choice' ? choice(i) : i.type == 'text' ? fixed(i) : [...(i.review && s.statements.some(t => t.block == i.block) ? [make('div', {className: 'note done', textContent: `Reminder: ${i.review}`})] : []), ...s.statements.filter(t => t.block == i.block).flatMap(statement)];
   const next = [...form.sections.slice(place + 1), ...form.sections.slice(0, place)].find(x => !is_ready(x)), after = form.sections[place + 1];
+  drawing = true; box.dataset.of = s.id;
   box.replaceChildren(make('div', {className: 'pad'},
     make('div', {className: 'row ends', style: 'margin-bottom:14px'}, soft(s.label), left() ? row(button('‹ Previous point', () => step(-1), 'link'), button('Next point ›', () => step(1), 'link')) : ''),
     make('h1', {textContent: heading(s.heading)}),
@@ -257,15 +268,17 @@ function section() {
     s.warnings.map(w => make('p', {className: 'error', textContent: w})), s.problems.filter(p => !there.has(p.near)).map(p => note(p)),
     s.items.flatMap(i => { const kids = inside(i); return i.heading && kids.length ? [make('h2', {textContent: i.heading, style: 'margin:20px 0 6px'}), ...kids] : kids }),
     s.missing.length ? make('h2', {textContent: 'Not in the protocol, for you to fill in', style: 'margin:22px 0 8px'}) : null,
-    s.missing.map(m => { const t = make('textarea', {value: m.answer, rows: 2, placeholder: 'Stays a marked blank if empty', onchange: leave}); t.dataset.blank = m.rule; return keyed(make('label', {className: 'field', style: 'margin-bottom:12px'}, upper(blank(s, m)), t), 'blank ' + m.rule) })),
+    s.missing.map(m => { const t = make('textarea', {value: m.answer, rows: 2, placeholder: 'Stays a marked blank if empty', onblur: () => { if (!drawing && document.hasFocus()) leave() }}); t.dataset.blank = m.rule; return keyed(make('label', {className: 'field', style: 'margin-bottom:12px'}, upper(blank(s, m)), t), 'blank ' + m.rule) })),
     make('div', {id: 'foot', className: 'row ends'},
       make('span', {className: 'soft'}, open ? `${plural(open, 'point')} to settle in this section.` : is_ready(s) ? 'Approved ✓ ' : s.unchecked ? 'Changed since the last check. ' : 'No points left in this section.',
         is_ready(s) ? button('Undo', async () => { if (await change({approved: false})) { refresh(); section() } }, 'link') : '', s.statements.length && s.unchecked ? button('Check again', check, 'link busy', {title: 'Runs the checks on your edits. This asks the AI models.'}) : ''),
       open ? button('Next point', () => step(1), 'main') : is_ready(s) ? button(next ? 'Next section' : 'Finish', () => { focus = null; go(doc.id, 'form', next ? (after || next).id : 'done') }, 'main')
         : button(next ? `Approve and go to ${next.label}` : 'Approve and finish', async () => { if (await change({approved: true})) { focus = null; go(doc.id, 'form', next ? next.id : 'done') } }, 'main')));
+  drawing = false;
   busy();
   box.scrollTop = y;
-  if (held) [...box.querySelectorAll('button')].find(b => b.textContent == was[1] && b.closest('[data-key]')?.dataset.key == was[0])?.focus({preventScroll: true});        // the keyboard stays where it was
+  if (typed) { const e = [...box.querySelectorAll('textarea')].find(e => own(e) == own(held)); if (e) { e.value = typed[0]; e.focus({preventScroll: true}); e.setSelectionRange(typed[1], typed[2]) } }
+  else if (held) [...box.querySelectorAll('button')].find(b => b.textContent == was[1] && b.closest('[data-key]')?.dataset.key == was[0])?.focus({preventScroll: true});        // the keyboard stays where it was
 }
 
 async function edit(id) {
@@ -284,7 +297,7 @@ function editor(t, due) {
     const changed = $('edit').value.trim() != t.text, ok = await commit();
     return ok && changed && !due[0].statement ? change({accepted: [[null, due[0].text]]}) : ok;           // a note on the section does not go with the old text
   }) : commit().then(ok => { if (ok) { refresh(); section() } });
-  const cancel = () => { editing = null; section() };
+  const cancel = () => { editing = null; section(); [...document.querySelectorAll('#section .say')].find(e => e.closest('[data-key]').dataset.key == t.id)?.focus({preventScroll: true}) };
   const box = make('div', {className: 'edit'}, make('textarea', {id: 'edit', value: t.text, rows: Math.ceil(t.text.length / 62), maxLength: 5000, ariaLabel: 'Text of the form',
       onkeydown: e => { if (e.key == 'Escape') cancel(); if (e.key == 'Enter') { e.preventDefault(); save() } }}),
     row(press(key ? 'Save and go on' : 'Save', save, 'main'), press('Cancel', cancel),
@@ -318,10 +331,12 @@ function site(field) {
 }
 
 function done() {
-  const empty = used().filter(f => !form.fields[f.id]).length + form.sections.flatMap(s => s.missing).filter(m => !m.answer).length;
+  const facts = used().filter(f => !form.fields[f.id]).length, open = form.sections.filter(s => s.missing.some(m => !m.answer)), inside = open.flatMap(s => s.missing).filter(m => !m.answer).length;
   const copy = (title, text, kind, className) => make('div', {className: 'card row ends'}, make('div', {style: 'flex:1 1 240px'}, make('h2', {textContent: title}), soft(text)), button('Download', () => word(kind), className));
   head('form', saved());
   show(make('div', {className: 'cols two'}, rail(), make('div', {className: 'pad'}, make('div', {style: 'max-width:760px;padding-top:24px'}, make('h1', {textContent: 'Every section is approved'}), make('p', {className: 'soft', style: 'margin:8px 0 26px', textContent: 'Download the form as a Word file. It still needs review by your IRB.'}),
     copy('Clean copy', 'The consent form without comments.', 'clean', 'main'), copy('Review copy', 'The same form, with the protocol’s words and pages as Word comments.', 'review', ''),
-    empty ? make('div', {className: 'note row ends'}, `${plural(empty, 'detail is', 'details are')} still empty. They are marked blanks in the Word file.`, button('Open Site details', () => go(doc.id, 'form', 'site'), 'link')) : null))));
+    facts + inside ? make('div', {className: 'note'}, make('b', {textContent: 'Still empty, and marked as blanks in the Word file:'}),
+      facts ? make('p', {style: 'margin-top:8px'}, plural(facts, 'site detail') + '. ', button('Open Site details', () => go(doc.id, 'form', 'site'), 'link')) : null,
+      inside ? make('p', {style: 'margin-top:8px'}, `${plural(inside, 'blank')} inside the text: `, open.map((s, n) => [n ? ', ' : '', button(s.label, () => { focus = 'blank ' + s.missing.find(m => !m.answer).rule; go(doc.id, 'form', s.id) }, 'link')])) : null) : null))));
 }

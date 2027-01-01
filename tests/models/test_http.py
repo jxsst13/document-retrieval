@@ -55,3 +55,8 @@ def test_what_it_waits_for_and_what_it_does_not(monkeypatch):
     assert "no connection to host.example" in told and "secret" not in told and not replies
     replies[:] = [b"<html>"]
     assert "not JSON" in raises(ModelError, ask)
+
+
+def test_an_error_is_told_in_the_words_of_the_service():
+    assert http.reason('{"error": {"code": 503, "message": "The model is overloaded."}}') == "The model is overloaded." == http.reason('[{"error": {"message": "The model is overloaded."}}]')
+    assert http.reason("bad gateway") == "bad gateway" and len(http.reason("x" * 5000)) < 420
