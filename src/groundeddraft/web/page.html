@@ -117,12 +117,13 @@ async function call(path, body, method = body ? 'POST' : 'GET') {
   return data;
 }
 
+const busy = () => { for (const b of document.querySelectorAll('.busy')) b.disabled = !!job };          // one job at a time
 const money = cost => cost ? (cost < .01 ? 'less than $0.01' : 'about $' + cost.toFixed(2)) + ' for the LLMs so far' : '';
 /* Runs one job at a time. begin() asks the app to start it. on(job) shows how far it is. -> the result, or null if it failed */
 async function work(kind, begin, on = () => {}, id = doc?.id) {
   if (job) { say('Please wait until the running step is done.', true); return null }
   job = {kind, doc: id, progress: 'Starting', seconds: 0};
-  say(''); on(job);
+  say(''); on(job); busy();
   try {
     const {job: number} = await begin();
     if (kind == 'draft') sessionStorage.setItem('drafting', JSON.stringify({number, doc: id}));
@@ -133,26 +134,28 @@ async function work(kind, begin, on = () => {}, id = doc?.id) {
       Object.assign(job, now); on(job);
       await new Promise(r => setTimeout(r, 700));
     }
-  } catch (e) { say(e.message, true); return null } finally { job = null; if (kind == 'draft') sessionStorage.removeItem('drafting') }
+  } catch (e) { say(e.message, true); return null } finally { job = null; busy(); if (kind == 'draft') sessionStorage.removeItem('drafting') }
 }
 
 // --- where the person is: #/document/ask, #/document/form/section. The browser's Back button and a reload keep the place ---
 
 const at = () => location.hash.slice(2).split('/');
 const go = (...parts) => { const to = '#/' + parts.join('/'); if (location.hash == to) route(); else location.hash = to };
-let turn = 0;                                    // a slow answer for a place that was left is not shown
+let turn = 0, stood = location.hash;             // turn: a slow answer for a place that was left is not shown. stood: the place on show
 
 async function route() {
+  if (!options) return;
   const mine = ++turn;
-  await commit();
-  const [id, part, ...rest] = at(), found = options.documents.find(d => d.id == id);
+  if (!await commit() || editing && !await commit()) return history.replaceState(null, '', stood || '#/');     // not saved: stay with the text
   if (mine != turn) return;
+  editing = null; stood = location.hash;
+  const [id, part, ...rest] = at(), found = options.documents.find(d => d.id == id);
   if (!found) {
     doc = null;
     try { options = await call('/api/options') } catch (e) { return say(e.message, true) }
     return mine == turn && start();
   }
-  if (doc?.id != found.id) { doc = found; form = null; asked = null }
+  if (doc?.id != found.id) { doc = found; form = null; asked = last[id] || null; chosen = null }
   if (part == 'form' && options.templates.length) await consent(rest, () => mine == turn); else ask();
 }
 
@@ -162,13 +165,13 @@ function head(part, ...actions) {
     const a = make('a', {href: `#/${doc.id}/${p}`, textContent: text}); if (p == part) a.setAttribute('aria-current', 'page'); return a }));
   $('actions').replaceChildren(...actions, button('Settings', () => $('settings').showModal(), 'link'));
 }
-const show = (...kids) => { $('view').replaceChildren(...kids); $('view').scrollTop = 0 };
+const show = (...kids) => { wanted++; $('view').replaceChildren(...kids); $('view').scrollTop = 0 };
 
 // --- the documents ---
 
 function start() {
   head();
-  const file = make('input', {id: 'file', type: 'file', accept: '.pdf,.docx', onchange: e => upload(e.target.files[0])});
+  const file = make('input', {id: 'file', type: 'file', accept: '.pdf,.docx', onchange: e => { upload(e.target.files[0]); e.target.value = '' }});
   const drop = make('label', {id: 'drop'}, make('b', {textContent: 'Drop a PDF or Word file here'}), ' or ', make('u', {textContent: 'choose one'}), file, soft('The text goes to the AI models you chose. Use public documents only.'));
   drop.ondragover = e => { e.preventDefault(); drop.classList.add('over') };
   drop.ondragleave = () => drop.classList.remove('over');
@@ -190,7 +193,7 @@ function card(d) {
 const remove = d => button('Remove', async e => {
   if (e.target.textContent == 'Remove') { e.target.textContent = d.consent ? 'Delete the file, its answers and its consent form?' : 'Delete the file and its answers?'; setTimeout(() => e.target.textContent = 'Remove', 4000); return }
   try { await call('/api/documents/' + d.id, null, 'DELETE') } catch (x) { return say(x.message, true) }
-  delete results[d.id]; go();
+  delete results[d.id]; delete last[d.id]; go();
 }, 'link');
 
 async function upload(file) {
@@ -202,48 +205,56 @@ async function upload(file) {
 
 // --- questions and answers ---
 
-const results = {};                              // {document: {question: {evidence, answer, failed}}}, until the page is reloaded
+const results = {};                              // {document: {question: {evidence, answer, failed, wish}}}, until the page is reloaded. wish: the settings it was made with
+const last = {};                                 // {document: the question last shown}
 let asked = null, chosen = null, more = {};      // the question on show, the passage on show, and which lists are open
 const mine = () => results[doc.id] ||= {};
+const known = q => { const r = mine()[q]; return r && r.wish == JSON.stringify(wish()) && (r.answer || $('llm').value == 'none') };
 const useCase = () => options.use_cases.find(c => c.id == localStorage.getItem('case')) || options.use_cases[0];
 
 function ask() {
   const wish = make('input', {id: 'question', value: asked || '', maxLength: 2000, placeholder: 'Ask about this document', ariaLabel: 'Your question', onkeydown: e => { if (e.key == 'Enter') put([wish.value.trim()]) }});
-  const all = useCase().questions.map(q => q.ask), waiting = all.filter(q => !mine()[q]?.answer);
-  const kinds = options.use_cases.length > 1 ? make('select', {ariaLabel: 'Kind of document', className: 'chip', onchange: e => { localStorage.setItem('case', e.target.value); ask() }}, options.use_cases.map(c => make('option', {value: c.id, textContent: c.name, selected: c == useCase()}))) : null;
   head('ask');
   show(make('div', {className: 'cols ask'}, make('div', {className: 'pad'},
-    make('div', {className: 'row', style: 'flex-wrap:nowrap'}, wish, button('Ask', () => put([wish.value.trim()]), 'main', {disabled: !!job, style: 'padding:12px 22px'})),
-    make('div', {className: 'row', style: 'gap:8px;margin:14px 0 26px'}, kinds, useCase().questions.map(q => button(q.label + (mine()[q.ask] && q.ask != asked ? ' ✓' : ''), () => put([q.ask]), 'chip' + (q.ask == asked ? ' on' : ''), {title: q.ask})),
-      waiting.length > 1 ? button(`Ask all ${waiting.length}`, () => put(waiting), 'link', {disabled: !!job}) : null),
-    make('div', {id: 'found'})), make('aside', {id: 'source', ariaLabel: 'Page of the document'}, soft('The page behind an answer is shown here.'))));
-  found();
+    make('div', {className: 'row', style: 'flex-wrap:nowrap'}, wish, button('Ask', () => put([wish.value.trim()]), 'main busy', {style: 'padding:12px 22px'})),
+    make('div', {id: 'chips', className: 'row', style: 'gap:8px;margin:14px 0 26px'}), make('div', {id: 'found'})), make('aside', {id: 'source', ariaLabel: 'Page of the document'}, soft('The page behind an answer is shown here.'))));
+  answers();
+}
+function answers() {                             // everything but the box, so that the next question can be typed while one is running
+  const all = useCase().questions, waiting = all.map(q => q.ask).filter(q => !known(q));
+  const kinds = options.use_cases.length > 1 ? make('select', {ariaLabel: 'Kind of document', className: 'chip', onchange: e => { localStorage.setItem('case', e.target.value); answers() }}, options.use_cases.map(c => make('option', {value: c.id, textContent: c.name, selected: c == useCase()}))) : '';
+  $('chips').replaceChildren(kinds, ...all.map(q => button(q.label + (known(q.ask) && q.ask != asked ? ' ✓' : ''), () => { $('question').value = q.ask; put([q.ask]) }, 'chip' + (q.ask == asked ? ' on' : ''), {title: q.ask})),
+    waiting.length > 1 ? button(`Ask all ${waiting.length}`, () => put(waiting), 'link busy') : '');
+  busy(); found();
 }
 
 async function put(questions) {
   if (!questions[0]) return say('Write a question or pick one first.', true);
-  const at = doc, kept = mine(), todo = questions.filter(q => !kept[q]?.answer);
+  const id = doc.id, kept = mine(), todo = questions.filter(q => !known(q));
   if (todo.length && job) return say('Please wait until the running step is done.', true);
-  asked = questions[0]; chosen = null; more = {};
+  asked = last[id] = questions[0]; chosen = null; more = {}; $('question').value = asked;
   if (!todo.length) { say(''); return ask() }
-  const named = Object.fromEntries(todo.map(q => [useCase().questions.find(x => x.ask == q)?.label || 'Your question', q])), body = {questions: named, ...wish()}, url = `/api/documents/${doc.id}`, on = text => j => { j.text = `${text} ${j.progress} (${j.seconds} s). ${money(j.cost)}`; if ($('wait')) $('wait').textContent = j.text };
-  const here = () => doc == at && $('found');
+  for (const q of todo) delete kept[q];          // also an answer made with other settings
+  const named = Object.fromEntries(todo.map(q => [useCase().questions.find(x => x.ask == q)?.label || 'Your question', q])), body = {questions: named, ...wish()}, url = `/api/documents/${id}`;
+  const on = text => j => { j.text = `${text} ${j.progress} (${j.seconds} s). ${money(j.cost)}`; if ($('wait')) $('wait').textContent = waits() };
+  const draw = () => { if (doc?.id == id && $('found')) answers() };
   const finding = work('find', () => call(url + '/find', body), on('Searching the whole document.'));
-  ask();
+  draw();
   const evidence = await finding;
-  if (!evidence) return here() && ask();
-  for (const [n, q] of Object.entries(named)) kept[q] = {evidence: {...evidence, questions: {[q]: evidence.questions[n]}}};
-  if (body.llm == 'none') { for (const q of todo) kept[q].failed = 'No answer was written, because no LLM is chosen in Settings.'; return here() && ask() }
+  if (!evidence) return draw();
+  for (const [n, q] of Object.entries(named)) kept[q] = {evidence: {...evidence, questions: {[q]: evidence.questions[n]}}, wish: JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, body[f]])))};
+  if (body.llm == 'none') { for (const q of todo) kept[q].failed = 'No answer was written, because no LLM is chosen in Settings.'; return draw() }
   const writing = work('answer', () => call(url + '/answer', body), on('Writing the answer.'));
-  if (here()) ask();
-  const answers = await writing;
-  for (const [n, q] of Object.entries(named)) answers ? kept[q].answer = answers[n] : kept[q].failed = 'The answer could not be written. Press Ask to try again.';
-  if (here()) ask();
+  draw();
+  const written = await writing;
+  for (const [n, q] of Object.entries(named)) written ? kept[q].answer = written[n] : kept[q].failed = 'The answer could not be written. Press Ask to try again.';
+  draw();
 }
+const waits = () => job && job.doc == doc?.id && job.text || '';
 
 function found() {
-  const r = mine()[asked], box = $('found'), wait = soft(job?.text || ''); wait.id = 'wait';
-  if (!r) return box.replaceChildren(asked && job ? wait : soft('Pick a question above or write your own. You get a short answer, and every sentence links to its place in the document.'));
+  const r = mine()[asked], box = $('found'), wait = soft(waits()); wait.id = 'wait';
+  if (!r) return box.replaceChildren(waits() ? wait : soft('Pick a question above or write your own. You get a short answer, and every sentence links to its place in the document.'));
   const rows = r.evidence.questions[asked].passages, by = v => rows.filter(x => x.verdict == v), texts = r.evidence.passages;
   const evidence = by('evidence'), unsure = by('unsure'), rejected = by('rejected').sort((a, b) => b.probability - a.probability);
   const open = keys => { chosen = keys[0]; found(); source(texts, keys); document.querySelector('.hit.on')?.scrollIntoView({block: 'nearest'}) };
@@ -282,6 +293,7 @@ function refs(passages, keys, open) {
 function source(passages, keys) {
   const p = passages[keys[0]];
   if (!p || !$('source')) return;
+  wanted++;
   if (doc.kind == 'pdf' && p.page) return page(p.page, p.page, keys.flatMap(k => passages[k].places));
   $('source').replaceChildren(make('h2', {textContent: 'In the document'}), ...keys.map(k => make('div', {className: 'passage'}, make('b', {textContent: passages[k].heading + '\n'}), passages[k].text)));
 }
@@ -294,7 +306,7 @@ async function page(number, home, places) {
   const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
   const marks = places.filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
     const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
-  const image = make('img', {src: url, alt: `Page ${number} of the document`, onload: () => { URL.revokeObjectURL(url); box.scrollTop = marks.length ? Math.max(0, marks[0].offsetTop + marks[0].offsetParent.offsetTop - box.offsetTop - 90) : 0 }});
+  const image = make('img', {src: url, alt: `Page ${number} of the document`, onload: () => { URL.revokeObjectURL(url); if (image.isConnected) box.scrollTop = marks.length ? Math.max(0, marks[0].offsetTop + marks[0].offsetParent.offsetTop - box.offsetTop - 90) : 0 }});
   box.replaceChildren(ends(make('h2', {textContent: 'In the document'}), row(
     button('‹', () => page(number - 1, home, places), '', {disabled: number <= 1, ariaLabel: 'Previous page'}), make('span', {className: 'soft', textContent: `Page ${number} of ${doc.pages}`}),
     button('›', () => page(number + 1, home, places), '', {disabled: number >= doc.pages, ariaLabel: 'Next page'}))),
@@ -335,6 +347,7 @@ $('decision').addEventListener('change', () => { for (const f of ['evidence_from
 $('settings').addEventListener('change', () => localStorage.setItem('models', JSON.stringify(wish())));
 addEventListener('hashchange', route);
 addEventListener('pagehide', () => commit());
+addEventListener('pageshow', e => { if (e.persisted) { editing = null; route() } });
 call('/api/options').then(o => {
   options = o;
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('models')) || {} } catch {}
