@@ -13,10 +13,11 @@ How to run and change the app. What happens inside is in [Design](DESIGN.md). Al
 ## Find evidence
 
 1. Start the app with `uv run groundeddraft` and open http://127.0.0.1:8080.
-2. Upload a PDF or Word file of up to 100 MB.
-3. Pick a use case and its questions, or write your own, and press **Find evidence**.
+2. Add a PDF or Word file of up to 100 MB. It appears under **Your documents**, with what is left to do. Click the app's name to come back there.
+3. Press **Ask questions**, then pick a question or write your own. **Ask all** asks every ready-made question at once.
 
-Each passage shows its section, page, probability and who decided: the decision model or the LLM. For PDFs the page opens beside it with the passage marked.
+The answer comes first, and every sentence links to its page, which opens beside it with the passage marked. Below it are the passages.
+Click one for its full text and its probability. The passages that the app was unsure about, or judged not relevant, are at the end.
 
 ![The answer to a question with its page links, beside the protocol page with the cited passage marked](images/evidence.png)
 
@@ -29,15 +30,18 @@ Other folders, settings files and ports: `uv run groundeddraft --help`.
 
 ## Draft a consent form
 
-1. Choose a protocol, press **Consent form**, and draft it. The app reads from the protocol who the patients are. You can also describe them yourself.
-2. Type names, telephone numbers and local wording once under **Site details**. They are used everywhere.
-3. Go through the sections. Confirm the texts that the app picked, edit statements, fill in blanks, and deal with every note that must be fixed,
-   by an edit or by accepting the text as it is.
-4. **Check again** runs the same checks on your own edits and never rewrites them.
-5. Approve each section, then export:
+1. Press **Draft a consent form** beside the protocol. The app reads from the protocol who the patients are, or you describe them yourself.
+2. Read the **whole form**. Yellow marks are the points to settle: notes from the checker, and choices between the template's texts.
+   **Start with the points** leads from one to the next, or click any text to open its section.
+3. Settle each point: edit the sentence, keep it as it is, or confirm the app's choice. Click any sentence to change it. Edits save when you leave the sentence.
+4. Type names, telephone numbers and local wording once under **Site details**. It asks only for what this form uses, and you can do it at any time.
+5. **Check again** runs the same checks on your own edits and never rewrites them.
+6. Approve each section, then download the Word file:
    - The **review copy** is always available. It has the protocol's words, section and page as Word comments. Text that the app wrote or picked is on
      blue, blanks are on yellow, and the template's own words have no color.
    - The **clean copy** opens when every section is approved.
+
+**Draft again**, under **Download Word**, starts a new draft without your edits. The older one stays in the workspace folder.
 
 ![A drafted sentence, its source in the protocol, and a note from the checker in yellow](images/consent-form.png)
 
@@ -52,7 +56,7 @@ The files in `data` are not in git: [get them first](EXPERIMENTS.md#get-the-data
 ## Choose the models
 
 Two kinds of model work together. The **decision model** gives each passage a probability, and the **LLM** decides the unsure passages and writes.
-Both are chosen under `[use]` in [`settings.toml`](../settings.toml). The app's "Models and sizes" panel changes model, size and thresholds for one search.
+Both are chosen under `[use]` in [`settings.toml`](../settings.toml). **Settings** in the app changes model, size and thresholds for this browser.
 
 | Provider | Decision model | LLM | Key | Tried with the real service |
 |---|---|---|---|---|

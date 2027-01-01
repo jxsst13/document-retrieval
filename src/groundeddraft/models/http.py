@@ -17,6 +17,18 @@ class TooLong(ModelError):
     """The request is over the model's input limit."""
 
 
+def reason(text):
+    """What an error reply says, without the JSON around it."""
+    try:
+        reply = json.loads(text)
+        reply = reply[0] if isinstance(reply, list) else reply
+        error = reply.get("error", reply)
+        text = str(error["message"] if isinstance(error, dict) else error)
+    except (ValueError, KeyError, IndexError, AttributeError):
+        pass
+    return text if len(text) <= 400 else text[:400] + " …"
+
+
 class Pace:
     """Keeps the tokens sent in any minute under a limit; None means no limit."""
 
@@ -51,13 +63,13 @@ def post(url, body, headers, *, tries=5, timeout=180):
             with urllib.request.urlopen(request, timeout=timeout) as reply:
                 return json.load(reply)
         except urllib.error.HTTPError as error:
-            text = error.read().decode(errors="replace")[:600]
+            text = error.read().decode(errors="replace")[:20_000]
             if error.code == 413 or error.code in (400, 422) and re.search(r"too (long|large|many tokens)|context (length|window)|max\w* .{0,40}tokens|token limit", text, re.I):
-                raise TooLong(f"HTTP {error.code}: {text}") from None
-            if error.code == 429 and re.search(r"per day", text, re.I):         # waiting a minute does not help
-                raise ModelError(f"the daily limit of this model is used up: {text}") from None
+                raise TooLong(f"HTTP {error.code}: {reason(text)}") from None
+            if error.code == 429 and re.search(r"per ?day", text, re.I):         # waiting a minute does not help
+                raise ModelError(f"the daily limit of this model is used up: {reason(text)}") from None
             if error.code not in (408, 429, 500, 502, 503, 504, 529) or attempt == tries:
-                raise ModelError(f"HTTP {error.code}: {text}") from None
+                raise ModelError(f"HTTP {error.code}: {reason(text)}") from None
             named = re.search(r"retry in ([\d.]+)s", text)          # Google says it in the text, others in a header
             after = error.headers.get("Retry-After", "") or (named.group(1).rstrip(".") if named else "")
             time.sleep(min(60, float(after) + 1) if re.fullmatch(r"\d+(\.\d+)?", after) else min(60, 2 ** attempt * 2))

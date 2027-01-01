@@ -87,6 +87,7 @@ class Template:
     kind: Kind
     cover: tuple[tuple[str, str], ...] = ()         # (label, "title", "group", the id of a field, or "" for a blank)
     fields: dict[str, str] = field(default_factory=dict)        # {id: label}: what each site types once
+    groups: dict[str, str] = field(default_factory=dict)        # {id: the heading it stands under on the page}
 
     def section(self, section_id):
         for s in self.sections:
@@ -152,6 +153,7 @@ def load(path, rules=None) -> Template:
             raise ValueError(f"from_sections names no section of its own evidence: {unknown}")
         return Template(path.stem, data["name"], data["notice"], data["reading_grade"], sections,
                         load_kind(Path(rules) if rules else path.resolve().parent.parent / "rules", data["kind"]),
-                        tuple((c["label"], c.get("value", "")) for c in data.get("cover", [])), fields)
+                        tuple((c["label"], c.get("value", "")) for c in data.get("cover", [])), fields,
+                        {f["id"]: f["group"] for f in data.get("field", []) if f.get("group")})
     except (KeyError, TypeError, ValueError) as error:
         raise ValueError(f"{path.name} is not a valid template: {error!r}") from None

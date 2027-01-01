@@ -56,7 +56,7 @@ def times(text):
     text = re.sub(rf"(?<=\d)([\s-]*)({'|'.join(UNITS)})\b", lambda m: m[1] + UNITS[m[2]], text)       # "30 s", "2 hr."
     text = re.sub(rf"\b({'|'.join(WORDS)})\b", lambda m: str(WORDS[m.group()]), text)
     found = re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|–|to|or|and)\s*(\d+(?:\.\d+)?))?[\s-]*(second|minute|hour|day|week|month|year)", text)
-    after = re.findall(rf"\b(second|minute|hour|day|week|month|year)s? ({SIGN}\d+(?:(?:, ?{SIGN}\d+)*,?(?: and | or | to | through | ?[-–] ?){SIGN}\d+|(?:, ?{SIGN}\d+){{2,}})?)\b", text)
+    after = re.findall(rf"\b(second|minute|hour|day|week|month|year)s? ({SIGN}\d+(?:(?:, ?{SIGN}\d+)*,?(?: and | or | to | through | ?[-–] ?){SIGN}\d+|(?:, ?{SIGN}\d+){{2,}})?)\b(?![\s-]*(?:second|minute|hour|day|week|month|year))", text)        # not the 3 of "15-minute 3-month visit"
     return {(float(n), unit) for *pair, unit in found for n in pair if n} | {(float(n), unit) for unit, row in after for n in re.findall(r"\d+", row)}
 
 

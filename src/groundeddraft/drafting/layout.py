@@ -4,7 +4,7 @@ The page and the Word file both show this list, so they cannot differ.
     items(section, saved, fields)
     -> {"type": "text", "block", "heading", "style", "paragraphs": [[{"text": ...} or {"field", "label", "value"}, ...], ...]}
        {"type": "choice", "block", "heading", "ask", "options": [{"id", "label"}], "option": id or None, "by", "cites"}
-       {"type": "written", "block", "heading", "review"}          the statements of that block
+       {"type": "written", "block", "heading", "review", "stem", "write"}          the statements of that block
 
 saved["choices"]    {block: {"option": id or None, "by": "model" or "person", "cites": [...]}}
 fields              {field: what the person typed}: names, telephone numbers and other facts of one site, typed once and used everywhere
@@ -68,7 +68,7 @@ def items(section, saved, labels, fields):
         if text:
             out.append({"type": "text", "block": b.id, "heading": head, "style": b.style, "paragraphs": paragraphs(swapped(text, pairs), labels, fields)})
         elif b.write:
-            out.append({"type": "written", "block": b.id, "heading": head, "review": b.review})
+            out.append({"type": "written", "block": b.id, "heading": head, "review": b.review, "stem": b.stem, "write": b.write})
     return out
 
 

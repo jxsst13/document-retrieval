@@ -1,4 +1,4 @@
-# GroundedDraft
+# Grounded Draft
 
 Finds what **one** document says about your questions, and drafts new documents from it. Every statement points to the passage behind it.
 Its first use is informed consent forms, drafted from a clinical study protocol and ready for a person to review.
@@ -23,7 +23,7 @@ It reads PDF and Word files through [Document Parser](https://github.com/jxsst13
 
 ![Recording: a question about confidentiality, the passages found, and the protocol page with one of them marked](docs/images/find-evidence.gif)
 
-**Draft a consent form.** The checker's notes are in yellow. Here it caught a mistake. Click the source, compare, and correct the sentence.
+**Draft a consent form.** What needs a decision is in yellow. Here the checker caught a mistake. Click the source, compare, and correct the sentence.
 
 ![Recording: a note from the checker in the procedures section, the protocol page behind the sentence, and the corrected sentence](docs/images/review-consent-form.gif)
 
@@ -32,7 +32,7 @@ It reads PDF and Word files through [Document Parser](https://github.com/jxsst13
 ![The Word review copy with a comment from the checker selected and its sentence highlighted](docs/images/word-review-copy.png)
 
 <sub>Example: the public protocol of [NCT06030206](https://clinicaltrials.gov/study/NCT06030206), a study of a website about lung transplant. The recordings use saved
-replies. A first search takes a minute or more, and a first draft several minutes. The Word file is shown in LibreOffice with smaller comment text. Colors differ in Word.</sub>
+replies. A first search takes a minute or more, and a first draft from several minutes to 40 or more, depending on the models. The Word file is shown in LibreOffice with smaller comment text. Colors differ in Word.</sub>
 
 ## What it does
 

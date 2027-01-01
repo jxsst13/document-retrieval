@@ -5,124 +5,318 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GroundedDraft</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121413);--side:light-dark(#f3f5f4,#1a1d1b);--ink:light-dark(#111,#eef1ef);--soft:light-dark(#5a625e,#a3aca7);
---line:light-dark(#d9dedb,#333a36);--mint:light-dark(#b8f5d0,#1f5a3b);--amber:light-dark(#ffe3a3,#6a4d10);--red:light-dark(#b3261e,#ff9d94);--blue:light-dark(#d6e6fa,#1c3857)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131614);--side:light-dark(#f5f7f6,#1a1e1c);--desk:light-dark(#eceeed,#0d0f0e);--ink:light-dark(#16201c,#eaf0ed);--soft:light-dark(#5b6761,#a3aea8);
+--line:light-dark(#dfe4e1,#323a36);--edge:light-dark(#b9c3bd,#4c5751);--accent:light-dark(#0b6b45,#7fd6ae);--on:light-dark(#fff,#0c1a13);--tint:light-dark(#e6f3ec,#1b3529);
+--amber:light-dark(#fff3d1,#40330f);--amber-line:light-dark(#e3b341,#a07c1e);--amber-ink:light-dark(#7a5200,#f4d07a);--red:light-dark(#b3261e,#ff9d94)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:310px minmax(0,1fr) minmax(0,.85fr)}
-body>*{overflow-y:auto;padding:20px}
-#side{background:var(--side)}#view{background:var(--side);padding:12px}
-h1{font-size:22px;line-height:1.1;margin:0 0 18px}h2{font-size:15px;margin:22px 0 8px}h3{font-size:14px;margin:20px 0 6px}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 11px;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+h1{font-size:26px;line-height:1.25;letter-spacing:-.01em;margin:0}h2{font-size:17px;line-height:1.35;margin:0}h3{font-size:15px;margin:16px 0 4px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%}
+button,input,select,textarea,.button{background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:8px 14px}
 button{cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
-.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;width:100%}
-:focus-visible{outline:2px solid light-dark(#0a7d45,#6fe0a2);outline-offset:1px}
-label.row{display:flex;gap:9px;padding:4px 0;cursor:pointer}label.row input{margin:4px 0 0}
-[hidden]{display:none!important}label.field{display:block;margin:10px 0;font-size:13px;color:var(--soft)}label.field>*{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:15px}
-textarea{width:100%;resize:vertical;min-height:64px}
-#drop{display:block;border:1.5px dashed var(--soft);border-radius:9px;padding:16px;text-align:center;cursor:pointer}#drop.over{background:var(--mint)}#drop:focus-within{outline:2px solid light-dark(#0a7d45,#6fe0a2)}
+.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:500;text-align:left}.link:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.soft{color:var(--soft);font-size:14px}.error{color:var(--red)}.ok{color:var(--accent);font-weight:700}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row.ends{justify-content:space-between}
+.field{display:block;font-size:14px;color:var(--soft)}.field>*{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:15px}
+textarea{resize:vertical;field-sizing:content;line-height:1.55}
+.bar{height:6px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.narrow{width:min(860px,100%);margin:0 auto;padding:48px 24px}.narrow.small{max-width:660px}
+#top{flex:none;min-height:60px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:20px;padding:0 24px;border-bottom:1px solid var(--line)}
+#top .row{flex-wrap:nowrap}#brand{flex:none}#brand{font-size:17px;font-weight:700;color:var(--ink)}#name{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#actions{justify-content:flex-end}
+nav{display:flex;gap:24px;align-self:stretch}nav a{display:flex;align-items:center;color:var(--soft);text-decoration:none;border:solid transparent;border-width:3px 0}nav a[aria-current]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+#status{flex:none;padding:8px 24px;background:var(--side);border-bottom:1px solid var(--line);display:flex;gap:16px;justify-content:space-between;max-height:30vh;overflow-y:auto;overflow-wrap:anywhere}#status button{flex:none;align-self:start}#status:empty{display:none}
+#view{flex:1;min-height:0;overflow-y:auto}
+.cols{height:100%;display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,.72fr)}.cols.two{grid-template-columns:240px minmax(0,1fr)}.cols.ask{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.cols>*{overflow-y:auto}.pad{padding:26px 44px}
+#drop{display:block;border:1.5px dashed var(--edge);border-radius:12px;padding:26px;text-align:center;cursor:pointer;margin:22px 0 26px}#drop.over,#drop:hover{background:var(--tint)}#drop:focus-within{outline:2px solid var(--accent)}#drop u{color:var(--accent);font-weight:500}
 #file{position:absolute;opacity:0;width:1px;height:1px}
-.doc{display:flex;gap:6px;margin-top:6px}.doc button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.doc .on{background:var(--mint);border-color:transparent;font-weight:600}
-.soft{color:var(--soft);font-size:13px}.error{color:var(--red)}
-#status{position:sticky;top:-20px;background:var(--bg);padding:8px 0;margin-top:-8px;z-index:1}#status:empty{display:none}
-#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}#tabs .on{background:var(--ink);color:var(--bg)}
-#question{font-size:21px;line-height:1.25;margin:0 0 8px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
-.answer{background:var(--mint);border-radius:10px;padding:14px 16px;margin:14px 0}.answer p{margin:0 0 8px}.answer p:last-child{margin:0}
-.cite{padding:0 6px;font-size:12px;border-radius:5px;margin-left:4px;background:var(--bg);border-color:transparent}
-.hit{border-top:1px solid var(--line);padding:10px 0}.hit.at{background:var(--side);margin:0 -10px;padding:10px}
-.hit header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:13px;color:var(--soft)}
-.p{font-weight:700;color:var(--ink);background:var(--mint);border-radius:5px;padding:0 6px}.unsure .p{background:var(--amber)}.rejected .p{background:var(--side)}
-.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hit.open .text{display:block}
-.hit button{padding:1px 8px;font-size:13px}
-#modes button{flex:1}#modes .on{background:var(--ink);color:var(--bg)}
-.st{border-top:1px solid var(--line);padding:10px 0}.st textarea{min-height:0;field-sizing:content;background:var(--blue)}.gap:placeholder-shown{background:var(--amber)}.st .bar{margin:6px 0 0}
-.problem span{overflow-wrap:anywhere}.problem{background:var(--amber);border-radius:7px;padding:6px 10px;margin:6px 0;font-size:14px;display:flex;gap:10px;justify-content:space-between;align-items:start}.problem.ok{background:var(--side);color:var(--soft)}
-.fixed{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}.fixed p{margin:0 0 8px}.jump.blank{background:var(--amber);border-radius:4px;padding:0 4px}.choice select{width:100%}
-.jump{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}.found{outline:3px solid var(--ink);outline-offset:3px;border-radius:7px}
-.problem>button{flex:none;padding:1px 8px;font-size:13px;white-space:nowrap}.quote{font-size:13px;color:var(--soft);margin:6px 0 0}
-#sheet{position:relative;background:#fff;box-shadow:0 1px 6px #0003}#sheet img{display:block;width:100%}#sheet i{position:absolute;background:#ffd84d66;outline:1.5px solid #d9a400}
-#view .bar{margin:0 0 10px}
-@media(max-width:1100px){html,body{height:auto}body{grid-template-columns:270px minmax(0,1fr)}#view{grid-column:1/-1;order:3}body>*{overflow:visible}#status{top:0}}
-@media(max-width:700px){body{display:block}button,input,select,textarea{font-size:16px}}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}.card .bar{margin-top:14px}.card h2{overflow-wrap:anywhere}
+.chip{border-color:var(--line);border-radius:20px;padding:5px 13px;font-size:14px}.chip.on{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+#question{flex:1;font-size:16px;padding:12px 16px;border-radius:10px}
+.answer p{font-size:16px;line-height:1.6;margin:0 0 10px}
+.ref{border:0;background:var(--tint);color:var(--accent);font-weight:600;font-size:12.5px;line-height:1.6;border-radius:5px;padding:0 6px;margin-left:5px;white-space:nowrap}.ref.on{background:var(--accent);color:var(--on)}
+.hit{display:block;width:calc(100% + 24px);max-width:none;margin:0 -12px;border:0;background:none;text-align:left;padding:9px 12px;border-radius:8px}.hit:hover{background:var(--side)}.hit.on{background:var(--tint)}
+.hit b{font-size:14px}.hit .text{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}.hit.on .text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+#source{background:var(--side);border-left:1px solid var(--line);padding:16px 20px}
+#sheet{position:relative;background:#fff;box-shadow:0 1px 6px #0003;margin-top:12px}#sheet img{display:block;width:100%}#sheet i{position:absolute;background:#ffd84d55;outline:2px solid #d9a400}
+.passage{background:var(--bg);border-radius:8px;padding:14px 16px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:24px;width:min(480px,92vw)}dialog::backdrop{background:#0006}dialog .field{margin:12px 0}
+/* consent form */
+#rail{background:var(--side);border-right:1px solid var(--line);padding:18px 12px}#rail .sum{padding:0 10px 14px}#rail .bar{margin-top:8px}
+#rail button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;padding:4.5px 10px;border-radius:7px;font-size:14px;text-align:left}#rail button:hover{background:var(--line)}
+#rail [aria-current]{background:var(--bg)!important;box-shadow:0 0 0 1px var(--line);font-weight:600}#rail hr{border:0;height:8px;margin:0}
+.count{background:var(--amber);color:var(--amber-ink);border-radius:20px;min-width:22px;text-align:center;font-size:12.5px;font-weight:600;padding:0 7px}
+#desk{background:var(--desk);display:flex;flex-direction:column}#desk>*{flex:none}#lead{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 28px}
+#paper{background:var(--bg);width:min(800px,calc(100% - 32px));margin:24px auto;padding:40px 50px;box-shadow:0 1px 8px #0002}#paper section{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:12px;padding:4px 10px;margin:0 -10px 3px;border-radius:6px;line-height:1.55;overflow-wrap:anywhere}
+.line.go{cursor:pointer}.line.go:hover{background:var(--side)}.line.open,.line.open:hover{background:var(--amber)}.line .tag{justify-self:end;color:var(--amber-ink);font-weight:600;font-size:13px}
+.blank{background:var(--amber);color:var(--amber-ink);border:0;border-radius:4px;padding:0 4px;font:inherit;text-align:left}.blank.filled{background:none;color:inherit;padding:0;text-decoration:underline dotted}
+#section{display:flex;flex-direction:column;padding:0}#section>.pad{flex:1 0 auto}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:7px 12px;margin:0 -12px;border-radius:8px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}.st.at{background:var(--side)}.st.open{background:var(--amber)}
+.st .say{border:0;background:none;padding:0;font:inherit;text-align:left;border-radius:4px;cursor:text}.st .say:hover{text-decoration:underline dotted var(--edge)}.st .refs{display:flex;flex-direction:column;align-items:end;gap:3px}
+.st textarea{width:100%;font-size:16px;line-height:1.6;border-color:var(--accent)}.edit{grid-column:1/-1}.edit .row{margin-top:10px}
+.note{border:1px solid var(--amber-line);border-radius:10px;padding:14px 16px;margin:8px 0 14px;overflow-wrap:anywhere}.note .row{margin-top:12px}.note.at{box-shadow:0 0 0 2px var(--amber-line)}.note.done{border-color:var(--line);color:var(--soft);padding:8px 14px;font-size:14px}.note ul{margin:4px 0;padding-left:20px}
+.fixed{padding:3px 0;color:var(--soft);font-size:15px}.fixed p{margin:0 0 8px}
+.jump{border:0;background:none;padding:0;text-decoration:underline;text-align:left}
+#foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 18px;align-items:end}
+#menu{position:relative}#menu summary{list-style:none;cursor:pointer;white-space:nowrap}#menu summary::-webkit-details-marker{display:none}#menu div{position:absolute;right:0;top:calc(100% + 6px);z-index:3;width:300px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px #0003;padding:6px}#menu div button{display:block;width:100%;border:0;text-align:left;padding:9px 12px}#menu div button:hover:enabled{background:var(--side)}
+@media(max-width:1100px){.cols{grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 42%}.cols.two{grid-template-rows:none}.cols.ask{grid-template-columns:minmax(0,1fr)}#rail{grid-row:1/-1}#source{border-left:0;border-top:1px solid var(--line)}.pad{padding:22px 24px}#foot{padding:12px 24px}}
+@media(max-width:700px){html,body{height:auto}#view{overflow:visible}.cols,.cols.two,.cols.ask{display:block;height:auto}#rail{max-height:38vh;border-bottom:1px solid var(--line)}#top{display:flex;flex-wrap:wrap;padding:10px 16px;gap:8px 16px}nav a{padding:4px 0}#paper{padding:22px 18px}button,input,select,textarea{font-size:16px}#lead{position:static}}
 </style>
 </head>
 <body>
-<section id="side" aria-label="Document and questions">
-  <h1>GroundedDraft</h1>
-  <label id="drop">Drop a PDF or Word file here, or <u>choose one</u><input id="file" type="file" accept=".pdf,.docx"></label>
-  <div id="docs"></div>
-  <div class="bar" id="modes"><button id="mode_find" class="on">Find evidence</button><button id="mode_consent">Consent form</button></div>
-  <div id="consent_side" hidden>
-    <h2><label for="template">Template</label></h2>
-    <select id="template" style="width:100%"></select>
-    <p class="soft">Drafts the form for the study's patients. The app reads the study title and who the patients are from the protocol.</p>
-    <p><button id="draft" class="main">Draft the consent form</button></p>
-  </div>
-  <div id="find_side">
-  <h2><label for="case">Use case</label></h2>
-  <select id="case" style="width:100%;margin-bottom:8px"></select>
-  <label class="row"><input id="all" type="checkbox"><b>All questions</b></label>
-  <div id="topics"></div>
-  <h2><label for="own">Or your own question</label></h2>
-  <textarea id="own" maxlength="2000" placeholder="For example: Who may not take part?"></textarea>
-  <p><button id="find" class="main">Find evidence</button></p>
-  </div>
-  <details id="settings"><summary>Models and sizes</summary>
-    <label class="field">Decision model (first pass)<select id="decision"></select></label>
-    <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
-    <label class="field">LLM (unsure passages and answers)<select id="llm"></select></label>
-    <label class="field">Most tokens per request<input id="llm_tokens" type="number" min="1000" step="1000"></label>
-    <label class="field" id="effort_row">Reasoning effort of the LLM<select id="effort"></select></label>
-    <label class="field">Evidence from probability<input id="evidence_from" type="number" min="0" max="1" step="0.05"></label>
-    <label class="field">Unsure from probability<input id="unsure_from" type="number" min="0" max="1" step="0.05"></label>
-    <button id="reset">Back to settings.toml</button>
-  </details>
-</section>
-<main>
-  <div id="status" role="status"></div>
-  <div id="tabs"></div>
-  <div id="results"><p class="soft">Choose a document, pick a use case and its questions or write your own, then press Find evidence. Each passage found is shown here with its section, page and probability.</p></div>
-</main>
-<section id="view" aria-label="Page of the document"><p class="soft">Press "Show page" on a passage to see it in the document.</p></section>
+<header id="top">
+  <div class="row"><button id="brand" class="link" title="All documents">GroundedDraft</button><span id="name"></span></div>
+  <nav id="tabs"></nav>
+  <div class="row" id="actions"></div>
+</header>
+<div id="status" role="status"></div>
+<main id="view"></main>
+<dialog id="settings" aria-labelledby="settings_title">
+  <h2 id="settings_title">AI models</h2>
+  <p class="soft">For this browser. The starting values come from settings.toml, which also names the writer and the checker of consent forms.</p>
+  <label class="field">Decision model (first pass)<select id="decision"></select></label>
+  <label class="field">Most tokens per request<input id="decision_tokens" type="number" min="1000" step="1000"></label>
+  <label class="field">LLM (unsure passages and answers)<select id="llm"></select></label>
+  <label class="field">Most tokens per request<input id="llm_tokens" type="number" min="1000" step="1000"></label>
+  <label class="field" id="effort_row">Reasoning effort of the LLM<select id="effort"></select></label>
+  <label class="field">Evidence from probability<input id="evidence_from" type="number" min="0" max="1" step="0.05"></label>
+  <label class="field">Unsure from probability<input id="unsure_from" type="number" min="0" max="1" step="0.05"></label>
+  <div class="row ends"><button id="reset" class="link">Back to settings.toml</button><button id="close" class="main">Done</button></div>
+</dialog>
 <script>{
 const $ = id => document.getElementById(id), FIELDS = ['decision', 'decision_tokens', 'llm', 'llm_tokens', 'effort', 'evidence_from', 'unsure_from'];
-let options, doc = null, found = null, asked = null, name = null, answers = {}, showRejected = false, busy = false, mode = 'find', form = null, place = 0;
+let options, doc = null, job = null;             // job: what runs now, {kind, doc, progress, seconds, cost}
 
-const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e };
-const say = (text, bad) => { $('status').textContent = text; $('status').className = bad ? 'error' : 'soft' };
+const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return e };
+const button = (text, onclick, className = '', more = {}) => make('button', {textContent: text, onclick, className, type: 'button', ...more});
+const row = (...kids) => make('div', {className: 'row'}, ...kids), ends = (...kids) => make('div', {className: 'row ends'}, ...kids);
+const soft = (...kids) => make('p', {className: 'soft'}, ...kids);
+const bar = share => { const i = make('i'); i.style.width = Math.round(share * 100) + '%'; return make('div', {className: 'bar'}, i) };
+const plural = (n, one, many = one + 's') => `${n} ${n == 1 ? one : many}`;
+function say(text, bad) { $('status').className = bad ? 'error' : 'soft'; $('status').replaceChildren(...(text ? [make('span', {textContent: text}), button('Close', () => say(''), 'link')] : [])) }
+
+// A click is lost if the page is redrawn between pressing and letting go, so drawing after a save waits for that.
+let pressed = false;
+addEventListener('pointerdown', () => pressed = true, true);
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => setTimeout(() => pressed = false, 30), true);
+const released = async () => { while (pressed) await new Promise(r => setTimeout(r, 20)) };
 
 async function call(path, body, method = body ? 'POST' : 'GET') {
-  const form = body instanceof FormData, headers = {'X-GroundedDraft': '1'};
+  const form = body instanceof FormData, headers = {'X-GroundedDraft': '1'}, sent = form ? body : body && JSON.stringify(body);
   if (body && !form) headers['Content-Type'] = 'application/json';
-  let reply;
-  try { reply = await fetch(path, {method, headers, body: form ? body : body && JSON.stringify(body)}) } catch { throw Error('The app does not answer. Is it still running in the terminal?') }
+  let reply;                                     // keepalive: an edit still arrives when the page is closed right after it
+  try { reply = await fetch(path, {method, headers, body: sent, keepalive: method == 'PUT' && sent.length < 20000}) } catch { throw Error('The app does not answer. Is it still running in the terminal?') }
   const data = await reply.json().catch(() => ({}));
   if (!reply.ok) throw Error(data.error || 'The app answered with error ' + reply.status);
   return data;
 }
 
-async function work(start, then) {
-  if (busy) return;
-  busy = true; buttons();
+const busy = () => { for (const b of document.querySelectorAll('.busy')) b.disabled = !!job };          // one job at a time
+const money = cost => cost ? (cost < .01 ? 'less than $0.01' : 'about $' + cost.toFixed(2)) + ' for the LLMs so far' : '';
+/* Runs one job at a time. begin() asks the app to start it. on(job) shows how far it is. -> the result, or null if it failed */
+async function work(kind, begin, on = () => {}, id = doc?.id) {
+  if (job) { say('Please wait until the running step is done.', true); return null }
+  job = {kind, doc: id, progress: 'Starting', seconds: 0};
+  say(''); on(job); busy();
   try {
-    const {job} = await start();
+    const {job: number} = await begin();
+    if (kind == 'draft') sessionStorage.setItem('drafting', JSON.stringify({number, doc: id}));
     for (;;) {
-      const now = await call('/api/jobs/' + job);
-      const cost = now.cost ? ` About $${now.cost < .01 ? 'less than 0.01' : now.cost.toFixed(2)} for Claude.`.replace('About $less than ', 'Less than $') : '';
-      if (now.state == 'failed') throw Error(now.error + cost);
-      if (now.state == 'done') { say(''); await then(now.result, now.seconds); if (cost) $('status').append(cost); break }
-      say(`${now.progress} (${now.seconds} s).${cost}`);
+      const now = await call('/api/jobs/' + number);
+      if (now.state == 'failed') throw Error(now.error + (now.cost ? ` (${money(now.cost)})` : ''));
+      if (now.state == 'done') return now.result;
+      Object.assign(job, now); on(job);
       await new Promise(r => setTimeout(r, 700));
     }
-  } catch (e) { say(e.message, true) }
-  busy = false; buttons();
+  } catch (e) { say(e.message, true); return null } finally { job = null; busy(); if (kind == 'draft') sessionStorage.removeItem('drafting') }
 }
 
-function buttons() {
-  $('find').disabled = $('draft').disabled = busy || !doc;
-  for (const b of document.querySelectorAll('.busy')) b.disabled = busy || b.classList.contains('wait');
+// --- where the person is: #/document/ask, #/document/form/section. The browser's Back button and a reload keep the place ---
+
+const at = () => location.hash.slice(2).split('/');
+const go = (...parts) => { const to = '#/' + parts.join('/'); if (location.hash == to) route(); else location.hash = to };
+let turn = 0, stood = location.hash;             // turn: a slow answer for a place that was left is not shown. stood: the place on show
+
+async function route() {
+  if (!options) return;
+  const mine = ++turn;
+  if (!await commit() || editing && !await commit()) return history.replaceState(null, '', stood || '#/');     // not saved: stay with the text
+  if (mine != turn) return;
+  editing = null; stood = location.hash;
+  const [id, part, ...rest] = at(), found = options.documents.find(d => d.id == id);
+  if (!found) {
+    doc = null;
+    try { options = await call('/api/options') } catch (e) { return say(e.message, true) }
+    return mine == turn && start();
+  }
+  if (doc?.id != found.id) { doc = found; form = null; asked = last[id] || null; chosen = null }
+  if (part == 'form' && options.templates.length) await consent(rest, () => mine == turn); else ask();
 }
+
+function head(part, ...actions) {
+  $('name').textContent = doc?.name || ''; $('name').title = doc?.name || '';
+  $('tabs').replaceChildren(...(doc ? [['ask', 'Ask questions'], ...(options.templates.length ? [['form', 'Consent form']] : [])] : []).map(([p, text]) => {
+    const a = make('a', {href: `#/${doc.id}/${p}`, textContent: text}); if (p == part) a.setAttribute('aria-current', 'page'); return a }));
+  $('actions').replaceChildren(...actions, button('Settings', () => $('settings').showModal(), 'link'));
+}
+const show = (...kids) => { wanted++; drawing = true; $('view').replaceChildren(...kids); drawing = false; $('view').scrollTop = 0 };
+
+// --- the documents ---
+
+function start() {
+  head();
+  const file = make('input', {id: 'file', type: 'file', accept: '.pdf,.docx', onchange: e => { upload(e.target.files[0]); e.target.value = '' }});
+  const drop = make('label', {id: 'drop'}, make('b', {textContent: 'Drop a PDF or Word file here'}), ' or ', make('u', {textContent: 'choose one'}), file, soft('The text goes to the AI models you chose. Use public documents only.'));
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over') };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); upload(e.dataTransfer.files[0]) };
+  show(make('div', {className: 'narrow'}, make('h1', {textContent: 'Your documents'}), drop, options.documents.map(card), soft('Files and results are saved on this computer.')));
+}
+
+function card(d) {
+  const c = d.consent, ready = c && c.approved == c.sections;
+  return make('div', {className: 'card'}, ends(
+    make('div', {style: 'flex:1 1 260px'}, make('h2', {textContent: d.name}),
+      soft([d.pages && plural(d.pages, 'page'), !options.templates.length ? '' : !c ? 'No consent form yet' : ready ? 'Consent form approved' : c.points ? `Consent form: ${plural(c.points, 'point')} left` : `Consent form: ${c.approved} of ${c.sections} sections approved`].filter(Boolean).join(' · '), ' · ', remove(d)),
+      ...d.warnings.map(w => soft(w))),
+    row(button('Ask questions', () => go(d.id, 'ask')),
+      options.templates.length ? button(!c ? 'Draft a consent form' : ready ? 'Open the consent form' : 'Continue the consent form', () => go(d.id, 'form'), c && !ready ? 'main' : '') : null)),
+    c ? bar(c.approved / c.sections) : null);
+}
+
+const remove = d => button('Remove', async e => {
+  if (e.target.textContent == 'Remove') { e.target.textContent = d.consent ? 'Delete the file, its answers and its consent form?' : 'Delete the file and its answers?'; setTimeout(() => e.target.textContent = 'Remove', 4000); return }
+  try { await call('/api/documents/' + d.id, null, 'DELETE') } catch (x) { return say(x.message, true) }
+  delete results[d.id]; delete last[d.id]; go();
+}, 'link');
+
+async function upload(file) {
+  if (!file) return;
+  const data = new FormData(); data.append('file', file);
+  const about = await work('upload', () => call('/api/documents', data), j => say(`${j.progress} (${j.seconds} s)`));
+  if (about) { say(''); go() }
+}
+
+// --- questions and answers ---
+
+const results = {};                              // {document: {question: {evidence, answer, failed, wish}}}, until the page is reloaded. wish: the settings it was made with
+const last = {};                                 // {document: the question last shown}
+let asked = null, chosen = null, more = {};      // the question on show, the passage on show, and which lists are open
+const mine = () => results[doc.id] ||= {};
+const known = q => { const r = mine()[q]; return r && r.wish == JSON.stringify(wish()) && (r.answer || $('llm').value == 'none') };
+const useCase = () => options.use_cases.find(c => c.id == localStorage.getItem('case')) || options.use_cases[0];
+
+function ask() {
+  const wish = make('input', {id: 'question', value: asked || '', maxLength: 2000, placeholder: 'Ask about this document', ariaLabel: 'Your question', onkeydown: e => { if (e.key == 'Enter') put([wish.value.trim()]) }});
+  head('ask');
+  show(make('div', {className: 'cols ask'}, make('div', {className: 'pad'},
+    make('div', {className: 'row', style: 'flex-wrap:nowrap'}, wish, button('Ask', () => put([wish.value.trim()]), 'main busy', {style: 'padding:12px 22px'})),
+    make('div', {id: 'chips', className: 'row', style: 'gap:8px;margin:14px 0 26px'}), make('div', {id: 'found'})), make('aside', {id: 'source', ariaLabel: 'Page of the document'}, soft('The page behind an answer is shown here.'))));
+  answers();
+}
+function answers() {                             // everything but the box, so that the next question can be typed while one is running
+  const all = useCase().questions, waiting = all.map(q => q.ask).filter(q => !known(q));
+  const kinds = options.use_cases.length > 1 ? make('select', {ariaLabel: 'Kind of document', className: 'chip', onchange: e => { localStorage.setItem('case', e.target.value); answers() }}, options.use_cases.map(c => make('option', {value: c.id, textContent: c.name, selected: c == useCase()}))) : '';
+  $('chips').replaceChildren(kinds, ...all.map(q => button(q.label + (known(q.ask) && q.ask != asked ? ' ✓' : ''), () => { $('question').value = q.ask; put([q.ask]) }, 'chip' + (q.ask == asked ? ' on' : ''), {title: q.ask})),
+    waiting.length > 1 ? button(`Ask all ${waiting.length}`, () => put(waiting), 'link busy') : '');
+  busy(); found();
+}
+
+async function put(questions) {
+  if (!questions[0]) return say('Write a question or pick one first.', true);
+  const id = doc.id, kept = mine(), todo = questions.filter(q => !known(q));
+  if (todo.length && job) return say('Please wait until the running step is done.', true);
+  asked = last[id] = questions[0]; chosen = null; more = {}; $('question').value = asked;
+  if (!todo.length) { say(''); return ask() }
+  wanted++; $('source').replaceChildren(soft('The page behind an answer is shown here.'));
+  for (const q of todo) delete kept[q];          // also an answer made with other settings
+  const named = Object.fromEntries(todo.map(q => [useCase().questions.find(x => x.ask == q)?.label || 'Your question', q])), body = {questions: named, ...wish()}, url = `/api/documents/${id}`;
+  const on = text => j => { j.text = `${text} ${j.progress} (${j.seconds} s). ${money(j.cost)}`; if ($('wait')) $('wait').textContent = waits() };
+  const draw = () => { if (doc?.id == id && $('found')) answers() };
+  const finding = work('find', () => call(url + '/find', body), on('Searching the whole document.'));
+  draw();
+  const evidence = await finding;
+  if (!evidence) return draw();
+  for (const [n, q] of Object.entries(named)) kept[q] = {evidence: {...evidence, questions: {[q]: evidence.questions[n]}}, wish: JSON.stringify(Object.fromEntries(FIELDS.map(f => [f, body[f]])))};
+  if (body.llm == 'none') { for (const q of todo) kept[q].failed = 'No answer was written, because no LLM is chosen in Settings.'; return draw() }
+  const writing = work('answer', () => call(url + '/answer', body), on('Writing the answer.'));
+  draw();
+  const written = await writing;
+  for (const [n, q] of Object.entries(named)) written ? kept[q].answer = written[n] : kept[q].failed = 'The answer could not be written. Press Ask to try again.';
+  draw();
+}
+const waits = () => job && job.doc == doc?.id && job.text || '';
+
+function found() {
+  const r = mine()[asked], box = $('found'), wait = soft(waits()); wait.id = 'wait';
+  if (!r) return box.replaceChildren(waits() ? wait : soft('Pick a question above or write your own. You get a short answer, and every sentence links to its place in the document.'));
+  const rows = r.evidence.questions[asked].passages, by = v => rows.filter(x => x.verdict == v), texts = r.evidence.passages;
+  const evidence = by('evidence'), unsure = by('unsure'), rejected = by('rejected').sort((a, b) => b.probability - a.probability);
+  const open = keys => { chosen = keys[0]; found(); source(texts, keys); document.querySelector('.hit.on')?.scrollIntoView({block: 'nearest'}) };
+  const hit = x => { const p = texts[x.passage], on = chosen == x.passage;
+    return button('', () => on ? (chosen = null, found()) : open([x.passage]), 'hit' + (on ? ' on' : ''), {ariaExpanded: String(on)}) };
+  const hits = list => list.map(x => { const e = hit(x), p = texts[x.passage]; e.append(ends(make('b', {textContent: p.heading, style: 'flex:1'}), make('span', {className: 'soft', textContent: p.page ? 'p. ' + p.page : ''})), make('div', {className: 'text', textContent: p.text}));
+    if (chosen == x.passage) e.append(soft(`Probability ${x.probability.toFixed(2)}${x.by == 'LLM' ? ', decided by the LLM' : ''}`)); return e });
+  const extra = (key, text, list) => list.length ? [make('div', {style: 'margin-top:12px'}, button(more[key] ? 'Hide ' + text : 'Show ' + text, () => { more[key] = !more[key]; found() }, 'link')), ...(more[key] ? hits(list) : [])] : [];
+  const few = more.all ? evidence : evidence.slice(0, 5);
+  box.replaceChildren(...[
+    r.answer ? make('div', {className: 'answer'}, make('h2', {textContent: 'Answer', style: 'margin-bottom:10px'}), r.answer.statements.map(s => make('p', {textContent: s.text}, refs(texts, s.passages, open))),
+      r.answer.missing ? make('p', {}, make('b', {textContent: 'Not in the document: '}), r.answer.missing) : null, r.answer.warnings.map(w => soft(w))) : r.failed ? soft(r.failed) : wait,
+    ...r.evidence.warnings.map(w => make('p', {className: 'error', textContent: w})),
+    make('div', {className: 'row ends', style: 'border-top:1px solid var(--line);margin-top:20px;padding:16px 0 6px'}, make('h2', {textContent: evidence.length ? `${plural(evidence.length, 'passage')} about this` : 'No passage about this was found'}), button('Save as a file', save, 'link')),
+    ...hits(few), evidence.length > few.length ? button(`Show ${evidence.length - few.length} more`, () => { more.all = true; found() }, 'link', {style: 'margin-top:8px;display:block'}) : null,
+    ...extra('unsure', `${plural(unsure.length, 'passage')} the app was unsure about`, unsure), ...extra('rejected', `${plural(rejected.length, 'passage')} judged not relevant`, rejected)].filter(Boolean));
+  if (!chosen && r.answer && $('source').firstChild?.className == 'soft') { const first = r.answer.statements[0]?.passages; if (first?.length) source(texts, first.slice(0, 1)) }
+}
+
+function save() {
+  const r = Object.entries(mine()), all = {document: doc.name, answers: Object.fromEntries(r.filter(([, x]) => x.answer).map(([q, x]) => [q, x.answer])), questions: Object.assign({}, ...r.map(([, x]) => x.evidence.questions)), passages: r[0][1].evidence.passages, settings: mine()[asked].evidence.settings};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(all, null, 1)], {type: 'application/json'}));
+  make('a', {href: url, download: doc.name.replace(/\.\w+$/, '') + ' evidence.json'}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// --- the passages behind a text, and the page they stand on ---
+
+/* One button per page. Passages on the same page are marked together. open(keys) shows them. */
+function refs(passages, keys, open) {
+  const groups = new Map();
+  for (const k of new Set(keys.filter(k => passages[k]))) { const on = passages[k].page || k; groups.set(on, [...groups.get(on) || [], k]) }
+  return [...groups].map(([on, ks]) => button(passages[ks[0]].page ? 'p. ' + on : 'source', e => { e.stopPropagation(); for (const o of document.querySelectorAll('.ref.on')) o.classList.remove('on'); e.target.classList.add('on'); open(ks); bring() }, 'ref', {title: passages[ks[0]].heading}));
+}
+
+let brought = false;                             // on a phone the page stands below the text, so a click on a source goes there
+const bring = () => { brought = matchMedia('(max-width:700px)').matches; if (brought) $('source')?.scrollIntoView() };
+function source(passages, keys) {
+  const p = passages[keys[0]];
+  if (!p || !$('source')) return;
+  wanted++;
+  if (doc.kind == 'pdf' && p.page) return page(p.page, p.page, keys.flatMap(k => passages[k].places));
+  $('source').replaceChildren(make('h2', {textContent: 'In the document'}), ...keys.map(k => make('div', {className: 'passage'}, make('b', {textContent: passages[k].heading + '\n'}), passages[k].text)));
+}
+
+let wanted = 0;
+async function page(number, home, places) {
+  const mine = ++wanted, reply = await fetch(`/api/documents/${doc.id}/pages/${number}`).catch(() => null), box = $('source');
+  if (!box || mine != wanted) return;
+  if (!reply?.ok) return say('The page could not be shown.', true);
+  const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
+  const marks = places.filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
+    const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
+  const image = make('img', {src: url, alt: `Page ${number} of the document`, onload: () => { URL.revokeObjectURL(url); if (image.isConnected && brought) { brought = false; (marks[0] || image).scrollIntoView({block: 'center'}) } else if (image.isConnected) box.scrollTop = marks.length ? Math.max(0, marks[0].offsetTop + marks[0].offsetParent.offsetTop - box.offsetTop - 90) : 0 }});
+  box.replaceChildren(ends(make('h2', {textContent: 'In the document'}), row(
+    button('‹', () => page(number - 1, home, places), '', {disabled: number <= 1, ariaLabel: 'Previous page'}), make('span', {className: 'soft', textContent: `Page ${number} of ${doc.pages}`}),
+    button('›', () => page(number + 1, home, places), '', {disabled: number >= doc.pages, ariaLabel: 'Next page'}))),
+    number != home ? button(`Back to page ${home}`, () => page(home, home, places), 'link') : '', make('div', {id: 'sheet'}, image, marks));
+}
+
+// --- settings ---
 
 function setup(use = {}) {
   for (const kind of ['decision', 'llm']) {
@@ -144,162 +338,24 @@ function effort(value) {
   $('effort').value = own ? value || own : '';
 }
 const wish = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value]));
-const remember = () => localStorage.setItem('models', JSON.stringify(wish()));
-
-function documents() {
-  $('docs').replaceChildren(...options.documents.map(d => make('div', {className: 'doc'},
-    make('button', {className: d.id == doc?.id ? 'on' : '', textContent: d.name, title: `${d.name}, ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages`, onclick: () => pick(d)}),
-    make('button', {textContent: 'Remove', className: 'busy', title: 'Remove the file and its saved results from this computer', onclick: async e => {
-      if (e.target.textContent != 'Sure?') { e.target.textContent = 'Sure?'; setTimeout(() => e.target.textContent = 'Remove', 3000); return }
-      try { await call('/api/documents/' + d.id, null, 'DELETE') } catch (x) { return say(x.message, true) }
-      options.documents = options.documents.filter(o => o != d);
-      if (doc?.id == d.id) { doc = null; clear() }
-      documents(); buttons();
-    }}))));
-}
-function clear() { found = null; form = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
-function pick(d) {
-  if (busy) return;
-  if (doc?.id != d.id) clear();
-  doc = d; documents(); buttons();
-  if (mode == 'consent') return consent();
-  if (!found) $('results').replaceChildren(make('p', {className: 'soft', textContent: `${d.name}: ${d.pages ? d.pages + ' pages, ' : ''}${d.passages} passages. Pick questions or write your own.`}),
-    ...d.warnings.map(w => make('p', {className: 'soft', textContent: w})));
-}
-
-const useCase = () => options.use_cases.find(c => c.id == $('case').value);
-function topics() {
-  $('all').checked = false;
-  $('topics').replaceChildren(...useCase().questions.map(q => make('label', {className: 'row', title: q.ask}, make('input', {type: 'checkbox', value: q.label}), q.label)));
-}
-
-function upload(file) {
-  if (!file) return;
-  const form = new FormData(); form.append('file', file);
-  work(() => call('/api/documents', form), about => {
-    options.documents = [about, ...options.documents.filter(d => d.id != about.id)];
-    busy = false; pick(about);
-  });
-}
-
-function find() {
-  const questions = {};
-  for (const box of document.querySelectorAll('#topics input:checked')) questions[box.value] = useCase().questions.find(q => q.label == box.value).ask;
-  const own = $('own').value.trim();
-  if (own) questions['Your question'] = own;
-  if (!Object.keys(questions).length) return say('Pick a question or write your own first.', true);
-  asked = {questions, ...wish()};
-  const body = asked;
-  work(() => call(`/api/documents/${doc.id}/find`, body), (result, seconds) => {
-    found = result; answers = {}; name = Object.keys(result.questions)[0]; showRejected = false; draw();
-    say([`${result.requests} requests to ${result.settings.decision.model}, ${seconds} s.`, ...result.warnings].join(' '), result.warnings.length);
-  });
-}
-
-function draw() {
-  const all = Object.keys(found.questions), rows = found.questions[name].passages, by = v => rows.filter(r => r.verdict == v);
-  const evidence = by('evidence'), unsure = by('unsure'), rejected = by('rejected');
-  $('tabs').replaceChildren(...(all.length > 1 ? all : []).map(n => make('button', {className: n == name ? 'on' : '', onclick: () => { name = n; showRejected = false; draw() },
-    textContent: `${n} ${found.questions[n].passages.filter(r => r.verdict == 'evidence').length}`})));
-  const answer = answers[name];
-  $('results').replaceChildren(...[
-    make('h2', {id: 'question', textContent: found.questions[name].question}),
-    make('p', {className: 'soft', textContent: `${evidence.length} passages of evidence, ${unsure.length} unsure, ${rejected.length} rejected`}),
-    make('p', {className: 'soft', textContent: `The number on each passage is how sure the decision model is that it belongs to the answer, from 0 to 1. From ${found.settings.finder.evidence_from} it is evidence. From ${found.settings.finder.unsure_from} the LLM decides.`}),
-    make('div', {className: 'bar'},
-      make('button', {className: 'busy', textContent: answer ? 'Answer written' : 'Write the answer', disabled: !!answer || busy, onclick: () => write([name])}),
-      all.length > 1 ? make('button', {className: 'busy', textContent: `Write all ${all.length} answers`, onclick: () => write(all)}) : null,
-      make('button', {textContent: 'Save as a file', onclick: save})),
-    answer ? drawAnswer(answer) : null,
-    ...list('Evidence', evidence), ...list('Unsure: worth a look', unsure),
-    make('p', {}, make('button', {textContent: showRejected ? 'Hide rejected passages' : `Show the ${rejected.length} rejected passages`, onclick: () => { showRejected = !showRejected; draw() }})),
-    ...(showRejected ? list('Rejected, most likely first', [...rejected].sort((a, b) => b.probability - a.probability)) : [])].filter(e => e));
-}
-
-function list(title, rows) {
-  if (!rows.length) return title == 'Evidence' ? [make('p', {textContent: 'No passage reached the evidence level.'})] : [];
-  return [make('h3', {textContent: `${title} (${rows.length})`}), ...rows.map(r => {
-    const p = found.passages[r.passage], card = make('article', {className: 'hit ' + r.verdict, id: 'hit-' + r.passage});
-    const text = make('p', {className: 'text', textContent: p.text});
-    card.append(make('header', {}, make('span', {className: 'p', textContent: r.probability.toFixed(2), title: 'Probability from the decision model'}),
-      make('b', {textContent: p.heading}), r.by == 'LLM' ? make('span', {textContent: r.verdict == 'evidence' ? 'added by the LLM' : 'LLM: not needed'}) : null),
-      text, make('div', {className: 'bar', style: 'margin:6px 0 0'},
-        make('button', {textContent: 'Full text', onclick: e => { e.target.textContent = card.classList.toggle('open') ? 'Less' : 'Full text' }}),
-        doc.kind == 'pdf' && p.page ? make('button', {textContent: `Show page ${p.page}`, onclick: () => show(r.passage)}) : null));
-    return card;
-  })];
-}
-
-const drawAnswer = a => make('div', {className: 'answer'}, ...a.statements.map(s => make('p', {textContent: s.text},
-  ...s.passages.map(k => make('button', {className: 'cite', title: found.passages[k].heading, textContent: found.passages[k].page ? `p. ${found.passages[k].page}` : k, onclick: () => show(k)})))),
-  a.missing ? make('p', {}, make('b', {textContent: 'Not in the evidence: '}), a.missing) : null, ...a.warnings.map(w => make('p', {className: 'soft', textContent: w})));
-
-function write(names) {
-  const questions = Object.fromEntries(names.map(n => [n, found.questions[n].question]));
-  work(() => call(`/api/documents/${doc.id}/answer`, {...asked, questions}), result => { Object.assign(answers, result); draw(); $('results').scrollIntoView() });
-}
-
-function change(to) {
-  if (busy) return;
-  mode = to;
-  $('mode_find').className = to == 'find' ? 'on' : ''; $('mode_consent').className = to == 'consent' ? 'on' : '';
-  $('find_side').hidden = to != 'find'; $('consent_side').hidden = to != 'consent';
-  say(''); $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren();
-  if (to == 'find') found ? draw() : doc ? pick(doc) : null; else consent();
-}
 
 // --- consent_form/page.js goes here ---
 
-const passages = () => mode == 'consent' ? form.sections[place].passages : found.passages;
-async function show(key) {
-  for (const e of document.querySelectorAll('.hit.at')) e.classList.remove('at');
-  const card = $('hit-' + key);
-  if (card) { card.classList.add('at'); card.scrollIntoView({block: 'nearest'}) }
-  if (doc.kind == 'pdf' && passages()[key].page) await page(passages()[key].page, key);
-}
-async function page(number, key) {
-  const reply = await fetch(`/api/documents/${doc.id}/pages/${number}`).catch(() => null);
-  if (!reply?.ok) return say('The page could not be shown.', true);
-  const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
-  const boxes = (key ? passages()[key].places : []).filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
-    const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
-  const image = make('img', {src: url, alt: `Page ${number}`, onload: () => { URL.revokeObjectURL(url); (boxes[0] || image).scrollIntoView({block: boxes[0] ? 'center' : 'start'}) }});
-  $('view').replaceChildren(make('div', {className: 'bar'},
-    make('button', {textContent: 'Previous', disabled: number <= 1, onclick: () => page(number - 1, key)}), make('span', {textContent: `Page ${number} of ${doc.pages}`}),
-    make('button', {textContent: 'Next', disabled: number >= doc.pages, onclick: () => page(number + 1, key)})), make('div', {id: 'sheet'}, image, ...boxes));
-}
-
-function save() {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({document: doc.name, answers, ...found}, null, 1)], {type: 'application/json'}));
-  make('a', {href: url, download: doc.name.replace(/\.\w+$/, '') + ' evidence.json'}).click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-$('file').onchange = e => { upload(e.target.files[0]); e.target.value = '' };
-$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over') };
-$('drop').ondragleave = () => $('drop').classList.remove('over');
-$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
-$('find').onclick = find;
-$('mode_find').onclick = () => change('find'); $('mode_consent').onclick = () => change('consent');
-$('draft').onclick = draft;
-$('all').onchange = e => { for (const b of document.querySelectorAll('#topics input')) b.checked = e.target.checked };
-$('case').onchange = () => { localStorage.setItem('case', $('case').value); topics() };
+$('brand').onclick = () => go();
+$('close').onclick = () => $('settings').close();
 $('llm').addEventListener('change', () => effort());
 $('reset').onclick = () => { localStorage.removeItem('models'); setup() };
 for (const kind of ['decision', 'llm']) $(kind).addEventListener('change', () => $(kind + '_tokens').value = size(kind));
 $('decision').addEventListener('change', () => { for (const f of ['evidence_from', 'unsure_from']) $(f).value = limit(f) });
-$('settings').addEventListener('change', remember);
+$('settings').addEventListener('change', () => localStorage.setItem('models', JSON.stringify(wish())));
+addEventListener('hashchange', route);
+addEventListener('pagehide', () => commit());
+addEventListener('pageshow', e => { if (e.persisted) { editing = null; route() } });
 call('/api/options').then(o => {
   options = o;
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('models')) || {} } catch {}
   setup(saved);
-  $('case').replaceChildren(...o.use_cases.map(c => make('option', {value: c.id, textContent: c.name})));
-  const last = localStorage.getItem('case');
-  if (o.use_cases.some(c => c.id == last)) $('case').value = last;
-  topics();
-  $('modes').hidden = !o.templates.length;
-  $('template').replaceChildren(...o.templates.map(t => make('option', {value: t.id, textContent: t.name})));
-  documents(); buttons();
+  route(); resume();
 }).catch(e => say(e.message, true));
 }</script>
 </body>

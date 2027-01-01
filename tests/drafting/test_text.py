@@ -16,3 +16,4 @@ def test_the_same_time_written_in_another_way_is_no_problem():
     assert text.times("Visit (60 min.), 2 hr. of use, 30 s at a time, 5 meters") == {(60, "minute"), (2, "hour"), (30, "second")}
     assert {(30, "day")} <= text.times("from day + 30") and {(14, "day"), (21, "day")} <= text.times("Day 14 – 21: returned")
     assert {(5, "day"), (30, "day")} <= text.times("Days – 5, 0, 1, 2, 30 (±3 days)") and (500, "day") not in text.times("on Day 4, 500 mg")
+    assert text.times("a 15-minute 3-Month Session") == {(15, "minute"), (3, "month")}

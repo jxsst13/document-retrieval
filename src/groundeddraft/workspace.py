@@ -85,7 +85,8 @@ class Workspace:
         _, document = next(iter(parse_many([source], workers=1, timeout=300, memory_mb=2000)))
         if isinstance(document, Exception):
             shutil.rmtree(place)
-            raise Bad(f"The document could not be read: {document}")
+            print(f"{name}: {document}")
+            raise Bad("The document could not be read. It may be damaged or protected with a password. The details are in the terminal window that runs the app.")
         doc = document.to_dict()
         (place / "parsed.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
         count = len(Finder(self.settings().decision[self.settings().use_decision], None, self.settings().finder).passages(doc))

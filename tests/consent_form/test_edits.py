@@ -38,3 +38,23 @@ def test_edits_keep_citations_and_refuse_what_is_not_theirs():
     for wrong in ({"texts": []}, {"texts": {"S1": 5}}, {"answers": {"privacy": "x" * 5001}}, {"accepted": "all"}, {"choices": []}):
         with pytest.raises(Bad, match="expected form"):
             edits.edited(section, wrong)
+
+
+def test_the_list_of_documents_shows_how_far_a_review_is():
+    plan = TEMPLATE.section("results")
+    section = Drafter(None, TEMPLATE, None, None).section(plan, {}, "patients") | {"problems": [{"statement": None, "kind": "rule", "text": "a", "must_fix": True}, {"statement": None, "kind": "reading", "text": "b", "must_fix": False}]}
+    assert edits.standing({"sections": [section]}, TEMPLATE) == {"points": 2, "approved": 0, "sections": 1}
+    edits.edited(section, {"approved": True, "accepted": [[None, "a"]], "choices": {"registered": "yes"}}, plan)
+    assert edits.standing({"sections": [section]}, TEMPLATE) == {"points": 0, "approved": 1, "sections": 1}
+
+
+def test_a_person_can_write_a_part_that_is_empty():
+    plan = next(s for s in TEMPLATE.sections if any(b.write for b in s.blocks))
+    block = next(b.id for b in plan.blocks if b.write)
+    for note in ({"text": "This part has no text: X", "block": block}, {"text": f"The part '{block}' has no text."}):         # also in a draft of an older version
+        section = {"statements": [], "missing": [], "approved": False, "problems": [{"statement": None, "kind": "empty"} | note]}
+        for _ in range(2):                                                                      # sent twice, added once
+            edits.edited(section, {"added": {block: " It may  help. "}}, plan)
+        assert section["statements"] == [{"id": "S1", "block": block, "group": "", "text": "It may help.", "cites": [], "edited": True}] and not section["problems"]
+    with pytest.raises(Bad, match="no such part"):
+        edits.edited(section, {"added": {"elsewhere": "x"}}, plan)

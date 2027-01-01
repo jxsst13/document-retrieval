@@ -17,7 +17,8 @@ MAX_CHARS = 2000                    # of the description of the reader, and of t
 
 def options(drafts):
     """What the page must know about each template."""
-    return [{"id": t.id, "name": t.name, "fields": t.fields, "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in drafts.templates().values()]
+    return [{"id": t.id, "name": t.name, "fields": [{"id": f, "label": label, "group": t.groups.get(f, ""), "always": f in {name for _, name in t.cover}} for f, label in t.fields.items()],
+             "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in drafts.templates().values()]
 
 
 def routes(drafts, api):
@@ -58,7 +59,7 @@ def routes(drafts, api):
             with drafts.lock:
                 draft = drafts.newest(doc_id)
                 if draft["id"] != body.get("draft"):
-                    raise Bad("There is a newer draft. Reload the page to see it.")
+                    raise Bad("There is a newer draft. Copy the text you still need from here, then reload the page.")
                 draft["fields"] = draft.get("fields", {}) | {k: " ".join(v.split()) for k, v in given.items()}
                 return drafts.save(doc_id, draft)
         return show(await run_in_threadpool(save))
