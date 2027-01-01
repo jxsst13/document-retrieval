@@ -285,9 +285,10 @@ async function edit(id) {
   if (!await commit()) return;
   const s = form.sections[place], t = s.statements.find(t => t.id == id);
   if (!t) return section();
+  const compared = [...document.querySelectorAll('#section .st')].find(e => e.dataset.key == id)?.querySelector('.ref.on');       // a page the person opened stays
   editing = id; section();
   const first = t.cites.map(k => k.split('.')[0]).filter(k => s.passages[k]);
-  if (first.length && !s.problems.some(p => p.near == id && key_of(p) == focus)) source(s.passages, first.filter(k => s.passages[k].page == s.passages[first[0]].page));
+  if (first.length && !compared && !s.problems.some(p => p.near == id && key_of(p) == focus)) source(s.passages, first.filter(k => s.passages[k].page == s.passages[first[0]].page));
   $('edit').focus({preventScroll: true});
 }
 

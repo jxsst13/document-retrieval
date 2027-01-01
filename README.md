@@ -23,7 +23,7 @@ It reads PDF and Word files through [Document Parser](https://github.com/jxsst13
 
 ![Recording: a question about confidentiality, the passages found, and the protocol page with one of them marked](docs/images/find-evidence.gif)
 
-**Draft a consent form.** The checker's notes are in yellow. Here it caught a mistake. Click the source, compare, and correct the sentence.
+**Draft a consent form.** What needs a decision is in yellow. Here the checker caught a mistake. Click the source, compare, and correct the sentence.
 
 ![Recording: a note from the checker in the procedures section, the protocol page behind the sentence, and the corrected sentence](docs/images/review-consent-form.gif)
 
