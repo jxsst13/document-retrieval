@@ -2,7 +2,7 @@
 
     uv run experiments/consent_repeats.py sol [--dry]
 
-`checker_cases/repeats.json` has nine sections of real drafts, each with one planted repeat (S99), and the ten pairs that an earlier check,
+`checker_cases/repeats.json`, which is not in the repository because it quotes protocols at length, has nine sections of real drafts, each with one planted repeat (S99), and the ten pairs that an earlier check,
 which counted shared words, had flagged. Which of those are real repeats was judged by Claude and not reviewed by a person. Only the
 passages that the statements cite are shown. --dry asks nothing and prints the size of the requests.
 """

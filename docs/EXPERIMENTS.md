@@ -140,7 +140,7 @@ section. Haiku and Sonnet each ran five times per document.
 
 Only 3 of the unsure passages are needed ones, all for one question of one document, so this test shows how well a second opinion
 filters, not how reliably it rescues. A majority of three runs gives 98% same picks for both models, but those trios share runs.
-Numbers: `results/second_opinion.txt`; run `python3 experiments/second_opinion.py`. Prompts and answers: `results/second`.
+Numbers: `results/second_opinion.txt`; run `python3 experiments/second_opinion.py`. Answers: `results/second`. The prompts quoted the documents at length and are not in the repository.
 
 ## 4. Search only: an LLM writes the terms, code does the rest
 
@@ -266,33 +266,18 @@ python3 experiments/thresholds.py    # round two: thresholds on unseen documents
 python3 -m pytest tests
 ```
 
-The tests need no data. The experiments need only Python, the saved runs and the `data` folder, which is not in git: see below. `experiments/prompts.md` holds the exact instructions given to Haiku.
+The tests need no data. The experiments need only Python, the saved runs and a `data` folder with the test documents and answer keys, which is not in the repository. `experiments/prompts.md` holds the exact instructions given to Haiku.
 `experiments/score_strands.py` needs `strands-decider` and about 14 GB of memory; it resumes where it stopped.
 `experiments/score_gemini.py` needs `GEMINI_API_KEY`, or a proxy that adds the key; it waits to stay within the free tier.
 The agent's limits were 40 calls, 120,000 characters read, and no repeated calls.
 
-### Get the data
-
-`data` holds copies of public documents and the answer keys. Git ignores it, so a fresh clone does not have it and your own files there are
-never committed. The app and the tests do not need it. The version that the results here were measured with is in the history:
-
-```
-git restore --source=925862b -- data
-```
-
-This overwrites files of the same name in your `data` folder. The protocols are also on [ClinicalTrials.gov](https://clinicaltrials.gov) under
-their NCT numbers, and Document Parser turns them into the JSON used here. The answer keys (`labels.json`, `plans.json`, `tests` and
-`consent-forms/test-set.json`) exist only in the history and in local copies.
-
-### Where the data is
+### Where the results are
 
 | Folder | Content |
 |---|---|
-| `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
-| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with. `test-set.json` lists ten more, picked by chance with `experiments/pick_protocols.py`: five to develop with, five to leave untouched until the end |
 | `results/runs` | every Haiku output and the agent's call logs |
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |
 | `results/compare` | output of `experiments/compare.py` |
-| `results/consent` | drafts, checker tests and comparisons with real forms |
+| `results/consent` | drafts as Word files, checker tests and comparisons with real forms |
 | `results/*.txt` | printed output of the scripts |
