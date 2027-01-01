@@ -3,11 +3,13 @@
     uv run experiments/consent_draft.py data/NCT04973696.json results/consent/NCT04973696 --writer sonnet --checker sonnet
 
 --writer and --checker also take provider:model, such as gemini:gemini-3.6-flash. --group describes the patients in your
-own words; without it the description is read from the protocol.
+own words; without it the description is read from the protocol. --others takes package inserts (PDF, Word or parsed JSON) to read next to it.
 """
 import argparse
 import json
 from pathlib import Path
+
+from document_parser import parse_many
 
 from docretrieval.drafting import template
 from docretrieval.drafting.word import document
@@ -16,6 +18,16 @@ from docretrieval.finder import Finder
 from docretrieval.settings import ModelSettings, load
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def parsed(path):
+    path = Path(path)
+    if path.suffix == ".json":
+        return json.loads(path.read_text(encoding="utf-8"))
+    _, document = next(iter(parse_many([path], workers=1, timeout=300, memory_mb=2000)))
+    if isinstance(document, Exception):
+        raise document
+    return document.to_dict()
 
 
 def save(draft, form, folder):
@@ -31,6 +43,7 @@ def main():
     given.add_argument("document")
     given.add_argument("folder")
     given.add_argument("--group", default="")
+    given.add_argument("--others", nargs="+", default=[], metavar="FILE")
     given.add_argument("--writer")
     given.add_argument("--checker")
     given.add_argument("--decision")
@@ -44,8 +57,8 @@ def main():
         settings.llm[name] = ModelSettings(name, provider, model, 100_000)
     finder = Finder.from_settings(settings, given.decision, given.finder_llm, given.cache)
     maker = Drafter.from_settings(settings, form, given.cache, finder, given.writer, given.checker)
-    doc, say = json.loads(Path(given.document).read_text(encoding="utf-8")), lambda text: print(text, flush=True)
-    draft = maker.draft(doc, given.group, progress=say) | {
+    doc, say = parsed(given.document), lambda text: print(text, flush=True)
+    draft = maker.draft(doc, given.group, progress=say, others={Path(o).stem: parsed(o) for o in given.others}) | {
         "models": {"finder": finder.decision.model, "unsure passages": finder.llm.model, "writer": maker.write.model.model, "checker": maker.checker.ask.model.model}}
     save(draft, form, given.folder)
     for s in draft["sections"]:

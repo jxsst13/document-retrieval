@@ -24,6 +24,20 @@ from .text import grade, numbers, sentence_keys, times
 LEFTOVER = re.compile(r"[\[\]{}<>]|_{3,}|\bX{2,}\b|\bTBD\b|\bif applicable\b|\blorem\b", re.I)
 
 
+def by_document(passages):
+    """-> [("", passages of the source), ("YESCARTA label", its passages), ...]. Only passages of other documents carry a name."""
+    out = {"": {}}
+    for k, p in passages.items():
+        out.setdefault(p.get("document", ""), {})[k] = p
+    return list(out.items())
+
+
+def material(passages, source):
+    """All passages as the models read them: those of the source, then those of each other document under its name."""
+    first, *others = by_document(passages)
+    return "\n\n".join([f"# {source.capitalize()} passages\n\n" + shown(first[1]), *(f"# Passages of another document: {name}\n\n" + shown(own) for name, own in others)])
+
+
 def shown(passages):
     """Passages with a key on every sentence, under their headings."""
     keys, out, last = sentence_keys(passages), [], None
@@ -56,6 +70,7 @@ class Draft:
     headings: dict              # {"P42": heading}
     kind: object
     reading_grade: float
+    others: frozenset = frozenset()         # the passages of other documents than the source
 
     def cites(self, statement):
         return [c for c in statement["cites"] if c in self.keys]
@@ -92,7 +107,8 @@ def number(d):
             wrong = [f"{n:g} {unit}s" for n, unit in sorted(times(s["text"]) - times(source)) if n not in odd]
             if odd or wrong:
                 where = [f"“{around(s['text'], n)}”" for n in dict.fromkeys([*odd, *(n for n, unit in times(s["text"]) - times(source))])]
-                out.append(problem(s["id"], "number", f"Confirm {', '.join([f'{n:g}' for n in odd] + wrong)} in {', '.join(where)}. The {d.kind.source} sentences "
+                of = "" if any(c.split(".")[0] in d.others for c in cites) else f"{d.kind.source} "
+                out.append(problem(s["id"], "number", f"Confirm {', '.join([f'{n:g}' for n in odd] + wrong)} in {', '.join(where)}. The {of}sentences "
                                                       "that this statement cites do not give it. It may be calculated, or stand elsewhere."))
     return out
 
@@ -148,7 +164,8 @@ class Checker:
         return [p | {"must_fix": p["kind"] not in self.kind.minor_problems and p.get("must_fix", True)} for p in found]
 
     def by_code(self, section, statements, passages):
-        draft = Draft(section, statements, sentence_keys(passages), {k: p["heading"] for k, p in passages.items()}, self.kind, self.reading_grade)
+        draft = Draft(section, statements, sentence_keys(passages), {k: p["heading"] for k, p in passages.items()}, self.kind, self.reading_grade,
+                      frozenset(k for k, p in passages.items() if p.get("document")))
         return [found for check in CODE_CHECKS for found in check(draft)]
 
     # --- what needs judgement ---
@@ -175,8 +192,8 @@ class Checker:
             f"{self.kind.intro}: {group}", section.shown,
             "# Rules\n" + "\n".join(f"[{r.id}] {r.check}" for r in section.rules),
             f"# Listed as not in the {self.kind.source}\n" + ("\n".join(f"[{m}] {rules[m].blank}" for m in missing if m in rules) or "nothing"),
-            "# Draft\n" + "\n".join(lines), f"# {self.kind.source.capitalize()} passages\n\n" + shown(passages)])
-        reply = self.ask(self.kind.checker(), prompt, schema)
+            "# Draft\n" + "\n".join(lines), material(passages, self.kind.source)])
+        reply = self.ask(self.kind.checker(len(by_document(passages)) > 1), prompt, schema)
         try:
             out, keys, cited = [], sentence_keys(passages), {s["id"]: s["cites"] for s in statements}
             if set(reply["statements"]) != set(ids) or set(reply["rules"]) != set(rules):

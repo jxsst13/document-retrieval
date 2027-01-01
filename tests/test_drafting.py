@@ -20,7 +20,7 @@ from docretrieval.drafting import text  # noqa: E402
 from docretrieval.drafting import layout  # noqa: E402
 from docretrieval.drafting.layout import near  # noqa: E402
 from docretrieval.drafting.checker import Checker  # noqa: E402
-from docretrieval.drafting.word import document, named, note  # noqa: E402
+from docretrieval.drafting.word import document, named, note, quotes, seen_on  # noqa: E402
 from docretrieval.drafting.writer import Drafter, with_stem  # noqa: E402
 from docretrieval.http import ModelError  # noqa: E402
 
@@ -458,3 +458,78 @@ def test_a_section_with_an_open_choice_cannot_be_approved():
     assert not section["approved"]
     app_module.edited(section, {"approved": True, "choices": {"registered": "yes"}}, plan)
     assert section["approved"]
+
+
+LABEL = {"P10004": {"heading": "WARNINGS", "page": 12, "places": [], "document": "Painex label", "text": "Painex can cause severe liver failure. Nausea occurred in 20% of patients."}}
+
+
+def test_rules_for_other_documents_only_when_there_are_any():
+    """Without package inserts every request reads as before, so saved replies and tests of the rules stay valid."""
+    asked = []
+    draft = lambda passages: [asked.clear(), Drafter(None, TEMPLATE, write, Checker(check, KIND), 0).section(RISKS, passages, "Patients"), " ".join(asked)][1:]
+
+    def write(system, prompt, schema):
+        asked.append(system + prompt)
+        return {"statements": [{"block": "risks", "group": "Painex", "text": "Painex can harm your liver.", "cites": ["P9.1", "P10004.1", "P10004.9"]}], "missing": []}
+
+    def check(system, prompt, schema):
+        asked.append(system + prompt)
+        return judge(system, prompt, schema)
+    others = [r.text.replace("{source}", "protocol") for step in ("draft.others", "check.others") for r in KIND.steps[step]]
+    _, text = draft(PASSAGES)
+    assert len(others) > 4 and not any(o in text for o in others) and "# Passages of another" not in text
+    out, text = draft(PASSAGES | LABEL)
+    assert all(text.count(o) == 1 for o in others) and text.count("# Passages of another document: Painex label\n\n## WARNINGS\n\n[P10004.1]") == 2
+    assert out["statements"][0]["cites"] == ["P9.1", "P10004.1"]
+
+
+def test_evidence_of_other_documents_is_kept_apart():
+    class Finder:
+        def __init__(self):
+            self.asked = []
+
+        def find(self, doc, questions, progress):
+            self.asked.append((doc["id"], list(questions)))
+            rows = [{"passage": "P4", "probability": .9, "verdict": "evidence"}, {"passage": "P5", "probability": .4, "verdict": "unsure"}]
+            return {"passages": {k: {"heading": doc["id"], "page": 1, "text": "x", "places": []} for k in ("P4", "P5")}, "warnings": [],
+                    "questions": {q: {"passages": rows if doc["id"] != "empty" else []} for q in questions}}
+        passages = staticmethod(lambda doc: [type("P", (), {"id": n}) for n in (4, 5)])
+        fitting = staticmethod(lambda P, rank, room: (P, 0))
+    finder, write = Finder(), lambda *a: None
+    write.model = None
+    maker = Drafter(finder, TEMPLATE, write, Checker(judge, KIND))
+    passages, warnings = maker.sources({"id": "protocol"}, {"A": {"id": "a"}, "B": {"id": "empty"}, "C": {"id": "c"}}, RISKS)
+    assert {k: p.get("document") for k, p in passages.items()} == {"P4": None, "P5": None, "P10004": "A", "P30004": "C"}        # unsure ones only from the protocol
+    assert len(warnings) == 1 and warnings[0].startswith("B: ") and finder.asked[1] == ("a", list(RISKS.other_questions))
+    assert set(maker.sources({"id": "protocol"}, {"A": {"id": "a"}}, PURPOSE)[0]) == {"P4"}
+
+
+def test_notes_and_evidence_name_the_other_document():
+    saved = {"statements": [statement(cites=["P9.1", "P10004.1"])], "passages": PASSAGES | LABEL}
+    assert named("Not given (P7.1, P10004.1, P9.1, P7.1).", saved) == "Not given (page 4, “Painex label” page 12, pages 6 and 4)."
+    assert seen_on({"where": ["P7.1", "P10004.2", "P9.1"]}, saved) == "pages 4 and 6, “Painex label” page 12"
+    assert [q.split(",")[0] for q in quotes(saved["statements"][0], saved["passages"])] == ["Protocol p. 6", "Painex label p. 12"]
+    found = Checker(judge, KIND).by_code(RISKS, [statement(text="About 30 in 100 people felt sick.", cites=["P10004.2"])], PASSAGES | LABEL)
+    assert "The sentences that this statement cites" in found[0]["text"]
+
+
+def test_the_app_reads_the_chosen_inserts(tmp_path, monkeypatch):
+    protocol, one, two = ("%032x" % n for n in (1, 2, 3))
+    for i, name in ((protocol, "study.pdf"), (one, "label.pdf"), (two, "label.PDF")):
+        (tmp_path / i).mkdir()
+        (tmp_path / i / "about.json").write_text(json.dumps({"id": i, "name": name}))
+        (tmp_path / i / "parsed.json").write_text(json.dumps({"id": i}))
+    given = []
+
+    class Form:
+        def draft(self, doc, group, title, progress, others):
+            given.append({name: d["id"] for name, d in others.items()})
+            return saved()
+    monkeypatch.setattr(app_module.App, "form", lambda *a: Form())
+    web = TestClient(app_module.build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers={"X-Section-Finder": "1"})
+    at = f"/api/documents/{protocol}/consent/draft"
+    job = web.post(at, json={"others": [one, two]}).json()["job"]
+    while (now := web.get(f"/api/jobs/{job}").json())["state"] == "running":
+        time.sleep(.02)
+    assert given == [{"label": one, "label (2)": two}] == [now["result"]["others"]]
+    assert all(web.post(at, json={"others": bad}).status_code == 400 for bad in ([protocol], ["%032x" % 9], "label", [1]))

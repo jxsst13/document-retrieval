@@ -58,6 +58,7 @@ class Section:
     blocks: tuple[Block, ...]
     rules: tuple[Rule, ...]
     include_unsure: bool = False
+    other_questions: dict[str, str] = field(default_factory=dict)          # what other documents, such as package inserts, are asked
     scope: str = ""             # what belongs here and what belongs in another section
     label: str = ""             # a short name for the page
     from_sections: tuple[str, ...] = ()         # written last, from the passages that these sections cite. Questions then only serve the choices
@@ -129,8 +130,11 @@ def _section(s, fields):
     asks = any(b.options and b.decided_by == "model" for b in blocks)
     if (written or asks) and not s.get("question") and not s.get("from_sections"):
         raise ValueError(f"{s['id']}: needs [[section.question]] or from_sections")
+    if s.get("other_question") and not s.get("question"):
+        raise ValueError(f"{s['id']}: [[section.other_question]] needs [[section.question]] too")
     return Section(s["id"], s["heading"], {q["label"]: q["ask"] for q in s.get("question", [])}, blocks,
-                   _unique(rules, f"{s['id']}: rules") if written or rules else (), s.get("include_unsure", False), s.get("scope", ""),
+                   _unique(rules, f"{s['id']}: rules") if written or rules else (), s.get("include_unsure", False),
+                   {q["label"]: q["ask"] for q in s.get("other_question", [])}, s.get("scope", ""),
                    s.get("label", ""), tuple(s.get("from_sections", ())))
 
 

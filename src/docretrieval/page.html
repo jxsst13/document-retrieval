@@ -57,6 +57,10 @@ textarea{width:100%;resize:vertical;min-height:64px}
     <h2><label for="template">Template</label></h2>
     <select id="template" style="width:100%"></select>
     <p class="soft">Drafts the form for the study's patients. The app reads the study title and who the patients are from the protocol.</p>
+    <h2>Package inserts</h2>
+    <p class="soft">Optional. A protocol often leaves out the known risks of approved drugs. Add their package inserts and tick the ones to use.</p>
+    <div id="others"></div>
+    <p><button id="add_other" class="busy">Add a package insert</button><input id="other_file" type="file" accept=".pdf,.docx" hidden></p>
     <p><button id="draft" class="main">Draft the consent form</button></p>
   </div>
   <div id="find_side">
@@ -156,6 +160,13 @@ function documents() {
       if (doc?.id == d.id) { doc = null; clear() }
       documents(); buttons();
     }}))));
+  others();
+}
+const ticked = () => [...document.querySelectorAll('#others input:checked')].map(i => i.value);
+function others() {                              // the documents to read next to the protocol
+  const on = ticked(), rest = options.documents.filter(d => d.id != doc?.id);
+  $('others').replaceChildren(...(rest.length ? rest.map(d => make('label', {className: 'row'}, make('input', {type: 'checkbox', value: d.id, checked: on.includes(d.id)}), d.name))
+    : [make('p', {className: 'soft', textContent: 'No other document is uploaded yet.'})]));
 }
 function clear() { found = null; form = null; answers = {}; $('tabs').replaceChildren(); $('results').replaceChildren(); $('view').replaceChildren() }
 function pick(d) {
@@ -173,11 +184,12 @@ function topics() {
   $('topics').replaceChildren(...useCase().questions.map(q => make('label', {className: 'row', title: q.ask}, make('input', {type: 'checkbox', value: q.label}), q.label)));
 }
 
-function upload(file) {
+function upload(file, beside) {                  // beside: read next to the protocol, which stays selected
   if (!file) return;
   const form = new FormData(); form.append('file', file);
   work(() => call('/api/documents', form), about => {
     options.documents = [about, ...options.documents.filter(d => d.id != about.id)];
+    if (beside) { documents(); const box = document.querySelector(`#others input[value="${about.id}"]`); if (box) box.checked = true; return }
     busy = false; pick(about);
   });
 }
@@ -259,14 +271,14 @@ async function consent() {
 }
 
 function draft() {
-  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, ...wish()}), result => { form = result; place = 0; review() });
+  work(() => call(`/api/documents/${doc.id}/consent/draft`, {template: $('template').value, others: ticked(), ...wish()}), result => { form = result; place = 0; review() });
 }
 
 function named(text, s) {                        // the keys that code and models use (S25, P12.3) as words a person can follow
   return text.split(/\b([SP]\d+(?:\.\d+)?)\b/).map((part, n) => {
     const other = n % 2 && s.statements.find(t => t.id == part), passage = n % 2 && s.passages[part.split('.')[0]];
     if (other) return make('button', {className: 'jump', title: 'Go to this statement', textContent: `“${other.text.split(/\s+/).slice(0, 8).join(' ')} …”` + (other.group ? ` under “${other.group}”` : ''), onclick: () => go($('text-' + other.id).closest('.st'))});
-    return passage?.page ? `page ${passage.page}` : part;
+    return passage?.page ? (passage.document ? `“${passage.document}” ` : '') + `page ${passage.page}` : part;
   });
 }
 
@@ -306,8 +318,8 @@ function review() {
   const problems = list => list.map(p => make('div', {className: 'problem ' + (p.accepted || p.must_fix === false ? 'ok' : 'open')}, make('span', {}, p.accepted ? 'Accepted: ' : p.must_fix === false ? 'Nice to have: ' : 'Must fix: ', ...named(p.statement ? p.text.replace(/^This (statement )?(?=says|does)/, 'The statement above ') : p.text, s),
       ...(p.points || []).map(t => make('div', {}, '• ', ...named(t, s))), p.detail ? make('div', {className: 'soft'}, ...named(p.detail, s)) : '', p.pages ? make('div', {className: 'soft'}, `See ${p.pages}.`) : ''),
     p.accepted || p.must_fix === false ? null : make('button', {textContent: 'OK as it is', onclick: () => save_edits({accepted: [[p.statement, p.text]]})})));
-  const cites = keys => [...new Set(keys.map(c => c.split('.')[0]))].filter(k => s.passages[k]).map(k => make('button', {className: 'cite', style: 'background:var(--mint)', title: s.passages[k].heading, textContent: s.passages[k].page ? `p. ${s.passages[k].page}` : k,
-    onclick: e => { const q = e.target.closest('.st').querySelector('.quote'); q.hidden = false; q.textContent = `${s.passages[k].heading}: ${s.passages[k].text}`; if (doc.kind == 'pdf') show(k) }}));
+  const cites = keys => [...new Set(keys.map(c => c.split('.')[0]))].filter(k => s.passages[k]).map(k => make('button', {className: 'cite', style: 'background:var(--mint)', title: s.passages[k].heading, textContent: (s.passages[k].document ? s.passages[k].document + ', ' : '') + (s.passages[k].page ? `p. ${s.passages[k].page}` : k),
+    onclick: e => { const q = e.target.closest('.st').querySelector('.quote'); q.hidden = false; q.textContent = `${s.passages[k].heading}: ${s.passages[k].text}`; show(k) }}));
   const written = i => {
     const rows = [], own = s.statements.filter(t => t.block == i.block);
     let group = '';
@@ -336,6 +348,7 @@ function review() {
   $('results').replaceChildren(
     make('h2', {id: 'question', textContent: s.heading}),
     make('p', {className: 'soft', textContent: `${form.title || 'No study title found'}. For ${form.group}`}),
+    Object.keys(form.others || {}).length ? make('p', {className: 'soft', textContent: `Also read for the risks: ${Object.keys(form.others).join(', ')}`}) : '',
     make('p', {className: 'soft'}, s.unchecked ? 'Changed since the last check. ' : '', left ? `${left} ${left == 1 ? 'point needs' : 'points need'} your decision, in yellow. ` : 'Nothing is open here. ',
       left ? make('button', {className: 'jump', textContent: 'Show the next one', onclick: () => { const all = [...document.querySelectorAll('.problem.open')]; go(all[seen++ % all.length]) }}) : null),
     make('p', {className: 'soft', textContent: (s.items.some(i => i.type == 'text') ? 'Text with a grey bar is the template\'s own and cannot be changed here. ' : '') + (s.statements.length ? 'Text on blue was written by the app. You can change it. To delete a statement, clear its box.' : '')}),
@@ -391,18 +404,20 @@ async function show(key) {
   for (const e of document.querySelectorAll('.hit.at')) e.classList.remove('at');
   const card = $('hit-' + key);
   if (card) { card.classList.add('at'); card.scrollIntoView({block: 'nearest'}) }
-  if (doc.kind == 'pdf' && passages()[key].page) await page(passages()[key].page, key);
+  const passage = passages()[key], from = passage.document ? options.documents.find(d => d.id == form.others[passage.document]) : doc;
+  if (!from) return say(`“${passage.document}” is not here any more, so its page cannot be shown.`, true);
+  if (from.kind == 'pdf' && passage.page) await page(passage.page, key, from);
 }
-async function page(number, key) {
-  const reply = await fetch(`/api/documents/${doc.id}/pages/${number}`).catch(() => null);
+async function page(number, key, from) {
+  const reply = await fetch(`/api/documents/${from.id}/pages/${number}`).catch(() => null);
   if (!reply?.ok) return say('The page could not be shown.', true);
   const [w, h] = reply.headers.get('X-Page-Size').split(' ').map(Number), url = URL.createObjectURL(await reply.blob());
   const boxes = (key ? passages()[key].places : []).filter(([n]) => n == number).map(([, [l, t, r, b]]) => {
     const i = make('i'); Object.assign(i.style, {left: l / w * 100 + '%', top: t / h * 100 + '%', width: (r - l) / w * 100 + '%', height: (b - t) / h * 100 + '%'}); return i });
   const image = make('img', {src: url, alt: `Page ${number}`, onload: () => { URL.revokeObjectURL(url); (boxes[0] || image).scrollIntoView({block: boxes[0] ? 'center' : 'start'}) }});
   $('view').replaceChildren(make('div', {className: 'bar'},
-    make('button', {textContent: 'Previous', disabled: number <= 1, onclick: () => page(number - 1, key)}), make('span', {textContent: `Page ${number} of ${doc.pages}`}),
-    make('button', {textContent: 'Next', disabled: number >= doc.pages, onclick: () => page(number + 1, key)})), make('div', {id: 'sheet'}, image, ...boxes));
+    make('button', {textContent: 'Previous', disabled: number <= 1, onclick: () => page(number - 1, key, from)}), make('span', {textContent: (from == doc ? '' : from.name + ', ') + `Page ${number} of ${from.pages}`}),
+    make('button', {textContent: 'Next', disabled: number >= from.pages, onclick: () => page(number + 1, key, from)})), make('div', {id: 'sheet'}, image, ...boxes));
 }
 
 function save() {
@@ -412,6 +427,8 @@ function save() {
 }
 
 $('file').onchange = e => { upload(e.target.files[0]); e.target.value = '' };
+$('add_other').onclick = () => $('other_file').click();
+$('other_file').onchange = e => { upload(e.target.files[0], true); e.target.value = '' };
 $('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over') };
 $('drop').ondragleave = () => $('drop').classList.remove('over');
 $('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files[0]) };
