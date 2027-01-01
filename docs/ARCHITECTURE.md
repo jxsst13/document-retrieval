@@ -34,7 +34,7 @@ flowchart TB
 There are five layers, each in its own folder, and each one uses only those below it:
 
 1. **The app in the browser** (`web/`) handles uploads, searches and the page. It holds no knowledge of how evidence is found, and adds the consent form app to itself.
-2. **The consent form app** (`consent_form/`) handles the saved drafts, the person's edits and the download. All code that is only for consent forms is here.
+2. **The consent form app** (`consent_form/`) handles the saved drafts, the person's edits and the download. The code that is only for consent forms is here, except a few lines named below.
 3. **Drafting** (`drafting/`) turns a source document and a template into a checked draft. It asks the finder for evidence. The finder does not know that drafting exists.
 4. **The finder** (`finding/`) turns a question into evidence from one document. It works without the app and without drafting, from Python or a script.
 5. **Models** (`models/`) sends requests to the AI models, keeps to their rate limits and saves the replies. It knows nothing about documents or forms.
@@ -67,7 +67,7 @@ src/groundeddraft/
     app.py           starts the app; --check tests the connection to every model
     routes.py        the addresses for documents, evidence and jobs
     page.html        the page, without outside scripts
-  consent_form/    everything that is only for consent forms
+  consent_form/    the consent form app
     routes.py        the addresses for drafts
     drafts.py        saves and loads drafts, and makes the drafter
     edits.py         a person's edits to a draft, and when a section counts as approved
