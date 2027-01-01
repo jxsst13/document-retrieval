@@ -41,14 +41,6 @@ The writer gets these rules, the rules of the section (below), and the evidence.
 - Say each thing once, in one place. Put facts that belong together into one statement instead of one statement for each. _(common)_
 - Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity. _(common)_
 
-Only when the section also has passages of other documents, such as package inserts:
-
-- A package insert lists far more than a consent form should. Of each drug or device, give the serious risks it warns about, above all those in a boxed warning, and the common side effects. Leave out rare ones that are not serious, laboratory values, advice for doctors, and risks of uses that this study does not have. _(consent form)_
-- Its numbers are about the people in earlier studies, not about the reader. Say so, such as 'In earlier studies, about 2 in 10 people had ...'. If it has numbers for several groups, take the group closest to this study by illness, dose and treatment. If none is close, say how likely the risk is in words. _(consent form)_
-- Passages of other documents follow those of the protocol, each under the name of its document. What is said above about the protocol passages holds for them too, and you cite them in the same way. _(common)_
-- The protocol decides what applies to the reader. Use another document only for something that the protocol shows the reader gets or does, and only for what this section asks for. If the two differ, follow the protocol. _(common)_
-- Write facts on the same thing from both into one statement and cite both. Do not name the other documents in the text. _(common)_
-
 How to fill in the answer, which has fixed fields:
 
 - One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3. _(common)_
@@ -104,13 +96,6 @@ What is said twice:
 
 - Name a statement only if it tells the reader nothing that one other statement of the section does not say already. Name that other statement too. _(common)_
 - Statements that share words or numbers but are about different things, visits or times are no repeat. Neither is a short overview followed by the details. _(common)_
-
-Only when the section also has passages of other documents:
-
-- Some passages come from other documents than the protocol, each under the name of its document. They count as evidence in all questions above, in the same way as the protocol. _(common)_
-- A statement is not supported if it uses another document for something that the protocol does not show the reader gets or does, or if it contradicts the protocol. _(common)_
-- From a package insert, only a serious risk or a common side effect of something that participants get in the study can be an omission. Rare effects that are not serious, laboratory values, advice for doctors and other uses are none. _(consent form)_
-- A drug or device counts as covered if the section gives the serious risks and the common side effects that its own package insert names. _(consent form)_
 
 ### 3. Revise
 
@@ -266,12 +251,6 @@ The section finder is asked:
 - What are the risks in pregnancy, and is birth control required?
 - Which study procedures use radiation?
 - For which drugs, devices or procedures does the protocol refer to another document, such as a package insert or an investigator's brochure?
-
-Other documents, such as package inserts, are asked:
-
-- What serious risks does the document warn about, such as in a boxed warning or under warnings and precautions?
-- What are the most common side effects or adverse reactions, and how often do they occur?
-- What are the risks in pregnancy and breastfeeding, and is birth control advised?
 
 The writer is told:
 

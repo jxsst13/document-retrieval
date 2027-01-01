@@ -39,7 +39,7 @@ from .llms import METER
 from .settings import EFFORTS, cost, load
 
 MAX_BYTES = 100_000_000
-MAX_QUESTIONS, MAX_QUESTION_CHARS, MAX_OTHERS, KEPT_JOBS = 40, 2000, 10, 50
+MAX_QUESTIONS, MAX_QUESTION_CHARS, KEPT_JOBS = 40, 2000, 50
 
 
 class Bad(Exception):
@@ -154,21 +154,6 @@ class App:
         if template_id not in templates:
             raise Bad("There is no such template.")
         return Drafter.from_settings(self.settings(), templates[template_id], self.path(doc_id) / "cache", self.finder(doc_id, wish))
-
-    def others(self, doc_id, ids):
-        """{name: id} of the documents to read next to the protocol, such as package inserts. The name stands in the evidence, so no two are the same."""
-        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids) or len(ids) > MAX_OTHERS or doc_id in ids:
-            raise Bad(f"Pick up to {MAX_OTHERS} other documents, not the protocol itself.")
-        out = {}
-        for i in dict.fromkeys(ids):
-            about = json.loads((self.path(i) / "about.json").read_text(encoding="utf-8"))
-            name = base = re.sub(r"\.(pdf|docx)$", "", about["name"], flags=re.I)
-            for n in itertools.count(2):
-                if name not in out:
-                    break
-                name = f"{base} ({n})"
-            out[name] = i
-        return out
 
     def drafts(self, doc_id):
         return sorted((self.path(doc_id) / "consent").glob("*.json"))
@@ -359,11 +344,9 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
         if not all(isinstance(t, str) and len(t) <= MAX_QUESTION_CHARS for t in (group, title)):
             raise Bad(f"The description and the title can have up to {MAX_QUESTION_CHARS} characters.")
 
-        others = app.others(doc_id, body.get("others") or [])
-
         def work(progress):
-            draft = form.draft(app.parsed(doc_id), group, title=title, progress=progress, others={name: app.parsed(i) for name, i in others.items()})
-            return show(app.save_draft(doc_id, draft | {"others": others} | {"id": str(time.time_ns())}, new=True))
+            draft = form.draft(app.parsed(doc_id), group, title=title, progress=progress)
+            return show(app.save_draft(doc_id, draft | {"id": str(time.time_ns())}, new=True))
         return {"job": app.start(work)}
 
     def show(draft):
