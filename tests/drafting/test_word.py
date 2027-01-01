@@ -3,8 +3,8 @@ import io
 
 from docx import Document
 
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.drafting.word import document, named, note
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.drafting.word import document, named, note
 from helpers import PASSAGES, TEMPLATE, saved, statement
 
 

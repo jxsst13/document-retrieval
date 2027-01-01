@@ -12,7 +12,7 @@ How to run and change the app. What happens inside is in [Design](DESIGN.md). Al
 
 ## Find evidence
 
-1. Start the app with `uv run section-finder` and open http://127.0.0.1:8080.
+1. Start the app with `uv run groundeddraft` and open http://127.0.0.1:8080.
 2. Upload a PDF or Word file of up to 100 MB.
 3. Pick a use case and its questions, or write your own, and press **Find evidence**.
 
@@ -23,7 +23,7 @@ Documents and results are kept in `workspace/`. **Remove** deletes a document wi
 **The text of the document goes to the models you choose.** Google uses content sent through its free tier to improve its products
 ([pricing](https://aistudio.google.com/docs/pricing)), so send only public documents that way.
 
-Other folders, settings files and ports: `uv run section-finder --help`.
+Other folders, settings files and ports: `uv run groundeddraft --help`.
 
 ## Draft a consent form
 
@@ -60,7 +60,7 @@ Both are chosen under `[use]` in [`settings.toml`](../settings.toml). The app's 
 
 - Keys are read from environment variables only. Never put one in a file.
 - For Microsoft, set `AZURE_DECISION_ENDPOINT="https://YOUR-RESOURCE.services.ai.azure.com"` and put the name of your deployment in `settings.toml`.
-- For Strands, start the app with `uv run --with strands-decider section-finder`.
+- For Strands, start the app with `uv run --with strands-decider groundeddraft`.
 - `max_input_tokens` is the most to send in one request. A longer document is sent in parts.
 
 Under `[drafting]` you choose the writer, the checker, the reading grade and the number of revisions. By default the LLM under `[use]` both writes and
@@ -75,9 +75,9 @@ checks. The tested drafts of the ten public studies used GPT-6 Luna to find and 
 | another sponsor's or IRB's form | copy [`templates/nih-lead-site.toml`](../templates/nih-lead-site.toml) and change its wording, questions and rules. Its first lines explain the format |
 | a rule for every consent form | edit [`rules/consent-form.toml`](../rules/consent-form.toml) |
 | a rule for every kind of document | edit [`rules/common.toml`](../rules/common.toml) |
-| another kind of document | add its own file in `rules/` and a template. The app's screen is made for consent forms only so far |
+| another kind of document | add its own file in `rules/` and a template. The app's screen for drafts is made for consent forms only so far, see [what is shared](ARCHITECTURE.md#a-second-app) |
 
-After a change of a rule or template, run `uv run python -m docretrieval.drafting.overview`. It rewrites [the page that lists all rules](../rules/README.md),
+After a change of a rule or template, run `uv run python -m groundeddraft.drafting.overview`. It rewrites [the page that lists all rules](../rules/README.md),
 and a test fails if that page is out of date.
 
 **Test a question before you rely on it.** Plain, short questions worked best. See [the wording experiment](EXPERIMENTS.md#5-size-of-the-window-and-wording-of-the-question).
@@ -96,8 +96,8 @@ passages, same picks when run again (`--runs 3`), requests, tokens and time. Siz
 
 ```python
 from document_parser import parse
-from docretrieval.finding.finder import Finder
-from docretrieval.settings import load
+from groundeddraft.finding.finder import Finder
+from groundeddraft.settings import load
 
 doc = parse("protocol.pdf").to_dict()
 finder = Finder.from_settings(load("settings.toml"), cache="cache")

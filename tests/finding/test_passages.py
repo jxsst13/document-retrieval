@@ -1,5 +1,5 @@
 """Document Parser's JSON to numbered passages."""
-from docretrieval.finding.passages import passages
+from groundeddraft.finding.passages import passages
 
 LONG = "This sentence is long enough to be a passage."
 

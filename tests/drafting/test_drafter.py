@@ -5,11 +5,11 @@ from dataclasses import replace
 
 import pytest
 
-from docretrieval.drafting.checker import Checker
-from docretrieval.drafting.drafter import Drafter, with_stem
-from docretrieval.finding.finder import Finder
-from docretrieval.models.http import ModelError
-from docretrieval.settings import ModelSettings, load
+from groundeddraft.drafting.checker import Checker
+from groundeddraft.drafting.drafter import Drafter, with_stem
+from groundeddraft.finding.finder import Finder
+from groundeddraft.models.http import ModelError
+from groundeddraft.settings import ModelSettings, load
 from helpers import DECISION, DOC, KIND, LLM, PASSAGES, PURPOSE, RISKS, ROOT, TEMPLATE, Scorer, Writer, judge, kinds, writer
 
 

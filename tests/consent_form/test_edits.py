@@ -1,9 +1,9 @@
 """A person's edits to a draft, and when a section counts as approved."""
 import pytest
 
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.web import edits
-from docretrieval.web.workspace import Bad
+from groundeddraft.consent_form import edits
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.workspace import Bad
 from helpers import TEMPLATE, kinds, statement
 
 

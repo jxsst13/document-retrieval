@@ -9,7 +9,8 @@ and why in [Decisions](DECISIONS.md).
 flowchart TB
     person([Person, in the browser]) --> app
     subgraph local [Your computer]
-        app[Web app<br>uploads, jobs, edits, download]
+        app[Web app<br>uploads, evidence, jobs]
+        consent[Consent form app<br>drafts, edits, download]
         drafting[Drafting<br>write, check, revise, export]
         finder[Finder<br>question to evidence]
         models[Models<br>one interface per kind]
@@ -17,25 +18,34 @@ flowchart TB
         data[(Saved documents,<br>replies and drafts)]
         config[Settings, questions,<br>templates, rules]
         app --> parser
-        app --> drafting
+        app --> consent
         app --> finder
+        consent --> drafting
         drafting --> finder
         drafting --> models
         finder --> models
         app <--> data
+        consent <--> data
         config -.-> app
     end
     models --> services([Gemini, Claude, OpenAI, Microsoft])
 ```
 
-There are four layers, each in its own folder, and each one uses only those below it:
+There are five layers, each in its own folder, and each one uses only those below it:
 
-1. **The app** (`web/`) handles uploads, background jobs, the person's edits and the download. It holds no knowledge of how evidence is found.
-2. **Drafting** (`drafting/`) turns a source document and a template into a checked draft. It asks the finder for evidence. The finder does not know that drafting exists.
-3. **The finder** (`finding/`) turns a question into evidence from one document. It works without the app and without drafting, from Python or a script.
-4. **Models** (`models/`) sends requests to the AI models, keeps to their rate limits and saves the replies. It knows nothing about documents or forms.
+1. **The app in the browser** (`web/`) handles uploads, searches and the page. It holds no knowledge of how evidence is found, and adds the consent form app to itself.
+2. **The consent form app** (`consent_form/`) handles the saved drafts, the person's edits and the download. The code that is only for consent forms is here, except a few lines named below.
+3. **Drafting** (`drafting/`) turns a source document and a template into a checked draft. It asks the finder for evidence. The finder does not know that drafting exists.
+4. **The finder** (`finding/`) turns a question into evidence from one document. It works without the app and without drafting, from Python or a script.
+5. **Models** (`models/`) sends requests to the AI models, keeps to their rate limits and saves the replies. It knows nothing about documents or forms.
 
-All of them may use the settings, which build the models that `settings.toml` names.
+Shared by several layers: the settings, which build the models that `settings.toml` names, and the workspace, which keeps the documents and runs the jobs.
+
+### A second app
+
+Another kind of document, such as one written from research papers, would be a folder beside `consent_form/`, with its own rules file and templates.
+It can use drafting, the finder, the models and the workspace as they are. Three places still know only consent forms and would need a change then:
+`web/routes.py` and `web/page.html`, which add the consent form app by name, and `templates/`, where every file is offered as a consent form.
 
 ## Principles
 
@@ -50,14 +60,18 @@ All of them may use the settings, which build the models that `settings.toml` na
 This is the only place in the documentation that lists the source files. When a file moves, change it here.
 
 ```
-src/docretrieval/
+src/groundeddraft/
   settings.py      reads settings.toml and builds the models it names
+  workspace.py     saves and loads documents, runs the background jobs
   web/             the app in the browser
     app.py           starts the app; --check tests the connection to every model
-    routes.py        the addresses the page calls
-    workspace.py     saves and loads documents and drafts, runs the background jobs
+    routes.py        the addresses for documents, evidence and jobs
+    page.html        the page, without outside scripts
+  consent_form/    the consent form app
+    routes.py        the addresses for drafts
+    drafts.py        saves and loads drafts, and makes the drafter
     edits.py         a person's edits to a draft, and when a section counts as approved
-    page.html        the page, in one file, without outside scripts
+    page.js          the consent form part of the page. web/routes.py puts it into page.html
   drafting/        source document and template to a checked draft
     drafter.py       the steps in order; read this first
     checker.py       checks one section. Never writes, and does not know who wrote the text

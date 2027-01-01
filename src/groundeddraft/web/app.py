@@ -1,6 +1,6 @@
-"""The demo app: upload a PDF or Word file, ask, see the evidence, get an answer. Runs on your own computer only.
+"""Starts the app: upload a PDF or Word file, ask, see the evidence, draft a document from it. Runs on your own computer only.
 
-    section-finder                      then open http://127.0.0.1:8080
+    groundeddraft                      then open http://127.0.0.1:8080
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def check(settings):
 
 
 def main():
-    given = argparse.ArgumentParser(description="Section finder: ask one document, see the evidence")
+    given = argparse.ArgumentParser(prog="groundeddraft", description="GroundedDraft: ask one document, see the evidence, draft a consent form from it")
     given.add_argument("--settings", default="settings.toml")
     given.add_argument("--use-cases", default="use_cases", help="folder with one .toml file per use case")
     given.add_argument("--templates", default="templates", help="folder with one .toml file per consent form template. The folder rules must be beside it")

@@ -10,7 +10,7 @@ import sys
 import time
 
 from round2 import HELPS, NEEDED, ROOT, groups, passages_of, questions, sections, shown
-from docretrieval.models.decision import Gemini
+from groundeddraft.models.decision import Gemini
 
 LAYOUT = {"single": lambda d: [[p] for p in passages_of(d)], "section": sections, "group": groups, "whole": lambda d: [passages_of(d)], "topic": lambda d: [passages_of(d)]}
 

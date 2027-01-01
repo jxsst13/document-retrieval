@@ -13,11 +13,11 @@ import time
 
 from consent_draft import ROOT, save
 
-from docretrieval.drafting import template
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.finding.finder import Finder
-from docretrieval.models.llms import METER
-from docretrieval.settings import cost, load
+from groundeddraft.drafting import template
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.finding.finder import Finder
+from groundeddraft.models.llms import METER
+from groundeddraft.settings import cost, load
 
 
 def main():

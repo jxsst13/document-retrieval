@@ -1,5 +1,5 @@
 """settings.toml: what is read, and what is refused."""
-from docretrieval.settings import DraftingSettings, FinderSettings, ModelSettings, cost, load
+from groundeddraft.settings import DraftingSettings, FinderSettings, ModelSettings, cost, load
 from helpers import ROOT, raises
 
 

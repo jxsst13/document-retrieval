@@ -9,11 +9,11 @@ import argparse
 import json
 from pathlib import Path
 
-from docretrieval.drafting import template
-from docretrieval.drafting.word import document
-from docretrieval.drafting.drafter import Drafter
-from docretrieval.finding.finder import Finder
-from docretrieval.settings import ModelSettings, load
+from groundeddraft.drafting import template
+from groundeddraft.drafting.word import document
+from groundeddraft.drafting.drafter import Drafter
+from groundeddraft.finding.finder import Finder
+from groundeddraft.settings import ModelSettings, load
 
 ROOT = Path(__file__).resolve().parent.parent
 

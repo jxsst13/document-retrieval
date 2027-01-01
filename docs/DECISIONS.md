@@ -14,6 +14,7 @@ measurement. The measurements are in [Experiments](EXPERIMENTS.md). When a decis
 | [7. Requests of 30,000 tokens](#7-requests-of-30000-tokens) | [16. No package inserts](#16-no-package-inserts) |
 | [8. Models return keys, and replies are saved](#8-models-return-keys-and-replies-are-saved) | [17. A small model writes, a stronger one checks](#17-a-small-model-writes-a-stronger-one-checks) |
 | [9. Every model can be swapped](#9-every-model-can-be-swapped) | [18. Half of the test studies stay untouched](#18-half-of-the-test-studies-stay-untouched) |
+| | [19. Consent form code in its own folder](#19-consent-form-code-in-its-own-folder) |
 
 # Finding passages
 
@@ -93,7 +94,7 @@ This replaced the design proposed after round one, in which an agent was to add 
 
 - **Choice:** the drafting module uses the finder, and the finder does not know about it.
 - **Rejected:** a repository of its own, which would need a published interface between two parts that still change together (**Judgement**).
-- **Weak point:** the web app and its page hold both.
+- **Weak point:** the web app and its page held both. Since [19](#19-consent-form-code-in-its-own-folder) they are mostly apart.
 
 ## 11. Rules and templates are data
 
@@ -146,3 +147,11 @@ This replaced the design proposed after round one, in which an agent was to add 
 - **Rejected:** measuring on the studies the rules were made on, which shows only that the rules fit those.
 - **Evidence:** 7.0 "must fix" notes per form on the untouched half, 6.2 on the other.
 - **Weak point:** the untouched half is used up. Another fair test needs new studies.
+
+## 19. Consent form code in its own folder
+
+- **Choice:** the project is called GroundedDraft, because it drafts documents and no longer only finds passages. What is only for consent forms is in `consent_form/`,
+  so that a second app, for example for research papers, can sit beside it.
+- **Rejected:** a repository for the engine and one for each app. A change that touches both would need two pull requests, and only a second app will show which
+  drafting parts are truly shared. Also rejected for now: a general way to plug in apps (**Judgement**).
+- **Weak point:** the page's buttons and the `templates/` folder still know only consent forms. See [a second app](ARCHITECTURE.md#a-second-app).
