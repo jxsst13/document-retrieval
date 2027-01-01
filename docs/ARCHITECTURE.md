@@ -82,7 +82,7 @@ use_cases/         ready-made questions for the app
 templates/         one file per form: headings, fixed wording, questions, rules of each section
 rules/             rules for every document and for every consent form
 experiments/       scripts that measure; the app does not need them
-data/              public test documents and answer keys
+data/              public test documents and answer keys, for the experiments only. Not in git: see EXPERIMENTS.md
 results/           saved output of the experiments
 tests/             one test file for each source file, in the same folders; need no key and ask no model
 ```

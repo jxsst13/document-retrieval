@@ -43,6 +43,7 @@ Every finished step is saved, so if a run stops, draft again with the same setti
 each run, from the prices in `settings.toml`. The decision model is not included.
 
 Without the app: `uv run experiments/consent_draft.py data/NCT04973696.json my-draft` drafts the form of one parsed protocol and saves both Word copies.
+The files in `data` are not in git: [get them first](EXPERIMENTS.md#get-the-data), or use the JSON that Document Parser makes of your own protocol.
 
 ## Choose the models
 
@@ -87,7 +88,7 @@ and a test fails if that page is out of date.
 uv run experiments/compare.py gemini-small-window+sonnet microsoft+sonnet microsoft+haiku
 ```
 
-runs each pair on the five documents in `data/tests` and prints, per option, the share of needed passages found, related and irrelevant
+runs each pair on the five documents in `data/tests` ([get them first](EXPERIMENTS.md#get-the-data)) and prints, per option, the share of needed passages found, related and irrelevant
 passages, same picks when run again (`--runs 3`), requests, tokens and time. Sizes and thresholds compare the same way
 (`microsoft@12000:0.4+sonnet`). `--passages my.pdf` prints a document's numbered passages, to write a test of your own. See `--help`.
 
