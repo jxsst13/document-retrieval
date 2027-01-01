@@ -19,12 +19,20 @@ unsure_from = 0.1             # from here up to evidence_from: the LLM decides. 
 neighbours = 2                # passages before and after that the LLM sees around an unsure one, in the same section
 chars_per_token = 4.0         # to estimate sizes before sending. Protocols measure 4.6 to 4.8, so 4 leaves room
 
+[drafting]                    # the writer and the checker. Their rules are in rules/ and templates/
+# writer = "sonnet"           # which LLM block writes. Leave out to use the llm under [use]
+# checker = "sonnet"          # which LLM block checks. Another model than the writer's is a more independent check
+# reading_grade = 8           # highest school grade to aim for. Leave out to use the template's
+revisions = 2                 # rewrites per section after the first draft, at most
+at_once = 6                   # sections written at the same time. 1 = one after the other, for a model with a low limit of requests
+
 # --- decision models: a probability for each yes/no question ---
 # max_input_tokens     most tokens to send in one request, text and questions together
 # max_questions        most yes/no questions in one request
 # topics_per_request   1 sends the text once per question asked, so a question gets the same result whatever else is asked with it.
 #                      4 found the same in our test with less than half the tokens, but the picks can shift a little with the company.
 #                      0 sends all questions together
+# ask, evidence_from, unsure_from   what suits this model better than the values under [finder]. Each model reads the same question differently
 # tokens_per_minute    wait to stay under the provider's rate limit. Leave out for no limit
 
 [decision.microsoft]
@@ -50,6 +58,18 @@ max_questions = 1000
 topics_per_request = 1
 tokens_per_minute = 45000
 
+[decision.luna]                       # OpenAI. $0.10 per million tokens read, December 2026
+# With the strict question of [finder] it found only 46% of the needed passages, with this one and the LLM for the unsure ones 99%.
+ask = "Does passage [{id}] contain information that belongs in a complete answer to this question: {question}"
+evidence_from = 0.9
+unsure_from = 0.1
+provider = "openai"
+model = "gpt-6-luna"
+max_input_tokens = 30000
+max_questions = 400
+topics_per_request = 1
+tokens_per_minute = 900000            # the lowest paid tier allows 2,000,000
+
 [decision.strands]                    # runs on your own computer: uv run --with strands-decider section-finder
 provider = "strands"
 model = "StrandsAgents/strands-decider-2B-hobson-v21"
@@ -57,18 +77,42 @@ max_input_tokens = 3500               # the model reads 4,096
 topics_per_request = 1
 
 # --- LLMs: decide the unsure passages and write the answer ---
+# price     dollars per million tokens read and written, as of December 2026. Only used to show what a run cost
 # effort    how much Claude thinks: low, medium, high, xhigh or max. Claude's newer models take no temperature
 
 [llm.sonnet]
 provider = "anthropic"
 model = "claude-sonnet-5-6"
 effort = "medium"
+price = [2.00, 10.00]
 max_input_tokens = 100000
 
 [llm.haiku]
 provider = "anthropic"
 model = "claude-haiku-5-5"
 effort = "medium"
+price = [0.10, 0.50]                  # for requests of up to 100,000 tokens
+max_input_tokens = 100000
+
+[llm.sol]
+provider = "openai"
+model = "gpt-6.1-sol"
+effort = "medium"
+price = [2.00, 10.00]
+max_input_tokens = 100000
+
+[llm.sol-6-2]
+provider = "openai"
+model = "gpt-6.2-sol"
+effort = "medium"
+price = [2.00, 10.00]
+max_input_tokens = 100000
+
+[llm.luna]
+provider = "openai"
+model = "gpt-6-luna"
+effort = "medium"
+price = [0.10, 0.50]
 max_input_tokens = 100000
 
 [llm.gemini-flash]

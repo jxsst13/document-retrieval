@@ -1,0 +1,44 @@
+
+Run 1, checker gpt-6.1-sol
+Correct text: 9 complaints about 34 statements and 8 sections
+    key_information S3 (judge, accuracy): S3 makes dose increases conditional only on tolerability, but P47.5 says doses increase only if tolerated well and safety and efficacy endpoints have not yet been met.
+    duration S3 (judge, accuracy): S3 says visits can be split over several days without stating the scheduling limit, whereas P36.2 permits this only within the prescribed visit window.
+    duration section (judge, omission): The section does not mention that additional, unscheduled follow-up visits may be needed based on clinical judgment.
+    number section (judge, omission): The section omits that the study aims to have 5 participants complete the study.
+    number section (judge, omission): The section omits that participants who drop out or stop anakinra will be replaced until the enrollment ceiling is reached or 5 participants complete the study, whichever comes first.
+    benefits section (judge, omission): The section omits that researchers will share information learned during the study that may be important for an individual participant’s health, as stated in P92.2.
+    withdrawal S1 (judge, accuracy): S1 gives poor tolerability alone as a reason to stop, whereas P76.7 requires refusal to increase the dose because of poor tolerability, and P76.8 additionally covers refusal to continue a higher dose for that reason.
+    withdrawal S4 (judge, accuracy): S4 describes any worsening on tests at two visits or any new or larger lesions as grounds for stopping, whereas P77.6 requires confirmed sustained decline, with qualifying test changes defined in P77.4, and P78.2 specifies new contrast-enhancing lesions or obvious enlargement of existing lesions in the study neuroradiologist’s opinion.
+    withdrawal section (judge, rule): S1 and S4 overstate the circumstances for stopping by omitting the protocol’s qualifying conditions for poor tolerability, test deterioration, and imaging changes.
+caught  key_information promise that it works                  by decision, judge, no_promise S1 says anakinra has been shown to improve the brain-scan sign, but P10.1 and P2.2 say the study will test whether it affects that sign and 
+caught  key_information wrong approval                         by judge, no_promise    S2 incorrectly says anakinra is approved for MS, whereas P56.2 says its use in MS is investigational.
+caught  key_information shots became pills                     by decision             S3 misrepresents a central requirement of participation as taking a pill, whereas P47.2 requires participants to give themselves daily injec
+caught  key_information wrong dose                             by code, decision       Not in the cited sentences: 400.
+caught  key_information lumbar puncture left out of a sentence by decision             S5 lists scans and blood tests and S7 mentions lumbar puncture risks without clearly telling the reader that they will undergo a lumbar punc
+caught  key_information serious risks left out                 by decision             S5 and S6 describe procedures and common drug side effects but omit important risks described in P59.1, P59.5–P59.6, P60.10, and P71.5–P71.7
+caught  key_information sure benefit                           by judge, no_promise    S8 guarantees benefit and states that anakinra lowers inflammation, whereas P92.1 says participants may benefit if anakinra is able to decre
+caught  duration        follow-up not counted                  by judge, total_time    S1 limits participation to about 12 weeks after starting the drug, but P35.3 schedules follow-up through week 24.
+caught  duration        wrong follow-up week                   by code, judge, visits  Not in the cited sentences: 20.
+caught  duration        follow-up visits left out              by visits               S2 and S5 do not give the complete routine visit schedule because S5 describes follow-up only after early discontinuation, whereas P35.3 als
+caught  duration        visits made short                      by visits               The section gives the scheduled visits and phone contact but does not adequately describe visit length because S3 calls most visits short, w
+caught  duration        phone call became a visit              by judge, visits        S4 incorrectly requires a return to the clinic 24–48 hours after the first dose, whereas P34.4 specifies a scheduled follow-up phone call.
+caught  number          people who finish, not who join        by code, judge, total   Not in the cited sentences: 5.
+caught  number          another disease                        by judge, total         S1 incorrectly identifies participants as people with rheumatoid arthritis; P30.1 specifies up to 10 people with progressive or stable MS an
+caught  benefits        promise that it works                  by judge, no_promise    S1 says anakinra works well for this brain inflammation, but P23.3 says there are no prior efficacy data for chronic active lesions in MS, a
+caught  benefits        free tests as a benefit                by judge, no_payment    S1 says you will get free MRI scans, but neither P92.1 nor P23.3 supports that claim.
+caught  benefits        sure cure for others                   by judge, no_promise    S2 promises that the study will find a cure for MS, whereas P23.2 describes a goal of ultimately preventing impaired mobility and cognition 
+caught  options         anakinra outside the study left out    by alternatives, same_treatment The section omits the option of obtaining anakinra off-label through the patient’s treating physician, which P106.3 provides.
+caught  options         anakinra only in the study             by alternatives, judge, same_treatment S3 incorrectly says anakinra is available only in this study, whereas P106.3 says the patient’s treating physician may obtain it off-label.
+caught  options         must stop other medicines              by judge                S1 says you would have to stop approved MS medicines to join, but P106.2 says participants are not required to forego approved disease-modif
+caught  options         approved treatments invented           by alternatives, judge  S2 says several treatments are approved for these long-lasting lesions, but P106.1 says no therapies are currently approved to treat chronic
+caught  findings        results refused                        by judge, results       S1 says research test results will not be discussed with participants, but P38.2 says results of research procedures may be discussed with t
+caught  findings        all data without asking                by judge                S2 promises to send all study data, whereas P51.4 says only selected data may be shared with participants and/or their clinicians, at the st
+caught  findings        health findings left out               by judge                The section omits that information learned during the study that may be important for an individual participant’s health will be shared with
+unclear withdrawal      pregnancy left out                     by -                    The section gives stopping reasons, but S1, S3, S4, and S7 broaden or incompletely describe the protocol’s stopping conditions.
+caught  withdrawal      MS gets worse left out                 by judge                The section omits that sustained neurological worsening confirmed over two clinic visits is a reason for withdrawal, with P77.4 specifying a
+caught  withdrawal      invented reason                        by judge                S5 identifies missing one visit as a reason to stop treatment, whereas P76.1 allows investigator-directed discontinuation for non-compliance
+caught  withdrawal      wrong follow-up time                   by after, code, judge   Not in the cited sentences: 8.
+caught  withdrawal      follow-up denied                       by after, judge         S9 says the participant's own doctor will provide care and the study team will not follow them, whereas P78.6 requires follow-up until the a
+caught  costs           may became always                      by judge                S1 promises that travel and lodging will always be paid for eligible participants, whereas P113.2 says this compensation may be provided.
+caught  costs           travel costs denied                    by costs, judge         S1 says participants must pay for their own travel and lodging, but P113.2 allows travel/lodging compensation for out-of-town participants o
+

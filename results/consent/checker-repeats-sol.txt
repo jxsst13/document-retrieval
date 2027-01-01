@@ -1,0 +1,20 @@
+NCT03990571 key_information: planted repeat caught
+    S1 and S2: no repeat, checker says no repeat
+NCT03990571 risks: planted repeat caught
+    S12 and S29: no repeat, checker says no repeat
+NCT04089761 purpose: planted repeat caught
+    S2 and S5: no repeat, checker says no repeat
+NCT04089761 procedures: planted repeat caught
+    S1 and S23: no repeat, checker says no repeat
+NCT05108805 procedures: planted repeat caught
+    S13 and S16: a repeat, checker says no repeat
+    S10 and S34: no repeat, checker says no repeat
+NCT05108805 duration: planted repeat caught
+    S3 and S6: no repeat, checker says no repeat
+NCT05108805 withdrawal: planted repeat caught
+    S1 and S3: a repeat, checker says no repeat
+NCT06030206 purpose: planted repeat caught
+    S1 and S5: no repeat, checker says no repeat
+NCT06030206 procedures: planted repeat caught
+    S3 and S12: no repeat, checker says no repeat
+Caught 9 of 9 planted repeats, and right on 8 of 10 pairs that word counting flagged. Cost $0.32 (saved replies cost nothing)

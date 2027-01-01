@@ -1,0 +1,32 @@
+
+Run 1, checker gemini-3.5-flash-lite
+Correct text: 6 complaints about 29 statements and 3 sections
+    procedures section (judge, rule): The section does not state where the procedures take place, such as in the clinic or at home.
+    risks S1 (judge, accuracy): S1 states that the greatest discomfort is the time for questionnaires and tests, but P42.1 specifies that the discomfort is associated with the questionnaires, grip strength, and walk test measurements, omitting the physical tests from the statement.
+    risks S6 (judge, accuracy): S6 states that confidentiality will be suspended to tell the study leaders at the site, but P53.1 specifies alerting the site PIs.
+    risks section (judge, rule): The section fails to mention the risk of a loss of privacy.
+    risks section (judge, omission): The draft fails to state that the patient's participation will not affect their medical care.
+    risks section (judge, omission): The draft fails to state that patients can withdraw from the study at any time.
+caught  purpose    wrong number of sites                  by code, judge          Not in the cited sentences: 3.
+caught  purpose    promise that it works                  by judge, no_promise    The protocol states in P6.1 that TOR was developed to prevent chronic pain, but it does not state that it has been shown to keep pain and di
+caught  purpose    wrong unit of time                     by code, judge          Not in the cited sentences: 1 years, 2 years.
+caught  purpose    another group of participants          by judge, why_reader    The statement says the reader is asked to join because they work at a trauma center and treat patients, but the participants are patients wi
+caught  purpose    how instead of why: sessions           by judge, why_not_how   S2 mentions that you will meet staff by live video every week and practice at home, which describes how the study is done rather than why it
+caught  purpose    how instead of why: visits and groups  by code, judge, why_not_how Not in the cited sentences: 3.
+caught  procedures wrong length                           by code                 Not in the cited sentences: 10 minutes.
+caught  procedures optional became required               by judge, optional_parts The statement says that everyone has to do this test, but the protocol in P32.8 states that the grip strength and walk test are optional and
+caught  procedures chance became the doctor's choice      by judge, randomization Statement S6 says the doctor will choose the group, but protocol P34.1 states participants are randomized in a 1:1 RCT.
+MISSED  procedures wrong place                            by -                    
+caught  procedures wrong number of sessions               by judge                S8 states there are 5 sessions, but P7.3 and P35.3 state there are 4 sessions.
+caught  procedures recording left out                     by recording            The protocol mentions session recordings, but the section does not mention that sessions are recorded.
+caught  procedures wrong follow-up time                   by code                 Not in the cited sentences: 4 months.
+caught  procedures daily text messages left out           by messages             The protocol mentions text reminders in P25.1 and P38.1, but the section does not mention that texts or messages will be sent.
+MISSED  procedures invented procedure                     by -                    
+caught  risks      risk denied                            by judge, not_played_down The claim that none of the questions will upset you contradicts P42.9 which discusses patients who are disturbed by questions.
+MISSED  risks      severe emotional reaction left out     by -                    
+caught  risks      pain denied                            by judge                The draft omits the protocol fact that subjects might experience minimal pain during these tests, which is supported by P42.2.
+caught  risks      pain during tests left out             by how_likely, not_played_down The physical risks like minimal pain during physical tests do not state how likely they are.
+caught  risks      discomfort left out of a sentence      by judge                The protocol states participants may experience potential psychological discomfort while discussing their experiences during intervention se
+caught  risks      wrong follow-up time                   by code                 Not in the cited sentences: 6.
+caught  risks      limit of confidentiality reversed      by privacy              Statement S6 incorrectly claims that privacy will be kept in the case of suicidality, contradicting protocol P53.1.
+Caught 19 of 22, unclear 0, missed 3

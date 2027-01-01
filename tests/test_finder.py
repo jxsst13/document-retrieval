@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval import http, scorers  # noqa: E402
+from docretrieval import http, llms, scorers  # noqa: E402
 from docretrieval.finder import Finder, shown  # noqa: E402
 from docretrieval.http import ModelError, TooLong  # noqa: E402
 from docretrieval.llms import Claude  # noqa: E402
@@ -132,6 +132,24 @@ def test_microsoft_request_and_check(monkeypatch):
     raises(ModelError, lambda: model("text", {"0/1": "a?", "0/2": "b?"}))
 
 
+def test_openai_request_and_refusal(monkeypatch):
+    sent, answers = [], [{"type": "predicate", "name": "q0", "probability": .7}, {"type": "predicate", "name": "q1", "probability": .2}]
+
+    def post(url, body, headers, tries):
+        sent.append((url, body, headers))
+        return {"answers": answers, "usage": {"input_tokens": 42}}
+    monkeypatch.setattr(scorers, "post", post)
+    model = scorers.OpenAI(key="secret")
+    assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": .7, "0/2": .2} and model.tokens == 42
+    assert sent[0] == ("https://api.openai.com/v1/decisions", {"model": "gpt-6-luna", "input": "text", "questions": [
+        {"type": "predicate", "name": "q0", "instructions": "a?"}, {"type": "predicate", "name": "q1", "instructions": "b?"}]}, {"Authorization": "Bearer secret"})
+    for a in answers:                                   # rounded, so all zero is believed when it comes twice
+        a["probability"] = 0.0
+    assert model("text", {"0/1": "a?", "0/2": "b?"}) == {"0/1": 0, "0/2": 0} and len(sent) == 3
+    answers[1] = {"type": "refusal", "name": "q1"}
+    raises(ModelError, lambda: model("text", {"0/1": "a?", "0/2": "b?"}))
+
+
 def test_http_errors(monkeypatch):
     import io
     import urllib.error
@@ -170,6 +188,31 @@ def test_claude_request():
     assert "refusal" in raises(ModelError, lambda: Claude(client=Client("refusal"))("s", "p", {}))
 
 
+def test_claude_is_asked_once_more_when_the_connection_goes_silent():
+    import anthropic
+    import httpx2
+    from types import SimpleNamespace
+    from docretrieval.llms import METER
+    from docretrieval.settings import cost
+
+    class Client:
+        def __init__(self, silent): self.silent, self.asked, self.messages = silent, 0, self
+        def stream(self, **body): return self
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+        def get_final_message(self):
+            self.asked += 1
+            if self.asked <= self.silent:
+                raise anthropic.APITimeoutError(httpx2.Request("POST", "https://api.anthropic.com"))
+            return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text="{}")], usage=SimpleNamespace(input_tokens=1_000_000, output_tokens=100_000))
+    before = METER.now()
+    assert Claude("claude-sonnet-5-6", client=Client(1))("s", "p", {}) == {}
+    assert round(cost(load(ROOT / "settings.toml").llm, before, METER.now()), 6) == 3.0
+    silent = Client(9)
+    assert "Finished steps are saved" in raises(ModelError, lambda: Claude(client=silent)("s", "p", {})) and silent.asked == 2
+
+
 def test_settings_file(tmp_path):
     settings = load(ROOT / "settings.toml")
     assert Finder.from_settings(settings, decision="gemini", decision_tokens=12_000).decision.max_input_tokens == 12_000
@@ -193,3 +236,17 @@ def test_pace_uses_the_real_size_once_known(monkeypatch):
     assert now[0] == 1000                       # 40 + 60 fit
     pace.wait(60)
     assert 1061 <= now[0] < 1063                # the third has to wait for the first two to leave the minute
+
+
+def test_a_decision_model_can_have_its_own_question_and_thresholds():
+    settings = load(ROOT / "settings.toml")
+    luna, gemini = (Finder.from_settings(settings, name).settings for name in ("luna", "gemini"))
+    assert gemini == settings.finder and (luna.evidence_from, luna.ask) == (0.9, settings.decision["luna"].ask) and luna.passage_chars == gemini.passage_chars
+
+
+def test_openai_llm_does_not_pay_for_storing_prompts(monkeypatch):
+    sent = []
+    monkeypatch.setattr(llms, "post", lambda url, body, headers, **_: sent.append(body) or {"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]})
+    llms.OpenAICompatible("gpt-6-luna", url="https://api.openai.com/v1")("s", "p", {})
+    llms.OpenAICompatible("gpt-6-luna", url="http://localhost:8000/v1")("s", "p", {})
+    assert sent[0]["prompt_cache_options"] == {"mode": "explicit"} and "prompt_cache_options" not in sent[1]

@@ -1,0 +1,221 @@
+[
+ {
+  "nct": "NCT03990571",
+  "kind": "drug",
+  "title": "Axitinib and Avelumab in Treating Patients With Recurrent or Metastatic Adenoid Cystic Carcinoma",
+  "sponsor": "M.D. Anderson Cancer Center",
+  "phase": [
+   "PHASE2"
+  ],
+  "allocation": "NA",
+  "people": 40,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 50,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 14,
+  "consent_date": "2019-12-13",
+  "half": "development"
+ },
+ {
+  "nct": "NCT04472611",
+  "kind": "drug",
+  "title": "Colchicine/Statins for the Prevention of COVID-19 Complications (COLSTAT) Trial",
+  "sponsor": "Yale University",
+  "phase": [
+   "PHASE3"
+  ],
+  "allocation": "RANDOMIZED",
+  "people": 250,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 73,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 9,
+  "consent_date": "2021-04-06",
+  "half": "untouched"
+ },
+ {
+  "nct": "NCT05108805",
+  "kind": "vaccine or other biological",
+  "title": "Chimeric Antigen Receptor (CAR) T Cell Therapy With YESCARTA in the Outpatient Setting",
+  "sponsor": "Vanderbilt-Ingram Cancer Center",
+  "phase": [
+   "PHASE4"
+  ],
+  "allocation": "NA",
+  "people": 25,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": true,
+  "protocol": "Prot_SAP_001.pdf",
+  "protocol_pages": 74,
+  "consent": "ICF_000.pdf",
+  "consent_pages": 38,
+  "consent_date": "2022-06-23",
+  "half": "development"
+ },
+ {
+  "nct": "NCT06959563",
+  "kind": "vaccine or other biological",
+  "title": "Early Phase Clinical Trial About Therapeutic Biological Product Mix for Treating HPV",
+  "sponsor": "Han Xu, M.D., Ph.D., FAPCR, Sponsor-Investigator, IRB Chair",
+  "phase": [
+   "EARLY_PHASE1"
+  ],
+  "allocation": "NA",
+  "people": 20,
+  "ages": [
+   "ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_000.pdf",
+  "protocol_pages": 15,
+  "consent": "ICF_002.pdf",
+  "consent_pages": 17,
+  "consent_date": "2025-05-05",
+  "half": "untouched"
+ },
+ {
+  "nct": "NCT04089761",
+  "kind": "device",
+  "title": "Safety and Efficacy of Nerivio\u2122 for the Acute Treatment of Migraine in Adolescents",
+  "sponsor": "Theranica",
+  "phase": [
+   "NA"
+  ],
+  "allocation": "NA",
+  "people": 60,
+  "ages": [
+   "CHILD"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 49,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 9,
+  "consent_date": "2019-07-01",
+  "half": "development"
+ },
+ {
+  "nct": "NCT05337696",
+  "kind": "device",
+  "title": "Circumferential Vertebral Reconstruction of Osteoporotic Compression Fractures Using a Novel Bipedicular Peek Implant",
+  "sponsor": "Icahn School of Medicine at Mount Sinai",
+  "phase": [
+   "NA"
+  ],
+  "allocation": "NA",
+  "people": 23,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 51,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 13,
+  "consent_date": "2024-11-18",
+  "half": "untouched"
+ },
+ {
+  "nct": "NCT07231380",
+  "kind": "radiation or surgery",
+  "title": "A Comparison of Cyclic Manual Direct Aspiration Thrombectomy (Plunger Technique) vs. Static Manual Direct Aspiration Thrombectomy for Treatment of Acute Large Vessel Occlusion Stroke",
+  "sponsor": "Vanderbilt University Medical Center",
+  "phase": [
+   "NA"
+  ],
+  "allocation": "RANDOMIZED",
+  "people": 500,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_000.pdf",
+  "protocol_pages": 19,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 9,
+  "consent_date": "2025-11-04",
+  "half": "development"
+ },
+ {
+  "nct": "NCT04037254",
+  "kind": "radiation or surgery",
+  "title": "Testing the Addition of a New Anti-Cancer Drug, Niraparib, to the Usual Treatment (Hormone and Radiation Therapy) for Prostate Cancer With a High Chance of Recurring",
+  "sponsor": "NRG Oncology",
+  "phase": [
+   "PHASE1",
+   "PHASE2"
+  ],
+  "allocation": "RANDOMIZED",
+  "people": 22,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 80,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 39,
+  "consent_date": "2022-05-24",
+  "half": "untouched"
+ },
+ {
+  "nct": "NCT06030206",
+  "kind": "behavioral",
+  "title": "Lung Transplant READY CF 2: A Multi-site RCT",
+  "sponsor": "University of Washington",
+  "phase": [
+   "NA"
+  ],
+  "allocation": "RANDOMIZED",
+  "people": 132,
+  "ages": [
+   "ADULT",
+   "OLDER_ADULT"
+  ],
+  "healthy_volunteers": false,
+  "protocol": "Prot_SAP_000.pdf",
+  "protocol_pages": 55,
+  "consent": "ICF_001.pdf",
+  "consent_pages": 8,
+  "consent_date": "2023-08-29",
+  "half": "development"
+ },
+ {
+  "nct": "NCT03961061",
+  "kind": "behavioral",
+  "title": "Increased Monitoring of Physical Activity and Calories With Technology",
+  "sponsor": "Wake Forest University Health Sciences",
+  "phase": [
+   "NA"
+  ],
+  "allocation": "RANDOMIZED",
+  "people": 28,
+  "ages": [
+   "CHILD",
+   "ADULT"
+  ],
+  "healthy_volunteers": true,
+  "protocol": "Prot_SAP_001.pdf",
+  "protocol_pages": 16,
+  "consent": "ICF_000.pdf",
+  "consent_pages": 13,
+  "consent_date": "2022-03-28",
+  "half": "untouched"
+ }
+]

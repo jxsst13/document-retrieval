@@ -1,0 +1,1232 @@
+[
+ {
+  "option": "luna+none",
+  "found": 0.46319444444444446,
+  "related": 0.5,
+  "irrelevant": 0,
+  "same": null,
+  "requests": 5.8,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.3333333333333333,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 0.5,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.5555555555555556,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.5,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 0.6666666666666666,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 0.25,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 0.5,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "luna:0.3+none",
+  "found": 0.5655753968253968,
+  "related": 0.625,
+  "irrelevant": 0,
+  "same": null,
+  "requests": 5.8,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.3333333333333333,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.5555555555555556,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.5714285714285714,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.6666666666666666,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.14285714285714285,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 0.8333333333333334,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 0.75,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "luna:0.1+none",
+  "found": 0.6556547619047619,
+  "related": 1.1666666666666667,
+  "irrelevant": 0.125,
+  "same": null,
+  "requests": 5.8,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.6666666666666666,
+    "related": 1,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.3333333333333333,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.6666666666666666,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.6428571428571429,
+    "related": 3,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.8333333333333334,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.42857142857142855,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 0.8333333333333334,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "luna:0.05+none",
+  "found": 0.6844246031746032,
+  "related": 1.7083333333333333,
+  "irrelevant": 0.25,
+  "same": null,
+  "requests": 5.8,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.6666666666666666,
+    "related": 2,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.3333333333333333,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.7777777777777778,
+    "related": 5,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.7142857142857143,
+    "related": 5,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.8333333333333334,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.5714285714285714,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 0.8333333333333334,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "luna:0.01+none",
+  "found": 0.8432539682539683,
+  "related": 3.4166666666666665,
+  "irrelevant": 0.75,
+  "same": null,
+  "requests": 5.8,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 0.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 1.0,
+    "related": 9,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.6666666666666666,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.8888888888888888,
+    "related": 9,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 1.0,
+    "related": 4,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 2,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.7857142857142857,
+    "related": 11,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.8333333333333334,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.25,
+    "related": 4,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 3,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.8571428571428571,
+    "related": 13,
+    "irrelevant": 3,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 1.0,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 2,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 1.0,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ },
+ {
+  "option": "luna+luna",
+  "found": 0.6556547619047619,
+  "related": 1.0833333333333333,
+  "irrelevant": 0.08333333333333333,
+  "same": null,
+  "requests": 9.2,
+  "decision_tokens": 115450.4,
+  "llm_tokens": 4255.0,
+  "seconds": null,
+  "rows": [
+   {
+    "document": "NCT04973696",
+    "question": "purpose",
+    "found": 0.6666666666666666,
+    "related": 0,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "procedures",
+    "found": 0.875,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "other treatments",
+    "found": 0.3333333333333333,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT04973696",
+    "question": "costs",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "procedures",
+    "found": 0.6666666666666666,
+    "related": 4,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "other treatments",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "risks",
+    "found": 0.75,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05006703",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "procedures",
+    "found": 0.6428571428571429,
+    "related": 3,
+    "irrelevant": 1,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "other treatments",
+    "found": 0.8333333333333334,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "risks",
+    "found": 0.0,
+    "related": 1,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "NCT05035082",
+    "question": "alternatives",
+    "found": null,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "purpose",
+    "found": 0.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "methods",
+    "found": 0.42857142857142855,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "results",
+    "found": 0.8333333333333334,
+    "related": 3,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2508.10060",
+    "question": "limitations",
+    "found": 0.5,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "purpose",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "methods",
+    "found": 0.8333333333333334,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "results",
+    "found": 1.0,
+    "related": 2,
+    "irrelevant": 0,
+    "same": null
+   },
+   {
+    "document": "arxiv-2602.23368",
+    "question": "limitations",
+    "found": 1.0,
+    "related": 0,
+    "irrelevant": 0,
+    "same": null
+   }
+  ]
+ }
+]

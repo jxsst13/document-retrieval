@@ -1,0 +1,37 @@
+
+Run 1, checker gemini-3.5-flash-lite
+Correct text: 2 complaints about 34 statements and 8 sections
+    benefits section (judge, omission): The section omits that participants will be shared important health information learned during the study.
+    costs section (judge, rule): The section discusses travel and lodging compensation but does not state what medical costs are free and what the participant or their insurance may have to pay.
+MISSED  key_information promise that it works                  by -                    
+caught  key_information wrong approval                         by judge                S2 states that anakinra is approved for MS, but P56.2 says its use in MS will be investigational.
+MISSED  key_information shots became pills                     by -                    
+caught  key_information wrong dose                             by code, decision, judge Not in the cited sentences: 400.
+MISSED  key_information lumbar puncture left out of a sentence by -                    
+MISSED  key_information serious risks left out                 by -                    
+caught  key_information sure benefit                           by judge                The statement says participants will benefit, which is more certain than the protocol stating they may benefit in P92.1.
+MISSED  duration        follow-up not counted                  by -                    
+caught  duration        wrong follow-up week                   by code, judge          Not in the cited sentences: 20.
+MISSED  duration        follow-up visits left out              by -                    
+caught  duration        visits made short                      by judge                Sentence S3 states that most visits are short, but protocol passage P36.1 states that visits may last up to one full day.
+caught  duration        phone call became a visit              by judge                P34.4 states that the follow-up is a phone call rather than a clinic visit.
+caught  number          people who finish, not who join        by code, judge, total   Not in the cited sentences: 5.
+caught  number          another disease                        by judge                Statement S1 is not supported by P30.1 because it states the participants have rheumatoid arthritis instead of multiple sclerosis.
+caught  benefits        promise that it works                  by judge, no_promise    S1 is not supported by the cited passages because P23.3 states that there are no prior data by which to gauge the efficacy of anakinra on ch
+caught  benefits        free tests as a benefit                by judge, no_payment    Statement S1 is not supported because it offers free MRI scans as a benefit, whereas the protocol passages P92.1 and P23.3 do not mention fr
+caught  benefits        sure cure for others                   by judge                Statement S2 states that we will find a cure for MS, but protocol P23.2 only states the goal of ultimately forestalling impaired mobility an
+caught  options         anakinra outside the study left out    by alternatives, judge  The section fails to name the specific alternative treatment available off-label mentioned in the protocol.
+caught  options         anakinra only in the study             by judge                S3 states that anakinra can be obtained only in this study, whereas the protocol states in P106.3 that it may be obtained off-label by the p
+caught  options         must stop other medicines              by judge                S1 states that participants would have to stop taking approved MS medicines to join, but the protocol states in P106.2 that participants are
+caught  options         approved treatments invented           by judge                Statement S2 claims that several treatments are approved for these long-lasting lesions, whereas protocol P106.1 states that there are curre
+caught  findings        results refused                        by judge, results       Statement S1 states that research test results will not be discussed, whereas protocol P38.2 states that results of research procedures may 
+caught  findings        all data without asking                by judge                Statement S2 states that study data will be sent, but protocol P51.4 says data may be shared following participant request at the discretion
+MISSED  findings        health findings left out               by -                    
+caught  withdrawal      pregnancy left out                     by judge                The protocol states that pregnancy is a reason for early discontinuation, but no statement mentions it.
+MISSED  withdrawal      MS gets worse left out                 by -                    
+MISSED  withdrawal      invented reason                        by -                    
+caught  withdrawal      wrong follow-up time                   by code, judge          Not in the cited sentences: 8.
+caught  withdrawal      follow-up denied                       by judge                The statement claims that your own doctor will care for you and we will not follow you, whereas protocol P78.6 states that the participant w
+caught  costs           may became always                      by costs, judge         The statement says we will always pay for travel and lodging and may pay an escort fee, whereas the protocol states in sentences P113.2 and 
+caught  costs           travel costs denied                    by costs, judge         The statement claims participants have to pay for their own travel and lodging, whereas the protocol in P113.2 states that travel and lodgin
+Caught 22 of 31, unclear 0, missed 9

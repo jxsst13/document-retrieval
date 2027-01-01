@@ -1,0 +1,92 @@
+# Rules for every kind of document the app drafts. What holds for one kind only is in that kind's own file, such as consent-form.toml.
+# What holds for one template only is in templates/. README.md in this folder lists all rules by step.
+#
+# {document}, {source} and {grade} are filled in by code: such as "consent form", "protocol" and 8.
+
+# --- before a section is written: which of a template's ready-made texts fits ---
+
+[choose]
+rules = [
+  "A {document} has ready-made texts for some points. For each choice, pick the option that the passages of the {source} show to be right, and give the keys of the sentences that show it.",
+  "First ask whether the passages mention what the choice is about at all. If they do not, the answer is `unclear`, neither yes nor no.",
+  "Pick `unclear` if the passages do not say it. Do not go by what is usual: a person will then decide.",
+]
+
+# --- step 1: the writer drafts ---
+
+[draft]
+rules = [
+  "Aim for school grade {grade}: short sentences, one idea each, everyday words. Explain a needed technical word in the same sentence. Write out abbreviations or leave them out.",
+  "Write for the reader, not about the {source}. Never mention the {source}, or what it does or does not say. A fact it does not give is left out of the text.",
+  "Say each thing once, in one place. Put facts that belong together into one statement instead of one statement for each.",
+  "Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity.",
+]
+
+# How to fill in the answer. The writer does not return plain text but a list of statements with fixed fields:
+#   text      the words of the statement
+#   cites     the sentences of the source behind it
+#   group     the sub-heading it goes under, such as "Follow-up"
+# and, once for the whole section:
+#   missing   the facts that the form needs but the source does not give. Each becomes a blank for the site to fill in, instead of a guess
+answer_format = [
+  "One statement holds one to three sentences on one point. For each, give the keys of the sentences that support all of it, such as P12.3.",
+  "If a part has a fixed beginning, write only what comes after it, so that both read as one sentence.",
+  "`group` is a short sub-heading for statements that belong together. Leave it empty in parts that do not ask for one.",
+  "`missing`: ids from the list of possible blanks whose answer the passages do not give. Do not write statements about those, and do not guess. Leave out ids that do not apply.",
+]
+
+# --- step 2: the checker. It also runs on a person's edits, and never writes ---
+
+[check]
+role = [
+  "You did not write it. Be exact and look for mistakes.",
+  "`problem` is a note to the person who reviews the draft. Start with what to do (Add ..., Change ... to ..., Confirm ...), make one point, and use at most 25 words. Do not give keys here. Leave it empty if there is no problem.",
+  "`detail` tells the same person why, in one plain sentence of at most 25 words. Do not repeat the note, do not quote the draft and do not give keys. Leave it empty if the note says enough.",
+  "`where` lists the keys of the statements and {source} sentences that the note rests on, and nothing else.",
+  "`must_fix` is true for a wrong fact, and for a gap that could change what the reader decides, expects or does, or that could put them at risk. It is false for small details, for style, and for a fact that would fit better elsewhere. If unsure, true.",
+]
+
+# The checker answers four questions. Nothing is removed from the draft here: each problem goes back to the writer, or to the person.
+# 1. Is each statement true to the source?
+statements = [
+  "Is everything in the statement supported by the sentences it cites? Not supported if a number, time, frequency, condition or degree of likelihood differs, if it is more certain than the {source}, or if it adds a fact.",
+  "Plain rewording, simpler terms and ordinary explanations of a technical word are fine.",
+  "A statement need not say everything: a fact left out is no error in the statement, unless leaving it out makes the statement misleading.",
+  "If the cited sentences do not support it, or only in part, but other sentences in the passages do, it is supported and no problem. List the keys of those sentences in `also`. Otherwise leave `also` empty.",
+]
+# 2. Does the section follow the template's rules?
+rules = [
+  "Answer each question about the whole section: met, not_met, or not_applicable. Name the statements that cause a not_met.",
+  "A point listed as not in the {source} counts as met if it matters here and the passages really do not say it, as not_met if they do say it, and as not_applicable if it does not matter here.",
+  "If a question that is not met concerns several things, list them in `points`: at most five short lines, similar things together, the most important first. Otherwise leave `points` empty.",
+]
+# 3. Which important facts did the writer leave out? The checker reports them, and the writer adds them.
+omissions = [
+  "Go through the passages one by one. Give the facts in them that belong in this section but that no statement gives. Give the sentence that says each one.",
+  "Leave out what belongs in other sections of a {document}, and further detail on a point that the section already makes clearly. Most good sections have none.",
+]
+
+# 4. Does a statement only repeat another one?
+repeats = [
+  "Name a statement only if it tells the reader nothing that one other statement of the section does not say already. Name that other statement too.",
+  "Statements that share words or numbers but are about different things, visits or times are no repeat. Neither is a short overview followed by the details.",
+]
+
+# --- step 3: the writer revises. It gets the rules of step 1 again, and these ---
+
+[revise]
+# A rewrite can fix one problem and cause another, so the version with the fewest problems that must be fixed is kept, not simply the last one.
+# These kinds are never "must fix": the text can still be correct. For the others the checker decides. The writer fixes all of them, and what
+# remains is shown to the person: what must be fixed needs an answer before approval, and what is nice to have does not.
+minor_problems = [
+  "reading",      # harder to read than the aim
+  "repeat",       # two statements say much the same
+  "blank",        # a blank for the site to fill in does not seem to apply
+]
+rules = [
+  "A checker has found problems in an earlier version of the section. Under `replace`, give the new statements for every statement listed as having a problem: usually one, more if it should be split, none if it should go.",
+  "If you disagree with a problem, return the statement as it was.",
+  "Under `add`, give new statements for facts that are missing.",
+  "The other statements stay as they are, so do not say the same thing again.",
+  "Give the complete `missing` list again.",
+]
