@@ -5,3 +5,4 @@ workspace/
 build/
 results/compare/cache/
 .venv/
+/data/

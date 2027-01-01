@@ -12,8 +12,9 @@ from docretrieval.models.http import ModelError, TooLong  # noqa: E402
 from docretrieval.models.llms import Claude  # noqa: E402
 from docretrieval.finding.packing import pack  # noqa: E402
 from docretrieval.settings import FinderSettings, ModelSettings, load  # noqa: E402
+from sample import protocol  # noqa: E402
 
-DOC = json.loads((ROOT / "data/NCT05035082.json").read_text())
+DOC = protocol()
 DECISION = ModelSettings("d", "microsoft", "m", 30_000)
 LLM = ModelSettings("l", "anthropic", "claude-sonnet-5-6", 100_000)
 Q = {"risks": "What are the risks?", "purpose": "Why is it done?"}
