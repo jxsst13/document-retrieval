@@ -13,7 +13,7 @@ pytest.importorskip("starlette")
 from starlette.testclient import TestClient  # noqa: E402
 
 from docretrieval.finding import finder  # noqa: E402
-from docretrieval.web.app import build  # noqa: E402
+from docretrieval.web.routes import build  # noqa: E402
 
 OURS = {"X-Section-Finder": "1"}
 

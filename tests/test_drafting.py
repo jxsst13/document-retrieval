@@ -13,7 +13,7 @@ from starlette.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from docretrieval.web import app as app_module  # noqa: E402
+from docretrieval.web import edits, routes, workspace  # noqa: E402
 from docretrieval.drafting import overview  # noqa: E402
 from docretrieval.drafting import template as templates  # noqa: E402
 from docretrieval.drafting import text  # noqa: E402
@@ -307,7 +307,7 @@ def test_mistakes_in_a_template_are_named(tmp_path):
 def test_a_repeat_note_goes_when_the_other_statement_is_deleted():
     section = {"statements": [statement(), statement("S2")], "missing": [], "approved": False, "problems": [
         {"statement": "S2", "kind": "repeat", "text": "This says much the same as S1."}, {"statement": "S2", "kind": "number", "text": "Not in the cited sentences: 3."}]}
-    app_module.edited(section, {"texts": {"S1": ""}})
+    edits.edited(section, {"texts": {"S1": ""}})
     assert kinds(section["problems"]) == ["number"]
 
 
@@ -317,8 +317,8 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     (tmp_path / doc / "about.json").write_text("{}")
     (tmp_path / doc / "parsed.json").write_text("{}")
     (tmp_path / doc / "consent/1.json").write_text(json.dumps(saved()))
-    monkeypatch.setattr(app_module.Drafter, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge, KIND))))
-    web = TestClient(app_module.build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers={"X-Section-Finder": "1"})
+    monkeypatch.setattr(workspace.Drafter, "from_settings", classmethod(lambda cls, *a, **k: cls(None, TEMPLATE, None, Checker(judge, KIND))))
+    web = TestClient(routes.build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers={"X-Section-Finder": "1"})
     at = f"/api/documents/{doc}/consent"
     assert web.get(at).json()["group"] == "Patients: adults"
     assert web.get(at + "/word?copy=clean").status_code == 400
@@ -367,7 +367,7 @@ def test_only_what_must_be_fixed_needs_an_answer():
     found = Checker(lambda *a: judge(*a, S1="A detail.", death="No word on death.", small=["S1"]), KIND, 0).check(RISKS, [statement()], [], PASSAGES, "patients")
     assert {p["kind"]: p["must_fix"] for p in found} == {"reading": False, "accuracy": False, "rule": True}
     section = {"approved": True, "problems": [p for p in found if not p["must_fix"]]}
-    assert app_module.ready(section, None) and not app_module.ready(section | {"problems": found}, None)
+    assert edits.ready(section, None) and not edits.ready(section | {"problems": found}, None)
     assert note(found[1], {"statements": [statement()], "passages": PASSAGES})[0].startswith("Nice to have: ")
 
 
@@ -454,7 +454,7 @@ def test_the_page_with_all_rules_is_up_to_date():
 def test_a_section_with_an_open_choice_cannot_be_approved():
     plan = TEMPLATE.section("results")
     section = Drafter(None, TEMPLATE, None, None).section(plan, {}, "patients")
-    app_module.edited(section, {"approved": True}, plan)
+    edits.edited(section, {"approved": True}, plan)
     assert not section["approved"]
-    app_module.edited(section, {"approved": True, "choices": {"registered": "yes"}}, plan)
+    edits.edited(section, {"approved": True, "choices": {"registered": "yes"}}, plan)
     assert section["approved"]

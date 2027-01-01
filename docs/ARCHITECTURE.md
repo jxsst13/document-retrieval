@@ -53,7 +53,10 @@ This is the only place in the documentation that lists the source files. When a 
 src/docretrieval/
   settings.py      reads settings.toml and builds the models it names
   web/             the app in the browser
-    app.py           uploads, jobs, edits, download, --check
+    app.py           starts the app; --check tests the connection to every model
+    routes.py        the addresses the page calls
+    workspace.py     saves and loads documents and drafts, runs the background jobs
+    edits.py         a person's edits to a draft, and when a section counts as approved
     page.html        the page, in one file, without outside scripts
   drafting/        source document and template to a checked draft
     drafter.py       the steps in order; read this first
