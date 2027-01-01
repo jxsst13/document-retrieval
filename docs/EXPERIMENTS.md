@@ -266,30 +266,15 @@ python3 experiments/thresholds.py    # round two: thresholds on unseen documents
 python3 -m pytest tests
 ```
 
-The tests need no data. The experiments need only Python, the saved runs and the `data` folder, which is not in git: see below. `experiments/prompts.md` holds the exact instructions given to Haiku.
+The tests need no data. The experiments need only Python, the saved runs and a `data` folder with the test documents and answer keys, which is not in the repository. `experiments/prompts.md` holds the exact instructions given to Haiku.
 `experiments/score_strands.py` needs `strands-decider` and about 14 GB of memory; it resumes where it stopped.
 `experiments/score_gemini.py` needs `GEMINI_API_KEY`, or a proxy that adds the key; it waits to stay within the free tier.
 The agent's limits were 40 calls, 120,000 characters read, and no repeated calls.
 
-### Get the data
-
-`data` holds copies of public documents and the answer keys. Git ignores it, so a fresh clone does not have it and your own files there are
-never committed. The app and the tests do not need it. The version that the results here were measured with is in the history:
-
-```
-git restore --source=925862b -- data
-```
-
-This overwrites files of the same name in your `data` folder. The protocols are also on [ClinicalTrials.gov](https://clinicaltrials.gov) under
-their NCT numbers, and Document Parser turns them into the JSON used here. The answer keys (`labels.json`, `plans.json`, `tests` and
-`consent-forms/test-set.json`) exist only in the history and in local copies.
-
-### Where the data is
+### Where the results are
 
 | Folder | Content |
 |---|---|
-| `data` | five parsed public documents (ClinicalTrials.gov, arXiv), labels, question plans |
-| `data/consent-forms` | three public studies that posted both a protocol (parsed) and the consent form they really used (text), to compare drafts with. `test-set.json` lists ten more, picked by chance with `experiments/pick_protocols.py`: five to develop with, five to leave untouched until the end |
 | `results/runs` | every Haiku output and the agent's call logs |
 | `results/scores` | Strands scores of round one |
 | `results/round2` | Haiku, Strands and Gemini outputs of round two |

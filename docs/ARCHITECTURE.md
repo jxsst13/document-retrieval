@@ -9,27 +9,33 @@ and why in [Decisions](DECISIONS.md).
 flowchart TB
     person([Person, in the browser]) --> app
     subgraph local [Your computer]
-        app[Web app<br>uploads, evidence, jobs]
+        app[Web app<br>page, uploads, jobs]
+        ask[Ask questions<br>evidence and answer]
         consent[Consent form app<br>drafts, edits, download]
         drafting[Drafting<br>write, check, revise, export]
         finder[Finder<br>question to evidence]
         models[Models<br>one interface per kind]
         parser[Document Parser<br>PDF or Word to JSON]
-        data[(Saved documents,<br>replies and drafts)]
+        data[📁 Files in workspace/<br>documents, replies, drafts]
         config[Settings, questions,<br>templates, rules]
         app --> parser
+        app --> ask
         app --> consent
-        app --> finder
+        ask --> finder
         consent --> drafting
         drafting --> finder
         drafting --> models
         finder --> models
         app <--> data
+        ask <--> data
         consent <--> data
         config -.-> app
     end
     models --> services([Gemini, Claude, OpenAI, Microsoft])
 ```
+
+**Ask questions** goes straight to the finder. **Consent forms** go through drafting, which uses the same finder. Asking has no folder of its own: its
+addresses are in `web/`, and the finder also writes the answer. There is no database, only files.
 
 There are five layers, each in its own folder, and each one uses only those below it:
 
@@ -96,7 +102,7 @@ use_cases/         ready-made questions for the app
 templates/         one file per form: headings, fixed wording, questions, rules of each section
 rules/             rules for every document and for every consent form
 experiments/       scripts that measure; the app does not need them
-data/              public test documents and answer keys, for the experiments only. Not in git: see EXPERIMENTS.md
+data/              your own test documents, for the experiments only. Not in git
 results/           saved output of the experiments
 tests/             one test file for each source file, in the same folders; need no key and ask no model
 ```
