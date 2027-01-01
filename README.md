@@ -1,4 +1,4 @@
-# GroundedDraft
+# Grounded Draft
 
 Finds what **one** document says about your questions, and drafts new documents from it. Every statement points to the passage behind it.
 Its first use is informed consent forms, drafted from a clinical study protocol and ready for a person to review.

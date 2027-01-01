@@ -4,13 +4,25 @@ from __future__ import annotations
 import re
 
 from ..drafting.layout import blanks, heading, items, near, undecided
+from ..drafting.text import grade
 from ..drafting.word import seen_on
 from ..workspace import Bad
 
 
 def ready(section, plan=None):
     """Approved, and no note from the checker and no choice between texts is still open. plan: the template's section."""
-    return section["approved"] and all(p.get("accepted") or not p.get("must_fix", True) for p in section["problems"]) and not (plan and undecided(plan, section))
+    return section["approved"] and not points(section, plan)
+
+
+def points(section, plan=None):
+    """How many notes and choices a person still has to settle."""
+    return sum(1 for p in section["problems"] if p.get("must_fix", True) and not p.get("accepted")) + len(undecided(plan, section) if plan else [])
+
+
+def standing(draft, template):
+    """How far the review of a draft is, for the list of documents."""
+    sections = [(s, template.section(s["id"])) for s in draft["sections"]]
+    return {"points": sum(points(*s) for s in sections), "approved": sum(ready(*s) for s in sections), "sections": len(sections)}
 
 
 def shown_draft(draft, template):
@@ -19,6 +31,7 @@ def shown_draft(draft, template):
         plan = template.section(s["id"])
         return {k: v for k, v in s.items() if k != "rounds"} | {"heading": heading(plan, s.get("choices")), "label": plan.label or plan.id,
                                                                  "items": items(plan, s, template.fields, draft.get("fields", {})), "undecided": undecided(plan, s), "missing": blanks(plan, s),
+                                                                 "grade": grade(" ".join(t["text"] for t in s["statements"])) if s["statements"] else None,
                                                                  "problems": [p | {"near": near(p, s), "pages": seen_on(p, s)} for p in s["problems"]]}
     return draft | {"fields": draft.get("fields", {}), "sections": [one(s) for s in draft["sections"]]}
 

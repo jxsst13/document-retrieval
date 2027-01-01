@@ -38,3 +38,11 @@ def test_edits_keep_citations_and_refuse_what_is_not_theirs():
     for wrong in ({"texts": []}, {"texts": {"S1": 5}}, {"answers": {"privacy": "x" * 5001}}, {"accepted": "all"}, {"choices": []}):
         with pytest.raises(Bad, match="expected form"):
             edits.edited(section, wrong)
+
+
+def test_the_list_of_documents_shows_how_far_a_review_is():
+    plan = TEMPLATE.section("results")
+    section = Drafter(None, TEMPLATE, None, None).section(plan, {}, "patients") | {"problems": [{"statement": None, "kind": "rule", "text": "a", "must_fix": True}, {"statement": None, "kind": "reading", "text": "b", "must_fix": False}]}
+    assert edits.standing({"sections": [section]}, TEMPLATE) == {"points": 2, "approved": 0, "sections": 1}
+    edits.edited(section, {"approved": True, "accepted": [[None, "a"]], "choices": {"registered": "yes"}}, plan)
+    assert edits.standing({"sections": [section]}, TEMPLATE) == {"points": 0, "approved": 1, "sections": 1}

@@ -49,7 +49,7 @@ def test_refuses_what_it_should(client):
 
 def test_the_page_is_sent_in_one_piece(client):
     page = client.get("/").text
-    assert "async function consent()" in page and "goes here" not in page and "<title>GroundedDraft</title>" in page
+    assert "async function consent(" in page and "goes here" not in page and "<title>GroundedDraft</title>" in page
 
 
 def test_use_cases_and_no_keys_in_options(client, monkeypatch):

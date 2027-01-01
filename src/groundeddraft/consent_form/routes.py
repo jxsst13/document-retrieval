@@ -17,7 +17,8 @@ MAX_CHARS = 2000                    # of the description of the reader, and of t
 
 def options(drafts):
     """What the page must know about each template."""
-    return [{"id": t.id, "name": t.name, "fields": t.fields, "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in drafts.templates().values()]
+    return [{"id": t.id, "name": t.name, "fields": [{"id": f, "label": label, "group": t.groups.get(f, ""), "always": f in {name for _, name in t.cover}} for f, label in t.fields.items()],
+             "sections": [{"id": s.id, "blanks": s.blanks} for s in t.sections]} for t in drafts.templates().values()]
 
 
 def routes(drafts, api):

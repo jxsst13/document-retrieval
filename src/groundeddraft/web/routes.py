@@ -61,7 +61,7 @@ def build(settings="settings.toml", use_cases="use_cases", folder="workspace", t
         tell = lambda models: [{"name": m.name, "model": m.model, "tokens": m.max_input_tokens, "effort": m.effort} for m in models.values()]
         limits = lambda name: {k: getattr(s.finder_for(name), k) for k in ("evidence_from", "unsure_from")}
         return {"decision": [m | limits(m["name"]) for m in tell(s.decision)], "llm": tell(s.llm), "use": {"decision": s.use_decision, "llm": s.use_llm},
-                "efforts": EFFORTS, "use_cases": workspace.use_cases(), "documents": workspace.documents(),
+                "efforts": EFFORTS, "use_cases": workspace.use_cases(), "documents": [d | {"consent": drafts.standing(d["id"])} for d in workspace.documents()],
                 "templates": consent_form.options(drafts)}
 
     async def upload(request):

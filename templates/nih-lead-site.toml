@@ -5,7 +5,8 @@
 # `write` and the rules restate its instructions.
 #
 # [[cover]]             the lines on top of the Word file. `value`: title, group or the id of a field, filled in by the app. Without it, a blank
-# [[field]]             a fact that each site types once. {id} in a text puts it in, and it stays a marked blank until then
+# [[field]]             a fact that each site types once. {id} in a text puts it in, and it stays a marked blank until then.
+#                       `group`: the heading it stands under on the page. The page asks only for those that the form uses
 # [[section]]           one heading of the form
 #   label               a short name for the page
 #   scope               optional: what belongs here and what belongs in another section, for the writer and the checker
@@ -56,63 +57,83 @@ value = "version"
 [[field]]
 id = "site"
 label = "name of the study site"
+group = "Site and ethics board"
 [[field]]
 id = "pi"
 label = "name of the site's principal investigator"
+group = "Principal investigator"
 [[field]]
 id = "pi_email"
 label = "e-mail address of the principal investigator"
+group = "Principal investigator"
 [[field]]
 id = "pi_phone"
 label = "telephone number of the principal investigator"
+group = "Principal investigator"
 [[field]]
 id = "coordinator"
 label = "name of the study coordinator"
+group = "Study coordinator"
 [[field]]
 id = "coordinator_email"
 label = "e-mail address of the study coordinator"
+group = "Study coordinator"
 [[field]]
 id = "coordinator_phone"
 label = "telephone number of the study coordinator"
+group = "Study coordinator"
 [[field]]
 id = "irb"
 label = "name of the reviewing IRB"
+group = "Site and ethics board"
 [[field]]
 id = "irb_phone"
 label = "telephone number of the reviewing IRB"
+group = "Site and ethics board"
 [[field]]
 id = "sponsor"
 label = "name of the study sponsor"
+group = "Site and ethics board"
 [[field]]
 id = "version"
 label = "version date of this consent form"
+group = "Site and ethics board"
 [[field]]
 id = "accrual"
 label = "number of people planned at this site"
+group = "Site and ethics board"
 [[field]]
 id = "manufacturer"
 label = "maker of the study drug or device"
+group = "About the study"
 [[field]]
 id = "product"
 label = "name of the study drug or device"
+group = "About the study"
 [[field]]
 id = "condition"
 label = "disease or condition that later studies might help to understand"
+group = "About the study"
 [[field]]
 id = "storage_time"
 label = "how long samples and data are stored, such as: possibly indefinitely"
+group = "About the study"
 [[field]]
 id = "partial_payment"
 label = "what a person gets who does not finish the study"
+group = "About the study"
 [[field]]
 id = "conflict"
 label = "your institution's wording on conflicts of interest"
+group = "Your institution's own wording"
 [[field]]
 id = "local_privacy"
 label = "your institution's own wording on confidentiality and privacy, if any"
+group = "Your institution's own wording"
 [[field]]
 id = "signatures"
 label = "your site's signature section"
+group = "Your institution's own wording"
 
 [[section]]
 id = "contact"
