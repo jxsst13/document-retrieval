@@ -32,14 +32,19 @@ def shown_draft(draft, template):
         return {k: v for k, v in s.items() if k != "rounds"} | {"heading": heading(plan, s.get("choices")), "label": plan.label or plan.id,
                                                                  "items": items(plan, s, template.fields, draft.get("fields", {})), "undecided": undecided(plan, s), "missing": blanks(plan, s),
                                                                  "grade": grade(" ".join(t["text"] for t in s["statements"])) if s["statements"] else None,
-                                                                 "problems": [p | {"near": near(p, s), "pages": seen_on(p, s)} for p in s["problems"]]}
+                                                                 "problems": [p | {"near": near(p, s), "pages": seen_on(p, s), "block": empty_part(p)} for p in s["problems"]]}
     return draft | {"fields": draft.get("fields", {}), "sections": [one(s) for s in draft["sections"]]}
 
 
+def empty_part(problem):
+    """The block that a note calls empty, or None. Older drafts name it only in the words of the note."""
+    return problem.get("block") or (m[1] if problem["kind"] == "empty" and (m := re.match(r"The part '(\w+)' has no text", problem["text"])) else None)
+
+
 def edited(section, body, plan=None):
-    """Takes over a person's edits: texts, blanks, accepted problems and the approval. Citations and evidence are not theirs to send."""
-    texts, answers, accepted = body.get("texts", {}), body.get("answers", {}), body.get("accepted", [])
-    if not all(isinstance(d, dict) and all(isinstance(t, str) and len(t) <= 5000 for t in d.values()) for d in (texts, answers)) or not isinstance(accepted, list) or not isinstance(body.get("choices", {}), dict):
+    """Takes over a person's edits: texts, blanks, accepted problems and the approval. added: {block: text} for parts that are empty. Citations and evidence are not theirs to send."""
+    texts, answers, added, accepted = body.get("texts", {}), body.get("answers", {}), body.get("added", {}), body.get("accepted", [])
+    if not all(isinstance(d, dict) and all(isinstance(t, str) and len(t) <= 5000 for t in d.values()) for d in (texts, answers, added)) or not isinstance(accepted, list) or not isinstance(body.get("choices", {}), dict):
         raise Bad("The edits do not have the expected form.")
     kept = []
     for s in section["statements"]:
@@ -52,6 +57,14 @@ def edited(section, body, plan=None):
         if text:                                        # an emptied statement is a removed one
             kept.append(s)
     section["statements"] = kept
+    for block, text in added.items():
+        if not plan or block not in {b.id for b in plan.blocks if b.write}:
+            raise Bad("There is no such part.")
+        if text.strip() and block not in {s["block"] for s in kept}:            # the same text sent twice is added once
+            new = max([int(s["id"][1:]) for s in kept] + [int(n) for p in section["problems"] for n in re.findall(r"\bS(\d+)", p["text"])], default=0) + 1
+            kept.append({"id": f"S{new}", "block": block, "group": "", "text": " ".join(text.split()), "cites": [], "edited": True})
+            section["problems"] = [p for p in section["problems"] if empty_part(p) != block]
+            section["unchecked"] = True
     for m in section["missing"]:
         m["answer"] = answers.get(m["rule"], m["answer"]).strip()
     for p in section["problems"]:

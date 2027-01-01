@@ -100,7 +100,7 @@ def number(d):
 def empty(d):
     """Every part that is not optional has text."""
     filled = {s["block"] for s in d.statements}
-    return [problem(None, "empty", f"The part {b.id!r} has no text.") for b in d.section.blocks if b.id not in filled and not b.optional]
+    return [problem(None, "empty", f"This part has no text: {b.heading or b.stem or b.write}") | {"block": b.id} for b in d.section.blocks if b.id not in filled and not b.optional]
 
 
 def wording(d):
