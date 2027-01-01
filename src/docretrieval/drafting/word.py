@@ -43,7 +43,7 @@ def quotes(statement, passages, source="Protocol"):
             text += ("" if last is None else " " if n == last + 1 else " [...] ") + keys[f"{k}.{n}"]
             last = n
         p = passages[k]
-        lines.append(f"{source}{f' p. {p['page']}' if p['page'] else ''}, {p['heading']}: “{text}”")
+        lines.append(f"{p.get('document') or source}{f' p. {p['page']}' if p['page'] else ''}, {p['heading']}: “{text}”")
     return lines
 
 
@@ -82,7 +82,12 @@ def _pages(text):
         spans = re.findall(r"page (\d+)(?:[–-]page (\d+))?", m.group())
         found = list(dict.fromkeys(a if b in ("", a) else f"{a}–{b}" for a, b in spans))
         return "page " + found[0] if len(found) == 1 and found[0].isdigit() else f"pages {found[0]}" if len(found) == 1 else f"pages {', '.join(found[:-1])} and {found[-1]}"
-    return re.sub(r"page \d+(?:(?:, and |, | and |–|-)page \d+)+", one, text)
+    return re.sub(r"(?<!” )page \d+(?:(?:, and |, | and |–|-)page \d+)+", one, text)
+
+
+def page_of(passage):
+    """"page 12", and with its name if it is in another document than the source."""
+    return (f"“{passage['document']}” " if passage.get("document") else "") + f"page {passage['page']}"
 
 
 def named(text, saved):
@@ -93,8 +98,8 @@ def named(text, saved):
         key = match.group()
         if other := statements.get(key):
             return f"“{' '.join(other['text'].split()[:8])} …”" + (f" under “{other['group']}”" if other.get("group") else "")
-        page = passages.get(key.split(".")[0], {}).get("page")
-        return f"page {page}" if page else key
+        passage = passages.get(key.split(".")[0], {})
+        return page_of(passage) if passage.get("page") else key
     return _pages(re.sub(r"\b[SP]\d+(\.\d+)?\b", words, text))
 
 
@@ -113,8 +118,9 @@ def by(p):
 
 def seen_on(p, saved):
     """The pages that a note rests on: "pages 19, 21 and 22"."""
-    found = sorted({saved["passages"][i]["page"] for i in (k.split(".")[0] for k in [*p.get("where", []), p.get("sentence", "")]) if saved["passages"].get(i, {}).get("page")})
-    return _pages(", ".join(f"page {n}" for n in found))
+    found = sorted({(saved["passages"][i].get("document", ""), saved["passages"][i]["page"]) for i in (k.split(".")[0] for k in [*p.get("where", []), p.get("sentence", "")]) if saved["passages"].get(i, {}).get("page")})
+    each = {name: _pages(", ".join(f"page {n}" for other, n in found if other == name)) for name, _ in found}
+    return ", ".join(f"“{name}” {pages}" if name else pages for name, pages in each.items())
 
 
 def reading_note(draft):

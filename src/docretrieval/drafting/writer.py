@@ -2,9 +2,10 @@
 
     drafter = Drafter.from_settings(settings, template, cache="cache")
     draft = drafter.draft(doc)         # a dict that can be saved as JSON
+    draft = drafter.draft(doc, others={"YESCARTA label": label})        # other documents to read next to the source, such as package inserts
 
 0. Reader. Who the document is for, read from the source. For a consent form: the study's patients.
-   Evidence. For each section, the section finder answers the template's questions.
+   Evidence. For each section, the section finder answers the template's questions. Sections with questions for other documents also read those.
    Choices. Where the template has several ready-made texts, the writer LLM picks one, or leaves the choice to the person (layout.py).
 1. Draft. The writer LLM gives statements, each with the keys of the source sentences behind it.
 2. Check. The checker lists problems (checker.py).
@@ -21,9 +22,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..finder import Cache, Finder, _built, _identity, key
 from ..http import ModelError
-from .checker import Checker, shown
+from .checker import Checker, by_document, material, shown
 from .layout import active, to_write
 from .text import sentence_keys
+
+OTHER = 10_000          # the passages of the n-th other document get the numbers from n * OTHER: P10001 is its first
+
 
 class Asker:
     """One LLM with the replies saved, so that the same draft comes out again."""
@@ -83,8 +87,8 @@ class Drafter:
 
     # --- the source ---
 
-    def evidence(self, doc, questions, unsure, progress=lambda text: None):
-        """-> ({"P12": passage}, warnings): what the finder brings for any of these questions, in document order."""
+    def evidence(self, doc, questions, unsure, progress=lambda text: None, share=1):
+        """-> ({"P12": passage}, warnings): what the finder brings for any of these questions, in document order. share: the part of the LLM's size limit they may fill."""
         found = self.finder.find(doc, questions, progress)
         rank = {}
         for result in found["questions"].values():
@@ -92,11 +96,25 @@ class Drafter:
                 if r["verdict"] == "evidence" or unsure and r["verdict"] == "unsure":
                     rank[r["passage"]] = max(rank.get(r["passage"], 0), r["probability"])
         P, dropped = self.finder.fitting([p for p in self.finder.passages(doc) if key(p) in rank], rank,
-                                         self.write.model.max_input_tokens * 0.8 if self.write.model else 80_000)
+                                         share * (self.write.model.max_input_tokens * 0.8 if self.write.model else 80_000))
         warnings = list(found["warnings"])
         if dropped:
             warnings.append(f"{dropped} passages with the lowest probabilities did not fit the LLM's size limit and were not read")
         return {key(p): found["passages"][key(p)] for p in P}, warnings
+
+    def sources(self, doc, others, section, progress=lambda text: None):
+        """The evidence of one section: from the source, and from the other documents if the template has questions for them."""
+        if not section.questions:
+            return {}, []
+        others = others if section.other_questions else {}
+        passages, warnings = self.evidence(doc, section.questions, section.include_unsure, progress, 0.5 if others else 1)
+        for n, (name, other) in enumerate(others.items(), 1):           # unsure ones only from the source: these documents are long and general
+            own, more = self.evidence(other, section.other_questions, False, lambda text: progress(f"{name}. {text}"), 0.5 / len(others))
+            passages |= {f"P{n * OTHER + int(k[1:])}": p | {"document": name} for k, p in own.items()}
+            warnings += [f"{name}: {w}" for w in more]
+            if not own:
+                warnings.append(f"{name}: no passage was found in it for this section, so nothing of it was used here")
+        return passages, warnings
 
     def about(self, doc, progress=lambda text: None):
         """The title, only if it stands in the source word for word, and who the document is for."""
@@ -115,8 +133,8 @@ class Drafter:
 
     # --- writing ---
 
-    def draft(self, doc, group="", sections=None, title="", progress=lambda text: None):
-        """group, title: a person's own words. What is empty is read from the source."""
+    def draft(self, doc, group="", sections=None, title="", progress=lambda text: None, others=None):
+        """group, title: a person's own words. What is empty is read from the source. others: {name: parsed document}, read next to the source."""
         if not group.strip() or not title.strip():
             about = self.about(doc, progress)
             group, title = group.strip() or about["group"], title.strip() or about["title"]
@@ -126,7 +144,7 @@ class Drafter:
         found = {}
         for n, section in enumerate(chosen, 1):             # one after the other, so that a question two sections share is asked once
             say = lambda text: progress(f"Finding passages for section {n} of {len(chosen)}, {section.label or section.id}. {text}")
-            found[section.id] = self.evidence(doc, section.questions, section.include_unsure, say) if section.questions else ({}, [])
+            found[section.id] = self.sources(doc, others or {}, section, say)
         done, counted = {}, threading.Lock()
 
         def write(section):
@@ -156,7 +174,7 @@ class Drafter:
                 except Exception:
                     pool.shutdown(wait=False, cancel_futures=True)
                     raise
-        return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "fields": {},
+        return {"template": self.template.id, "title": title, "group": group, "reading_grade": self.checker.reading_grade, "fields": {}, "others": list(others or {}),
                 "sections": [done[s.id] for s in chosen]}
 
     @staticmethod
@@ -183,7 +201,7 @@ class Drafter:
         if asked:
             text = "\n\n".join(f"[{b.id}] {b.ask}\n" + "\n".join(f"- {o.id}: {o.when or o.label}" for o in b.options) for b in asked)
             reply = self.write(self.template.kind.chooser(), "\n\n".join([
-                f"{self.template.kind.intro}: {group}", f"Section: {section.heading}", "# Choices\n" + text, f"# {self.template.kind.source.capitalize()} passages\n\n" + shown(passages)]),
+                f"{self.template.kind.intro}: {group}", f"Section: {section.heading}", "# Choices\n" + text, material(passages, self.template.kind.source)]),
                 _object({b.id: _object({"cites": TEXTS, "option": {"type": "string", "enum": [*(o.id for o in b.options), "unclear"]}}) for b in asked}))
             keys = sentence_keys(passages)
             try:
@@ -243,8 +261,8 @@ class Drafter:
         else:
             schema = _object({"statements": {"type": "array", "items": full}, "missing": TEXTS})
         rules = self.template.kind
-        system = (rules.reviser if last else rules.writer)(self.checker.reading_grade)
-        reply = self.write(system, "\n\n".join([*prompt, f"# {rules.source.capitalize()} passages\n\n" + shown(passages)]), schema)
+        system = (rules.reviser if last else rules.writer)(self.checker.reading_grade, len(by_document(passages)) > 1)
+        reply = self.write(system, "\n\n".join([*prompt, material(passages, rules.source)]), schema)
         try:
             if last:
                 count = max([int(i[1:]) for r in [last] for i in (s["id"] for s in r["statements"])], default=0)

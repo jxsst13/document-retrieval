@@ -13,6 +13,7 @@
 #   from_sections       written last, from the passages that these sections cite. For a summary. Its questions, if any, only serve its choices
 #   [[section.question]]  what the section finder is asked, word for word. (tested) = tested against an answer key, the others are drafts.
 #                         The same words in two sections cost only once, because the reply is saved
+#   [[section.other_question]]  what other documents next to the protocol, such as package inserts, are asked. Without it, the section does not read them
 #   [[section.block]]     the parts of the section, in order. Each has one of `write`, `text` and `options`
 #     write               what a model writes here, from the protocol
 #     stem                the fixed beginning of a written part
@@ -382,6 +383,18 @@ ask = "Which study procedures use radiation?"
 [[section.question]]
 label = "Risks described elsewhere"
 ask = "For which drugs, devices or procedures does the protocol refer to another document, such as a package insert or an investigator's brochure?"
+
+[[section.other_question]]
+label = "Serious risks"
+ask = "What serious risks does the document warn about, such as in a boxed warning or under warnings and precautions?"
+
+[[section.other_question]]
+label = "Common side effects"
+ask = "What are the most common side effects or adverse reactions, and how often do they occur?"
+
+[[section.other_question]]
+label = "Pregnancy"
+ask = "What are the risks in pregnancy and breastfeeding, and is birth control advised?"
 
 [[section.block]]
 id = "risks"

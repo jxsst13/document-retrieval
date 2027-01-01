@@ -31,11 +31,12 @@ def page(templates, revisions=2):
         out += [f"## {t.name}", "", f"### Before drafting: who the {kind.document} is for", "", f"The section finder is asked: {kind.question}", "", *rules("reader"), "",
                 "### Before a section is written: which ready-made text fits", "", *rules("choose"), "",
                 "### 1. Draft", "", "The writer gets these rules, the rules of the section (below), and the evidence.", "", *rules("draft.role"), *rules("draft"), "",
+                "Only when the section also has passages of other documents, such as package inserts:", "", *rules("draft.others"), "",
                 "How to fill in the answer, which has fixed fields:", "", *rules("draft.answer_format"), "",
                 "### 2. Check", "", "Code checks:", "", *[f"- **{c.__name__}**: {c.__doc__}" for c in CODE_CHECKS], "",
                 "Another model request, separate from the writer, judges:", "", *rules("check.role"), "",
                 "Each statement:", "", *rules("check.statements"), "", "The rules of the section:", "", *rules("check.rules"), "", "What was left out:", "", *rules("check.omissions"), "",
-                "What is said twice:", "", *rules("check.repeats"), "",
+                "What is said twice:", "", *rules("check.repeats"), "", "Only when the section also has passages of other documents:", "", *rules("check.others"), "",
                 "### 3. Revise", "", f"At most {revisions} times by default (`settings.toml`), and only statements with problems. The writer gets the rules of step 1 again, and:", "",
                 *rules("revise"), "", "After each revision, step 2 runs again. The version with the fewest problems that must be fixed is kept, and of equals the latest. "
                 f"Never must be fixed: {', '.join(kind.minor_problems)}.", "",
@@ -45,6 +46,8 @@ def page(templates, revisions=2):
             out += [f"#### {s.heading}", ""] + ([f"What belongs in it: {s.scope}", ""] if s.scope else [])
             if s.questions:
                 out += ["The section finder is asked:", "", *[f"- {q}" for q in s.questions.values()], ""]
+            if s.other_questions:
+                out += ["Other documents, such as package inserts, are asked:", "", *[f"- {q}" for q in s.other_questions.values()], ""]
             if s.from_sections:
                 out += [f"Written last, from the passages that these sections cite: {', '.join(t.section(i).label for i in s.from_sections)}.", ""]
             if fixed := [f"- **{b.id}**: {len(b.text.split())} words" + _condition(b) for b in s.blocks if b.text]:
