@@ -5,7 +5,7 @@ import anthropic
 import httpx2
 
 from docretrieval.models import llms
-from docretrieval.models.http import ModelError
+from docretrieval.models.http import ModelError, TooLong
 from docretrieval.models.llms import METER, Claude
 from docretrieval.settings import cost, load
 from helpers import ROOT, raises
@@ -58,3 +58,44 @@ def test_openai_llm_does_not_pay_for_storing_prompts(monkeypatch):
     llms.OpenAICompatible("gpt-6-luna", url="https://api.openai.com/v1")("s", "p", {})
     llms.OpenAICompatible("gpt-6-luna", url="http://localhost:8000/v1")("s", "p", {})
     assert sent[0]["prompt_cache_options"] == {"mode": "explicit"} and "prompt_cache_options" not in sent[1]
+
+
+def test_gemini_request_and_what_it_refuses(monkeypatch):
+    sent = []
+    part = lambda reason="STOP", text='{"a": 1}': {"candidates": [{"finishReason": reason, "content": {"parts": [{"text": "hmm", "thought": True}, {"text": text}]}}],
+                                                   "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 2, "thoughtsTokenCount": 3}}
+    replies = [part(), part("MAX_TOKENS"), part(text="{"), {"candidates": []}]
+    monkeypatch.setattr(llms, "post", lambda url, body, headers, **_: sent.append((url, body, headers)) or replies.pop(0))
+    model, schema = llms.GeminiLLM("gemini-test", key="secret"), {"type": "object"}
+    assert model("s", "p", schema) == {"a": 1} and METER.now()["gemini-test"] == (10, 5)         # thinking is paid for too, and is not the answer
+    url, body, headers = sent[0]
+    assert url.endswith("/models/gemini-test:generateContent") and headers == {"x-goog-api-key": "secret"}
+    assert body["systemInstruction"]["parts"] == [{"text": "s"}] and body["generationConfig"]["responseJsonSchema"] == schema
+    for told in ("MAX_TOKENS", "not valid JSON", "unexpected reply"):
+        assert told in raises(ModelError, lambda: model("s", "p", schema))
+
+
+def test_openai_request_and_what_it_refuses(monkeypatch):
+    sent = []
+    part = lambda reason="stop", text='{"a": 1}': {"choices": [{"finish_reason": reason, "message": {"content": text}}], "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+    replies = [part(), part("length"), part(text=None), {"choices": []}]
+    monkeypatch.setattr(llms, "post", lambda url, body, headers, **_: sent.append((url, body, headers)) or replies.pop(0))
+    model = llms.OpenAICompatible("openai-test", url="http://localhost:8000/v1/", key="secret", effort="high")
+    assert model("s", "p", {"type": "object"}) == {"a": 1} and METER.now()["openai-test"] == (10, 5)
+    url, body, headers = sent[0]
+    assert url == "http://localhost:8000/v1/chat/completions" and headers == {"Authorization": "Bearer secret"} and body["reasoning_effort"] == "high"
+    assert body["response_format"]["json_schema"]["strict"] is True and [m["content"] for m in body["messages"]] == ["s", "p"]
+    for told in ("length", "not valid JSON", "unexpected reply"):
+        assert told in raises(ModelError, lambda: model("s", "p", {}))
+
+
+def test_claude_errors_say_what_to_do():
+    def failing(error):
+        def stream(**body):
+            raise error
+        return Claude(client=SimpleNamespace(messages=SimpleNamespace(stream=stream)))
+    status = lambda text: anthropic.APIStatusError(text, response=httpx2.Response(400, request=httpx2.Request("POST", "https://api.anthropic.com")), body=None)
+    assert "HTTP 400" in raises(TooLong, lambda: failing(status("prompt is too long"))("s", "p", {}))
+    told = raises(ModelError, lambda: failing(status("bad schema"))("s", "p", {}))
+    assert told == "HTTP 400: bad schema"
+    assert "ant auth login" in raises(ModelError, lambda: failing(TypeError("Could not resolve authentication method"))("s", "p", {}))

@@ -59,3 +59,28 @@ def test_a_note_is_what_to_do_then_the_list_then_why():
 def test_a_detail_is_marked_as_nice_to_have():
     p = {"statement": "S1", "kind": "accuracy", "text": "A detail.", "must_fix": False}
     assert note(p, {"statements": [statement()], "passages": PASSAGES})[0].startswith("Nice to have: ")
+
+
+def test_choices_and_edits_are_explained_in_the_review_copy_only():
+    draft = saved()
+    draft["sections"][0]["statements"][0]["edited"] = True
+    payment = {"id": "payment", "statements": [], "missing": [], "problems": [], "passages": PASSAGES, "choices": {"payment": {"option": "none", "by": "model", "cites": ["P7.1"]}}}
+    draft["sections"].append(payment)
+    label = next(o.label for o in TEMPLATE.section("payment").block("payment").options if o.id == "none")
+    review, clean = (Document(io.BytesIO(document(draft, TEMPLATE, r))) for r in (True, False))
+    has = lambda doc: any(label in p.text for p in doc.paragraphs if p.text.startswith("["))
+    notes = [c.text for c in review.comments]
+    assert has(review) and not has(clean)
+    assert any("the app chose this text" in n and "three visits" in n for n in notes) and any("changed by a person" in n for n in notes)
+    payment["choices"]["payment"]["by"] = "person"
+    assert any("Chosen by a person." in c.text for c in Document(io.BytesIO(document(draft, TEMPLATE))).comments)
+
+
+def test_an_accepted_note_is_gone_and_hard_sentences_are_listed_once():
+    draft = saved()
+    section = draft["sections"][0]
+    notes = lambda: [c.text for c in Document(io.BytesIO(document(draft, TEMPLATE))).comments]
+    assert any("Confirm 9" in n for n in notes()) and not any("school grade" in n for n in notes())
+    section["problems"][0]["accepted"] = True
+    section["statements"][1]["text"] = "Participation necessitates comprehensive psychological questionnaires administered longitudinally."
+    assert not any("Confirm 9" in n for n in notes()) and sum("school grade" in n for n in notes()) == 1

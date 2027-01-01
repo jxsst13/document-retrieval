@@ -2,11 +2,10 @@
 import json
 from dataclasses import replace
 
-
 from docretrieval.finding.finder import Finder
-from docretrieval.models.http import TooLong
+from docretrieval.models.http import ModelError, TooLong
 from docretrieval.settings import FinderSettings, load
-from helpers import DECISION, DOC, LLM, Q, ROOT, Scorer, raises, writer
+from helpers import DECISION, DOC, LLM, ROOT, Q, Scorer, raises, writer
 
 
 def test_every_request_fits_and_every_passage_is_asked_once():
@@ -84,3 +83,23 @@ def test_a_decision_model_can_have_its_own_question_and_thresholds():
     settings = load(ROOT / "settings.toml")
     luna, gemini = (Finder.from_settings(settings, name).settings for name in ("luna", "gemini"))
     assert gemini == settings.finder and (luna.evidence_from, luna.ask) == (0.9, settings.decision["luna"].ask) and luna.passage_chars == gemini.passage_chars
+
+
+def test_nothing_to_read_or_to_ask_is_refused():
+    finder = Finder(DECISION, None, scorer=Scorer())
+    assert "no text" in raises(ValueError, lambda: finder.find({"preamble": [], "sections": []}, Q))
+    assert "no question" in raises(ValueError, lambda: finder.find(DOC, {"a": "  "}))
+    found = finder.find(DOC, Q)["questions"]["risks"]
+    assert "no LLM is chosen" in raises(ModelError, lambda: finder.answer(DOC, "x", found))
+
+
+def test_no_evidence_gives_no_answer_and_asks_nobody():
+    nothing = {"question": "x", "passages": [{"passage": "P3", "probability": .2, "verdict": "unsure", "by": "LLM"}]}
+    answer = Finder(DECISION, LLM, writer=None).answer(DOC, "x", nothing)
+    assert answer["statements"] == [] and "No evidence" in answer["missing"]
+
+
+def test_a_failing_decision_model_stops_the_search():
+    def down(text, questions):
+        raise ModelError("down")
+    assert raises(ModelError, lambda: Finder(DECISION, LLM, scorer=down, writer=writer).find(DOC, Q)) == "down"

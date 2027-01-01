@@ -1,13 +1,16 @@
 """The steps in order, with stand-ins for the models: the loop's limit, choices, and sections that wait for others."""
 import threading
 import time
+from dataclasses import replace
 
 import pytest
 
 from docretrieval.drafting.checker import Checker
 from docretrieval.drafting.drafter import Drafter, with_stem
+from docretrieval.finding.finder import Finder
 from docretrieval.models.http import ModelError
-from helpers import KIND, PASSAGES, PURPOSE, RISKS, TEMPLATE, Writer, judge, kinds
+from docretrieval.settings import ModelSettings, load
+from helpers import DECISION, DOC, KIND, LLM, PASSAGES, PURPOSE, RISKS, ROOT, TEMPLATE, Scorer, Writer, judge, kinds, writer
 
 
 def test_both_models_read_what_belongs_in_a_section():
@@ -125,3 +128,49 @@ def test_the_template_words_come_first_and_only_once():
     assert with_stem("If you decide to join, you will be asked to", "If you decide to join, you will answer questions.") == "If you decide to join, you will be asked to answer questions."
     assert with_stem("We ask you to", "We ask you to come.") == with_stem("We ask you to", "we ask you to we ask you to come.") == with_stem("We ask you to", "Come.") == "We ask you to come."
     assert with_stem("We ask you because you", "because you are 18.") == with_stem("We ask you because you", "are 18.") == "We ask you because you are 18."
+
+
+def test_the_models_come_from_the_settings_and_replies_are_saved(tmp_path):
+    settings = load(ROOT / "settings.toml")
+    made = Drafter.from_settings(settings, TEMPLATE, cache=tmp_path, writer="sonnet", checker="gemini-flash")
+    assert (made.write.model.name, made.checker.ask.model.name, made.revisions) == ("sonnet", "gemini-flash", settings.drafting.revisions)
+    with pytest.raises(ValueError, match="nobody"):
+        Drafter.from_settings(settings, TEMPLATE, writer="nobody")
+    asked = []
+    made.write.llm = lambda *a: asked.append(a) or {"a": 1}
+    assert made.write("s", "p", {}) == made.write("s", "p", {}) == {"a": 1} and len(asked) == 1 and made.write.requests == 2
+
+
+def test_evidence_is_in_document_order_and_says_what_did_not_fit():
+    finder = Finder(DECISION, LLM, scorer=Scorer(), writer=writer)          # P3 and P10 are evidence, P11 stays unsure
+    write = lambda *a: None
+    write.model = None
+    made = Drafter(finder, TEMPLATE, write, None)
+    assert [list(made.evidence(DOC, {"a": "Risks?"}, unsure)[0]) for unsure in (False, True)] == [["P3", "P10"], ["P3", "P10", "P11"]]
+    write.model = ModelSettings("small", "anthropic", "m", 1000)
+    made.finder.settings = replace(finder.settings, chars_per_token=.1)
+    kept, warnings = made.evidence(DOC, {"a": "Risks?"}, True)
+    assert list(kept) == ["P3"] and "2 passages" in warnings[0]
+
+
+def test_replies_without_the_expected_form_stop_the_step():
+    class NoPassages:
+        passages = staticmethod(lambda doc: [])
+    for call in (lambda d: d.choices(TEMPLATE.section("payment"), PASSAGES, "patients"), lambda d: d.section(RISKS, PASSAGES, "patients"), lambda d: d.about({})):
+        made = Drafter(NoPassages(), TEMPLATE, lambda *a: {}, Checker(judge, KIND))
+        made.evidence = lambda *a: (PASSAGES, [])
+        with pytest.raises(ModelError, match="expected form"):
+            call(made)
+
+
+def test_a_section_without_evidence_is_not_checked_again():
+    nobody = Drafter(None, TEMPLATE, None, None)
+    assert nobody.check({"id": "risks", "passages": {}, "statements": [], "missing": []}, "patients") == []
+    assert nobody.check({"id": "choice", "passages": PASSAGES, "statements": [], "missing": []}, "patients") == []
+
+
+def test_only_the_chosen_sections_are_drafted():
+    made = Drafter(None, TEMPLATE, Writer(True), Checker(judge, KIND))
+    made.evidence = lambda *a: (PASSAGES, ["a warning"])
+    draft = made.draft({}, "patients", ["risks"], "A study")
+    assert [(s["id"], s["warnings"]) for s in draft["sections"]] == [("risks", ["a warning"])]

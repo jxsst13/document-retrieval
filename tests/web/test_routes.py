@@ -2,16 +2,18 @@
 import io
 import json
 import time
+from dataclasses import replace
 
 import pytest
 from docx import Document
 from starlette.testclient import TestClient
 
 from docretrieval.drafting.checker import Checker
+from docretrieval.drafting.drafter import Drafter
 from docretrieval.finding import finder
 from docretrieval.web import routes, workspace
 from docretrieval.web.routes import build
-from helpers import KIND, OURS, ROOT, TEMPLATE, done, judge, kinds, pdf, saved
+from helpers import KIND, OURS, PASSAGES, RISKS, ROOT, TEMPLATE, Writer, done, judge, kinds, pdf, saved
 
 
 def fake(model, kind):
@@ -89,3 +91,30 @@ def test_edits_and_word_in_the_app(tmp_path, monkeypatch):
     assert web.put(at + "/fields", json={"draft": "1", "fields": {"pi": "Dr. Lee"}}).json()["fields"] == {"pi": "Dr. Lee"}
     assert web.put(at + "/fields", json={"draft": "1", "fields": {"made_up": "x"}}).status_code == web.put(at + "/risks", json={"draft": "1", "choices": {"risks": "x"}}).status_code == 400
     assert web.put(at + "/risks", json={"draft": "1", "texts": {}}, headers={"X-Section-Finder": ""}).status_code == 403
+
+
+def test_a_draft_is_made_saved_and_shown(client, monkeypatch, tmp_path):
+    made = Drafter(None, TEMPLATE, Writer(True), Checker(judge, KIND))
+    made.evidence = lambda *a: (PASSAGES, [])
+    monkeypatch.setattr(workspace.Drafter, "from_settings", classmethod(lambda cls, *a, **k: made))
+    made.template = replace(TEMPLATE, sections=(RISKS,))
+    client = TestClient(build(ROOT / "settings.toml", ROOT / "use_cases", tmp_path, ROOT / "templates"), headers=OURS)
+    data = pdf(["1 Risks", "The study drug can cause nausea and headache in some participants."])
+    url = "/api/documents/" + done(client, client.post("/api/documents", files={"file": ("a.pdf", data)}))["result"]["id"] + "/consent"
+    assert client.get(url).json() == {} and client.get(url + "/word").status_code == 400
+    ask = {"template": TEMPLATE.id, "group": "Patients", "title": "A study"}
+    first, second = (done(client, client.post(url + "/draft", json=ask))["result"] for _ in (1, 2))
+    assert first["sections"][0]["statements"][0]["text"] == "You will have 3 visits." and "rounds" not in first["sections"][0]
+    assert client.get(url).json()["id"] == second["id"] != first["id"]
+    assert client.put(url + "/risks", json={"draft": first["id"], "texts": {}}).status_code == 400                   # the older draft is closed
+    review = client.get(url + "/word")
+    assert "review copy.docx" in review.headers["content-disposition"] and Document(io.BytesIO(review.content)).paragraphs
+    for wrong in ({"template": "nowhere"}, {"title": "x" * 2001}, {"group": 5}):
+        assert client.post(url + "/draft", json=ask | wrong).status_code == 400
+
+
+def test_mistakes_in_a_request_are_explained(client, monkeypatch):
+    assert "restarted" in client.get("/api/jobs/99").json()["error"]
+    assert "No file" in client.post("/api/documents", data={"file": "text"}, headers=OURS).json()["error"]
+    monkeypatch.setattr(routes, "MAX_BYTES", 10)
+    assert "larger" in client.post("/api/documents", files={"file": ("a.pdf", b"x" * 50)}, headers=OURS).json()["error"]
