@@ -42,3 +42,21 @@ def test_scoring_replies():
     assert decision.check_scores(["a", "b"], {"a": 0.2, "b": 0}) == []
     assert decision.check_scores(["a", "b"], {"a": 0, "b": 0.0}) == ["every value is zero"]
     assert len(decision.check_scores(["a", "b"], {"a": 1.2, "c": 0})) == 3
+
+
+def test_gemini_request_and_a_reply_without_answers(monkeypatch):
+    sent, reply = [], {"answers": {"q0": {"noul": .7}}, "usage": {"total_input_tokens": 9}}
+    monkeypatch.setattr(decision, "post", lambda url, body, headers, tries: sent.append((url, body, headers)) or reply)
+    model = decision.Gemini(key="secret")
+    assert model("text", {"0/1": "a?"}) == {"0/1": .7} and model.tokens == 9
+    assert sent == [("https://generativelanguage.googleapis.com/v1beta/decisions",
+                     {"model": "gemini-decision-2", "input": "text", "questions": {"q0": {"type": "noul", "instructions": "a?"}}}, {"x-goog-api-key": "secret"})]
+    reply = {"error": "no"}
+    assert "unexpected reply" in raises(ModelError, lambda: model("text", {"0/1": "a?"}))
+
+
+def test_microsoft_needs_an_endpoint_and_takes_a_whole_one(monkeypatch):
+    monkeypatch.delenv("AZURE_DECISION_ENDPOINT", raising=False)
+    assert "AZURE_DECISION_ENDPOINT" in raises(ModelError, decision.Microsoft)
+    monkeypatch.setenv("AZURE_DECISION_ENDPOINT", "https://x/v2/systemone/")
+    assert decision.Microsoft().url == "https://x/v2/systemone"

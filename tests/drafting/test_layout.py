@@ -1,7 +1,6 @@
 """Which parts stand in a section, and where a note belongs."""
 import json
 
-
 from docretrieval.drafting import layout
 from docretrieval.drafting.layout import near
 from helpers import PASSAGES, TEMPLATE, pick, statement

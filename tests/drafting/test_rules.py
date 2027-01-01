@@ -1,10 +1,11 @@
 """The rule files and the prompts made of them."""
+import pytest
 import tomllib
-
 
 from docretrieval.drafting import template as templates
 from docretrieval.drafting.checker import Checker
 from docretrieval.drafting.drafter import Drafter
+from docretrieval.drafting.rules import load_kind
 from docretrieval.drafting.word import document
 from helpers import KIND, PASSAGES, ROOT, judge
 
@@ -65,3 +66,15 @@ check = "Does the section give the main finding?"
     assert out["statements"][0]["text"] == "There are 3 visits." and out["problems"] == []
     assert len(asked) == 2 and not any(w in a.lower() for a in asked for w in ("consent", "protocol", "participant"))
     assert document({"title": "", "group": "doctors", "reading_grade": 12, "sections": [out | {"approved": True}]}, short)
+
+
+def test_a_missing_or_empty_rules_file_is_named(tmp_path):
+    with pytest.raises(ValueError, match="no rules file .*poem.toml"):
+        load_kind(ROOT / "rules", "poem")
+    common, own = ((ROOT / f"rules/{n}.toml").read_text() for n in ("common", "consent-form"))
+    (tmp_path / "common.toml").write_text(common)
+    for changed, told in ((own.replace("[reader]", "[reders]"), "no rules for reader"), (own.replace("unapproved =", "unaproved ="), "lack 'unapproved'"),
+                          (own + '\n[revise]\nminor_problems = "reading"\n', "must be a list")):
+        (tmp_path / "consent-form.toml").write_text(changed)
+        with pytest.raises(ValueError, match=told):
+            load_kind(tmp_path, "consent-form")
