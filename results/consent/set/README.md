@@ -1,7 +1,36 @@
+# The fair test: the untouched half, 1 January 2027
+
+The five studies that nobody had read or drafted, drafted once with the rules frozen at commit `0bb1ef4`. $3.17 for the LLMs. The rules were written on the
+other half, so this is the check for overfitting. Read by Claude against the protocols and the consent forms really used; no person has reviewed the drafts.
+
+| Study | Pages | Cost | Statements | Must fix | Of these, numbers that are right | Reading level |
+|---|---|---|---|---|---|---|
+| NCT04472611, two drugs for COVID-19 | 73 | $0.80 | 54 | 4 | 1 | 9.6 |
+| NCT06959563, HPV and BCG vaccine mix | 15 | $0.26 | 24 | 4 | 1 | 7.2 |
+| NCT05337696, spine implant | 51 | $0.62 | 47 | 4 | 2 | 8.5 |
+| NCT04037254, niraparib with radiation | 80 | $1.03 | 76 | 16 | 3 | 9.3 |
+| NCT03961061, weight program for teenagers | 16 | $0.46 | 35 | 7 | 1 | 10.3 |
+
+- **Must-fix notes:** 35 on 236 statements (7.0 per form), against 31 on 294 (6.2 per form) in the third drafts of the development half, and 15 per form in its first
+  drafts. The median is 4 here and 5 there. The difference comes from NCT04037254, which puts two phases with different groups into one form.
+- **Old mistakes did not come back:** no text speaks about the protocol, no judge's note is longer than 20 words, and FDA status is right or has a note.
+- **Agrees with the real forms** where both give it: doses, numbers of people, visits, follow-up and study length. Payment "none" in NCT04472611 is right.
+
+## What it got wrong
+
+1. All 8 notes from the number check are false alarms: "Twenty-one days", "day 30 and six months", "months 1, 2, 3 ...", 50% for 1:1, 160 for 80 pairs, 56 days as
+   8 weeks, "9,4%", "first two months".
+2. The number of people can be a bare "160", "180" or "30 people; four sites." (3 of 5, and 1 of 5 in the development half).
+3. One form for everyone: NCT04037254 mixes phase 1 and phase 2, where the real study used a form for phase 1 alone. NCT03961061 speaks to caregiver and
+   teenager at once.
+4. No note when two sections disagree: NCT04472611 gives the heart MRI at 60 days after joining and at 30 days after discharge. The protocol says both.
+5. NCT04037254 leaves open who gives permission, although the protocol allows a representative. NCT03961061 misses the small gifts.
+6. NCT06959563 and NCT03961061 give no side effects, because the protocols describe none. Both have a note that says so.
+
 # The development half, 31 December 2026
 
 Second drafts of the same five studies, after general changes to the rules. The files here are the second drafts; the first drafts are in the
-git history, and what was wrong with them is below. The other half of the test set has not been read or drafted.
+git history, and what was wrong with them is below.
 
 | Study | Statements | Words | On risks | On procedures | Serious notes left | Who gives permission |
 |---|---|---|---|---|---|---|
