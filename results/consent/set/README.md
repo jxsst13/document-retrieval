@@ -51,7 +51,7 @@ git history, and what was wrong with them is below.
   control fixed the first. The number of risk statements still differs from run to run (8 and 32), so length is not settled.
 - Still open: 44 statements on procedures in NCT05108805; NCT03990571 leaves out severe low blood counts and NCT05108805 bladder bleeding from the
   chemotherapy (both have a note).
-- These are the studies that the rules were changed on, so the numbers do not show how the rules do on new protocols. The other half will.
+- These are the studies that the rules were changed on, so the numbers do not show how the rules do on new protocols. The fair test above does.
 
 ## Third draft of NCT05108805
 
