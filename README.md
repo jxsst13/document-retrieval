@@ -14,6 +14,23 @@ It reads PDF and Word files through [Document Parser](https://github.com/jxsst13
 - **Models cannot invent a source.** They return passage numbers, code checks the numbers, and quotes and pages are copied from the document.
 - **No index to build.** There is no vector database. Models, size limits and thresholds are lines in a settings file.
 
+## See it work
+
+**Find evidence.** Pick a question, click a passage, and the page opens with the passage marked. Every sentence of the answer links to its source.
+
+![Recording: a question about confidentiality, the passages found, and the protocol page with one of them marked](docs/images/find-evidence.gif)
+
+**Draft a consent form.** The checker's notes are in yellow. Here it caught a mistake. Click the source, compare, and correct the sentence.
+
+![Recording: a note from the checker in the procedures section, the protocol page behind the sentence, and the corrected sentence](docs/images/review-consent-form.gif)
+
+**Review it in Word.** Click a comment to see which sentence it is about. Green is a note from the checker, purple is the protocol's own words.
+
+![The Word review copy with a comment from the checker selected and its sentence highlighted](docs/images/word-review-copy.png)
+
+<sub>Example: the public protocol of [NCT06030206](https://clinicaltrials.gov/study/NCT06030206), a study of a website about lung transplant. The recordings use saved
+replies. A first search takes a minute or more, and a first draft several minutes. The Word file is shown in LibreOffice with smaller comment text. Colors differ in Word.</sub>
+
 ## What it does
 
 | | You give | You get |

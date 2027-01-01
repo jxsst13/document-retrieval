@@ -18,6 +18,8 @@ How to run and change the app. What happens inside is in [Design](DESIGN.md). Al
 
 Each passage shows its section, page, probability and who decided: the decision model or the LLM. For PDFs the page opens beside it with the passage marked.
 
+![The answer to a question with its page links, beside the protocol page with the cited passage marked](images/evidence.png)
+
 Documents and results are kept in `workspace/`. **Remove** deletes a document with everything saved about it.
 
 **The text of the document goes to the models you choose.** Google uses content sent through its free tier to improve its products
@@ -36,6 +38,8 @@ Other folders, settings files and ports: `uv run groundeddraft --help`.
    - The **review copy** is always available. It has the protocol's words, section and page as Word comments. Text that the app wrote or picked is on
      blue, blanks are on yellow, and the template's own words have no color.
    - The **clean copy** opens when every section is approved.
+
+![A drafted sentence, its source in the protocol, and a note from the checker in yellow](images/consent-form.png)
 
 Every draft needs review by a person and then the IRB.
 
