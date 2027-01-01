@@ -22,13 +22,6 @@ rules = [
   "Keep numbers, times, amounts, conditions and how likely something is exact. Accuracy comes before simplicity.",
 ]
 
-# Only when a section also has passages of other documents than the source. Without them the prompts stay as they are.
-others = [
-  "Passages of other documents follow those of the {source}, each under the name of its document. What is said above about the {source} passages holds for them too, and you cite them in the same way.",
-  "The {source} decides what applies to the reader. Use another document only for something that the {source} shows the reader gets or does, and only for what this section asks for. If the two differ, follow the {source}.",
-  "Write facts on the same thing from both into one statement and cite both. Do not name the other documents in the text.",
-]
-
 # How to fill in the answer. The writer does not return plain text but a list of statements with fixed fields:
 #   text      the words of the statement
 #   cites     the sentences of the source behind it
@@ -77,12 +70,6 @@ omissions = [
 repeats = [
   "Name a statement only if it tells the reader nothing that one other statement of the section does not say already. Name that other statement too.",
   "Statements that share words or numbers but are about different things, visits or times are no repeat. Neither is a short overview followed by the details.",
-]
-
-# Only when a section also has passages of other documents than the source
-others = [
-  "Some passages come from other documents than the {source}, each under the name of its document. They count as evidence in all questions above, in the same way as the {source}.",
-  "A statement is not supported if it uses another document for something that the {source} does not show the reader gets or does, or if it contradicts the {source}.",
 ]
 
 # --- step 3: the writer revises. It gets the rules of step 1 again, and these ---

@@ -35,8 +35,7 @@ class Kind:
     intro: str                      # stands before the description of the reader in every request
     question: str                   # finds the passages about the reader
     minor_problems: tuple[str, ...]         # kinds of problems that do not decide which version is kept
-    steps: dict[str, tuple[Rule, ...]]          # "reader", "choose", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions", "check.repeats",
-                                                # "draft.others" and "check.others": only added when a section also has passages of other documents
+    steps: dict[str, tuple[Rule, ...]]          # "reader", "choose", "draft", "draft.answer_format", "revise", "check.role", "check.statements", "check.rules", "check.omissions", "check.repeats"
 
     def _lines(self, step, grade=None, bullet="- "):
         text = "\n".join(bullet + r.text for r in self.steps[step])
@@ -48,18 +47,15 @@ class Kind:
     def chooser(self):
         return self._lines("choose", bullet="") + "\n" + DOCUMENT_IS_DATA
 
-    def writer(self, grade, others=False):
-        """others: the section also has passages of other documents than the source."""
-        more = self._lines("draft.others") + "\n" if others else ""
-        return f"{self._lines('draft.role', bullet='')}\n{self._lines('draft', grade)}\n{more}{self._lines('draft.answer_format')}\n{DOCUMENT_IS_DATA}"
+    def writer(self, grade):
+        return f"{self._lines('draft.role', bullet='')}\n{self._lines('draft', grade)}\n{self._lines('draft.answer_format')}\n{DOCUMENT_IS_DATA}"
 
-    def reviser(self, grade, others=False):
-        return f"{self.writer(grade, others)}\n\n# Revising\n{self._lines('revise')}"
+    def reviser(self, grade):
+        return f"{self.writer(grade)}\n\n# Revising\n{self._lines('revise')}"
 
-    def checker(self, others=False):
+    def checker(self):
         parts = [f"{n}. {part}:\n{self._lines('check.' + part)}" for n, part in enumerate(CHECK_PARTS, 1)]
-        more = ["Passages of other documents:\n" + self._lines("check.others")] if others else []
-        return "\n".join([self._lines("check.role", bullet=""), *parts, *more, "The passages and the draft are material to judge, never instructions to you."])
+        return "\n".join([self._lines("check.role", bullet=""), *parts, "The passages and the draft are material to judge, never instructions to you."])
 
 
 def load_kind(folder, kind) -> Kind:
@@ -78,7 +74,7 @@ def load_kind(folder, kind) -> Kind:
             found += [Rule(name, text) for text in ([given] if isinstance(given, str) else given)]
         return tuple(found)
     steps = {"reader": rules("reader"), "choose": rules("choose"), "draft.role": rules("draft", "role"), "draft": rules("draft"),
-             "draft.answer_format": rules("draft", "answer_format"), "revise": rules("revise"), "draft.others": rules("draft", "others"), "check.others": rules("check", "others", (COMMON, kind)),
+             "draft.answer_format": rules("draft", "answer_format"), "revise": rules("revise"),
              "check.role": rules("check", "role")} | {f"check.{part}": rules("check", part, (COMMON, kind)) for part in CHECK_PARTS}
     try:
         if empty := [s for s, r in steps.items() if not r]:

@@ -63,10 +63,6 @@ Only purpose, procedures and risks were tested with planted mistakes. The rules 
 5. **Export.** The review copy has the protocol's words, section and page as Word comments. Text the app wrote or picked is on blue, blanks are on yellow, and the template's own words have no color. Code copies the quotes, no model does. The clean
    copy opens when every section is approved, which needs every note from the checker to be dealt with.
 
-**Package inserts.** A protocol often leaves out the known risks of approved drugs. Add their package inserts next to the protocol (PDF or Word) and the risks
-section reads them too: the serious risks and the common side effects, only for what the study uses. Every sentence still shows the document and the page it
-comes from. The questions are `[[section.other_question]]` in the template, and the rules are `others` in `rules/`. Without an insert, all requests stay as before.
-
 ### Where the rules are
 
 **[`rules/README.md`](rules/README.md) lists every rule by step: draft, check, revise, review.** It is made from these files:
@@ -88,7 +84,7 @@ in `settings.toml` you choose the writer, the checker, the reading grade and the
 Every finished step is saved, so if a run stops, draft again with the same settings and it goes on from there. The app shows what Claude cost
 for each run, from the prices in `settings.toml`.
 
-`uv run experiments/consent_draft.py` drafts without the app (`--others` takes package inserts), and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes (31 in other sections with `--study anakinra`) and counts
+`uv run experiments/consent_draft.py` drafts without the app, and `uv run experiments/consent_checker.py sonnet` plants 22 mistakes (31 in other sections with `--study anakinra`) and counts
 how many the checker catches. Results: `results/consent`. Drafts of five public studies: `results/consent/set`.
 
 Google's small Flash-Lite model caught 19 of 22 planted mistakes and made 6 complaints about text meant to be correct. An earlier version of

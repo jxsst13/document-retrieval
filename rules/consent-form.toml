@@ -26,11 +26,6 @@ rules = [
   "Never make a risk sound smaller or a benefit surer than the protocol does.",
   "A blank does not apply if, for example, it is about samples and none are taken.",
 ]
-# Package inserts and the like, only when a section has passages of them
-others = [
-  "A package insert lists far more than a consent form should. Of each drug or device, give the serious risks it warns about, above all those in a boxed warning, and the common side effects. Leave out rare ones that are not serious, laboratory values, advice for doctors, and risks of uses that this study does not have.",
-  "Its numbers are about the people in earlier studies, not about the reader. Say so, such as 'In earlier studies, about 2 in 10 people had ...'. If it has numbers for several groups, take the group closest to this study by illness, dose and treatment. If none is close, say how likely the risk is in words.",
-]
 
 [check]
 role = "You check one section of a draft consent form for a research study against the study protocol. A person will decide about joining from this text."
@@ -43,8 +38,4 @@ rules = [
 ]
 omissions = [
   "Only facts that a person of this group would want to know before deciding. Leave out details for the staff and facts about other groups.",
-]
-others = [
-  "From a package insert, only a serious risk or a common side effect of something that participants get in the study can be an omission. Rare effects that are not serious, laboratory values, advice for doctors and other uses are none.",
-  "A drug or device counts as covered if the section gives the serious risks and the common side effects that its own package insert names.",
 ]
