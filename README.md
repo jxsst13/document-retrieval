@@ -9,8 +9,11 @@ It reads PDF and Word files through [Document Parser](https://github.com/jxsst13
 
 - **You can check everything.** Each passage comes with its section, page and probability, and each statement with the passages behind it.
   For PDFs the page opens beside it with the passage marked.
-- **Nothing is skipped.** A model judges every passage of the document, not only those that a search brings up. Facts under an unexpected heading are found too.
-- **Results repeat.** The number of steps is fixed and replies are saved, so the same question with the same settings gives the same result.
+- **The whole document is searched.** A model rates every passage for each question, so facts under an unexpected heading can be found too.
+  Only the relevant passages go to the model that writes.
+- **Results are saved.** Ask the same question again with the same settings and you get the saved result. A fresh run can differ, because language
+  models do not always answer the same way. In our tests two runs shared 96% of
+  the passages picked. The wording of a draft and the checker's notes vary more.
 - **Models cannot invent a source.** They return passage numbers, code checks the numbers, and quotes and pages are copied from the document.
 - **No index to build.** There is no vector database. Models, size limits and thresholds are lines in a settings file.
 
